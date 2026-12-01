@@ -144,8 +144,8 @@ class AssetsDecodeTest {
         // tables, and the Spanish and French columns run index for index with the texts.
         val monastic = decode<MonasticOffice.Bundle>("office_monastic.json")
         check("office_monastic.json", { monastic }) { m ->
-            // a year at least, every day from the first to the last
-            m.days.size >= 365 && m.days.keys.sorted().let { d ->
+            // every day from late November 2026 to the end of 2030 (the end of the Roman tables)
+            m.days.keys.minOrNull()!! <= "2026-11-30" && m.days.keys.maxOrNull() == "2030-12-31" && m.days.keys.sorted().let { d ->
                 java.time.LocalDate.parse(d.first()).plusDays((d.size - 1).toLong()) == java.time.LocalDate.parse(d.last())
             } &&
                 m.days.values.all { row -> row.size == 8 && row.all { it in m.hours.indices } } &&
