@@ -119,6 +119,11 @@ class MainActivity : ComponentActivity() {
             // Prime's Martyrology toggle feeds the office assembler directly.
             val primeMartyrology by settingsRepo.primeMartyrology.collectAsState(initial = true)
             com.lampstandhq.introibo.data.content.ContentStore.primeMartyrology = primeMartyrology
+            // Roman or Monastic Breviary for the Office.
+            val officeForm by settingsRepo.officeForm.collectAsState(
+                initial = com.lampstandhq.introibo.storage.settings.OfficeForm.ROMAN
+            )
+            com.lampstandhq.introibo.data.content.ContentStore.officeForm = officeForm
 
             val prefs = remember {
                 applicationContext.getSharedPreferences("introibo_onboarding", Context.MODE_PRIVATE)

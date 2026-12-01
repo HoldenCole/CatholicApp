@@ -65,6 +65,7 @@ fun OfficeScreen(
     // The Office ordo (festal psalms, Matins structure, proper overrides)
     // depends on the selected rite — iOS parity.
     val rite by settingsRepo.missalRite.collectAsState(initial = MissalRite.RITE_1962)
+    val officeForm by settingsRepo.officeForm.collectAsState(initial = com.lampstandhq.introibo.storage.settings.OfficeForm.ROMAN)
     val ctx = remember(rite) { LiturgicalContext.forDate(java.time.LocalDate.now(), rite = rite) }
 
     var selectedHour by remember { mutableStateOf<Hour?>(null) }
@@ -123,7 +124,11 @@ fun OfficeScreen(
             Spacer(modifier = Modifier.height(4.dp))
 
             Text(
-                text = ContentStore.uiString("office.subtitle_1962", "The Divine Office  ·  1962 Roman Breviary").uppercase(),
+                text = (
+                    if (officeForm == com.lampstandhq.introibo.storage.settings.OfficeForm.MONASTIC_1963)
+                        ContentStore.uiString("office.subtitle_monastic", "The Divine Office  ·  1963 Monastic Breviary")
+                    else ContentStore.uiString("office.subtitle_1962", "The Divine Office  ·  1962 Roman Breviary")
+                ).uppercase(),
                 style = type.captionSm,
                 color = colors.secondaryText,
                 letterSpacing = 2.sp,

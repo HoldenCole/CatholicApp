@@ -194,6 +194,9 @@ final class ContentStore {
     /// The vernacular currently applied to the store.
     private(set) var vernacular: VernacularLanguage = .english
 
+    /// The 1963 Monastic Breviary, as Divinum Officium prints it (MonasticOffice).
+    @ObservationIgnored private lazy var monasticOffice = MonasticOffice()
+
     /// The vernacular form of a piece of UI chrome; `en` when not covered.
     func uiString(_ key: String, _ en: String) -> String {
         uiStringsES[key] ?? en
@@ -873,8 +876,22 @@ final class ContentStore {
     func hourForToday(slug: String) -> Hour? {
         let riteRaw = UserDefaults.standard.string(forKey: SettingsKey.rite) ?? MissalRite.rite1962.rawValue
         let rite = MissalRite(rawValue: riteRaw) ?? .rite1962
+        // The Monastic Breviary for the dates its table covers; the Roman
+        // Office (under the Missal rite) outside them.
+        if OfficeForm.current() == .monastic1963, let h = monasticHourForDate(slug: slug, date: Date()) {
+            return h
+        }
         return hourForDate(slug: slug, date: Date(), rite: rite)
     }
+
+    /// The 1963 Monastic Breviary's hour for `date` in the current vernacular, or nil outside its table.
+    func monasticHourForDate(slug: String, date: Date) -> Hour? {
+        guard let template = hour(slug: slug) else { return nil }
+        return monasticOffice.hour(template, date: date, lang: vernacular)
+    }
+
+    /// Whether the Monastic Breviary's table covers `date`.
+    func monasticCovers(_ date: Date) -> Bool { monasticOffice.covers(date) }
 
     /// The full office pipeline for any date (assembly + proper layers +
     /// commemorations), as Divinum Officium's rubrics resolve it.

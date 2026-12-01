@@ -2,6 +2,7 @@ import SwiftUI
 
 struct SettingsView: View {
     @AppStorage(SettingsKey.rite) private var riteRaw = MissalRite.rite1962.rawValue
+    @AppStorage(SettingsKey.officeForm) private var officeFormRaw = OfficeForm.roman.rawValue
     @AppStorage(SettingsKey.penance) private var penanceRaw = PenanceDiscipline.discipline1962.rawValue
     @AppStorage(SettingsKey.theme) private var themeRaw = AppTheme.parchment.rawValue
     @AppStorage(SettingsKey.language) private var languageRaw = LanguageMode.both.rawValue
@@ -19,6 +20,7 @@ struct SettingsView: View {
         NavigationStack {
             List {
                 riteSection
+                officeSection
                 leonineSection
                 primeSection
                 homeSection
@@ -81,6 +83,31 @@ struct SettingsView: View {
             Text("Ritus · " + ContentStore.shared.uiString("settings.header.rite", "Missal Rite"))
         } footer: {
             Text(ContentStore.shared.uiString("settings.rite.footer", "Controls the rubrics displayed in the Missal. Most traditional parishes use the 1962 Missal."))
+        }
+    }
+
+    // MARK: - Divine Office
+
+    private var officeSection: some View {
+        Section {
+            ForEach(OfficeForm.allCases) { f in
+                HStack {
+                    Text(f.label)
+                        .foregroundStyle(Color.primaryText)
+                    Spacer()
+                    if officeFormRaw == f.rawValue {
+                        Image(systemName: "checkmark")
+                            .foregroundStyle(Color.sanctuaryRed)
+                    }
+                }
+                .contentShape(Rectangle())
+                .onTapGesture { officeFormRaw = f.rawValue }
+                .listRowBackground(Color.pageBackground)
+            }
+        } header: {
+            Text("Officium · " + ContentStore.shared.uiString("settings.header.office", "Divine Office"))
+        } footer: {
+            Text(ContentStore.shared.uiString("settings.office.footer", "The Monastic Breviary follows the Rule of St Benedict, as printed in 1963, through 2030; outside those dates the Roman Office is shown."))
         }
     }
 

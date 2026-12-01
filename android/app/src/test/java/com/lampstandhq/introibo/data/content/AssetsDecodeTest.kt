@@ -139,6 +139,25 @@ class AssetsDecodeTest {
             it.size == lessons.texts.size && it.count { s -> !s.isNullOrBlank() } > 4600
         }
         check("office_texts_fr.json", { decode<Map<String, String>>("office_texts_fr.json") }) { it.size > 9000 }
+        // The 1963 Monastic Breviary as DO prints it (build_office_monastic.py): every date
+        // of the table has its eight hours, every part and hour index points inside the
+        // tables, and the Spanish and French columns run index for index with the texts.
+        val monastic = decode<MonasticOffice.Bundle>("office_monastic.json")
+        check("office_monastic.json", { monastic }) { m ->
+            // a year at least, every day from the first to the last
+            m.days.size >= 365 && m.days.keys.sorted().let { d ->
+                java.time.LocalDate.parse(d.first()).plusDays((d.size - 1).toLong()) == java.time.LocalDate.parse(d.last())
+            } &&
+                m.days.values.all { row -> row.size == 8 && row.all { it in m.hours.indices } } &&
+                m.hours.all { h -> h.isNotEmpty() && h.all { it in m.parts.indices } } &&
+                m.parts.all { p -> listOfNotNull(p.l, p.x, p.r, p.ti, p.f).plus(p.v.orEmpty()).all { it in m.texts.indices } }
+        }
+        check("office_monastic_es.json", { decode<List<String?>>("office_monastic_es.json") }) {
+            it.size == monastic.texts.size
+        }
+        check("office_monastic_fr.json", { decode<List<String?>>("office_monastic_fr.json") }) {
+            it.size == monastic.texts.size
+        }
         check("ui_strings_fr.json", { decode<Map<String, String>>("ui_strings_fr.json") }) { it.size > 700 }
         check("office_names_fr.json", { decode<Map<String, String>>("office_names_fr.json") }) { it.isNotEmpty() }
         check("ordo_names_fr.json", { decode<Map<String, String>>("ordo_names_fr.json") }) { it.size > 900 }

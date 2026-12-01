@@ -11,6 +11,7 @@ struct OfficeView: View {
     @State private var showNotification = false
     @AppStorage(SettingsKey.theme) private var themeRaw = AppTheme.parchment.rawValue
     @AppStorage(SettingsKey.rite) private var riteRaw = MissalRite.rite1962.rawValue
+    @AppStorage(SettingsKey.officeForm) private var officeFormRaw = OfficeForm.roman.rawValue
     @AppStorage(SettingsKey.language) private var languageRaw = LanguageMode.both.rawValue
     private var rite: MissalRite { MissalRite(rawValue: riteRaw) ?? .rite1962 }
     private var ctx: LiturgicalContext { .current() }
@@ -22,7 +23,9 @@ struct OfficeView: View {
                     .appFont(.titleL)
                     .italic()
                     .foregroundStyle(Color.primaryText)
-                Text(ContentStore.shared.uiString("office.subtitle", "The Divine Office  ·  {0}").replacingOccurrences(of: "{0}", with: "\(rite.short)"))
+                Text(officeFormRaw == OfficeForm.monastic1963.rawValue
+                     ? ContentStore.shared.uiString("office.subtitle_monastic", "The Divine Office  ·  1963 Monastic Breviary")
+                     : ContentStore.shared.uiString("office.subtitle", "The Divine Office  ·  {0}").replacingOccurrences(of: "{0}", with: "\(rite.short)"))
                     .appFont(.captionSm)
                     .italic()
                     .foregroundStyle(Color.secondaryText)

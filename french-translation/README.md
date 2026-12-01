@@ -103,6 +103,24 @@ applied last by the builder), `office_lessons_missing_fr.json` and
 `ordo_names_missing_fr.json` (what DO's French lacks and the fixes file does not cover — empty now; the to-do list for
 hand translation).
 
+## The Monastic Breviary (1963)
+
+`office_monastic_fr.json` (both asset folders, built by
+`scripts/office_qa/build_office_monastic.py`) is the French of the monastic
+Office. Its sources, in order: hand translations in
+`office_monastic_fixes_fr.json` (Latin → French; Scripture in Fillion's
+register); the French the apps already give the same Latin (the psalter,
+`office_texts_fr.json`, the lesson tables); for the Rule of St Benedict read
+at Prime, `regula_fixes_fr.json`: the Rule in Cluny's translation of 1689
+("Règle de saint Benoît, traduite par un moine bénédictin", Rusand, 1824,
+public domain, from French Wikisource), cut to Divinum Officium's daily
+portions. Its Bible references in parentheses and footnote marks are dropped
+(they are not in the Latin); one slip of the 1689 text is corrected (Compline's
+third psalm is the 133rd, which it gives as "le 123"); the cuts between
+days were checked against the Latin, two of them falling inside a French
+sentence (01-09/01-10, 01-26/01-27). Then DO's French column, never its
+English fallback.
+
 ## Provenance — read before releasing French
 
 Divinum Officium's own credits (`web/www/horas/Help/credits.html`) give the

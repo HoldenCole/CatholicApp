@@ -86,6 +86,13 @@ object ContentStore {
 
     /** Read the Martyrology in the second part of Prime (Settings; on by default). */
     @Volatile var primeMartyrology: Boolean = true
+
+    /** Roman or Monastic Breviary for the Divine Office (Settings → Office). */
+    @Volatile var officeForm: com.lampstandhq.introibo.storage.settings.OfficeForm =
+        com.lampstandhq.introibo.storage.settings.OfficeForm.ROMAN
+
+    /** The 1963 Monastic Breviary, as Divinum Officium prints it (MonasticOffice). */
+    private val monasticOffice by lazy { MonasticOffice(::readAsset, json) }
     var examen: List<ExamenEntry> = emptyList()
         private set
     var confessionGuides: List<ConfessionGuide> = emptyList()
@@ -1324,7 +1331,13 @@ object ContentStore {
 
     fun hourForToday(slug: String, rite: MissalRite = MissalRite.RITE_1962): Hour? {
         return try {
-            hourForDate(slug, java.time.LocalDate.now(), rite)
+            val today = java.time.LocalDate.now()
+            // The Monastic Breviary for the dates its table covers; the Roman
+            // Office (under the Missal rite) outside them.
+            if (officeForm == com.lampstandhq.introibo.storage.settings.OfficeForm.MONASTIC_1963) {
+                monasticHourForDate(slug, today)?.let { return it }
+            }
+            hourForDate(slug, today, rite)
         } catch (t: Throwable) {
             // Log but don't crash — mirrors load()'s philosophy. A data edge
             // case in one day's Office must not take down the whole app.
@@ -1332,6 +1345,15 @@ object ContentStore {
             null
         }
     }
+
+    /** The 1963 Monastic Breviary's hour for [date] in the current vernacular, or null outside its table. */
+    internal fun monasticHourForDate(slug: String, date: java.time.LocalDate): Hour? {
+        val template = hour(slug) ?: return null
+        return monasticOffice.hour(template, date, appliedVernacular)
+    }
+
+    /** Whether the Monastic Breviary's table covers [date]. */
+    fun monasticCovers(date: java.time.LocalDate): Boolean = monasticOffice.covers(date)
 
     /**
      * The full office pipeline for any [date] (assembly + proper layers +

@@ -42,6 +42,7 @@ class SettingsRepository(private val context: Context) {
         val SHOW_UPCOMING_FEASTS = booleanPreferencesKey(SettingsKey.SHOW_UPCOMING_FEASTS)
         val PRIME_MARTYROLOGY = booleanPreferencesKey(SettingsKey.PRIME_MARTYROLOGY)
         val VERNACULAR_LANG = stringPreferencesKey(SettingsKey.VERNACULAR_LANG)
+        val OFFICE_FORM = stringPreferencesKey(SettingsKey.OFFICE_FORM)
     }
 
     // -----------------------------------------------------------------------
@@ -50,6 +51,10 @@ class SettingsRepository(private val context: Context) {
 
     val missalRite: Flow<MissalRite> = context.settingsDataStore.data.map { prefs ->
         MissalRite.fromRaw(prefs[PrefsKeys.RITE])
+    }
+
+    val officeForm: Flow<OfficeForm> = context.settingsDataStore.data.map { prefs ->
+        OfficeForm.fromRaw(prefs[PrefsKeys.OFFICE_FORM])
     }
 
     val penanceDiscipline: Flow<PenanceDiscipline> = context.settingsDataStore.data.map { prefs ->
@@ -104,6 +109,10 @@ class SettingsRepository(private val context: Context) {
 
     suspend fun setMissalRite(rite: MissalRite) {
         context.settingsDataStore.edit { it[PrefsKeys.RITE] = rite.rawValue }
+    }
+
+    suspend fun setOfficeForm(form: OfficeForm) {
+        context.settingsDataStore.edit { it[PrefsKeys.OFFICE_FORM] = form.rawValue }
     }
 
     suspend fun setPenanceDiscipline(discipline: PenanceDiscipline) {

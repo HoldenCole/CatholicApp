@@ -29,6 +29,30 @@ enum class MissalRite(val rawValue: String, private val labelEN: String, val sho
 }
 
 // ---------------------------------------------------------------------------
+// Office form
+// ---------------------------------------------------------------------------
+
+/**
+ * Which Breviary the Divine Office follows. ROMAN assembles the hours under
+ * the Missal rite chosen above; MONASTIC_1963 shows the Breviarium
+ * Monasticum (1963) as Divinum Officium prints it (office_monastic*.json,
+ * MonasticOffice), for the dates that table covers.
+ * iOS mirror: Introibo/Storage/Settings.swift
+ */
+enum class OfficeForm(val rawValue: String, private val labelEN: String) {
+    ROMAN("roman", "Roman Breviary (follows the Missal rite)"),
+    MONASTIC_1963("monastic1963", "Monastic Breviary (1963)");
+
+    /** Vernacular display label. */
+    val label: String get() = ContentStore.uiString("settings.office.$rawValue", labelEN)
+
+    companion object {
+        fun fromRaw(raw: String?): OfficeForm =
+            entries.firstOrNull { it.rawValue == raw } ?: ROMAN
+    }
+}
+
+// ---------------------------------------------------------------------------
 // Penance discipline
 // ---------------------------------------------------------------------------
 
@@ -168,4 +192,6 @@ object SettingsKey {
     /** Read the Martyrology in the second part of Prime (on by default). */
     const val PRIME_MARTYROLOGY = "settings.primeMartyrology"
     const val VERNACULAR_LANG = "settings.vernacularLang"
+    /** Roman or Monastic Breviary for the Divine Office. */
+    const val OFFICE_FORM = "settings.officeForm"
 }

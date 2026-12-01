@@ -196,6 +196,8 @@ struct HourView: View {
         case "preces":    precesBlock(p)
         case "invitatory": invitatoryBlock(p)
         case "responsory_breve": responsoryBreveBlock(p)
+        case "text":      textBlock(p)
+        case "rubric":    rubricBlock(p)
         case "suppressed": EmptyView()
         default: EmptyView()
         }
@@ -271,6 +273,33 @@ struct HourView: View {
                 }
             }
         }
+    }
+
+    /// Running text with an optional label (the Monastic Breviary's prayers and paragraphs).
+    private func textBlock(_ p: Hour.Part) -> some View {
+        VStack(alignment: .leading, spacing: 6) {
+            if let label = p.label {
+                Text(OfficeLabels.display(label) ?? label)
+                    .smallLabel(color: Color.sanctuaryRed)
+            }
+            if let lat = p.lat {
+                BilingualLine(lat: lat, eng: p.eng ?? "", sideBySide: true)
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    /// A rubric: the book's instruction in red, its vernacular beneath.
+    private func rubricBlock(_ p: Hour.Part) -> some View {
+        VStack(alignment: .leading, spacing: 2) {
+            if let lat = p.lat {
+                Text(lat).appFont(.captionSm).italic().foregroundStyle(Color.sanctuaryRed)
+            }
+            if let eng = p.eng, eng != p.lat {
+                Text(eng).appFont(.captionSm).italic().foregroundStyle(Color.secondaryText)
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
     }
 
     /// "Ant." and the whole antiphon, printed after the last psalm it covers.

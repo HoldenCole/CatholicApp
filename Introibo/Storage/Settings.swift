@@ -29,6 +29,29 @@ enum MissalRite: String, CaseIterable, Identifiable {
     }
 }
 
+/// Which Breviary the Divine Office follows. `.roman` assembles the hours
+/// under the Missal rite; `.monastic1963` shows the Breviarium Monasticum
+/// (1963) as Divinum Officium prints it (office_monastic*.json,
+/// MonasticOffice), for the dates that table covers.
+/// Android mirror: storage/settings/Settings.kt
+enum OfficeForm: String, CaseIterable, Identifiable {
+    case roman        = "roman"
+    case monastic1963 = "monastic1963"
+
+    var id: String { rawValue }
+
+    var label: String {
+        switch self {
+        case .roman:        return ContentStore.shared.uiString("settings.office.roman", "Roman Breviary (follows the Missal rite)")
+        case .monastic1963: return ContentStore.shared.uiString("settings.office.monastic1963", "Monastic Breviary (1963)")
+        }
+    }
+
+    static func current() -> OfficeForm {
+        OfficeForm(rawValue: UserDefaults.standard.string(forKey: SettingsKey.officeForm) ?? "") ?? .roman
+    }
+}
+
 enum PenanceDiscipline: String, CaseIterable, Identifiable {
     case discipline1962 = "1962"
     case discipline1917 = "1917"
@@ -68,6 +91,8 @@ enum SettingsKey {
     /// Read the Martyrology in the second part of Prime (on by default).
     static let primeMartyrology = "settings.primeMartyrology"
     static let vernacularLang = "settings.vernacularLang"
+    /// Roman or Monastic Breviary for the Divine Office.
+    static let officeForm = "settings.officeForm"
 }
 
 enum FontRange: String, CaseIterable, Identifiable {

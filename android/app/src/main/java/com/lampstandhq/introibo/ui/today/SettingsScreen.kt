@@ -56,6 +56,7 @@ import com.lampstandhq.introibo.storage.settings.FontRange
 import com.lampstandhq.introibo.storage.settings.FontSizeScale
 import com.lampstandhq.introibo.storage.settings.LanguageMode
 import com.lampstandhq.introibo.storage.settings.MissalRite
+import com.lampstandhq.introibo.storage.settings.OfficeForm
 import com.lampstandhq.introibo.storage.settings.PenanceDiscipline
 import com.lampstandhq.introibo.storage.settings.SettingsRepository
 import com.lampstandhq.introibo.storage.settings.VernacularLanguage
@@ -85,6 +86,7 @@ fun SettingsScreen(
     val progressRepo = remember { UserProgressRepository(context) }
 
     val rite by settingsRepo.missalRite.collectAsState(initial = MissalRite.RITE_1962)
+    val officeForm by settingsRepo.officeForm.collectAsState(initial = OfficeForm.ROMAN)
     val penance by settingsRepo.penanceDiscipline.collectAsState(initial = PenanceDiscipline.DISCIPLINE_1962)
     val theme by settingsRepo.appTheme.collectAsState(initial = AppTheme.PARCHMENT)
     val language by settingsRepo.languageMode.collectAsState(initial = LanguageMode.BOTH)
@@ -151,6 +153,25 @@ fun SettingsScreen(
                 }
                 SettingsSectionFooter(
                     text = ContentStore.uiString("settings.rite.footer", "Controls the rubrics displayed in the Missal. Most traditional parishes use the 1962 Missal."),
+                )
+            }
+
+            // ---- Divine Office Section ----
+            item {
+                SettingsSectionHeader(
+                    title = "Officium · " + ContentStore.uiString("settings.header.office", "Divine Office"),
+                )
+            }
+            item {
+                OfficeForm.entries.forEach { f ->
+                    SettingsRadioRow(
+                        label = f.label,
+                        isSelected = officeForm == f,
+                        onClick = { scope.launch { settingsRepo.setOfficeForm(f) } },
+                    )
+                }
+                SettingsSectionFooter(
+                    text = ContentStore.uiString("settings.office.footer", "The Monastic Breviary follows the Rule of St Benedict, as printed in 1963, through 2030; outside those dates the Roman Office is shown."),
                 )
             }
 

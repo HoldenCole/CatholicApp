@@ -118,6 +118,42 @@ books (the template's filler homily on saints' days "vide Commune", the
 Common's responsories where the Scripture's are said, Genesis 1 from
 mid-August to Advent); it now reports only its own first-word artifacts.
 
+## The Monastic Breviary (1963)
+
+Settings → Divine Office offers the Breviarium Monasticum of 1963 beside the
+Roman Breviary. It is not re-derived by rule: like the Matins lessons above,
+the apps show what Divinum Officium itself prints ("Monastic - 1963"), hour
+by hour, for every date from late November 2026 through 2030 (the end of the
+Roman tables); outside those dates the Roman Office stands.
+
+    python3 scripts/office_qa/do_monastic_extract.py --do $DO_ROOT --out /tmp/m63 --start 2026-11-25 --end 2030-12-31
+    python3 scripts/office_qa/build_office_monastic.py --src /tmp/m63 [--todo DIR] [--report FILE]
+
+The extractor renders each hour three times (Latin beside English, Spanish
+and French; DO_KEEP_J as for the lessons) and keeps every line a reader
+sees. The builder cuts each hour into the parts the Office views already draw
+(heading, antiphon, psalm, canticle, hymn, versicle, reading, responsory,
+short responsory, collect, Pater noster, and "text" and "rubric", drawn by
+both platforms), with Latin labels, and writes, de-duplicated,
+byte-identically to both apps:
+
+    office_monastic.json     {"texts": [[lat, en]], "parts": [...], "hours": [[part]], "days": {date: [hour × 8]}}
+    office_monastic_es.json  the Spanish of every text, index for index
+    office_monastic_fr.json  the French, likewise
+
+The vernacular of a text is, in order: a hand translation
+(`<language>-translation/office_monastic_fixes_<code>.json`, English in
+`scripts/office_monastic_fixes_en.json`, Latin → text); for Spanish and
+French, the translation the apps already give the same Latin (the psalter of
+Torres Amat and Fillion, the Roman Office's texts, the lesson tables), so the
+two Offices word a psalm or hymn alike; for the Rule of St Benedict read at
+Prime in French, Cluny's translation of 1689 (`french-translation/regula_fixes_fr.json`,
+cut to DO's daily portions); then DO's own column, never DO's fallbacks (a
+line left in Latin, or English in the Spanish or French column). `--todo`
+lists what is still untranslated, with its context. `MonasticOffice`
+(Kotlin, Swift) turns the table into the day's `Hour`; `MonasticOfficeTest`
+checks every hour of sample days in every language.
+
 ## Hymn doxologies
 
 In the older books (not under the 1960 rubrics) the hymns DO marks with

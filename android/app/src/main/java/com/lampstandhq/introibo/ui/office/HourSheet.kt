@@ -388,6 +388,8 @@ private fun PartView(p: Hour.Part, onLinkTap: (DeepLinkTarget) -> Unit = {}) {
         "preces" -> PrecesBlock(p, onLinkTap)
         "invitatory" -> InvitatoryBlock(p, onLinkTap)
         "responsory_breve" -> ResponsoryBreveBlock(p, onLinkTap)
+        "text" -> TextBlock(p, onLinkTap)
+        "rubric" -> RubricBlock(p)
         "suppressed" -> { /* Intentionally empty — suppressed parts are not rendered. */ }
     }
 }
@@ -490,6 +492,36 @@ private fun SimpleBlock(p: Hour.Part, labelFallback: String, onLinkTap: (DeepLin
                     lineHeight = type.bodySm.fontSize * 1.15f,
                 )
             }
+        }
+    }
+}
+
+/** Running text with an optional label (the Monastic Breviary's prayers and paragraphs). */
+@Composable
+private fun TextBlock(p: Hour.Part, onLinkTap: (DeepLinkTarget) -> Unit = {}) {
+    val colors = IntroiboTheme.colors
+    Column(
+        modifier = Modifier.fillMaxWidth(),
+        verticalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        p.label?.let { SmallLabel(text = com.lampstandhq.introibo.data.content.OfficeLabels.display(it) ?: it, color = colors.sanctuaryRed) }
+        if (p.lat != null) {
+            BilingualLine(lat = p.lat, eng = p.eng ?: "", sideBySide = true, onLinkTap = onLinkTap)
+        }
+    }
+}
+
+/** A rubric: the book's instruction in red, its vernacular beneath. */
+@Composable
+private fun RubricBlock(p: Hour.Part) {
+    val colors = IntroiboTheme.colors
+    val type = IntroiboType.current
+    Column(modifier = Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+        p.lat?.let {
+            Text(text = it, style = type.captionSm.copy(fontStyle = FontStyle.Italic), color = colors.sanctuaryRed)
+        }
+        p.eng?.takeIf { it != p.lat }?.let {
+            Text(text = it, style = type.captionSm.copy(fontStyle = FontStyle.Italic), color = colors.secondaryText)
         }
     }
 }
