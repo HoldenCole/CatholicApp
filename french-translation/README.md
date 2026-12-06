@@ -156,16 +156,22 @@ the Office). The app's credits screen must name these sources in any case.
 Note also that *introibo.fr* is an established French traditional-liturgy
 site with the same name as this app.
 
-## Not yet in French (hand translation, later tranches)
+## Coverage
 
-The 159 calendar titles and 8 lessons listed in the
-`*_missing_fr.json` files, and 90 Mass fields (run
-`import_french.py --dumps … missal --report`, which lists every Latin line
-without French). They are, roughly: Holy Week's own texts (the Passions,
-the Chrism Mass, Good Friday, Holy Saturday), a few feasts DO's French does
-not have (Our Lady of Guadalupe, St Peter Claver, St Isidore the Farmer, St
-Sigismund…), and Common prayers whose French DO gives only for other
-saints' names.
+Nothing the apps show is left in English when French is chosen. Measured on
+2026-12-06 by dumping the apps in English and in French
+(`SpanishAuditDump` with `SPANISH_AUDIT_LANG`, `ContentAuditDump` with
+`CONTENT_AUDIT_LANG`) and comparing every vernacular field: the Office and
+the Mass of every day of a year in the 1962, 1955 and pre-1955 books (some
+780,000 fields), the day names, the monastic Office (every text), the
+prayers and litanies, the Missal's Ordinary, devotions, courses, reference
+and saints. What reads the same in both is Latin by design (prayer and
+Mass-part titles, the Martyrology's Roman dates, the mysteries' names,
+Latin part labels) or the same word in both languages ("Conclusion").
+The calendar titles, the last Mass fields, the Holy Week texts and the
+eight Matins lessons once listed here were translated by hand
+(`ordo_names_fixes_fr.json`, `missal_fixes_fr.json`,
+`office_lessons_fixes_fr.json`).
 
 How the Mass French is matched (`import_french.py missal`): DO's French and
 Latin Mass files are paired line by line; DO's Commons (horas/*/Commune,
