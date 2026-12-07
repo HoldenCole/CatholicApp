@@ -278,16 +278,29 @@ class OfficeRubrics(
             else -> null
         }
         if (sub != null && o.communeKey?.startsWith("C") == true) c.sec(sub)?.let { return it }
-        // A pseudo-commune (ex Sancti/..) chains to its own commune.
-        if (o.communeKey != null && !o.communeKey.startsWith("C")) {
-            val r = riteRules(o.rite)[o.communeKey.substringAfter(':')]
-            val chained = r?.commune?.let { srcFor(it, o.rite) }
-            if (chained != null) {
-                chained.sec(name)?.let { return it }
-                if (sub != null) chained.sec(sub)?.let { return it }
-            }
+        // A pseudo-commune (ex Sancti/..) chains to its own commune, and on
+        // (01-25r ex 01-25, ex 06-30, ex C1).
+        for ((ck, chained) in deeperCommunes(o)) {
+            (if (name.startsWith("Ant ")) antSec(chained, name) else chained.sec(name))?.let { return it }
+            // The nocturn-versicle stand-ins belong to the true Commons only.
+            if (sub != null && ck.startsWith("C")) chained.sec(sub)?.let { return it }
         }
         return null
+    }
+
+    /** The communes beyond the office's own, nearest first: DO follows a
+     *  pseudo-commune's own commune ("ex Sancti/01-25", whose file is "ex
+     *  Sancti/06-30", whose is "ex C1") down to a true Common. */
+    private fun deeperCommunes(o: Office): List<Pair<String, Src>> {
+        val out = ArrayList<Pair<String, Src>>()
+        var key = o.communeKey ?: return out
+        repeat(3) {
+            if (key.startsWith("C")) return out
+            val next = riteRules(o.rite)[key.substringAfter(':')]?.commune ?: return out
+            out += next to (srcFor(next, o.rite) ?: return out)
+            key = next
+        }
+        return out
     }
 
     private fun srcFor(ref: String, rite: MissalRite, date: LocalDate? = null, paschal: Boolean = false): Src? = when {
@@ -467,8 +480,9 @@ class OfficeRubrics(
             t = if (dow == 0 || (caller == "Capitulum minor" && o.rankHas("Duplex") && !o.rankHas("Dominica|Vigilia")))
                 "Dominica" else "Feria"
         }
+        // DO: $version =~ /monastic|196|1955/ — the 1955 books too.
         if (caller == "Doxology" || caller == "Prima responsory" ||
-            (is1960(rite) && caller != "Psalmi minor" && caller != "Nunc dimittis")) {
+            (is1955or1960(rite) && caller != "Psalmi minor" && caller != "Nunc dimittis")) {
             if (dn.startsWith("Nat")) {
                 t = if (day in 6..12) "Epi" else "Nat"
             } else if (Regex("^Epi[01]").containsMatchIn(dn) && day < 14) {
@@ -910,12 +924,17 @@ class OfficeRubrics(
         // A commemoration the collect carries itself ("@File:CommemoratioN"
         // after the collect): printed with it at Lauds and Vespers.
         val ind = if (vespers) res.vespera else 2
+        val carried = ArrayList<Map<String, Hour.Part>>()
         for (name in listOf("Oratio $ind Commemoratio", "Oratio Commemoratio")) {
-            val sec = o.proper.sec(name) ?: continue
+            // An office "ex" a saint's file (01-25r ex 01-25) takes that file's.
+            val sec = o.proper.sec(name)
+                ?: (if (o.communeType == "ex" && o.communeKey?.startsWith("sancti:") == true) o.commune?.sec(name) else null)
+                ?: continue
             for (block in (sec.lat ?: "").split(Regex("\\n(?=!)")).filter { it.isNotBlank() }) {
                 if (hourSlug == "laudes" && Regex("precedenti|sequenti", RegexOption.IGNORE_CASE).containsMatchIn(block)) continue
                 val d = parseCommemorationBlock(block, null, ind, o) ?: continue
                 entries += 0.0 to d
+                carried += d
             }
             break
         }
@@ -963,10 +982,15 @@ class OfficeRubrics(
             val t = m["name"]?.lat ?: ""
             !octaveRe.containsMatchIn(t) || seenOctaves.add(t.lowercase().replace(Regex("\\s+"), " "))
         }
-        if (lentSuppressed(o, hourSlug, date.dayOfWeek.value % 7, res.vespera)) ordered = ordered.map { m -> m.mapValues { withoutAlleluia(it.value) } }
         // Under the 1960 rubrics a II-class day (or a II-class feria) keeps
         // only the first commemoration.
-        if (is1960(rite) && ordered.size > 1 && (o.rank >= 5 || (o.rankLine.contains("Feria", ignoreCase = true) && o.rank >= 4))) ordered = ordered.take(1)
+        // The commemorations the collect carries (St Paul's on St Peter's) are
+        // not counted, and follow the one kept (DO, Cathedra S. Petri in Lent).
+        if (is1960(rite) && ordered.size > 1 && (o.rank >= 5 || (o.rankLine.contains("Feria", ignoreCase = true) && o.rank >= 4))) {
+            val own = ordered.filter { m -> carried.none { it === m } }
+            ordered = if (own.isEmpty()) ordered.take(1) else own.take(1) + ordered.filter { m -> carried.any { it === m } }
+        }
+        if (lentSuppressed(o, hourSlug, date.dayOfWeek.value % 7, res.vespera)) ordered = ordered.map { m -> m.mapValues { withoutAlleluia(it.value) } }
         return ordered
     }
 
@@ -1624,8 +1648,8 @@ class OfficeRubrics(
             val ant = if (antiphones != null) al?.ant else pl?.ant
             val antEng = if (antiphones != null) al?.antEng else pl?.antEng
             if (i == 4 && !isLauds && !o.ruleHas("no Psalm5")) {
-                val re3 = Regex("Psalm5 ?Vespera3=(\\d+)", RegexOption.IGNORE_CASE)
-                val re = Regex("Psalm5 ?Vespera=(\\d+)", RegexOption.IGNORE_CASE)
+                val re3 = Regex("Psalm5 Vespera3=(\\d+)", RegexOption.IGNORE_CASE)
+                val re = Regex("Psalm5 Vespera=(\\d+)", RegexOption.IGNORE_CASE)
                 val n = o.anteCapitulum5 ?: (if (vespera == 3) (re3.find(o.rule)?.groupValues?.get(1)
                     ?: (if (fromCommune) re3.find(o.communeRule)?.groupValues?.get(1) else null)) else null)
                     ?: re.find(o.rule)?.groupValues?.get(1)
@@ -1781,7 +1805,9 @@ class OfficeRubrics(
         }
         // Proper antiphons (getantmatutinum).
         var w = antList(o.proper, "Ant Matutinum")
-        if (w == null && o.communeType == "ex") w = antList(o.commune, "Ant Matutinum")
+        if (w == null && o.communeType == "ex") {
+            w = antList(o.commune, "Ant Matutinum") ?: deeperCommunes(o).firstNotNullOfOrNull { antList(it.second, "Ant Matutinum") }
+        }
         val proper = w != null
         if (w != null) {
             if (w.size < 15) {

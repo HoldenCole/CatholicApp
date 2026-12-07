@@ -487,15 +487,29 @@ final class OfficeRubrics {
         default: sub = nil
         }
         if let sub, o.communeKey?.hasPrefix("C") ?? false, let p = c.sec(sub) { return p }
-        // A pseudo-commune (ex Sancti/..) chains to its own commune.
-        if let ck = o.communeKey, !ck.hasPrefix("C") {
-            let r = riteRules(o.rite)[ck.after(":")]
-            if let cc = r?.commune, let chained = srcFor(cc, o.rite) {
-                if let p = chained.sec(name) { return p }
-                if let sub, let p = chained.sec(sub) { return p }
-            }
+        // A pseudo-commune (ex Sancti/..) chains to its own commune, and on
+        // (01-25r ex 01-25, ex 06-30, ex C1).
+        for (ck, chained) in deeperCommunes(o) {
+            if let p = name.hasPrefix("Ant ") ? antSec(chained, name) : chained.sec(name) { return p }
+            // The nocturn-versicle stand-ins belong to the true Commons only.
+            if let sub, ck.hasPrefix("C"), let p = chained.sec(sub) { return p }
         }
         return nil
+    }
+
+    /// The communes beyond the office's own, nearest first: DO follows a
+    /// pseudo-commune's own commune ("ex Sancti/01-25", whose file is "ex
+    /// Sancti/06-30", whose is "ex C1") down to a true Common.
+    private func deeperCommunes(_ o: Office) -> [(String, Src)] {
+        var out: [(String, Src)] = []
+        guard var key = o.communeKey else { return out }
+        for _ in 0..<3 {
+            if key.hasPrefix("C") { return out }
+            guard let next = riteRules(o.rite)[key.after(":")]?.commune, let src = srcFor(next, o.rite) else { return out }
+            out.append((next, src))
+            key = next
+        }
+        return out
     }
 
     private func srcFor(_ ref: String, _ rite: MissalRite, date: LDate? = nil, paschal: Bool = false) -> Src? {
@@ -709,7 +723,8 @@ final class OfficeRubrics {
         if (caller.hasPrefix("Capitulum") || caller.hasSuffix("major")) && t.isEmpty {
             t = (dow == 0 || (caller == "Capitulum minor" && o.rankHas("Duplex") && !o.rankHas("Dominica|Vigilia"))) ? "Dominica" : "Feria"
         }
-        if caller == "Doxology" || caller == "Prima responsory" || (is1960(rite) && caller != "Psalmi minor" && caller != "Nunc dimittis") {
+        // DO: $version =~ /monastic|196|1955/ — the 1955 books too.
+        if caller == "Doxology" || caller == "Prima responsory" || (is1955or1960(rite) && caller != "Psalmi minor" && caller != "Nunc dimittis") {
             if dn.hasPrefix("Nat") {
                 t = (6...12).contains(day) ? "Epi" : "Nat"
             } else if dn.has("^Epi[01]") && day < 14 {
@@ -1183,11 +1198,16 @@ final class OfficeRubrics {
         // A commemoration the collect carries itself ("@File:CommemoratioN"
         // after the collect): printed with it at Lauds and Vespers.
         let ind = vespers ? res.vespera : 2
+        var carried = Set<Int>()   // indices into entries
         for name in ["Oratio \(ind) Commemoratio", "Oratio Commemoratio"] {
-            guard let sec = o.proper.sec(name) else { continue }
+            // An office "ex" a saint's file (01-25r ex 01-25) takes that file's.
+            guard let sec = o.proper.sec(name)
+                ?? ((o.communeType == "ex" && (o.communeKey?.hasPrefix("sancti:") ?? false)) ? o.commune?.sec(name) : nil)
+            else { continue }
             for block in (sec.lat ?? "").rsplit("\\n(?=!)").filter({ !$0.isBlank }) {
                 if hourSlug == "laudes" && block.has("precedenti|sequenti", ci: true) { continue }
                 guard let d = parseCommemorationBlock(block, nil, ind, o) else { continue }
+                carried.insert(entries.count)
                 entries.append((0, d))
             }
             break
@@ -1231,18 +1251,25 @@ final class OfficeRubrics {
                 }
             }
         }
-        var ordered = entries.enumerated().sorted { a, b in a.element.0 != b.element.0 ? a.element.0 < b.element.0 : a.offset < b.offset }.map { $0.element.1 }
+        var flagged = entries.enumerated().sorted { a, b in a.element.0 != b.element.0 ? a.element.0 < b.element.0 : a.offset < b.offset }
+            .map { (carried.contains($0.offset), $0.element.1) }
         // DO $octavam: an octave commemorated once only, whichever file names it.
         var seenOctaves = Set<String>()
-        ordered = ordered.filter { m in
-            let t = nameOf(m)
+        flagged = flagged.filter { m in
+            let t = nameOf(m.1)
             if !t.has(octaveRe, ci: true) { return true }
             return seenOctaves.insert(t.lowercased().rreplace("\\s+", " ")).inserted
         }
-        if lentSuppressed(o, hourSlug, date.dow, res.vespera) { ordered = ordered.map { $0.mapValues { withoutAlleluia($0) } } }
         // Under the 1960 rubrics a II-class day (or a II-class feria) keeps
-        // only the first commemoration.
-        if is1960(rite) && ordered.count > 1 && (o.rank >= 5 || (o.rankLine.containsCI("Feria") && o.rank >= 4)) { ordered = Array(ordered.prefix(1)) }
+        // only the first commemoration. The commemorations the collect
+        // carries (St Paul's on St Peter's) are not counted, and follow the
+        // one kept (DO, Cathedra S. Petri in Lent).
+        if is1960(rite) && flagged.count > 1 && (o.rank >= 5 || (o.rankLine.containsCI("Feria") && o.rank >= 4)) {
+            let own = flagged.filter { !$0.0 }
+            flagged = own.isEmpty ? Array(flagged.prefix(1)) : [own[0]] + flagged.filter { $0.0 }
+        }
+        var ordered = flagged.map { $0.1 }
+        if lentSuppressed(o, hourSlug, date.dow, res.vespera) { ordered = ordered.map { $0.mapValues { withoutAlleluia($0) } } }
         return ordered
     }
 
@@ -1975,8 +2002,8 @@ final class OfficeRubrics {
             let ant = antiphones != nil ? al?.ant : pl?.ant
             let antEng = antiphones != nil ? al?.antEng : pl?.antEng
             if i == 4 && !isLauds && !o.ruleHas("no Psalm5") {
-                let re3 = "Psalm5 ?Vespera3=(\\d+)"
-                let re = "Psalm5 ?Vespera=(\\d+)"
+                let re3 = "Psalm5 Vespera3=(\\d+)"
+                let re = "Psalm5 Vespera=(\\d+)"
                 var n: String? = o.anteCapitulum5
                 if n == nil && vespera == 3 {
                     n = o.rule.rmatch(re3, ci: true)?[1] ?? (fromCommune ? o.communeRule.rmatch(re3, ci: true)?[1] : nil)
@@ -2131,7 +2158,9 @@ final class OfficeRubrics {
         }
         // Proper antiphons (getantmatutinum).
         var w = antList(o.proper, "Ant Matutinum")
-        if w == nil && o.communeType == "ex" { w = antList(o.commune, "Ant Matutinum") }
+        if w == nil && o.communeType == "ex" {
+            w = antList(o.commune, "Ant Matutinum") ?? deeperCommunes(o).lazy.compactMap { self.antList($0.1, "Ant Matutinum") }.first
+        }
         let proper = w != nil
         if let w {
             if w.count < 15 {

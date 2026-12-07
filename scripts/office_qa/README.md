@@ -71,6 +71,17 @@ writes the DO side as `<rite>.json.gz`, which
 every hour of the year and fails on any difference, so the comparison
 runs with the ordinary test suite.
 
+The golden holds two liturgical years (Advent 2025 to Advent 2027, from the
+Divinum Officium checkout of 23 November 2026): `compare.py --golden` was
+run once per year and the two `<rite>.json.gz` merged by date. A new year
+catches what the last one could not, since each feast falls on a different
+weekday: the 2026-27 year found the Conversion of St Paul off a Sunday (a
+pseudo-commune chained two deep, 01-25r ex 01-25 ex 06-30 ex C1), the Chair
+of St Peter on a Lenten feria (the carried commemoration of St Paul is not
+counted under the 1960 rule), and DO's newer 1955 Christmastide versicles.
+The test's `KNOWN` set lists the few hours it leaves out, each with its
+reason (DO's own page broken, or a follow-up in the older books).
+
 ## Matins lessons
 
 The lessons of Matins and their responsories are not re-derived by rule:
