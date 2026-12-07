@@ -33,8 +33,8 @@ struct SettingsView: View {
                 tutorialSection
                 feedbackSection
                 resetSection
-                licensesSection
                 aboutSection
+                creditsSection   // always last
             }
             .listStyle(.insetGrouped)
             .scrollContentBackground(.hidden)
@@ -441,9 +441,9 @@ struct SettingsView: View {
         }
     }
 
-    // MARK: - Licenses
+    // MARK: - Credits (the last section of Settings)
 
-    private var licensesSection: some View {
+    private var creditsSection: some View {
         Section {
             VStack(alignment: .leading, spacing: 10) {
                 Text("Divinum Officium")
@@ -475,13 +475,18 @@ struct SettingsView: View {
             }
             .listRowBackground(Color.pageBackground)
         } header: {
-            Text("Licentia · Licenses")
+            Text("Gratiae · " + ContentStore.shared.uiString("settings.header.credits", "Credits"))
         } footer: {
             Text(ContentStore.shared.uiString("settings.license.note", "Introibo uses open-source liturgical data to ensure accuracy."))
         }
     }
 
     // MARK: - About
+
+    /// The version the app shows here, and the one kept on record
+    /// (docs/version-history.md). The store numbers (MARKETING_VERSION,
+    /// Android's versionName) follow their own trains. Android mirror: APP_VERSION.
+    static let appVersion = "1.3"
 
     private var aboutSection: some View {
         Section {
@@ -491,7 +496,7 @@ struct SettingsView: View {
             }
             .listRowBackground(Color.pageBackground)
             LabeledContent(ContentStore.shared.uiString("settings.version", "Version")) {
-                Text("1.2")
+                Text(Self.appVersion)
                     .foregroundStyle(Color.secondaryText)
             }
             .listRowBackground(Color.pageBackground)

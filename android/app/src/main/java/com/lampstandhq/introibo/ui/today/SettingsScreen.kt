@@ -598,9 +598,44 @@ fun SettingsScreen(
                 )
             }
 
-            // ---- Licenses Section ----
+            // ---- About Section ----
             item {
-                SettingsSectionHeader(title = "Licentia · Licenses")
+                SettingsSectionHeader(title = ContentStore.uiString("settings.header.about", "About"))
+            }
+            item {
+                Column(modifier = Modifier.padding(vertical = 8.dp)) {
+                    AboutRow(label = ContentStore.uiString("settings.app", "App"), value = "Introibo")
+                    AboutRow(label = ContentStore.uiString("settings.version", "Version"), value = APP_VERSION)
+                    Spacer(Modifier.height(8.dp))
+                    Text(
+                        text = "Ad altare Dei",
+                        style = type.captionSm.copy(fontStyle = FontStyle.Italic),
+                        color = colors.secondaryText,
+                        textAlign = TextAlign.End,
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+                    Spacer(Modifier.height(4.dp))
+                    Text(
+                        text = ContentStore.uiString("settings.about.tagline", "A prayer companion for the traditional Catholic life. Ad free. Works offline."),
+                        style = type.captionSm,
+                        color = colors.secondaryText,
+                    )
+                    Spacer(Modifier.height(12.dp))
+                    Text(
+                        text = ContentStore.uiString("settings.about.built", "Built by Lampstand"),
+                        style = type.captionSm,
+                        color = colors.tertiaryText,
+                        textAlign = TextAlign.Center,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(top = 12.dp),
+                    )
+                }
+            }
+
+            // ---- Credits Section (always last) ----
+            item {
+                SettingsSectionHeader(title = "Gratiae · " + ContentStore.uiString("settings.header.credits", "Credits"))
             }
             item {
                 Column(modifier = Modifier.padding(vertical = 8.dp)) {
@@ -649,41 +684,6 @@ fun SettingsScreen(
                 SettingsSectionFooter(
                     text = ContentStore.uiString("settings.license.note", "Introibo uses open-source liturgical data to ensure accuracy."),
                 )
-            }
-
-            // ---- About Section ----
-            item {
-                SettingsSectionHeader(title = ContentStore.uiString("settings.header.about", "About"))
-            }
-            item {
-                Column(modifier = Modifier.padding(vertical = 8.dp)) {
-                    AboutRow(label = ContentStore.uiString("settings.app", "App"), value = "Introibo")
-                    AboutRow(label = ContentStore.uiString("settings.version", "Version"), value = "1.2")
-                    Spacer(Modifier.height(8.dp))
-                    Text(
-                        text = "Ad altare Dei",
-                        style = type.captionSm.copy(fontStyle = FontStyle.Italic),
-                        color = colors.secondaryText,
-                        textAlign = TextAlign.End,
-                        modifier = Modifier.fillMaxWidth(),
-                    )
-                    Spacer(Modifier.height(4.dp))
-                    Text(
-                        text = ContentStore.uiString("settings.about.tagline", "A prayer companion for the traditional Catholic life. Ad free. Works offline."),
-                        style = type.captionSm,
-                        color = colors.secondaryText,
-                    )
-                    Spacer(Modifier.height(12.dp))
-                    Text(
-                        text = ContentStore.uiString("settings.about.built", "Built by Lampstand"),
-                        style = type.captionSm,
-                        color = colors.tertiaryText,
-                        textAlign = TextAlign.Center,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(top = 12.dp),
-                    )
-                }
             }
 
             item { Spacer(Modifier.height(40.dp)) }
@@ -814,3 +814,8 @@ private fun AboutRow(label: String, value: String) {
         )
     }
 }
+
+/** The version the app shows in Settings → About, and the one kept on record
+ *  (docs/version-history.md). The store numbers (versionName, Apple's
+ *  MARKETING_VERSION) follow their own trains. iOS mirror: SettingsView.appVersion. */
+const val APP_VERSION = "1.3"

@@ -219,6 +219,7 @@
   "settings.reset_confirm_sub": "Cela effacera le saint que vous suivez, vos séries, l’historique du Rosaire et les leçons maîtrisées. Les réglages sont conservés.",
   "settings.reset_footer": "Efface toute la progression locale. Les réglages (rite, pénitence, thème) ne sont pas modifiés.",
   "settings.license.do": "Les textes liturgiques de l’Office divin et de la sainte Messe proviennent du projet Divinum Officium (divinumofficium.com).",
+  "settings.header.credits": "Crédits",
   "settings.license.mit": "Sous licence MIT.",
   "settings.license.barroux": "Traduction française du Propre © Abbaye Sainte-Madeleine du Barroux, avec son aimable autorisation. Tous droits réservés.",
   "settings.license.fr_sources": "Les autres textes français, par Divinum Officium : l’Écriture de Fillion et de Crampon, le Bréviaire romain latin-français (Labergerie, 1956), introibo.fr et sanctamissa.org ; la Règle de saint Benoît dans la traduction de 1689.",

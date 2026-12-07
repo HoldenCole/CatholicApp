@@ -161,12 +161,12 @@ platform :ios do
     end
 
     changelog = <<~NOTES
-      Español: the app is now 100% translated. The Divine Office joins
-      the Missal — the whole Psalter and every antiphon, responsory,
-      lesson, collect, and hymn of the temporal cycle, the commons, and
-      the saints' feasts, with Scripture from the classic public-domain
-      Torres Amat Bible and the hymns in their traditional verse
-      translations — plus the Rosary's mysteries and prayers.
+      Introibo 1.3. The 1963 Monastic Breviary joins the Roman Office (all
+      the hours of St Benedict's Office, in Settings under Divine Office).
+      French is now a third language beside English and Spanish. Also: new
+      litanies, Night Prayers, the Latin lessons' declension and
+      conjugation tables, every reading checked against its Latin, and a
+      Credits section at the bottom of Settings.
     NOTES
 
     upload_to_testflight(
