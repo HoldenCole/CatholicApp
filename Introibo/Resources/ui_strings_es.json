@@ -220,6 +220,8 @@
   "settings.reset_footer": "Borra todo el progreso local. Los ajustes (rito, penitencia, tema) no se ven afectados.",
   "settings.license.do": "Los textos litúrgicos del Oficio Divino y de la Santa Misa proceden del proyecto Divinum Officium (divinumofficium.com).",
   "settings.license.mit": "Bajo licencia MIT.",
+  "settings.license.barroux": "Traducción francesa del Propio © Abadía de Sainte-Madeleine du Barroux, con su amable autorización. Todos los derechos reservados.",
+  "settings.license.fr_sources": "Los demás textos franceses, a través de Divinum Officium: la Escritura de Fillion y Crampon, el Bréviaire romain latin-français (Labergerie, 1956), introibo.fr y sanctamissa.org; la Regla de san Benito en la traducción de 1689.",
   "settings.license.note": "Introibo usa datos litúrgicos de código abierto para garantizar la exactitud.",
   "settings.about.tagline": "Un compañero de oración para la vida católica tradicional. Sin anuncios. Funciona sin conexión.",
   "settings.about.built": "Creado por Lampstand",

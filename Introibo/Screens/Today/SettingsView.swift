@@ -459,6 +459,21 @@ struct SettingsView: View {
                     .foregroundStyle(Color.tertiaryText)
             }
             .listRowBackground(Color.pageBackground)
+            VStack(alignment: .leading, spacing: 10) {
+                Text("Abbaye Sainte-Madeleine du Barroux")
+                    .appFont(.subheadline)
+                    .fontWeight(.semibold)
+                    .foregroundStyle(Color.primaryText)
+                // The abbey's own wording, as it asked (December 2026).
+                Text(ContentStore.shared.uiString("settings.license.barroux", "French translation of the Proper © Sainte-Madeleine du Barroux Abbey, with its kind permission. All rights reserved."))
+                    .appFont(.caption)
+                    .foregroundStyle(Color.secondaryText)
+                Text(ContentStore.shared.uiString("settings.license.fr_sources", "Other French texts, through Divinum Officium: the Scripture of Fillion and Crampon, the Bréviaire romain latin-français (Labergerie, 1956), introibo.fr and sanctamissa.org; the Rule of St Benedict in the translation of 1689."))
+                    .appFont(.caption)
+                    .italic()
+                    .foregroundStyle(Color.tertiaryText)
+            }
+            .listRowBackground(Color.pageBackground)
         } header: {
             Text("Licentia · Licenses")
         } footer: {

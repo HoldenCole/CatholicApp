@@ -197,8 +197,7 @@ enum VernacularLanguage: String, CaseIterable, Identifiable {
 
     var released: Bool {
         switch self {
-        case .english, .spanish: return true
-        case .french:            return false
+        case .english, .spanish, .french: return true
         }
     }
 

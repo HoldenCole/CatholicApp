@@ -144,7 +144,7 @@ enum class LanguageMode(val rawValue: String) {
 enum class VernacularLanguage(val rawValue: String, val displayName: String, val released: Boolean = true) {
     ENGLISH("en", "English"),
     SPANISH("es", "Español"),
-    FRENCH("fr", "Français", released = false);
+    FRENCH("fr", "Français");
 
     companion object {
         /** The languages the pickers offer. */

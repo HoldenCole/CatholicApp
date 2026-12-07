@@ -6,9 +6,9 @@ as `X_es.json` does, with its fields named `*_fr` instead of `*_es`
 (both apps read every language through the one schema). A file French
 does not have yet is simply absent and the app shows English for it.
 
-`VernacularLanguage.FRENCH` is marked **not released**: the language
-pickers offer it only in debug builds. Flip `released` (Android
-`Settings.kt`, iOS `VernacularLanguage`) when French is ready to ship.
+French is **released** (December 2026): the language pickers offer it in
+store builds, after the Abbey of Le Barroux's permission for its Proper
+(see *Provenance and permissions* below).
 
 ## What is here, and where it comes from
 
@@ -121,7 +121,7 @@ days were checked against the Latin, two of them falling inside a French
 sentence (01-09/01-10, 01-26/01-27). Then DO's French column, never its
 English fallback.
 
-## Provenance — read before releasing French
+## Provenance and permissions
 
 Divinum Officium's own credits (`web/www/horas/Help/credits.html`) give the
 sources of its French:
@@ -140,18 +140,27 @@ sources of its French:
 - **The rest of the Office:** the *Bréviaire romain latin-français*,
   Labergerie, 1956.
 
-So the Scripture is public domain, but the Mass orations (Le Barroux) and
-the non-scriptural Office texts (Labergerie 1956, introibo.fr) are modern
-translations whose rights belong to others. Divinum Officium publishes
-them in an MIT-licensed repository with these credits; that is the basis
-on which they are reproduced here, with the same attribution. The Spanish
-overlay took a stricter line (it replaced DO texts of modern copyrighted
-origin with public-domain ones), and the same question must be settled for
-French **before `released` is switched on**: either obtain the abbey's
-(and, if traceable, the 1956 breviary publisher's) agreement, or replace
-those layers from a public-domain source (Dom Guéranger's *L'Année
-liturgique*, d. 1875, translates the whole Proper of the Mass and much of
-the Office). The app's credits screen must name these sources in any case.
+**Permission (7 December 2026).** Éditions Sainte-Madeleine, for the
+abbey, gave permission to reproduce its French translations of the Proper
+of the Mass in Introibo, on condition that the app say:
+
+> Traduction française du Propre © Abbaye Sainte-Madeleine du Barroux,
+> avec son aimable autorisation. Tous droits réservés.
+
+That line, in each interface language (`settings.license.barroux`), stands
+under the abbey's name in the Licenses section of Settings on both
+platforms; keep it there, word for word, as long as the Proper is used.
+On that basis `released` is now on for French.
+
+The other modern layers (the Office texts of the *Bréviaire romain
+latin-français*, Labergerie 1956, and the hymns and texts of introibo.fr)
+are reproduced, as Divinum Officium publishes them, with their credit
+(`settings.license.fr_sources`). No current rights holder could be traced:
+the 1956 publisher seems to have closed, and introibo.fr shows only an
+empty server listing (December 2026). Should either come forward and
+object, replace that layer from a public-domain source (Dom Guéranger's
+*L'Année liturgique*, d. 1875, translates the whole Proper of the Mass and
+much of the Office).
 
 Note also that *introibo.fr* is an established French traditional-liturgy
 site with the same name as this app.

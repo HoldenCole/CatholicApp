@@ -624,6 +624,28 @@ fun SettingsScreen(
                 }
             }
             item {
+                Column(modifier = Modifier.padding(vertical = 8.dp)) {
+                    Text(
+                        text = "Abbaye Sainte-Madeleine du Barroux",
+                        style = type.bodySm.copy(fontFamily = FontFamily.Serif),
+                        color = colors.primaryText,
+                    )
+                    Spacer(Modifier.height(4.dp))
+                    // The abbey's own wording, as it asked (December 2026).
+                    Text(
+                        text = ContentStore.uiString("settings.license.barroux", "French translation of the Proper © Sainte-Madeleine du Barroux Abbey, with its kind permission. All rights reserved."),
+                        style = type.captionSm,
+                        color = colors.secondaryText,
+                    )
+                    Spacer(Modifier.height(4.dp))
+                    Text(
+                        text = ContentStore.uiString("settings.license.fr_sources", "Other French texts, through Divinum Officium: the Scripture of Fillion and Crampon, the Bréviaire romain latin-français (Labergerie, 1956), introibo.fr and sanctamissa.org; the Rule of St Benedict in the translation of 1689."),
+                        style = type.captionSm.copy(fontStyle = FontStyle.Italic),
+                        color = colors.tertiaryText,
+                    )
+                }
+            }
+            item {
                 SettingsSectionFooter(
                     text = ContentStore.uiString("settings.license.note", "Introibo uses open-source liturgical data to ensure accuracy."),
                 )
