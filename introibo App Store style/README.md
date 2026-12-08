@@ -50,6 +50,15 @@ The captures committed in `raw/` were recovered from the 1.2.1 renders
 captures of the current build when you can, and add screens for the
 widgets, the year calendar and Spanish mode.
 
+For 1.3 two of them were brought up to date by patching rather than
+re-capturing (no device was at hand): `03-prayers.png` has the Litanies
+tile and every occasion's current count, and `10-settings.png` has the
+Officium · Divine Office section (Roman / Monastic Breviary) after the
+Missal rite. The new rows were built from slices of the same captures;
+only their words were redrawn, in stand-ins for Apple's system fonts
+(Liberation Serif Italic for New York, Inter for SF Pro). They are the
+first two to replace with real captures.
+
 ## The style
 
 Ten pages, two kinds, one system. Both keep a real phone, a big headline,

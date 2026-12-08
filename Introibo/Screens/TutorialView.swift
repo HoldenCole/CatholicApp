@@ -24,11 +24,11 @@ struct TutorialView: View {
             ("hands.sparkles", "Prayer rule progress and devotion links update throughout the day"),
         ]),
         ("book.closed", "The Missal", [
-            ("text.book.closed", "Complete 1962 Missale Romanum with 428 daily Propers"),
+            ("text.book.closed", "Complete 1962 Missale Romanum with the Propers of every day"),
             ("arrow.up.arrow.down", "Ordinary and Propers interleaved in correct liturgical order"),
             ("list.bullet", "Full Offertory prayers, Preface, Canon, and Last Gospel included"),
             ("square.and.arrow.up", "Tap the share icon to save or send any proper as text"),
-            ("globe", "Switch between Latin, English, or side-by-side in Settings"),
+            ("globe", "Switch between Latin, your language, or side by side in Settings"),
         ]),
         ("book.pages", "Prayers", [
             ("checkmark.circle", "Build a personal prayer rule for morning, midday, and evening"),
@@ -40,15 +40,15 @@ struct TutorialView: View {
         ("gearshape", "Settings", [
             ("book.closed", "Choose your Missal rite: 1962, 1955, or pre-1955 rubrics"),
             ("cross.fill", "Select penance discipline: 1962, 1917, or stricter pre-Pius XII"),
-            ("globe", "Display language: Latin and English, Latin only, or English only"),
-            ("paintbrush", "Three themes: Parchment, Clean White, and Dark Walnut"),
-            ("textformat.size", "Adjust text size with the font scale slider"),
+            ("globe", "Read in English, Spanish, or French: beside the Latin, alone, or Latin only"),
+            ("paintbrush", "Three themes (Parchment, Clean White, Dark Walnut) and a text-size slider"),
+            ("books.vertical", "Pray the Divine Office from the Roman Breviary or the 1963 Monastic Breviary"),
         ]),
         ("star", "More Features", [
             ("rosette", "Interactive bead-by-bead Rosary with three traditional mystery sets"),
             ("cross", "14 Stations of the Cross with meditations and Stabat Mater"),
-            ("clock", "All 8 canonical hours of the 1962 Divine Office"),
-            ("graduationcap", "Learn Latin with 10 lessons, 91 flashcards, and quizzes"),
+            ("clock", "Every hour of the Divine Office, from Matins to Compline"),
+            ("graduationcap", "Learn Latin with 10 lessons, flashcards, and quizzes"),
             ("heart", "Confession guide with examination of conscience"),
         ]),
     ]

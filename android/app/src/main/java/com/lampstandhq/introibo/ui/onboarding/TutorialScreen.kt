@@ -71,11 +71,11 @@ private val tutorialStepsEN = listOf(
     TutorialStep(
         title = "The Missal",
         items = listOf(
-            "Complete 1962 Missale Romanum with 426 daily Propers",
+            "Complete 1962 Missale Romanum with the Propers of every day",
             "Ordinary and Propers interleaved in correct liturgical order",
             "Full Offertory prayers, Preface, Canon, and Last Gospel included",
             "Tap the share icon to save or send any proper as text",
-            "Switch between Latin, English, or side-by-side in Settings",
+            "Switch between Latin, your language, or side by side in Settings",
         ),
     ),
     TutorialStep(
@@ -93,9 +93,9 @@ private val tutorialStepsEN = listOf(
         items = listOf(
             "Choose your Missal rite: 1962, 1955, or pre-1955 rubrics",
             "Select penance discipline: 1962, 1917, or stricter pre-Pius XII",
-            "Display language: Latin and English, Latin only, or English only",
-            "Three themes: Parchment, Clean White, and Dark Walnut",
-            "Adjust text size with the font scale slider",
+            "Read in English, Spanish, or French: beside the Latin, alone, or Latin only",
+            "Three themes (Parchment, Clean White, Dark Walnut) and a text-size slider",
+            "Pray the Divine Office from the Roman Breviary or the 1963 Monastic Breviary",
         ),
     ),
     TutorialStep(
@@ -103,8 +103,8 @@ private val tutorialStepsEN = listOf(
         items = listOf(
             "Interactive bead-by-bead Rosary with three traditional mystery sets",
             "14 Stations of the Cross with meditations and Stabat Mater",
-            "All 8 canonical hours of the 1962 Divine Office",
-            "Learn Latin with 10 lessons, 97 flashcards, and quizzes",
+            "Every hour of the Divine Office, from Matins to Compline",
+            "Learn Latin with 10 lessons, flashcards, and quizzes",
             "Confession guide with examination of conscience",
         ),
     ),
