@@ -35,6 +35,7 @@ hand-made: change a capture or a line of copy, run the script, upload.
    | Store | Files | Pixels |
    |---|---|---|
    | App Store, iPhone 6.9" | `output/apple/NN-6.9.png` | 1320 × 2868 |
+   | App Store, iPhone 6.3" | `output/apple/NN-6.3.png` | 1206 × 2622 |
    | App Store, iPhone 6.5" | `output/apple/NN-6.5.png` | 1284 × 2778 |
    | App Store, iPad 13" | `output/apple/NN-ipad13.png` | 2048 × 2732 |
    | Google Play, phone | `output/play/phone-NN.png` | 1080 × 1920 |

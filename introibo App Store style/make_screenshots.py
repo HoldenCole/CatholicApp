@@ -24,7 +24,7 @@ CARD = (253, 250, 244)
 FRAME = (24, 21, 21)
 FRAME_EDGE = (70, 62, 60)
 
-APPLE = {"6.9": (1320, 2868), "6.5": (1284, 2778), "ipad13": (2048, 2732)}
+APPLE = {"6.9": (1320, 2868), "6.3": (1206, 2622), "6.5": (1284, 2778), "ipad13": (2048, 2732)}
 PLAY = {"phone": (1080, 1920), "tablet-7in": (1200, 2134), "tablet-10in": (1620, 2880)}
 TRUST = "AD-FREE  ·  OFFLINE  ·  NO ACCOUNT  ·  NO SUBSCRIPTION"
 ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"]
