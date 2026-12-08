@@ -15,7 +15,7 @@ The store numbers follow their own trains and do not have to match:
 
 | App version | Date | Google Play | App Store |
 |---|---|---|---|
-| 1.3 | December 2026 | 1.3.0 (versionCode 16, or higher at upload) | 1.5.8 |
+| 1.3 | December 2026 | 1.3.0 (versionCode 16, or higher at upload) | 1.5.9 (1.5.8 had already been approved) |
 | 1.2.5 | before December 2026 | — | — |
 
 ## 1.3 — December 2026

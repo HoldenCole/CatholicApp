@@ -1,4 +1,4 @@
-# Store copy — 1.3 (Android 1.3.0 / iOS 1.5.8)
+# Store copy — 1.3 (Android 1.3.0 / iOS 1.5.9)
 
 Character counts are measured, against App Store Connect's limits.
 
