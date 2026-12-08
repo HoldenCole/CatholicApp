@@ -60,6 +60,25 @@ only their words were redrawn, in stand-ins for Apple's system fonts
 (Liberation Serif Italic for New York, Inter for SF Pro). They are the
 first two to replace with real captures.
 
+
+## App Store Header and Search Results artwork
+
+The two landscape images on the App Store product page, made by the same
+script (`--wide-only` renders just these) into
+`output/apple-header-and-search-results/`. Each slot takes one image;
+use one size per slot (the first listed is the largest).
+
+| App Store Connect slot | File | Pixels | What it is |
+|---|---|---|---|
+| **Header** | `HEADER_5244x2950.png` | 5244 × 2950 | Top of the product page. Five phones, no words: on an iPhone it is cropped to its centre and the App Store puts the name, icon and Get button over the bottom. |
+| **Header** (alternative) | `HEADER_3840x1646.png` | 3840 × 1646 | The same, in the wider shape. |
+| **Search Results** | `SEARCH-RESULTS_5244x2950.png` | 5244 × 2950 | Shown whole in a search result, in place of the first screenshots: icon, name, headline, subhead, trust line, three phones. |
+| **Search Results** (alternative) | `SEARCH-RESULTS_3840x2560.png` | 3840 × 2560 | The same, in the 3:2 shape. |
+| **Search Results** (alternative) | `SEARCH-RESULTS_1920x1280.png` | 1920 × 1280 | The same, smaller. |
+
+`_PREVIEW-all-five.png` shows all five, labelled, side by side; it is not
+for upload.
+
 ## The style
 
 Ten pages, two kinds, one system. Both keep a real phone, a big headline,

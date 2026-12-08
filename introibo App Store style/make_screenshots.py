@@ -393,17 +393,152 @@ def contact_sheet(out_dir):
     sheet.save(f"{out_dir}/contact-sheet-iphone-6.9.png", "PNG")
 
 
+# ── App Store product-page artwork: Header and Search Results ─────────────────
+# Landscape images App Store Connect asks for beside the screenshots. One slot
+# each; every supported size is written so whichever the page offers is there.
+#   HEADER: shown at the top of the product page, cropped to its centre on an
+#   iPhone, with the App Store's own name, icon and Get button over it, so it
+#   carries no words: a fan of phones on the painting, the key one centred.
+#   SEARCH-RESULTS: shown whole in a search result in place of the first
+#   screenshots, so it carries the headline beside three phones.
+WIDE = {
+    "HEADER": [(5244, 2950), (3840, 1646)],
+    "SEARCH-RESULTS": [(5244, 2950), (3840, 2560), (1920, 1280)],
+}
+WIDE_DIR = "apple-header-and-search-results"
+
+
+def wide_background(W, H, art, veil_alpha):
+    canvas = painting(W, H, art, blur=0.03, color=0.9, bright=1.08).convert("RGBA")
+    canvas.alpha_composite(Image.new("RGBA", (W, H), PAGE + (veil_alpha,)))
+    return canvas
+
+
+def phone_fan(canvas, files, cx, top, center_h, gap, scales, drops):
+    """Phones from the outside in, so the centre one is drawn last and on top.
+    files: centre first, then pairs outward (left, right)."""
+    shots = [Image.open(f"{RAW}/{f}").convert("RGB") for f in files]
+    base_w = None
+    order = []
+    for k, shot in enumerate(shots):
+        ring = (k + 1) // 2                       # 0 centre, 1 inner pair, 2 outer pair
+        side = 0 if k == 0 else (-1 if k % 2 == 1 else 1)
+        order.append((ring, side, shot))
+    placed = []
+    for ring, side, shot in sorted(order, key=lambda o: -o[0]):
+        probe, _, _ = device(shot, 1000)
+        fw = int(1000 * center_h * scales[ring] / probe.size[1])
+        dev, _, _ = device(shot, fw)
+        if base_w is None or ring == 0: pass
+        x = int(cx + side * gap[ring] - fw / 2)
+        y = int(top + drops[ring])
+        blur = max(6, int(fw * 0.05))
+        place(canvas, dev, x, y, blur, int(blur * 0.6), 0.45)
+        placed.append((x, y, fw, dev.size[1]))
+    return placed
+
+
+def header_asset(W, H):
+    canvas = wide_background(W, H, "raphael", 120)
+    # a soft cream glow behind the phones so they lift off the painting
+    glow = Image.new("L", (W, H), 0)
+    ImageDraw.Draw(glow).ellipse([W * 0.22, -H * 0.2, W * 0.78, H * 1.25], fill=150)
+    glow = glow.filter(ImageFilter.GaussianBlur(int(min(W, H) * 0.12)))
+    veil = Image.new("RGBA", (W, H), PAGE + (0,)); veil.putalpha(glow); canvas.alpha_composite(veil)
+    ch = H * 0.84
+    cw = ch * 0.47                                 # a phone's width for its height, near enough
+    phone_fan(canvas, ["02-missal.png", "06-office.png", "01-today.png", "03-prayers.png", "09-bilingual.png"],
+              W / 2, H * 0.08, ch, {0: 0, 1: cw * 1.02, 2: cw * 1.92}, {0: 1.0, 1: 0.90, 2: 0.80}, {0: 0, 1: ch * 0.06, 2: ch * 0.12})
+    return canvas.convert("RGB")
+
+
+def search_asset(W, H):
+    canvas = wide_background(W, H, "angelico", 150)
+    d = ImageDraw.Draw(canvas)
+    # three phones on the right, the side ones tucked behind the centre one
+    ch = H * 0.80
+    cw = ch * 0.47
+    cx = W * 0.76
+    phone_fan(canvas, ["02-missal.png", "06-office.png", "03-prayers.png"],
+              cx, H * 0.10, ch, {0: 0, 1: cw * 0.62}, {0: 1.0, 1: 0.82}, {0: 0, 1: ch * 0.09})
+    fan_left = cx - cw * 0.62 - cw * 0.82 / 2
+    mx = int(W * 0.06)
+    text_w = int(fan_left - mx - W * 0.035)        # the text column ends before the phones
+    u = min(W / 3840, H / 2560)
+    def fit(make, lines, size):
+        while size > 10 and max(make(size).getlength(l) for l in lines) > text_w: size *= 0.97
+        return make(size)
+    # icon and name
+    icon_s = int(280 * u)
+    icon = Image.open(f"{REPO}/prototype/icon-assets/introibo-appstore-1024.png").convert("RGBA").resize((icon_s, icon_s), Image.LANCZOS)
+    m = Image.new("L", icon.size, 0); ImageDraw.Draw(m).rounded_rectangle([0, 0, icon_s - 1, icon_s - 1], radius=int(icon_s * 0.22), fill=255); icon.putalpha(m)
+    name_f = serif(170 * u, 760)
+    t1 = fit(lambda z: serif(z, 760), ["The Latin Mass"], 200 * u)
+    t2 = fit(lambda z: serif(z, 500, italic=True), ["and the Divine Office."], t1.size)
+    t1 = serif(min(t1.size, t2.size), 760); t2 = serif(min(t1.size, t2.size), 500, italic=True)
+    sf = sans(max(12, min(80 * u, t1.size * 0.40)))
+    sub = "The 1962 Missal, the Roman and Monastic Breviaries, and the prayers of the Church, in Latin with English, Spanish, or French."
+    sub_lines = wrap(d, sub, sf, text_w)
+    tf = sans(max(8, sf.size * 0.52), "SemiBold")
+    lh = lambda f: (f.getmetrics()[0] + f.getmetrics()[1])
+    block_h = icon_s + int(100 * u) + int(2 * lh(t1) * 0.98) + int(50 * u) + int(len(sub_lines) * lh(sf) * 1.32) + int(60 * u) + lh(tf)
+    y = int((H - block_h) / 2)
+    place(canvas, icon, mx, y, max(4, int(18 * u)), int(10 * u), 0.45)
+    d.text((mx + icon_s + int(50 * u), y + int((icon_s - lh(name_f)) / 2)), "Introibo", font=name_f, fill=MAROON)
+    y += icon_s + int(100 * u)
+    for txt, f, col in (("The Latin Mass", t1, INK), ("and the Divine Office.", t2, MAROON)):
+        d.text((mx, y), txt, font=f, fill=col); y += int(lh(f) * 0.98)
+    y += int(50 * u)
+    y = text_block(d, sub_lines, sf, mx, y, INK, 1.32, align="left")
+    y += int(60 * u)
+    trust = TRUST if tf.getlength(TRUST) + 40 * u <= text_w else "AD-FREE  ·  OFFLINE  ·  NO ACCOUNT"
+    tracked(d, trust, tf, mx, y, MAROON, 8 * u, align="left")
+    return canvas.convert("RGB")
+
+
+def wide_assets():
+    out = f"{OUT_DIR}/{WIDE_DIR}"; os.makedirs(out, exist_ok=True)
+    made = []
+    for kind, sizes in WIDE.items():
+        for W, H in sizes:
+            img = header_asset(W, H) if kind == "HEADER" else search_asset(W, H)
+            name = f"{kind}_{W}x{H}.png"
+            img.save(f"{out}/{name}", "PNG"); made.append(name)
+    # a labelled sheet of all five, to tell them apart at a glance
+    thumbs = []
+    for name in made:
+        im = Image.open(f"{out}/{name}").convert("RGB")
+        th = im.resize((int(im.width * 420 / im.height), 420), Image.LANCZOS)
+        lab = Image.new("RGB", (max(th.width, 760), 420 + 110), (255, 255, 255))
+        lab.paste(th, (0, 110))
+        dd = ImageDraw.Draw(lab)
+        kind, size = name[:-4].split("_")
+        dd.text((0, 8), kind.replace("-", " "), font=sans(44, "SemiBold"), fill=MAROON)
+        dd.text((0, 60), size.replace("x", " × ") + " px", font=sans(34), fill=INK)
+        thumbs.append(lab)
+    sheet = Image.new("RGB", (sum(t.width for t in thumbs) + 60 * (len(thumbs) + 1), 530 + 120), (255, 255, 255))
+    x = 60
+    for t in thumbs:
+        sheet.paste(t, (x, 60)); x += t.width + 60
+    sheet.save(f"{out}/_PREVIEW-all-five.png", "PNG")
+    return made
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--only", choices=["apple", "play"])
     ap.add_argument("--sizes", help="comma-separated size keys (default: all)")
     ap.add_argument("--shots", help="comma-separated screenshot numbers (default: all)")
     ap.add_argument("--style", choices=["mixed", "vellum", "asymmetric"], default="mixed", help="the set, or one page style alone for comparison")
+    ap.add_argument("--wide-only", action="store_true", help="only the App Store Header and Search Results artwork")
     args = ap.parse_args()
     want = set(args.sizes.split(",")) if args.sizes else None
     nums = set(int(x) for x in args.shots.split(",")) if args.shots else None
     render = render_mixed if args.style == "mixed" else STYLES[args.style]
     n = 0
+    if args.wide_only:
+        for name in wide_assets(): print("  ", name)
+        return
     for store, sizes in (("apple", APPLE), ("play", PLAY)):
         if args.only and args.only != store: continue
         out = f"{OUT_DIR}/{store}"; os.makedirs(out, exist_ok=True)
@@ -423,6 +558,7 @@ def main():
             feature_graphic(f"{out}/feature-graphic-1024x500.png"); n += 1
     if not args.only or args.only == "apple":
         contact_sheet(OUT_DIR)
+        if not want and not nums: n += len(wide_assets())
     print(f"Wrote {n} images under {OUT_DIR}/")
 
 

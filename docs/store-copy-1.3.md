@@ -74,3 +74,12 @@ also show in search results):
 | iPhone 6.3" (Dynamic Island, medium) | `NN-6.3.png` | 1206 × 2622 |
 | iPhone 6.5" | `NN-6.5.png` | 1284 × 2778 |
 | iPad 13" | `NN-ipad13.png` | 2048 × 2732 |
+
+## Header and Search Results artwork (images)
+
+In `introibo App Store style/output/apple-header-and-search-results/`:
+
+| Slot | Upload | Other accepted size(s) |
+|---|---|---|
+| Header | `HEADER_5244x2950.png` | `HEADER_3840x1646.png` |
+| Search Results | `SEARCH-RESULTS_5244x2950.png` | `SEARCH-RESULTS_3840x2560.png`, `SEARCH-RESULTS_1920x1280.png` |
