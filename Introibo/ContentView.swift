@@ -35,6 +35,9 @@ struct ContentView: View {
             }
             .tint(Color.sanctuaryRed)
             .onPreferenceChange(SpotlightFrameKey.self) { frames in
+                // Only the tutorial reads these; an unchanged value is not
+                // stored again (a store re-renders the whole app).
+                guard tutorialManager.isShowingTutorial, frames != spotlightFrames else { return }
                 spotlightFrames = frames
             }
 

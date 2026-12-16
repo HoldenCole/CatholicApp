@@ -15,15 +15,31 @@ struct SpotlightFrameKey: PreferenceKey {
 extension View {
     /// Marks this view as a spotlight target with the given identifier.
     func spotlightAnchor(_ id: String) -> some View {
-        self.background(
-            GeometryReader { geo in
-                Color.clear
-                    .preference(
-                        key: SpotlightFrameKey.self,
-                        value: [id: geo.frame(in: .global)]
-                    )
+        modifier(SpotlightAnchor(id: id))
+    }
+}
+
+/// Reports the view's frame only while a tutorial is showing. Measured
+/// always, a target inside a ScrollView changed its global frame on every
+/// frame of a scroll, and the root view stored each new frame in @State:
+/// the whole app re-rendered at the display's refresh rate (120 Hz on Pro
+/// models) while scrolling the Today screen.
+private struct SpotlightAnchor: ViewModifier {
+    let id: String
+    private var tutorial: TutorialManager { TutorialManager.shared }
+
+    func body(content: Content) -> some View {
+        content.background {
+            if tutorial.isShowingTutorial {
+                GeometryReader { geo in
+                    Color.clear
+                        .preference(
+                            key: SpotlightFrameKey.self,
+                            value: [id: geo.frame(in: .global)]
+                        )
+                }
             }
-        )
+        }
     }
 }
 

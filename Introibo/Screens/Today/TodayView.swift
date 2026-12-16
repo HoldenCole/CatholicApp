@@ -5,7 +5,9 @@ import SwiftUI
 // followed-saint card, and schola progress. Mirrors prototype/today.html.
 
 struct TodayView: View {
-    private var ctx: LiturgicalContext { .current() }
+    /// The day's liturgical context, computed once per day, rite, discipline
+    /// and language (TodayCache), not on each of the ~25 reads in a render.
+    private var ctx: LiturgicalContext { TodayCache.context(rite: rite, discipline: discipline) }
     @AppStorage(SettingsKey.rite) private var riteRaw = MissalRite.rite1962.rawValue
     @AppStorage(SettingsKey.penance) private var penanceRaw = PenanceDiscipline.discipline1962.rawValue
     @AppStorage(SettingsKey.theme) private var themeRaw = AppTheme.parchment.rawValue
@@ -460,7 +462,7 @@ struct TodayView: View {
             }
 
             // Next obligation
-            if let next = nextObligationDay() {
+            if let next = TodayCache.nextObligation(rite: rite, discipline: discipline, compute: nextObligationDay) {
                 HStack(spacing: 6) {
                     Image(systemName: "arrow.right.circle")
                         .appFont(.scaledSystem(11))
@@ -753,3 +755,39 @@ struct TodayView: View {
 }
 
 #Preview { TodayView() }
+
+/// Memoises what the Today screen derives from the date: the day's
+/// LiturgicalContext (a full calendar resolution) and the next day of
+/// obligation (up to 60 of them). Keyed by the calendar day, the rite, the
+/// penance discipline and the vernacular, so it is never stale; main-thread
+/// only, like the views that read it.
+@MainActor
+enum TodayCache {
+    private static var contextKey = ""
+    private static var contextValue: LiturgicalContext?
+    private static var obligationKey = ""
+    private static var obligationValue: String??
+
+    private static func key(_ rite: MissalRite, _ discipline: PenanceDiscipline) -> String {
+        let c = Calendar.liturgical.dateComponents([.year, .month, .day], from: Date())
+        return "\(c.year ?? 0)-\(c.month ?? 0)-\(c.day ?? 0)|\(rite.rawValue)|\(discipline.rawValue)|\(ContentStore.shared.vernacular.rawValue)"
+    }
+
+    static func context(rite: MissalRite, discipline: PenanceDiscipline) -> LiturgicalContext {
+        let k = key(rite, discipline)
+        if k == contextKey, let v = contextValue { return v }
+        let v = LiturgicalContext.for(date: Date(), rite: rite, discipline: discipline)
+        contextKey = k
+        contextValue = v
+        return v
+    }
+
+    static func nextObligation(rite: MissalRite, discipline: PenanceDiscipline, compute: () -> String?) -> String? {
+        let k = key(rite, discipline)
+        if k == obligationKey, let v = obligationValue { return v }
+        let v = compute()
+        obligationKey = k
+        obligationValue = .some(v)
+        return v
+    }
+}
