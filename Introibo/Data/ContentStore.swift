@@ -419,7 +419,15 @@ final class ContentStore {
                         case "communio":     entry.communio?.eng = text
                         case "postcommunio": entry.postcommunio?.eng = text
                         case "sequentia":    entry.sequentia?.eng = text
-                        default: break
+                        case "superpopulum": entry.superpopulum?.eng = text
+                        default:
+                            // "lesson<N>_graduale" / "lesson<N>_oratio": the Ember lessons.
+                            let parts = field.split(separator: "_")
+                            if parts.count == 2, parts[0].hasPrefix("lesson"), let n = Int(parts[0].dropFirst(6)),
+                               let count = entry.lessons?.count, n >= 1, n <= count {
+                                if parts[1] == "graduale" { entry.lessons?[n - 1].graduale?.eng = text }
+                                if parts[1] == "oratio" { entry.lessons?[n - 1].oratio?.eng = text }
+                            }
                         }
                     }
                     dict[key] = entry
@@ -437,6 +445,11 @@ final class ContentStore {
                     guard var entry = dict[key] else { continue }
                     if let text = fields["lectio"] { entry.lectio?.eng = text }
                     if let text = fields["evangelium"] { entry.evangelium?.eng = text }
+                    if let count = entry.lessons?.count {
+                        for i in 0..<count {
+                            if let text = fields["lesson\(i + 1)_lectio"] { entry.lessons?[i].lectio.eng = text }
+                        }
+                    }
                     dict[key] = entry
                 }
             }
@@ -1588,58 +1601,88 @@ final class ContentStore {
     }
 
     func properForToday(rite: MissalRite = .rite1962) -> MassProper? {
-        let entry = ordoForDate(Date(), rite: rite)
-        return properFromOrdo(entry, rite: rite)
+        properForDate(Date(), rite: rite)
     }
 
+    /// The Mass of a day for a rite. Android mirror: ContentStore.properForDate.
     func properForDate(_ date: Date, rite: MissalRite = .rite1962) -> MassProper? {
-        let entry = ordoForDate(date, rite: rite)
-        if let mp = properFromOrdo(entry, rite: rite) { return mp }
-        // Ferias whose temporal key has no weekday form (the early-January
-        // "nat08".."nat11" days) repeat the preceding Sunday's Mass — find
-        // that Sunday by DATE and resolve its own formulary. One hop only:
-        // the recursive call lands on a Sunday and never reaches this branch.
-        let cal = Calendar.liturgical
-        let weekday = cal.component(.weekday, from: date)   // 1 = Sunday
-        guard weekday != 1,
-              let sunday = cal.date(byAdding: .day, value: -(weekday - 1), to: date)
-        else { return nil }
-        return properFromOrdo(ordoForDate(sunday, rite: rite), rite: rite)
+        guard let entry = ordoForDate(date, rite: rite),
+              var proper = resolveProper(date, entry, rite: rite) else { return nil }
+        // 1960: the January ferias (2–5, 7–12) repeat a feast's Mass without
+        // its Credo (DO keeps it in 1955 and before).
+        if rite == .rite1962 && entry.name.hasPrefix("Die ") && entry.name.contains("Januarii") {
+            proper.credoOverride = false
+        }
+        return withResumedSundayChants(proper, date: date)
     }
 
-    private func properFromOrdo(_ entry: OrdoEntry?, rite: MissalRite = .rite1962) -> MassProper? {
-        guard let entry = entry else { return nil }
+    private func resolveProper(_ date: Date, _ entry: OrdoEntry, rite: MissalRite) -> MassProper? {
         let key = entry.winnerKey
-
         if entry.winner == "sanctoral" {
-            if let mp = missalSanctoral[key]?.toMassProper(key: key, ordo: entry) { return mp }
+            // Our Lady's Saturday takes the season's form of the Mass (DO's C10 suffix).
+            if key.hasPrefix("bvm-sab") {
+                let stub = missalSanctoral[key]
+                let form = bvmSaturdayForm(date, entry)
+                if let mp = missalSanctoral[form]?.toMassProper(key: form, ordo: entry, rite: rite, stubRule: stub?.rule) {
+                    return mp
+                }
+            }
+            // A martyr in Paschaltide: the Paschal Common (Protexísti), kept
+            // beside the entry as "<key>p".
+            if entry.season == "easter", let mp = missalSanctoral[key + "p"]?.toMassProper(key: key + "p", ordo: entry, rite: rite) {
+                return mp
+            }
+            // The rite's own formulary where two share a date (DO's "r"
+            // files: 1960's St Joseph the Worker on 1 May, the Vigil of
+            // Ss Peter and Paul on 28 June): the one the ordo names.
+            let rKey = key + "r"
+            let base = missalSanctoral[key]
+            if let alt = missalSanctoral[rKey],
+               nameScore(entry.name, alt.officium) > nameScore(entry.name, base?.officium),
+               let mp = alt.toMassProper(key: rKey, ordo: entry, rite: rite) {
+                return mp
+            }
+            if let mp = base?.toMassProper(key: key, ordo: entry, rite: rite) { return mp }
             // Christmas: ordo key "12-25" but Mass data is keyed by 12-25m1/m2/m3.
-            if key == "12-25", let mp = missalSanctoral["12-25m3"]?.toMassProper(key: "12-25m3", ordo: entry) {
+            if key == "12-25", let mp = missalSanctoral["12-25m3"]?.toMassProper(key: "12-25m3", ordo: entry, rite: rite) {
                 return mp
             }
             // All Souls: ordo key "11-02" but Mass data is split into 11-02m1/m2/m3.
-            if key == "11-02", let mp = missalSanctoral["11-02m1"]?.toMassProper(key: "11-02m1", ordo: entry) {
+            if key == "11-02", let mp = missalSanctoral["11-02m1"]?.toMassProper(key: "11-02m1", ordo: entry, rite: rite) {
+                return mp
+            }
+            // 1960 and 1955 (no octave of the Epiphany): the ferias after the
+            // Sunday within the octave take the Mass "In excélso throno".
+            if rite != .pre1955 && entry.name.hasPrefix("Die ") && entry.name.contains("Januarii"),
+               entry.temporal?.hasPrefix("epi1-") == true,
+               let mp = missalTempora["epi1-0a"]?.toMassProper(key: "epi1-0a", ordo: entry, rite: rite) {
                 return mp
             }
         }
-        // Pre-1955 rite: prefer the "r" suffixed variant if present (mirrors DO's
-        // Pasc7-6r.txt / Quad6-4r.txt convention for pre-1955-specific formularies).
-        if rite == .pre1955 {
-            let rKey = "\(key)r"
-            if let mp = missalTempora[rKey]?.toMassProper(key: rKey, ordo: entry) { return mp }
-            if let mp = missalSanctoral[rKey]?.toMassProper(key: rKey, ordo: entry) { return mp }
-        }
-        if let mp = missalTempora[key]?.toMassProper(key: key, ordo: entry) { return mp }
-        if let mp = missalSanctoral[key]?.toMassProper(key: key, ordo: entry) { return mp }
-
-        // Follow rule.commune redirect (data-driven inheritance for stubs).
-        if let mp = resolveCommuneRedirect(forKey: key, ordo: entry) {
+        // 1960: the ferias of Ascensiontide repeat the Mass of the Ascension
+        // (before, the octave and then the Sunday after it).
+        if rite == .rite1962 && entry.winner == "temporal" && isFerialName(entry.name)
+            && (key == "pasc5-5" || key == "pasc5-6" || (key.hasPrefix("pasc6-") && key != "pasc6-0" && key != "pasc6-6")),
+           var mp = missalTempora["pasc5-4"]?.toMassProper(key: "pasc5-4", ordo: entry, rite: rite) {
+            mp.credoOverride = false
             return mp
         }
+        // Pre-1955 rite: prefer the "r" suffixed temporal variant if present
+        // (mirrors DO's Pasc7-6r.txt / Quad6-4r.txt convention for
+        // pre-1955-specific formularies).
+        if rite == .pre1955 {
+            let rKey = key + "r"
+            if let mp = missalTempora[rKey]?.toMassProper(key: rKey, ordo: entry, rite: rite) { return mp }
+        }
+        if let mp = missalTempora[key]?.toMassProper(key: key, ordo: entry, rite: rite) { return mp }
+        if let mp = missalSanctoral[key]?.toMassProper(key: key, ordo: entry, rite: rite) { return mp }
+
+        // Follow rule.commune redirect (data-driven inheritance for stubs).
+        if let mp = resolveCommuneRedirect(forKey: key, ordo: entry, rite: rite) { return mp }
 
         // Inheritance: octave days inherit Mass propers from feast day.
         if let parent = inheritedTemporalKey(for: key, rite: rite),
-           let mp = missalTempora[parent]?.toMassProper(key: parent, ordo: entry) {
+           let mp = missalTempora[parent]?.toMassProper(key: parent, ordo: entry, rite: rite) {
             return mp
         }
 
@@ -1650,7 +1693,14 @@ final class ContentStore {
         // Extract the temporal key (e.g. "pent03-4") and replace the day suffix
         // with "-0" to get the Sunday of that week (e.g. "pent03-0").
         if let sundayKey = precedingSundayKey(for: entry) {
-            if let mp = missalTempora[sundayKey]?.toMassProper(key: sundayKey, ordo: entry) { return mp }
+            // The feria's own Gradual, where it has one (Septuagesima: the
+            // Sunday's without its Tract), over the Sunday's.
+            let ownGradual = missalTempora[key]?.graduale
+            let isRepeat = isFerialName(entry.name)
+            if var mp = missalTempora[sundayKey]?.toMassProper(key: sundayKey, ordo: entry, rite: rite, ferialRepeat: isRepeat) {
+                if let g = ownGradual, isRepeat { mp.gradual = g }
+                return mp
+            }
             // The Sunday itself may be a stub with a commune redirect (e.g.
             // pent27-0 → epi5-0 for "resumed" Sundays after Epiphany).
             // Use a synthetic ordo entry with a non-ferial name to avoid
@@ -1662,11 +1712,73 @@ final class ContentStore {
                 color: entry.color, season: entry.season,
                 commemoration: entry.commemoration
             )
-            if let mp = resolveCommuneRedirect(forKey: sundayKey, ordo: sundayOrdo) { return mp }
+            if let mp = resolveCommuneRedirect(forKey: sundayKey, ordo: sundayOrdo, rite: rite, ferialRepeat: isRepeat) { return mp }
         }
 
-        return nil
+        // Ferias whose temporal key has no weekday form (the early-January
+        // "nat08".."nat11" days) repeat the preceding Sunday's Mass — find
+        // that Sunday by DATE and resolve its own formulary. One hop only:
+        // the recursive call lands on a Sunday and never reaches this branch.
+        let cal = Calendar.liturgical
+        let weekday = cal.component(.weekday, from: date)   // 1 = Sunday
+        guard weekday != 1,
+              let sunday = cal.date(byAdding: .day, value: -(weekday - 1), to: date),
+              let sundayEntry = ordoForDate(sunday, rite: rite)
+        else { return nil }
+        return resolveProper(sunday, sundayEntry, rite: rite)
     }
+
+    /// A feria's name ("Feria IV …", "Sabbato …"), not a day within an octave.
+    private func isFerialName(_ name: String) -> Bool {
+        let n = name.lowercased()
+        return (n.hasPrefix("feria ") || n.hasPrefix("sabbato ")) && !n.contains("infra octav")
+    }
+
+    /// A Sunday formulary of the temporal cycle ("pent03-0", "epi4-0", "pent03-0r").
+    private func isSundayKey(_ key: String) -> Bool {
+        key.lowercased().range(of: #"^[a-z]+\d+-0r?$"#, options: .regularExpression) != nil
+    }
+
+    /// Our Lady's Saturday in the season's form, as DO chooses it: Advent
+    /// (C10a), January (C10b), the weeks after Epiphany and Septuagesima
+    /// (C10c), Paschaltide (C10Pasc), otherwise C10.
+    private func bvmSaturdayForm(_ date: Date, _ entry: OrdoEntry) -> String {
+        let t = entry.temporal ?? ""
+        let cal = Calendar.liturgical
+        let month = cal.component(.month, from: date)
+        let day = cal.component(.day, from: date)
+        let form: String
+        if t.hasPrefix("adv") { form = "C10a" }
+        else if month == 1 || (month == 2 && day == 1) { form = "C10b" }
+        else if t.hasPrefix("epi") || t.hasPrefix("quad") { form = "C10c" }
+        else if t.hasPrefix("pasc") { form = "C10Pasc" }
+        else { form = "C10" }
+        return missalSanctoral[form] != nil ? form : "C10"
+    }
+
+    /// How many significant words of `officium` the ordo's day name shares.
+    private func nameScore(_ name: String, _ officium: String?) -> Int {
+        guard let officium = officium, !officium.isEmpty else { return -1 }
+        let a = Self.significantTokens(name)
+        let b = Self.significantTokens(officium)
+        return a.filter { x in b.contains { y in Self.commonPrefixLength(x, y) >= 5 } }.count
+    }
+
+    /// The Sundays after Epiphany resumed after Pentecost keep their collect,
+    /// lessons and orations, but take the Introit, Gradual, Offertory and
+    /// Communion of the 23rd Sunday after Pentecost.
+    private func withResumedSundayChants(_ p: MassProper, date: Date) -> MassProper {
+        // Resumed after Pentecost: an Epiphany Sunday's Mass in autumn.
+        guard p.slug.hasPrefix("epi"), Calendar.liturgical.component(.month, from: date) >= 9,
+              let src = missalTempora["pent23-0"] else { return p }
+        var q = p
+        if let x = src.introitus { q.introit = x }
+        if let x = src.graduale { q.gradual = x }
+        if let x = src.offertorium { q.offertory = x }
+        if let x = src.communio { q.communion = x }
+        return q
+    }
+
 
     /// Derives the preceding Sunday's temporal key from an ordo entry.
     /// Given a temporal key like "pent03-4", "adv1-3", "quad2-6", "epi1-2",
@@ -1699,7 +1811,8 @@ final class ContentStore {
     /// This blocks abolished-octave bleed-through (e.g. 1962 ferias inside the
     /// former Sacred Heart octave should NOT inherit Sacred Heart Mass propers,
     /// while pre-1955 ferias inside the still-extant octave correctly do).
-    private func resolveCommuneRedirect(forKey key: String, ordo: OrdoEntry, depth: Int = 0) -> MassProper? {
+    private func resolveCommuneRedirect(forKey key: String, ordo: OrdoEntry, rite: MissalRite = .rite1962,
+                                        ferialRepeat: Bool = false, depth: Int = 0) -> MassProper? {
         guard depth < 4 else { return nil } // safety: prevent cycles
         let stub = missalTempora[key] ?? missalSanctoral[key]
         guard let target = stub?.rule?.commune, !target.isEmpty else { return nil }
@@ -1726,7 +1839,11 @@ final class ContentStore {
             if redirectShouldBeSuppressed(ordoName: ordo.name, targetOfficium: entry.officium) {
                 return nil
             }
-            return entry.toMassProper(key: targetKey, ordo: ordo)
+            // The stub's own Glória, Credo and preface stand (Our Lady's
+            // Saturday: the Glória and her preface over the Commune's none).
+            // A feria sent to its Sunday repeats that Mass as a feria.
+            let isRepeat = ferialRepeat || (isFerialName(ordo.name) && isSundayKey(targetKey))
+            return entry.toMassProper(key: targetKey, ordo: ordo, rite: rite, stubRule: stub?.rule, ferialRepeat: isRepeat)
         }
 
         // Try the section first if specified
@@ -1734,15 +1851,15 @@ final class ContentStore {
         case "Sancti":
             if let mp = gated(bareKey, missalSanctoral[bareKey]) { return mp }
             // Recursively follow if the target is itself a stub.
-            if let mp = resolveCommuneRedirect(forKey: bareKey, ordo: ordo, depth: depth + 1) { return mp }
+            if let mp = resolveCommuneRedirect(forKey: bareKey, ordo: ordo, rite: rite, ferialRepeat: ferialRepeat, depth: depth + 1) { return mp }
         case "Tempora":
             if let mp = gated(lowerKey, missalTempora[lowerKey]) { return mp }
-            if let mp = resolveCommuneRedirect(forKey: lowerKey, ordo: ordo, depth: depth + 1) { return mp }
+            if let mp = resolveCommuneRedirect(forKey: lowerKey, ordo: ordo, rite: rite, ferialRepeat: ferialRepeat, depth: depth + 1) { return mp }
         default:
             if let mp = gated(lowerKey, missalTempora[lowerKey]) { return mp }
             if let mp = gated(bareKey, missalSanctoral[bareKey]) { return mp }
-            if let mp = resolveCommuneRedirect(forKey: lowerKey, ordo: ordo, depth: depth + 1) { return mp }
-            if let mp = resolveCommuneRedirect(forKey: bareKey, ordo: ordo, depth: depth + 1) { return mp }
+            if let mp = resolveCommuneRedirect(forKey: lowerKey, ordo: ordo, rite: rite, ferialRepeat: ferialRepeat, depth: depth + 1) { return mp }
+            if let mp = resolveCommuneRedirect(forKey: bareKey, ordo: ordo, rite: rite, ferialRepeat: ferialRepeat, depth: depth + 1) { return mp }
         }
         return nil
     }

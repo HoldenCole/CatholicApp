@@ -49,7 +49,7 @@ def do_feat(d):
                 hdr = x; buf = []; continue
             if x in ('Orémus.', '℣. Dóminus vobíscum.', '℟. Et cum spíritu tuo.', 'S. Dóminus vobíscum.', '℟. Amen.', '℣. Flectámus génua.', '℟. Leváte.') or x.startswith('S. Dóminus') or x == 'Secreta':
                 continue
-            if x in ('Lectio', 'Graduale', 'Oratio'):
+            if x in ('Lectio', 'Graduale', 'Oratio') or x.lower().startswith('oratio super populum'):
                 break
             buf.append(x)
         if buf: out.append((hdr, ' '.join(buf)))
@@ -67,6 +67,9 @@ def do_feat(d):
         if 'Secreta' in c: sec = c[c.index('Secreta'):]
     f['secrets'] = orations(sec)
     f['postcomms'] = orations(cell('Postcommunio'))
+    pc = cell('Postcommunio') or []
+    sp = [k for k, x in enumerate(pc) if x.lower().startswith('oratio super populum')]
+    f['super_populum'] = ' '.join(x for x in pc[sp[0] + 1:] if x not in ('Orémus.', '℟. Amen.')) if sp else ''
     f['n_lectio_cells'] = heads.count('Lectio')
     # chants between last Lectio cell and Evangelium
     try:
@@ -83,7 +86,7 @@ def do_feat(d):
         for i, x in enumerate(pf):
             if x.startswith('Vere'): f['preface'] = pf[i-1]; break
     f['communicantes_hdr'] = next((x for x in alltext if x.endswith('dicitur:')), None)
-    comm = next((x for x in alltext if x.startswith('Communicántes,')), '')
+    comm = next((x for x in alltext if re.match(r'^Communicántes,? et', x)), '')
     f['communicantes'] = comm
     hanc = [' '.join(c) for c in cells if any(x.startswith('Hanc ígitur') for x in c)]
     f['hanc'] = hanc[0] if hanc else ''
@@ -114,9 +117,12 @@ def do_feat(d):
                 f['gospel_text'] = ' '.join(ev[i+2:-2]); break
     lc = cells[li] if f['n_lectio_cells'] else None
     f['epistle_text'] = ' '.join(lc[3:-1]) if lc else ''
-    off = cell('Offertorium'); f['offertory_text'] = ' '.join(off[5:]) if off else ''
+    def body(lines):
+        return ' '.join(x for x in lines if not re.match(r'^(℣|℟|S|M)\. ', x) and x not in ('Orémus.',)
+                        and not re.match(r'^(\d\s?)?[A-Z][A-Za-zǽæ]*\.?\s+\d+[:,]?[\d\s,;:\-–.]*$', x))
+    off = cell('Offertorium'); f['offertory_text'] = body(off[1:]) if off else ''
     cm = [c for c in cells if c[0] == 'Communio' and len(c) > 1]
-    f['communion_text'] = ' '.join(cm[-1][2:]) if cm else ''
+    f['communion_text'] = body(cm[-1][1:]) if cm else ''
     return f
 
 def app_feat(d):
@@ -125,6 +131,9 @@ def app_feat(d):
         return [it for it in full if title_pred(it)]
     ords = {it['title']: it for it in full if it['kind'] == 'ordinary'}
     props = {it['label'].split(' · ')[0]: it for it in full if it['kind'] == 'proper'}
+    f['lessons'] = sum(1 for it in full if it['kind'] == 'proper' and it['label'].startswith('Léctio') and it['label'] != (props.get('Léctio') or {}).get('label', '-') or False)
+    f['lessons'] = max(0, sum(1 for it in full if it['kind'] == 'proper' and it['label'].split(' · ')[0] == 'Léctio') - 1)
+    f['super_populum'] = (props.get('Orátio super pópulum') or {}).get('lat', '')
     preces = ords.get('Preces ad Imum Altaris', {'lat': []})
     f['psalm42'] = any('Júdica me' in x for x in preces['lat'])
     f['versiculi'] = 'Versículi' in ords; f['aufer'] = 'Aufer a Nobis · Orámus Te' in ords
@@ -171,7 +180,7 @@ PREF = {'Communis': 'Præfátio', 'Paschalis': 'Præfátio Paschális', 'de Quad
         'de Epiphania Domini': 'Præfátio de Epiphanía', 'Defunctorum': 'Præfátio de Defúnctis', 'de S. Ioseph': 'Præfátio de Sancto Joseph',
         'de sacratissimo Cordis Iesu': 'Præfátio de Sacratíssimo Corde Jesu', 'de D.N. Iesu Christi Rege': 'Præfátio de D.N. Jesu Christi Rege',
         'Præfatio paschalis': 'Præfátio Paschális'}
-COMM_KEYS = [('diem sacratissimum celebrantes quo beatae', 'christmas'), ('noctem sacratissimam celebrantes quo beatae', 'christmas-night'),
+COMM_KEYS = [('pro nobis est traditus', 'holy-thursday'), ('diem sacratissimum celebrantes quo beatae', 'christmas'), ('noctem sacratissimam celebrantes quo beatae', 'christmas-night'),
              ('unigenitus tuus in tua tecum gloria', 'epiphany'), ('resurrectionis domini', 'easter'),
              ('unitam sibi fragilitatis', 'ascension'), ('pentecostes', 'pentecost'), ('memoriam venerantes in primis', 'common')]
 def comm_kind(t):
@@ -218,8 +227,10 @@ if __name__ == '__main__':
             out['hanc'].append(f"{tag}: DO={hanc_kind(D['hanc'])} app={hanc_kind(A['hanc'])}")
         if len(D['collects']) > 1:
             out['commemorations'].append(f"{tag}: DO adds {[h for h, _ in D['collects'][1:]]}")
-        if D['ember_lessons']:
-            out['ember'].append(f"{tag}: DO has {D['ember_lessons']} extra lesson(s) before the Epistle; app has 1 Epistle")
+        if D['ember_lessons'] != A['lessons']:
+            out['ember'].append(f"{tag}: DO has {D['ember_lessons']} lesson(s) before the Epistle; app {A['lessons']}")
+        if bool(D['super_populum']) != bool(A['super_populum']) or (D['super_populum'] and sim(D['super_populum'], A['super_populum']) < 0.8):
+            out['super_populum'].append(f"{tag}: DO={D['super_populum'][:60]!r} app={A['super_populum'][:60]!r}")
         dlg = D['last_gospel'] or ''; alg = A['last_gospel'] or ''
         if ('Ioánnem' in dlg) != ('Joánnem' in alg):
             out['last_gospel'].append(f"{tag}: DO={dlg[:70]} app={alg[:70]}")

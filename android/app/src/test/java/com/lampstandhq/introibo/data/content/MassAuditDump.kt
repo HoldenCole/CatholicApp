@@ -28,6 +28,7 @@ import java.time.LocalDate
  *  - "full": MissalScreenKt.buildFullMassItems (the share-as-text / PDF walk),
  *    called by reflection, unchanged.
  *  - "view": MissalScreenKt.interleavedMassItems (the on-screen LazyColumn),
+ *    which renders MassPlan.steps,
  *    called by reflection with a recording LazyListScope; each item's key is
  *    recorded and the MissalSection / ProperText / ProperReading captured by
  *    its content lambda is read back by reflection (nothing is composed).
@@ -77,6 +78,9 @@ class MassAuditDump {
                 f.isAccessible = true
                 val v = f.get(lambda) ?: continue
                 when (v) {
+                    is MassStep.Ordinary -> out.add(v.section)
+                    is MassStep.Proper -> out.add(v.text)
+                    is MassStep.Reading -> out.add(v.reading)
                     is MissalSection, is ProperText, is ProperReading, is String -> out.add(v)
                     is Function<*> -> out.addAll(captured(v, depth + 1))
                     else -> if (v.javaClass.name.contains("ComposableLambda")) out.addAll(captured(v, depth + 1))

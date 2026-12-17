@@ -60,6 +60,40 @@ if let out = env["CONTENT_AUDIT_OUT"] {
     exit(0)
 }
 
+// MASS_JSON_DIR=dir: instead of the Office, the assembled Mass (MassPlan)
+// of every day, as <dir>/<rite>/<date>.json — for
+// scripts/mass_qa/diff_parity.py against the Android MassAuditDump.
+if let massDir = env["MASS_JSON_DIR"] {
+    var day = start
+    while day <= end {
+        for rite in rites {
+            let ctx = LiturgicalContext.for(date: day, rite: rite)
+            var doc: [String: Any] = ["date": fmt.string(from: day)]
+            if let proper = store.properForDate(day, rite: rite) ?? ctx.properSlug.flatMap({ store.proper(slug: $0) }) {
+                doc["proper"] = proper.slug
+                doc["steps"] = MassPlan.steps(proper: proper, ctx: ctx, rite: rite, showLeonine: true).map { step -> [String: Any] in
+                    switch step {
+                    case .ordinary(let s, let canon):
+                        return ["kind": "ordinary", "title": s.title, "canon": canon,
+                                "lat": s.body.map { $0.lat }, "eng": s.body.map { $0.eng }]
+                    case .proper(let part, let t):
+                        return ["kind": "proper", "part": "\(part)", "lat": t.lat, "eng": t.eng]
+                    case .reading(let part, let r):
+                        return ["kind": "reading", "part": "\(part)", "lat": r.lat, "eng": r.eng, "ref": r.ref]
+                    }
+                }
+            }
+            let dir = "\(massDir)/\(rite.rawValue)"
+            try? FileManager.default.createDirectory(atPath: dir, withIntermediateDirectories: true)
+            let data = try! JSONSerialization.data(withJSONObject: doc, options: [.sortedKeys])
+            try! data.write(to: URL(fileURLWithPath: "\(dir)/\(fmt.string(from: day)).json"))
+        }
+        day = Calendar.liturgical.date(byAdding: .day, value: 1, to: day)!
+    }
+    print("mass dump done")
+    exit(0)
+}
+
 func put(_ d: inout [String: Any], _ k: String, _ v: Any?) { if let v { d[k] = v } }
 func partJSON(_ p: Hour.Part) -> [String: Any] {
     var d: [String: Any] = ["type": p.type]

@@ -12,6 +12,7 @@ object MassPartName {
     fun of(id: String, en: String): String = ContentStore.uiString("missal.part.$id", en)
     val introit: String get() = of("introit", "Introit")
     val collect: String get() = of("collect", "Collect")
+    val lesson: String get() = of("lesson", "Lesson")
     val epistle: String get() = of("epistle", "Epistle")
     val gradual: String get() = of("gradual", "Gradual")
     val alleluia: String get() = of("alleluia", "Alleluia")
@@ -23,4 +24,7 @@ object MassPartName {
     val preface: String get() = of("preface", "Preface")
     val communion: String get() = of("communion", "Communion")
     val postcommunion: String get() = of("postcommunion", "Postcommunion")
+    val superPopulum: String get() = of("super_populum", "Prayer over the People")
+    val reproaches: String get() = of("reproaches", "The Reproaches")
+    val hymn: String get() = of("hymn", "Hymn")
 }
