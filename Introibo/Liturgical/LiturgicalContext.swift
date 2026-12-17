@@ -12,6 +12,7 @@ enum LiturgicalSeason: String {
     case pentecost
     case easter
     case perAnnum  // Time after Pentecost / Time after Epiphany
+    case septuagesima  // Septuagesima to the day before Ash Wednesday (violet; not Lent)
 }
 
 enum MysterySet: String {
@@ -116,6 +117,11 @@ struct LiturgicalContext {
         let christmas = cal.date(from: chrMsComps)!
         var candleComps = DateComponents(); candleComps.year = year; candleComps.month = 2; candleComps.day = 2
         let candlemas = cal.date(from: candleComps)!
+        // 1960 rubrics: Christmastide runs to 13 January (the Baptism of the
+        // Lord); Septuagesima begins nine weeks before Easter.
+        var endComps = DateComponents(); endComps.year = year; endComps.month = 1; endComps.day = 13
+        let christmastideEnd = cal.date(from: endComps)!
+        let septuagesima = easter.addingDays(-63)
 
         // ---- Season detection ----
         let season: LiturgicalSeason
@@ -128,7 +134,7 @@ struct LiturgicalContext {
             colour = .violet
             latinName = "Tempus Advéntus"
             englishName = ContentStore.shared.uiString("calendar.season.advent", "Advent")
-        } else if now.isSameOrAfter(christmas) || now.isSameOrBefore(candlemas.addingDays(-1)) {
+        } else if now.isSameOrAfter(christmas) || now.isSameOrBefore(christmastideEnd) {
             season = .christmas
             colour = .white
             latinName = "Tempus Nativitátis"
@@ -145,6 +151,11 @@ struct LiturgicalContext {
                 latinName = "Quadragésima"
                 englishName = ContentStore.shared.uiString("calendar.season.lent", "Lent")
             }
+        } else if now.isSameOrAfter(septuagesima) && now.isSameOrBefore(ashWed.addingDays(-1)) {
+            season = .septuagesima
+            colour = .violet
+            latinName = "Tempus Septuagésimæ"
+            englishName = ContentStore.shared.uiString("calendar.season.septuagesima", "Septuagesima")
         } else if now.isSameDay(as: pentecost) {
             season = .pentecost
             colour = .red

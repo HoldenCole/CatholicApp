@@ -105,7 +105,7 @@ enum MassPlan {
         let season = d.ctx.season
         if season == .easter || season == .christmas { return true }
         if d.ctx.isSunday {
-            return ![.advent, .lent, .passion].contains(season)
+            return ![.advent, .septuagesima, .lent, .passion].contains(season)
         }
         return d.proper.rank == 1
     }
@@ -177,6 +177,7 @@ enum MassPlan {
         switch d.ctx.season {
         case .advent: return "preface-advent"
         case .christmas: return (d.month == 1 && d.dayOfMonth >= 6) ? "preface-epiphany" : "preface-nativity"
+        case .septuagesima: return "preface"
         case .lent: return "preface-lent"
         case .passion: return "preface-cross"
         case .easter, .pentecost:

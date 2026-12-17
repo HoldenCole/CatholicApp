@@ -751,6 +751,8 @@ class OfficeAssembler(
         LiturgicalSeason.CHRISTMAS -> "christmas"
         LiturgicalSeason.PENTECOST -> "ordinary"
         LiturgicalSeason.PER_ANNUM -> "ordinary"
+        // Pre-Lent keeps the per-annum Office furniture (hymns etc.).
+        LiturgicalSeason.SEPTUAGESIMA -> "ordinary"
     }
 
     /**

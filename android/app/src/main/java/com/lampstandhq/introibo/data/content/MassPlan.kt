@@ -111,7 +111,7 @@ object MassPlan {
         if (season == LiturgicalSeason.EASTER || season == LiturgicalSeason.CHRISTMAS) return true
         if (d.ctx.isSunday) {
             return season !in setOf(
-                LiturgicalSeason.ADVENT,
+                LiturgicalSeason.ADVENT, LiturgicalSeason.SEPTUAGESIMA,
                 LiturgicalSeason.LENT, LiturgicalSeason.PASSION,
             )
         }
@@ -188,6 +188,7 @@ object MassPlan {
             LiturgicalSeason.ADVENT -> "preface-advent"
             LiturgicalSeason.CHRISTMAS ->
                 if (date.monthValue == 1 && date.dayOfMonth >= 6) "preface-epiphany" else "preface-nativity"
+            LiturgicalSeason.SEPTUAGESIMA -> "preface"
             LiturgicalSeason.LENT -> "preface-lent"
             LiturgicalSeason.PASSION -> "preface-cross"
             LiturgicalSeason.EASTER, LiturgicalSeason.PENTECOST -> when {
