@@ -15,8 +15,24 @@ The store numbers follow their own trains and do not have to match:
 
 | App version | Date | Google Play | App Store |
 |---|---|---|---|
+| 1.4 | December 2026 | 1.4.0 (versionCode 17) | 1.5.10 |
 | 1.3 | December 2026 | 1.3.0 (versionCode 16, or higher at upload) | 1.5.9 (1.5.8 had already been approved) |
 | 1.2.5 | before December 2026 | — | — |
+
+## 1.4 — December 2026
+
+- **Schola, rebuilt.** The Learn Latin tab is a new course: 16 lessons in
+  four chapters (pronunciation, the common prayers, the Mass, reading on
+  your own), each with short teaching pages, the text line by line, four
+  kinds of exercise and a closing check that seals the lesson. Sealed
+  lessons' words come back in Repetitio, a spaced review, and
+  Vocabularium lists every word met. In English, Spanish and French.
+  Nothing from Schola appears outside its tab; no streaks.
+- **Smoother scrolling on iPhone** (ProMotion screens especially): the
+  Today screen no longer re-renders the whole app while scrolling.
+- **The Prayers at the Foot of the Altar, whole:** the versicles after the
+  *Indulgéntiam* and the *Aufer a nobis* were missing; in Passiontide and
+  at Requiems only Psalm 42 is now left out.
 
 ## 1.3 — December 2026
 

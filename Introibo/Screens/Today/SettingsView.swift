@@ -486,7 +486,7 @@ struct SettingsView: View {
     /// The version the app shows here, and the one kept on record
     /// (docs/version-history.md). The store numbers (MARKETING_VERSION,
     /// Android's versionName) follow their own trains. Android mirror: APP_VERSION.
-    static let appVersion = "1.3"
+    static let appVersion = "1.4"
 
     private var aboutSection: some View {
         Section {

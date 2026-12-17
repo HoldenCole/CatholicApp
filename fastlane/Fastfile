@@ -24,7 +24,7 @@ platform :ios do
 
     # Must be bumped once a train ships on the App Store — Apple closes the
     # approved version for new build submissions (409 Invalid Pre-Release Train).
-    version = "1.5.9"
+    version = "1.5.10"
     increment_version_number(version_number: version, xcodeproj: "Introibo.xcodeproj")
     latest = latest_testflight_build_number(api_key: api_key, app_identifier: "app.introibo.Introibo", version: version) rescue 0
     # Two pushes minutes apart both saw the same "latest" (the first upload
@@ -161,12 +161,11 @@ platform :ios do
     end
 
     changelog = <<~NOTES
-      Introibo 1.3. The 1963 Monastic Breviary joins the Roman Office (all
-      the hours of St Benedict's Office, in Settings under Divine Office).
-      French is now a third language beside English and Spanish. Also: new
-      litanies, Night Prayers, the Latin lessons' declension and
-      conjugation tables, every reading checked against its Latin, and a
-      Credits section at the bottom of Settings.
+      Introibo 1.4 (test build). Schola is rebuilt: 16 lessons in four
+      chapters, with exercises, a check that seals each lesson, Repetitio
+      (spaced word review) and Vocabularium, in English, Spanish and French.
+      Also smoother scrolling on iPhone, and the Prayers at the Foot of the
+      Altar complete again.
     NOTES
 
     upload_to_testflight(

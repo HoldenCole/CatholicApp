@@ -818,4 +818,4 @@ private fun AboutRow(label: String, value: String) {
 /** The version the app shows in Settings → About, and the one kept on record
  *  (docs/version-history.md). The store numbers (versionName, Apple's
  *  MARKETING_VERSION) follow their own trains. iOS mirror: SettingsView.appVersion. */
-const val APP_VERSION = "1.3"
+const val APP_VERSION = "1.4"
