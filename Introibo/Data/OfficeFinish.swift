@@ -42,7 +42,8 @@ enum OfficeFinish {
         }()
         var out: [Hour.Part] = []
         out.reserveCapacity(parts.count + 2)
-        let c10 = hourSlug == "matutinum" && (office?.isC10 ?? false)
+        // DO: a winner from Commune C10 (Our Lady on Saturday, in all its seasonal forms C10a, C10b...)
+        let c10 = hourSlug == "matutinum" && ((office?.isC10 ?? false) || (office?.communeKey?.hasPrefix("C10") ?? false))
         var blessing = 0
         var extraChorumDue = rite == .pre1955
         for p0 in parts {

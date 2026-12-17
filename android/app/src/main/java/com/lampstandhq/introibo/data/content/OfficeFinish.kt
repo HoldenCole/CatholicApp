@@ -40,7 +40,8 @@ object OfficeFinish {
         val key = if (office != null && office.temporal) office.key.lowercase() else ""
         val paschal = dayName.startsWith("Pasc") && office != null && !office.ruleHas("C9|C12") && office.communeKey != "C9" && office.communeKey != "C12"
         val out = ArrayList<Hour.Part>(parts.size + 2)
-        val c10 = hourSlug == "matutinum" && office?.isC10 == true
+        // DO: a winner from Commune C10 (Our Lady on Saturday, in all its seasonal forms C10a, C10b...)
+        val c10 = hourSlug == "matutinum" && office != null && (office.isC10 || office.communeKey?.startsWith("C10") == true)
         var blessing = 0
         var extraChorum = rite == MissalRite.PRE_1955
         for (p0 in parts) {
