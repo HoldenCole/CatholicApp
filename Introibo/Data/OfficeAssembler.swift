@@ -1343,6 +1343,8 @@ struct OfficeAssembler {
         case .christmas: return "christmas"
         case .pentecost: return "ordinary"
         case .perAnnum:  return "ordinary"
+        // Pre-Lent keeps the per-annum Office furniture (hymns etc.).
+        case .septuagesima: return "ordinary"
         }
     }
 

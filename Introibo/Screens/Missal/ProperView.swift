@@ -8,6 +8,7 @@ enum MassPartName {
     }
     static var introit: String { of("introit", "Introit") }
     static var collect: String { of("collect", "Collect") }
+    static var lesson: String { of("lesson", "Lesson") }
     static var epistle: String { of("epistle", "Epistle") }
     static var gradual: String { of("gradual", "Gradual") }
     static var alleluia: String { of("alleluia", "Alleluia") }
@@ -19,6 +20,9 @@ enum MassPartName {
     static var preface: String { of("preface", "Preface") }
     static var communion: String { of("communion", "Communion") }
     static var postcommunion: String { of("postcommunion", "Postcommunion") }
+    static var superPopulum: String { of("super_populum", "Prayer over the People") }
+    static var reproaches: String { of("reproaches", "The Reproaches") }
+    static var hymn: String { of("hymn", "Hymn") }
 }
 
 struct ProperView: View {

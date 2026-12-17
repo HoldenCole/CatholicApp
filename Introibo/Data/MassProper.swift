@@ -7,18 +7,22 @@ struct MassProper: Identifiable, Decodable, Hashable {
     let rank: Int
     let color: String
     let season: String?
-    let introit: ProperText
+    var introit: ProperText
     let collect: ProperText
     let epistle: ProperReading
-    let gradual: ProperText?
+    var gradual: ProperText?
     let alleluia: ProperText?
     let tract: ProperText?
     let sequence: ProperText?
     let gospel: ProperReading
-    let offertory: ProperText
+    var offertory: ProperText
     let secret: ProperText
-    let communion: ProperText
+    var communion: ProperText
     let postcommunion: ProperText
+    /// The Oratio super populum (Lenten ferias).
+    var superPopulum: ProperText? = nil
+    /// The lessons before the Epistle (Ember days …).
+    var lessons: [MassLesson]? = nil
     let preface: String?
     // Optional rubric hints from DO data (rule.gloria, rule.credo).
     // When present, override the rank-based heuristic.
@@ -34,6 +38,14 @@ struct MassProper: Identifiable, Decodable, Hashable {
     var englishTitle: String {
         ContentStore.shared.ordoNameEnglish(title) ?? english
     }
+}
+
+/// A lesson before the Epistle, with its chant and the collect after it.
+struct MassLesson: Decodable, Hashable {
+    let lesson: ProperReading
+    let chant: ProperText?
+    let hymn: Bool
+    let collect: ProperText?
 }
 
 struct ProperText: Decodable, Hashable {

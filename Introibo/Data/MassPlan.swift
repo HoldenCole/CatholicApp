@@ -1,0 +1,503 @@
+import Foundation
+
+/// A proper part of the Mass, in the order it is said.
+enum MassPart {
+    case introit, collect, lesson, epistle, gradual, alleluia, tract, sequence, gospel
+    case offertory, secret, communion, postcommunion, superPopulum
+    /// Good Friday: the Reproaches at the Adoration of the Cross.
+    case reproaches
+    /// Ember Saturday: the hymn of the three young men after the fifth lesson.
+    case hymn
+}
+
+/// One element of the assembled Mass. The Missal screen and the share/PDF
+/// walk both render the same list, so they can never drift apart.
+/// Android mirror: MassStep (data/content/MassPlan.kt).
+enum MassStep {
+    /// An Ordinary section, already adapted to the day; `canon` marks the Canon.
+    case ordinary(MissalSection, canon: Bool)
+    case proper(MassPart, ProperText)
+    case reading(MassPart, ProperReading)
+}
+
+/// The rubrics that assemble the Mass of a day from the Ordinary
+/// (missal.json, canon_variants.json) and the day's proper. Checked day by
+/// day against Divinum Officium's missa.pl (scripts/mass_qa).
+///
+/// Android mirror: MassPlan (data/content/MassPlan.kt) — keep the two in step.
+enum MassPlan {
+
+    enum Triduum { case none, holyThursday, goodFriday, easterVigil }
+
+    /// The day being assembled. `ordo` is the rite's ordo entry for the date.
+    struct Day {
+        let proper: MassProper
+        let ctx: LiturgicalContext
+        let rite: MissalRite
+        let ordo: OrdoEntry?
+        /// The temporal-cycle key of the date ("pasc7-1", "quad6-4", "adv1-3" …).
+        let temporal: String
+        let triduum: Triduum
+
+        init(proper: MassProper, ctx: LiturgicalContext, rite: MissalRite, ordo: OrdoEntry?) {
+            self.proper = proper
+            self.ctx = ctx
+            self.rite = rite
+            self.ordo = ordo
+            let t = ordo?.temporal ?? ctx.temporalKey ?? ""
+            self.temporal = t
+            if ordo?.winner == "sanctoral" { triduum = .none }
+            // Before 1955 the Mass of Holy Thursday kept its Credo, dismissal,
+            // blessing and Last Gospel (DO); only its Canon is proper.
+            else if (t == "quad6-4" || proper.slug.hasPrefix("quad6-4")) && rite != .pre1955 { triduum = .holyThursday }
+            else if t == "quad6-5" || proper.slug.hasPrefix("quad6-5") { triduum = .goodFriday }
+            else if t == "quad6-6" || proper.slug.hasPrefix("quad6-6") { triduum = .easterVigil }
+            else { triduum = .none }
+        }
+
+        var sanctoral: Bool { ordo?.winner == "sanctoral" }
+
+        /// A Mass for the dead (All Souls); Good Friday's black is not a Requiem.
+        var requiem: Bool { proper.color == "black" && triduum == .none }
+
+        /// A Mass of the season in Passiontide: Psalm 42 and the Glória Patri
+        /// (Introit, Lavabo) are left out. A feast in Passiontide (St Joseph,
+        /// the Annunciation) keeps them.
+        var passiontideOfSeason: Bool {
+            ctx.season == .passion && !sanctoral && triduum != .easterVigil
+                // the Seven Sorrows on Passion Friday (pre-1955) is a feast
+                && ["Dominica", "Feria", "Sabbato"].contains(where: { proper.title.hasPrefix($0) })
+        }
+
+        var month: Int { Calendar.liturgical.component(.month, from: ctx.date) }
+        var dayOfMonth: Int { Calendar.liturgical.component(.day, from: ctx.date) }
+        var inChristmasOctave: Bool { (month == 12 && dayOfMonth >= 25) || (month == 1 && dayOfMonth == 1) }
+    }
+
+    // MARK: Glória, Credo
+
+    /// Glória in excélsis (DO gloriflag).
+    static func gloria(_ d: Day) -> Bool {
+        switch d.triduum {
+        case .holyThursday, .easterVigil: return true
+        case .goodFriday: return false
+        case .none: break
+        }
+        if let o = d.proper.glorOverride { return o }
+        if d.requiem { return false }
+        if d.proper.color == "violet" { return false }
+        if (d.ordo?.name ?? "").range(of: "Vigilia", options: .caseInsensitive) != nil { return false }
+        if d.rite != .rite1962 { return gloriaBefore1960(d) }
+        // 1960: every feast says the Glória, whatever its class.
+        if d.sanctoral { return true }
+        let t = d.temporal
+        if t.hasPrefix("adv") || t.hasPrefix("quad") { return false }
+        if t.hasPrefix("pasc") { return true }
+        if d.ctx.season == .christmas { return true }
+        return d.ctx.isSunday
+    }
+
+    /// The older rites: the data's rule, else the season (Paschaltide,
+    /// Christmastide), the Sundays outside the penitential seasons, and the
+    /// I-class days. (Their ordos still name as winners simple feasts DO only
+    /// commemorates, so "every feast" would over-reach there.)
+    private static func gloriaBefore1960(_ d: Day) -> Bool {
+        let season = d.ctx.season
+        if season == .easter || season == .christmas { return true }
+        if d.ctx.isSunday {
+            return ![.advent, .septuagesima, .lent, .passion].contains(season)
+        }
+        return d.proper.rank == 1
+    }
+
+    /// The Credo (DO Credo; 1960 Rubricæ generales n. 471 for the 1962 rite).
+    static func credo(_ d: Day) -> Bool {
+        if d.triduum != .none { return false }
+        if let o = d.proper.credoOverride { return o }
+        if d.ctx.isSunday { return true }
+        if d.requiem { return false }
+        let name = d.ordo?.name ?? d.proper.title
+        if name.range(of: "Vigilia", options: .caseInsensitive) != nil { return false }
+        // Within the octave of Christmas.
+        if d.inChristmasOctave { return true }
+        let t = d.temporal
+        if !d.sanctoral {
+            // Within the octaves of Easter and Pentecost; other temporal
+            // days only by their own rule (a I-class feria — Ash Wednesday,
+            // Holy Week — has none).
+            if t.hasPrefix("pasc0-") || t.hasPrefix("pasc7-") { return true }
+            let ferial = name.hasPrefix("Feria") || name.hasPrefix("Sabbato")
+            return d.proper.rank == 1 && !ferial
+        }
+        if d.proper.rank == 1 { return true }
+        if isApostleOrEvangelistNatalis(d.proper, rite: d.rite) { return true }
+        // Before 1960 the Doctors had the Credo; the 1960 code dropped it.
+        if d.rite != .rite1962 && isDoctor(d.proper) { return true }
+        return false
+    }
+
+    private static func isApostleOrEvangelistNatalis(_ p: MassProper, rite: MissalRite) -> Bool {
+        let o = p.title.lowercased()
+        // 1960: the Conversion and Commemoration of St Paul and the
+        // Dedication of the Basilicas are not the Apostles' natalitia (no
+        // Credo); the older rubrics gave them one.
+        if rite == .rite1962 && ["conversion", "commemoration", "dedicatione"].contains(where: { o.contains($0) }) {
+            return false
+        }
+        return ["apostoli", "apostolorum", "evangelistæ", "evangelistae", "evangelistarum"].contains(where: { o.contains($0) })
+    }
+
+    private static func isPope(_ p: MassProper) -> Bool {
+        let o = p.title.lowercased()
+        return (o.contains("papæ") || o.contains("pontific")) && !o.contains("petri") && !o.contains("apostol")
+    }
+
+    private static func isDoctor(_ p: MassProper) -> Bool {
+        let o = p.title.lowercased()
+        return ["doctoris", "doctorum", "doctores"].contains(where: { o.contains($0) })
+    }
+
+    // MARK: Preface
+
+    static func prefaceSlug(_ d: Day) -> String {
+        var explicit = d.proper.preface
+        // The Common of Supreme Pontiffs' preface of the Apostles yields to
+        // the preface of Advent, Lent and Paschaltide (DO: 12-11, 04-22, 04-26, 1955: 03-12).
+        if explicit == "apostles" && isPope(d.proper) && [.advent, .lent, .passion, .easter, .pentecost].contains(d.ctx.season) {
+            explicit = nil
+        }
+        let wanted: String
+        if let e = explicit, !e.isEmpty { wanted = "preface-\(e)" } else { wanted = seasonalPreface(d) }
+        return ContentStore.shared.missal.contains(where: { $0.slug == wanted }) ? wanted : "preface"
+    }
+
+    /// The preface of a Mass that has none of its own.
+    static func seasonalPreface(_ d: Day) -> String {
+        let t = d.temporal
+        switch d.ctx.season {
+        case .advent: return "preface-advent"
+        case .christmas: return (d.month == 1 && d.dayOfMonth >= 6) ? "preface-epiphany" : "preface-nativity"
+        case .septuagesima: return "preface"
+        case .lent: return "preface-lent"
+        case .passion: return "preface-cross"
+        case .easter, .pentecost:
+            if t == "pasc6-6" || t.hasPrefix("pasc7-") { return "preface-pentecost" }
+            if isAscensiontide(t) { return "preface-ascension" }
+            return "preface-easter"
+        case .perAnnum: return "preface"
+        }
+    }
+
+    /// Ascension Thursday to the Friday before the Vigil of Pentecost.
+    private static func isAscensiontide(_ t: String) -> Bool {
+        t == "pasc5-4" || t == "pasc5-5" || t == "pasc5-6" || (t.hasPrefix("pasc6-") && t != "pasc6-6")
+    }
+
+    // MARK: Canon
+
+    /// The proper Communicántes / Hanc ígitur (and on Holy Thursday the
+    /// Qui prídie) of the day, as a canon_variants.json key.
+    static func canonVariantKey(_ d: Day) -> String? {
+        let t = d.temporal
+        let m = d.month, day = d.dayOfMonth
+        let pre1955 = d.rite == .pre1955
+        if d.triduum == .holyThursday || (!d.sanctoral && t == "quad6-4") { return "holy_thursday" }
+        if (m == 12 && day >= 25) || (m == 1 && day == 1) { return "christmas" }
+        if m == 1 && day == 6 { return "epiphany" }
+        if pre1955 && m == 1 && (7...13).contains(day) { return "epiphany" }
+        if t == "quad6-6" || t.hasPrefix("pasc0-") { return "easter" }
+        if t == "pasc5-4" { return "ascension" }
+        if pre1955 && (t == "pasc5-5" || t == "pasc5-6" || (t.hasPrefix("pasc6-") && t != "pasc6-5" && t != "pasc6-6")) {
+            return "ascension"
+        }
+        if t == "pasc6-6" || t.hasPrefix("pasc7-") { return "pentecost" }
+        return nil
+    }
+
+    static func canon(_ d: Day) -> MissalSection? {
+        let store = ContentStore.shared
+        guard var section = store.missal.first(where: { $0.slug == "canon" }) else { return nil }
+        let key = canonVariantKey(d)
+        func swap(_ type: String, _ line: MissalSection.Line) -> MissalSection.Line {
+            guard let key = key, let v = store.canonVariant(type, key: key) else { return line }
+            var l = line
+            l.lat = v.lat
+            l.eng = v.eng
+            return l
+        }
+        section.body = section.body.map { line in
+            let swapped: MissalSection.Line
+            if line.lat.hasPrefix("Commúnicántes") || line.lat.hasPrefix("Communicántes") { swapped = swap("communicantes", line) }
+            else if line.lat.hasPrefix("Hanc ígitur") { swapped = swap("hanc_igitur", line) }
+            else if line.lat.hasPrefix("Qui prídie") { swapped = swap("qui_pridie", line) }
+            else { swapped = line }
+            return withJosephClause(swapped, rite: d.rite)
+        }
+        return section
+    }
+
+    /// The 1962 Canon (decree of 13 Nov 1962) names St Joseph in the
+    /// Communicántes; the older rites do not.
+    static func withJosephClause(_ line: MissalSection.Line, rite: MissalRite) -> MissalSection.Line {
+        guard rite == .rite1962,
+              line.lat.hasPrefix("Commúnicántes") || line.lat.hasPrefix("Communicántes"),
+              !line.lat.contains("beáti Joseph") else { return line }
+        var l = line
+        if let r = l.lat.range(of: "Jesu Christi: sed et") {
+            l.lat.replaceSubrange(r, with: "Jesu Christi: sed et beáti Joseph, ejúsdem Vírginis Sponsi: sed et")
+        }
+        // Only one anchor is present: English, or the Spanish or French text.
+        let anchors: [(String, String)] = [
+            (": and also of the blessed Apostles",
+             ": and also of blessed Joseph, spouse of the same Virgin: and also of the blessed Apostles"),
+            (": y también de tus bienaventurados Apóstoles",
+             ": y también del bienaventurado José, esposo de la misma Virgen: y también de tus bienaventurados Apóstoles"),
+            (", puis de vos bienheureux apôtres",
+             ", puis du bienheureux Joseph, époux de la même Vierge, puis de vos bienheureux apôtres"),
+        ]
+        for (anchor, with) in anchors {
+            if let r = l.eng.range(of: anchor) {
+                l.eng.replaceSubrange(r, with: with)
+                break
+            }
+        }
+        return l
+    }
+
+    // MARK: Adapted Ordinary sections
+
+    private static func section(_ slug: String) -> MissalSection? {
+        ContentStore.shared.missal.first(where: { $0.slug == slug })
+    }
+
+    private static let vernacularGloriaPatri = try! NSRegularExpression(
+        pattern: #"\s*(Glory be to the Father|Gloria al Padre|Gloire au Père).*$"#)
+
+    private static func stripVernacularGloria(_ s: String) -> String {
+        vernacularGloriaPatri.stringByReplacingMatches(in: s, range: NSRange(s.startIndex..., in: s), withTemplate: "")
+    }
+
+    /// The Lavabo without its Glória Patri (Passiontide of the season, Requiems).
+    static func withoutLavaboGloria(_ s: MissalSection) -> MissalSection {
+        var out = s
+        out.body = s.body.map { line in
+            guard line.lat.hasPrefix("Lavábo") else { return line }
+            var l = line
+            if let r = l.lat.range(of: " Glória Patri") { l.lat = String(l.lat[..<r.lowerBound]) }
+            l.eng = stripVernacularGloria(l.eng)
+            return l
+        }
+        return out
+    }
+
+    /// Agnus Dei with "miserére nobis" thrice (Holy Thursday: no Pax).
+    private static func agnusThriceMiserere(_ s: MissalSection) -> MissalSection {
+        guard s.body.count >= 3 else { return s }
+        var out = s
+        var third = s.body[0]
+        third.rubric = nil
+        out.body = Array(s.body.prefix(2)) + [third]
+        return out
+    }
+
+    /// The Introit without its Glória Patri. The verse is a line of its own
+    /// in Latin and in every vernacular; a text without one is unchanged.
+    static func stripIntroitGloria(_ t: ProperText) -> ProperText {
+        let lat = t.lat.components(separatedBy: "\n")
+        let eng = t.eng.components(separatedBy: "\n")
+        func bare(_ s: String) -> String {
+            var x = s.trimmingCharacters(in: .whitespaces)
+            for p in ["℣.", "V."] where x.hasPrefix(p) { x = String(x.dropFirst(p.count)).trimmingCharacters(in: .whitespaces) }
+            return x
+        }
+        guard let i = lat.firstIndex(where: { bare($0).hasPrefix("Glória Patri") }) else { return t }
+        let newEng: [String]
+        if eng.count == lat.count {
+            newEng = eng.enumerated().filter { $0.offset != i }.map { $0.element }
+        } else {
+            newEng = eng.filter { line in
+                let b = bare(line)
+                return !(b.hasPrefix("Glory be to the Father") || b.hasPrefix("Gloria al Padre") || b.hasPrefix("Gloire au Père"))
+            }
+        }
+        return ProperText(lat: lat.enumerated().filter { $0.offset != i }.map { $0.element }.joined(separator: "\n"),
+                          eng: newEng.joined(separator: "\n"), ref: t.ref)
+    }
+
+    // MARK: Dismissal, Last Gospel
+
+    static func dismissalSlug(_ d: Day) -> String {
+        if d.requiem { return "requiescant" }
+        if d.triduum == .holyThursday { return "benedicamus" }
+        if d.temporal.hasPrefix("pasc0-") || d.triduum == .easterVigil { return "ite-alleluia" }
+        if gloria(d) || d.rite == .rite1962 { return "ite" }
+        return "benedicamus"
+    }
+
+    /// The Last Gospel's section slug, or nil where none is said.
+    static func lastGospelSlug(_ d: Day, gospelIsPrologue: Bool) -> String? {
+        // Holy Thursday (the procession to the altar of repose follows), the Vigil.
+        if d.triduum != .none { return nil }
+        // A Mass whose Gospel is the Prologue of St John (the third Mass of
+        // Christmas): none in 1960; before, the Gospel of the Epiphany.
+        if gospelIsPrologue {
+            return (d.rite == .rite1962 || section("ultimum-epiphany") == nil) ? nil : "ultimum-epiphany"
+        }
+        // Palm Sunday: the Mass here follows no blessing of palms, so its
+        // Last Gospel is the Gospel of the blessing (Matt 21:1-9).
+        if (d.proper.slug.hasPrefix("quad6-0") || d.temporal == "quad6-0") && section("ultimum-palm-sunday") != nil {
+            return "ultimum-palm-sunday"
+        }
+        return "ultimum"
+    }
+
+    // MARK: The walk
+
+    /// Ordinary sections shown when no Mass resolves (the plain Ordo Missæ).
+    static func ordinaryOnly() -> [MissalSection] {
+        ContentStore.shared.missal.filter { s in
+            !s.slug.hasPrefix("preface-") && !s.slug.hasPrefix("ultimum-") && !["agnus-requiem", "ite-alleluia"].contains(s.slug)
+        }
+    }
+
+    /// A reading of two lessons kept as one ("Os 6:1-6; Ex 12:1-11", the
+    /// texts parted by "¶"), as two; otherwise the reading itself.
+    static func splitLessons(_ r: ProperReading) -> [ProperReading] {
+        func parts(_ s: String) -> [String] {
+            // A "¶" on a line of its own parts the lessons (not "¶ Prophetia …").
+            let re = try! NSRegularExpression(pattern: #"\n\s*¶\s*\n"#)
+            let marked = re.stringByReplacingMatches(in: s, range: NSRange(s.startIndex..., in: s), withTemplate: "\u{1F}")
+            return marked.components(separatedBy: "\u{1F}").map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
+        }
+        let lat = parts(r.lat)
+        guard lat.count >= 2 else { return [r] }
+        let eng = parts(r.eng)
+        let refs = r.ref.components(separatedBy: ";").map { $0.trimmingCharacters(in: .whitespaces) }
+        return lat.indices.map { i in
+            ProperReading(ref: i < refs.count ? refs[i] : "",
+                          lat: lat[i],
+                          eng: eng.count == lat.count ? eng[i] : (i == 0 ? r.eng : ""))
+        }
+    }
+
+    /// Good Friday: no Mass is said, so none of the Ordinary. The proper
+    /// texts in the order of the rite: the first lesson and its tract, the
+    /// prayer, the second lesson and its tract, the Passion, the Reproaches.
+    private static func goodFriday(_ p: MassProper) -> [MassStep] {
+        let lessons = splitLessons(p.epistle)
+        var out: [MassStep] = [.reading(.lesson, lessons[0]), .proper(.tract, p.introit), .proper(.collect, p.collect)]
+        for l in lessons.dropFirst() { out.append(.reading(.lesson, l)) }
+        if let g = p.gradual { out.append(.proper(.tract, g)) }
+        out.append(.reading(.gospel, p.gospel))
+        out.append(.proper(.reproaches, p.offertory))
+        return out
+    }
+
+    static func steps(proper: MassProper, ctx: LiturgicalContext, rite: MissalRite, showLeonine: Bool) -> [MassStep] {
+        let ordo = ContentStore.shared.ordoForDate(ctx.date, rite: rite)
+        return steps(Day(proper: proper, ctx: ctx, rite: rite, ordo: ordo), showLeonine: showLeonine)
+    }
+
+    static func steps(_ d: Day, showLeonine: Bool) -> [MassStep] {
+        var out: [MassStep] = []
+        let p = d.proper
+        func ord(_ slug: String, _ adapt: (MissalSection) -> MissalSection = { $0 }) {
+            if let s = section(slug) { out.append(.ordinary(adapt(s), canon: false)) }
+        }
+
+        if d.triduum == .goodFriday { return goodFriday(p) }
+        // The Easter Vigil's Mass begins at the Kyrie (the Litany ends in
+        // it): no Prayers at the Foot of the Altar, no Introit.
+        let vigil = d.triduum == .easterVigil
+        // The Vigil: the Exsultet and the prophecies precede the Mass; its
+        // Epistle (Col 3:1-4) is the last lesson of the slot.
+        let vigilParts = vigil ? splitLessons(p.epistle) : []
+        let vigilLessons = vigilParts.count >= 2
+        var epistle = p.epistle
+        if vigilLessons {
+            for l in vigilParts.dropLast() { out.append(.reading(.lesson, ProperReading(ref: "", lat: l.lat, eng: l.eng))) }
+            let last = vigilParts[vigilParts.count - 1]
+            let ref = p.epistle.ref.components(separatedBy: ";").last?.trimmingCharacters(in: .whitespaces) ?? ""
+            epistle = ProperReading(ref: ref, lat: last.lat, eng: last.eng)
+        }
+
+        if !vigil {
+            // Prayers at the Foot of the Altar. Psalm 42 is left out in Masses
+            // of the season in Passiontide and at Requiems; the rest is said.
+            ord("preces") { (d.passiontideOfSeason || d.requiem) ? $0.withoutPsalm42() : $0 }
+            ord("confiteor")
+            ord("versiculi")
+            ord("aufer")
+            out.append(.proper(.introit, d.passiontideOfSeason ? stripIntroitGloria(p.introit) : p.introit))
+        }
+        ord("kyrie")
+        if gloria(d) { ord("gloria") }
+        out.append(.proper(.collect, p.collect))
+        // Ember days: the lessons before the Epistle, each with its chant and
+        // the collect that follows it.
+        for l in p.lessons ?? [] {
+            out.append(.reading(.lesson, l.lesson))
+            if let c = l.chant { out.append(.proper(l.hymn ? .hymn : .gradual, c)) }
+            if let c = l.collect { out.append(.proper(.collect, c)) }
+        }
+        out.append(.reading(.epistle, epistle))
+        if let g = p.gradual { out.append(.proper(.gradual, g)) }
+        if let a = p.alleluia { out.append(.proper(.alleluia, a)) }
+        if let t = p.tract { out.append(.proper(.tract, t)) }
+        if let s = p.sequence { out.append(.proper(.sequence, s)) }
+        out.append(.reading(.gospel, p.gospel))
+        if credo(d) { ord("credo") }
+
+        // No Offertory antiphon at the Vigil.
+        if !vigil { out.append(.proper(.offertory, p.offertory)) }
+        ord("offertory_prayers") { (d.passiontideOfSeason || d.requiem) ? withoutLavaboGloria($0) : $0 }
+        out.append(.proper(.secret, p.secret))
+
+        ord(prefaceSlug(d))
+        ord("sanctus")
+        if let c = canon(d) { out.append(.ordinary(c, canon: true)) }
+        ord("pater")
+        ord("libera")
+        if vigil {
+            // no Agnus Dei at the Vigil
+        } else if d.requiem {
+            ord("agnus-requiem")
+        } else if d.triduum == .holyThursday {
+            ord("agnus") { agnusThriceMiserere($0) }
+        } else {
+            ord("agnus")
+        }
+        // The prayer for peace (Dómine Jesu Christe, qui dixísti) is left out
+        // at Requiems, on Holy Thursday and at the Vigil (no Pax).
+        ord("orationes-ante-communionem") { s in
+            guard d.requiem || d.triduum != .none, !s.body.isEmpty else { return s }
+            var out = s
+            var rest = Array(s.body.dropFirst())
+            if !rest.isEmpty && rest[0].rubric == nil { rest[0].rubric = s.body[0].rubric }
+            out.body = rest
+            return out
+        }
+        ord("panem-caelestem")
+        ord("domine")
+        ord("communio-sacerdotis")
+        // The Confiteor and communion of the faithful (retained in
+        // preconciliar practice; suppressed by Inter Oecumenici 1964).
+        ord("confiteor-communion")
+        // At the Vigil, Lauds of Easter take the place of the Communion antiphon.
+        if !vigil { out.append(.proper(.communion, p.communion)) }
+        ord("ablutiones")
+        out.append(.proper(.postcommunion, p.postcommunion))
+        // Lenten ferias: the Prayer over the People.
+        if let sp = p.superPopulum { out.append(.proper(.superPopulum, sp)) }
+
+        // The dismissal precedes the Placeat; the blessing is left out at
+        // Requiems and on Holy Thursday.
+        ord(dismissalSlug(d))
+        ord("placeat")
+        if !d.requiem && d.triduum != .holyThursday { ord("benedictio") }
+        if let lg = lastGospelSlug(d, gospelIsPrologue: p.gospel.lat.contains("In princípio erat Verbum")) { ord(lg) }
+        // Leonine Prayers — after Low Mass (a setting); not on Holy Thursday.
+        if showLeonine && d.triduum == .none { ord("leonine") }
+        return out
+    }
+}

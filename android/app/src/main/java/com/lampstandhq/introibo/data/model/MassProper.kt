@@ -27,6 +27,10 @@ data class MassProper(
     val secret: ProperText,
     val communion: ProperText,
     val postcommunion: ProperText,
+    /** The Oratio super populum (Lenten ferias). */
+    val superPopulum: ProperText? = null,
+    /** The lessons before the Epistle (Ember days …). */
+    val lessons: List<MassLesson>? = null,
     val preface: String? = null,
     // Optional rubric hints from DO data (rule.gloria, rule.credo)
     val glorOverride: Boolean? = null,
@@ -37,6 +41,15 @@ data class MassProper(
     val englishTitle: String
         get() = ContentStore.ordoNameEnglish(title) ?: english
 }
+
+/** A lesson before the Epistle, with its chant and the collect after it. */
+@Serializable
+data class MassLesson(
+    val lesson: ProperReading,
+    val chant: ProperText? = null,
+    val hymn: Boolean = false,
+    val collect: ProperText? = null,
+)
 
 @Serializable
 data class ProperText(

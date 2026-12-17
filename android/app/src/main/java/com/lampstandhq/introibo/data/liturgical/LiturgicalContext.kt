@@ -20,6 +20,8 @@ enum class LiturgicalSeason(val key: String) {
     PENTECOST("pentecost"),
     EASTER("easter"),
     PER_ANNUM("perAnnum"),
+    /** Septuagesima to the day before Ash Wednesday (violet; not Lent). */
+    SEPTUAGESIMA("septuagesima"),
 }
 
 enum class LiturgicalColour(val key: String) {
@@ -151,6 +153,10 @@ data class LiturgicalContext(
             val firstAdvent = Computus.firstSundayOfAdvent(year)
             val christmas = LocalDate.of(year, 12, 25)
             val candlemas = LocalDate.of(year, 2, 2)
+            // 1960 rubrics: Christmastide runs to 13 January (the Baptism of
+            // the Lord); Septuagesima begins nine weeks before Easter.
+            val christmastideEnd = LocalDate.of(year, 1, 13)
+            val septuagesima = easter.addDays(-63)
 
             // ---- Season detection ----
             val season: LiturgicalSeason
@@ -163,7 +169,7 @@ data class LiturgicalContext(
                 colour = LiturgicalColour.VIOLET
                 latinName = "Tempus Advéntus"
                 englishName = ContentStore.uiString("calendar.season.advent", "Advent")
-            } else if (now.isSameOrAfter(christmas) || now.isSameOrBefore(candlemas.addDays(-1))) {
+            } else if (now.isSameOrAfter(christmas) || now.isSameOrBefore(christmastideEnd)) {
                 season = LiturgicalSeason.CHRISTMAS
                 colour = LiturgicalColour.WHITE
                 latinName = "Tempus Nativitátis"
@@ -180,6 +186,11 @@ data class LiturgicalContext(
                     latinName = "Quadragésima"
                     englishName = ContentStore.uiString("calendar.season.lent", "Lent")
                 }
+            } else if (now.isSameOrAfter(septuagesima) && now.isBefore(ashWed)) {
+                season = LiturgicalSeason.SEPTUAGESIMA
+                colour = LiturgicalColour.VIOLET
+                latinName = "Tempus Septuagésimæ"
+                englishName = ContentStore.uiString("calendar.season.septuagesima", "Septuagesima")
             } else if (now.isSameDay(pentecost)) {
                 season = LiturgicalSeason.PENTECOST
                 colour = LiturgicalColour.RED

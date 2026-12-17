@@ -14,6 +14,9 @@
     },
     "pentecost": {
       "eng_es": "Unidos en una misma comunión, y celebrando el día sacratísimo de Pentecostés, en que el Espíritu Santo se apareció a los Apóstoles en innumerables lenguas: y venerando la memoria, en primer lugar, de la gloriosa siempre Virgen María, Madre de Jesucristo, nuestro Dios y Señor: y también de tus bienaventurados Apóstoles y Mártires: Pedro y Pablo, Andrés, Santiago, Juan, Tomás, Santiago, Felipe, Bartolomé, Mateo, Simón y Tadeo; Lino, Cleto, Clemente, Sixto, Cornelio, Cipriano, Lorenzo, Crisógono, Juan y Pablo, Cosme y Damián, y de todos tus Santos; por cuyos méritos y ruegos concédenos que en todo seamos fortalecidos con el auxilio de tu protección. Por el mismo Cristo nuestro Señor. Amén."
+    },
+    "holy_thursday": {
+      "eng_es": "Unidos en una misma comunión, y celebrando el día sacratísimo en que nuestro Señor Jesucristo fue entregado por nosotros: y venerando la memoria, en primer lugar, de la gloriosa siempre Virgen María, Madre del mismo Jesucristo, nuestro Dios y Señor: y también de tus bienaventurados Apóstoles y Mártires: Pedro y Pablo, Andrés, Santiago, Juan, Tomás, Santiago, Felipe, Bartolomé, Mateo, Simón y Tadeo; Lino, Cleto, Clemente, Sixto, Cornelio, Cipriano, Lorenzo, Crisógono, Juan y Pablo, Cosme y Damián, y de todos tus Santos; por cuyos méritos y ruegos concédenos que en todo seamos fortalecidos con el auxilio de tu protección. Por el mismo Cristo nuestro Señor. Amén."
     }
   },
   "hanc_igitur": {
@@ -22,6 +25,14 @@
     },
     "pentecost": {
       "eng_es": "Te rogamos, pues, Señor, que recibas aplacado esta ofrenda de nosotros tus siervos y de toda tu familia, que te ofrecemos también por éstos a quienes te has dignado regenerar por el agua y el Espíritu Santo, concediéndoles la remisión de todos sus pecados; ordena en tu paz nuestros días, líbranos de la eterna condenación y cuéntanos en el número de tus elegidos. Por Cristo nuestro Señor. Amén."
+    },
+    "holy_thursday": {
+      "eng_es": "Te rogamos, pues, Señor, que recibas aplacado esta ofrenda de nosotros tus siervos y de toda tu familia, que te ofrecemos en memoria del día en que nuestro Señor Jesucristo confió a sus discípulos la celebración de los misterios de su Cuerpo y de su Sangre; ordena en tu paz nuestros días, líbranos de la eterna condenación y cuéntanos en el número de tus elegidos. Por Cristo nuestro Señor. Amén."
+    }
+  },
+  "qui_pridie": {
+    "holy_thursday": {
+      "eng_es": "El cual, la víspera de padecer por nuestra salvación y la de todos, es decir, hoy, tomó el pan en sus santas y venerables manos, y levantando los ojos al cielo hacia ti, oh Dios, su Padre omnipotente, dándote gracias, lo bendijo, lo partió y lo dio a sus discípulos, diciendo: Tomad y comed todos de él:"
     }
   }
 }
