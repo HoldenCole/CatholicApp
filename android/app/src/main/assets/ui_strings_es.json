@@ -350,7 +350,7 @@
   "penance.lent_saturday.title": "Sábado de Cuaresma: ayuno y abstinencia",
   "penance.lent_saturday.desc": "{0} Abstinencia de carne (abstinencia de los sábados de Cuaresma, Código de 1917).",
   "penance.lent_fast.title": "Ayuno cuaresmal",
-  "penance.lent_fast.desc": "{0} Los miércoles son también días de abstinencia.",
+  "penance.lent_fast.desc": "{0}",
   "penance.advent_fast.title": "Adviento: ayuno y abstinencia",
   "penance.advent_fast.desc": "Ayuno (una sola comida completa, sin límite de edad) y abstinencia de carne (disciplina de Adviento anterior a 1953).",
   "penance.advent_abstinence.title": "Abstinencia de Adviento",
@@ -482,7 +482,7 @@
   "reference.history.11.title": "Revisión de Urbano VIII",
   "reference.history.11.desc": "Nuevas revisiones menores de himnos y rúbricas. La Misa permanece sustancialmente inalterada durante siglos.",
   "reference.history.12.title": "Reforma del Breviario de San Pío X",
-  "reference.history.12.desc": "Reorganiza la salmodia del Oficio Divino. La Misa misma queda intacta.",
+  "reference.history.12.desc": "Reorganiza la salmodia del Oficio Divino; la Misa cambia poco.",
   "reference.history.13.title": "Reformas de Semana Santa",
   "reference.history.13.desc": "Pío XII reforma la liturgia de la Semana Santa: el cambio más importante en la Misa desde 1570.",
   "reference.history.14.title": "El Misal de 1962",
@@ -530,7 +530,7 @@
   "reference.glossary.15.eng": "Rúbrica",
   "reference.glossary.15.def": "Instrucción litúrgica, impresa en rojo en el Misal.",
   "reference.glossary.16.eng": "Misa cantada",
-  "reference.glossary.16.def": "Misa en la que el celebrante canta las oraciones, con o sin diácono y subdiácono.",
+  "reference.glossary.16.def": "Misa en la que el celebrante canta las oraciones, sin diácono ni subdiácono.",
   "reference.glossary.17.eng": "Misa solemne",
   "reference.glossary.17.def": "Misa celebrada con diácono y subdiácono, incienso y todas las ceremonias.",
   "reference.glossary.18.eng": "Misa rezada",
@@ -861,5 +861,10 @@
   "schola.vocab_none": "Aquí se reúnen las palabras de cada lección",
   "schola.word_of_day": "Verbum Hodie",
   "schola.wrong": "Non recte",
-  "schola.you_learned": "Aprendiste"
+  "schola.you_learned": "Aprendiste",
+  "penance.precept.title": "Fiesta de precepto",
+  "penance.precept.desc": "Asiste a la Santa Misa. Hoy no obliga la ley de la abstinencia, aunque sea viernes.",
+  "penance.solemnity.title": "Solemnidad",
+  "penance.solemnity.desc": "En una solemnidad no obliga la ley de la abstinencia, aunque sea viernes.",
+  "penance.ash_wednesday.title": "Miércoles de Ceniza: ayuno y abstinencia"
 }

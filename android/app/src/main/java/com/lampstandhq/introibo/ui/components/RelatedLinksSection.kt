@@ -1,5 +1,6 @@
 package com.lampstandhq.introibo.ui.components
 
+import com.lampstandhq.introibo.data.search.ContentType
 import com.lampstandhq.introibo.data.content.ContentStore
 
 import androidx.compose.foundation.clickable
@@ -70,8 +71,13 @@ fun RelatedLinksSection(
                             tint = colors.sanctuaryRed.copy(alpha = 0.7f),
                             modifier = Modifier.size(14.dp),
                         )
+                        // A link into the Liber reads as the article's own title,
+                        // in the reader's language (iOS RelatedLinksSection.label).
+                        val label = if (target.type == ContentType.REFERENCE || target.type == ContentType.CALENDAR)
+                            ContentStore.reference.firstOrNull { it.slug == target.id }?.title ?: link.label
+                        else link.label
                         Text(
-                            text = link.label,
+                            text = label,
                             style = type.body,
                             color = colors.sanctuaryRed,
                         )

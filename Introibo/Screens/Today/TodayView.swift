@@ -53,17 +53,21 @@ struct TodayView: View {
             .sheet(isPresented: $showSettings) {
                 SettingsView()
             }
+            .yieldsToDeepLinks($showSearch)
             .fullScreenCover(isPresented: $showSearch) {
                 SearchView()
             }
+            .yieldsToDeepLinks($showCalendar)
             .fullScreenCover(isPresented: $showCalendar) {
                 CalendarView()
             }
+            .yieldsToDeepLinks($offeringTapped)
             .sheet(isPresented: $offeringTapped) {
                 if let prayer = ContentStore.shared.prayer(slug: offeringSlug()) {
                     PrayerDetailView(prayer: prayer)
                 }
             }
+            .yieldsToDeepLinks($showProper)
             .sheet(isPresented: $showProper) {
                 if let proper = ContentStore.shared.properForDate(ctx.date, rite: rite) {
                     ProperView(proper: proper)
@@ -620,6 +624,7 @@ struct TodayView: View {
                     saintCardFollowing(saint)
                 }
                 .buttonStyle(.plain)
+                .yieldsToDeepLinks($showSaintDetail)
                 .sheet(isPresented: $showSaintDetail) {
                     SaintDetailView(saint: saint)
                 }
@@ -712,7 +717,7 @@ struct TodayView: View {
         var d = Date().addingDays(1)
         for _ in 0..<60 {
             let c = LiturgicalContext.for(date: d, rite: rite, discipline: discipline)
-            if c.penance.strict || (c.isFriday && !c.isSunday) {
+            if c.penance.strict || (c.isFriday && !c.isSunday && !c.penance.liftsAbstinence) {
                 let label = VernacularDates.weekdayLongDate(d)
                 let kind = c.penance.title
                 return "\(label) (\(kind))"

@@ -1,5 +1,6 @@
 package com.lampstandhq.introibo.ui.reference
 
+import com.lampstandhq.introibo.ui.navigation.LocalLinkOpener
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -174,15 +175,18 @@ fun ReferenceScreen() {
             onDismissRequest = { selectedProper = null },
             properties = DialogProperties(usePlatformDefaultWidth = false),
         ) {
-            ProperScreen(proper = proper, onDismiss = { selectedProper = null })
+            val openLink = LocalLinkOpener.current
+            ProperScreen(proper = proper, onDismiss = { selectedProper = null }, onLinkTap = { selectedProper = null; openLink(it) })
         }
     }
 
     // Reference detail bottom sheet
     selectedEntry?.let { entry ->
+        val openLink = LocalLinkOpener.current
         ReferenceDetailScreen(
             entry = entry,
             onDismiss = { selectedEntry = null },
+            onLinkTap = { selectedEntry = null; openLink(it) },
         )
     }
 }
@@ -504,7 +508,7 @@ private val tlmHistoryEventsEN = listOf(
     TimelineEvent("1570", "Missal of Pius V", "Pope St. Pius V promulgates the Tridentine Missal, codifying the Roman Rite and establishing liturgical uniformity."),
     TimelineEvent("1604", "Clement VIII Revision", "Minor corrections to the Missale Romanum, refining rubrics without altering the substance of the rite."),
     TimelineEvent("1634", "Urban VIII Revision", "Further small revisions to hymns and rubrics. The Mass remains substantially unchanged for centuries."),
-    TimelineEvent("1911–1913", "Pius X Breviary Reform", "Reorganises the Divine Office psalmody. The Mass itself remains untouched."),
+    TimelineEvent("1911–1913", "Pius X Breviary Reform", "Reorganises the Divine Office psalmody; the Mass is little changed."),
     TimelineEvent("1955", "Holy Week Reforms", "Pius XII reforms the Holy Week liturgy, the most significant change to the Mass since 1570."),
     TimelineEvent("1962", "The 1962 Missal", "Pope John XXIII issues the last edition of the Tridentine Missal, incorporating minor rubrical changes. This is the Missal used by traditional Catholics today."),
     TimelineEvent("1969", "Novus Ordo Missae", "Paul VI promulgates the new Mass. The traditional Mass is widely suppressed but never formally abrogated."),
@@ -696,7 +700,7 @@ private val glossaryTermsEN = listOf(
     GlossaryTerm("Proprium", "Proper", "The parts of the Mass that change according to the day or feast."),
     GlossaryTerm("Ordinarium", "Ordinary", "The unchanging parts of the Mass (Kyrie, Gloria, Credo, etc.)."),
     GlossaryTerm("Rubrica", "Rubric", "A liturgical instruction, printed in red in the Missal."),
-    GlossaryTerm("Missa Cantata", "Sung Mass", "A Mass where the celebrant sings the prayers, with or without deacon and subdeacon."),
+    GlossaryTerm("Missa Cantata", "Sung Mass", "A Mass where the celebrant sings the prayers, without deacon and subdeacon."),
     GlossaryTerm("Missa Solemnis", "Solemn Mass", "A Mass celebrated with deacon and subdeacon, incense, and full ceremonies."),
     GlossaryTerm("Missa Lecta", "Low Mass", "A Mass spoken (not sung) by a single priest, the most common weekday form."),
     GlossaryTerm("Tempus per Annum", "Ordinary Time", "The weeks outside Advent, Christmas, Lent, and Easter."),

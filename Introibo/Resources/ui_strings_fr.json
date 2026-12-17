@@ -350,7 +350,7 @@
   "penance.lent_saturday.title": "Samedi de Carême : jeûne et abstinence",
   "penance.lent_saturday.desc": "{0} Abstinence de viande (abstinence des samedis de Carême, Code de 1917).",
   "penance.lent_fast.title": "Jeûne du Carême",
-  "penance.lent_fast.desc": "{0} Les mercredis sont aussi des jours d’abstinence.",
+  "penance.lent_fast.desc": "{0}",
   "penance.advent_fast.title": "Avent : jeûne et abstinence",
   "penance.advent_fast.desc": "Jeûne (un seul repas complet, sans limite d’âge supérieure) et abstinence de viande (discipline de l’Avent antérieure à 1953).",
   "penance.advent_abstinence.title": "Abstinence de l’Avent",
@@ -482,7 +482,7 @@
   "reference.history.11.title": "Révision d’Urbain VIII",
   "reference.history.11.desc": "Nouvelles retouches mineures des hymnes et des rubriques. La Messe demeure substantiellement inchangée pendant des siècles.",
   "reference.history.12.title": "Réforme du Bréviaire de saint Pie X",
-  "reference.history.12.desc": "Elle réorganise la psalmodie de l’Office divin. La Messe elle-même reste intacte.",
+  "reference.history.12.desc": "Elle réorganise la psalmodie de l’Office divin ; la Messe change peu.",
   "reference.history.13.title": "Réformes de la Semaine sainte",
   "reference.history.13.desc": "Pie XII réforme la liturgie de la Semaine sainte : le changement le plus important apporté à la Messe depuis 1570.",
   "reference.history.14.title": "Le Missel de 1962",
@@ -530,7 +530,7 @@
   "reference.glossary.15.eng": "Rubrique",
   "reference.glossary.15.def": "Indication liturgique, imprimée en rouge dans le Missel.",
   "reference.glossary.16.eng": "Messe chantée",
-  "reference.glossary.16.def": "Messe où le célébrant chante les oraisons, avec ou sans diacre et sous-diacre.",
+  "reference.glossary.16.def": "Messe où le célébrant chante les oraisons, sans diacre ni sous-diacre.",
   "reference.glossary.17.eng": "Messe solennelle",
   "reference.glossary.17.def": "Messe célébrée avec diacre et sous-diacre, encens et toutes les cérémonies.",
   "reference.glossary.18.eng": "Messe basse",
@@ -861,5 +861,10 @@
   "schola.vocab_none": "Les mots de chaque leçon se rassemblent ici",
   "schola.word_of_day": "Verbum Hodie",
   "schola.wrong": "Non recte",
-  "schola.you_learned": "Vous avez appris"
+  "schola.you_learned": "Vous avez appris",
+  "penance.precept.title": "Fête d’obligation",
+  "penance.precept.desc": "Assistez à la sainte Messe. La loi de l’abstinence ne s’applique pas aujourd’hui, même un vendredi.",
+  "penance.solemnity.title": "Solennité",
+  "penance.solemnity.desc": "La loi de l’abstinence ne s’applique pas un jour de solennité, même un vendredi.",
+  "penance.ash_wednesday.title": "Mercredi des Cendres : jeûne et abstinence"
 }

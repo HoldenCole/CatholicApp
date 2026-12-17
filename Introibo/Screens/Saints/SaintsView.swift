@@ -27,6 +27,7 @@ struct SaintsView: View {
             .background(Color.pageBackground.ignoresSafeArea())
             .navigationTitle("Praxes Sanctórum")
             .navigationBarTitleDisplayMode(.inline)
+            .yieldsToDeepLinks($selection)
             .sheet(item: $selection) { SaintDetailView(saint: $0) }
         }
     }

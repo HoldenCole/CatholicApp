@@ -213,6 +213,9 @@ fun IntroiboNavHost(
             }
         },
     ) { innerPadding ->
+        androidx.compose.runtime.CompositionLocalProvider(
+            LocalLinkOpener provides { target: com.lampstandhq.introibo.data.search.DeepLinkTarget -> DeepLinkRouter.open(navController, target) },
+        ) {
         NavHost(
             navController = navController,
             startDestination = Screen.Today.route,
@@ -387,6 +390,7 @@ fun IntroiboNavHost(
                     )
                 }
             }
+        }
         }
     }
 }

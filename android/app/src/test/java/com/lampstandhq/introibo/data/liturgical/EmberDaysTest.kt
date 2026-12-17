@@ -104,8 +104,13 @@ class EmberDaysTest {
     fun badgeCoversAllFourEmberSeasons() {
         // Advent (season-gated)
         assertTrue(LiturgicalContext.forDate(LocalDate.of(2026, 12, 16)).isEmberDay)
-        // Lent: Ash Wednesday week (iOS badge semantics), Ash Wed 2026 = Feb 18
-        assertTrue(LiturgicalContext.forDate(LocalDate.of(2026, 2, 20)).isEmberDay)
+        // Lent: the week after Lent I (Ash Wed 2026 = Feb 18; Embers Feb 25, 27, 28),
+        // not Ash Wednesday's own week
+        assertTrue(LiturgicalContext.forDate(LocalDate.of(2026, 2, 25)).isEmberDay)
+        assertTrue(LiturgicalContext.forDate(LocalDate.of(2026, 2, 27)).isEmberDay)
+        assertTrue(LiturgicalContext.forDate(LocalDate.of(2026, 2, 28)).isEmberDay)
+        assertFalse(LiturgicalContext.forDate(LocalDate.of(2026, 2, 18)).isEmberDay)
+        assertFalse(LiturgicalContext.forDate(LocalDate.of(2026, 2, 20)).isEmberDay)
         // Pentecost: same Sunday-start week as Pentecost Sunday (May 24 2026)
         assertTrue(LiturgicalContext.forDate(LocalDate.of(2026, 5, 27)).isEmberDay)
         // September: week AFTER the one containing Sept 14 (iOS badge is +1)

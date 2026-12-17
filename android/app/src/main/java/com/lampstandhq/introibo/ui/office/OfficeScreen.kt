@@ -1,5 +1,6 @@
 package com.lampstandhq.introibo.ui.office
 
+import com.lampstandhq.introibo.ui.navigation.LocalLinkOpener
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
@@ -199,9 +200,11 @@ fun OfficeScreen(
 
     // Hour sheet
     selectedHour?.let { hour ->
+        val openLink = LocalLinkOpener.current
         HourSheet(
             hour = hour,
             onDismiss = { selectedHour = null },
+            onLinkTap = { selectedHour = null; openLink(it) },
         )
     }
 

@@ -1,5 +1,6 @@
 package com.lampstandhq.introibo.ui.prayers
 
+import com.lampstandhq.introibo.ui.navigation.LocalLinkOpener
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -177,9 +178,11 @@ fun PrayersScreen() {
 
     // Prayer detail sheet
     selectedPrayer?.let { prayer ->
+        val openLink = LocalLinkOpener.current
         PrayerDetailSheet(
             prayer = prayer,
             onDismiss = { selectedPrayer = null },
+            onLinkTap = { selectedPrayer = null; openLink(it) },
         )
     }
 

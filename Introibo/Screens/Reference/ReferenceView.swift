@@ -128,6 +128,7 @@ struct ReferenceView: View {
                 }
             }
         }
+        .yieldsToDeepLinks($selection)
         .sheet(item: $selection) { entry in
             ReferenceDetailView(entry: entry)
         }
@@ -166,6 +167,7 @@ struct ReferenceListView: View {
         .background(Color.pageBackground.ignoresSafeArea())
         .navigationTitle(ContentStore.shared.uiString("reference.references", "References"))
         .navigationBarTitleDisplayMode(.inline)
+        .yieldsToDeepLinks($selection)
         .sheet(item: $selection) { ReferenceDetailView(entry: $0) }
     }
 
@@ -300,6 +302,7 @@ struct PropersSearchView: View {
         .background(Color.pageBackground.ignoresSafeArea())
         .navigationTitle(ContentStore.shared.uiString("reference.propers", "Propers"))
         .navigationBarTitleDisplayMode(.inline)
+        .yieldsToDeepLinks($selectedProper)
         .sheet(item: $selectedProper) { proper in
             ProperView(proper: proper)
         }
@@ -333,7 +336,7 @@ struct TLMHistoryView: View {
         ("1570", "Missal of Pius V", "Pope St. Pius V promulgates the Tridentine Missal, codifying the Roman Rite and establishing liturgical uniformity."),
         ("1604", "Clement VIII Revision", "Minor corrections to the Missale Romanum, refining rubrics without altering the substance of the rite."),
         ("1634", "Urban VIII Revision", "Further small revisions to hymns and rubrics. The Mass remains substantially unchanged for centuries."),
-        ("1911–1913", "Pius X Breviary Reform", "Reorganises the Divine Office psalmody. The Mass itself remains untouched."),
+        ("1911–1913", "Pius X Breviary Reform", "Reorganises the Divine Office psalmody; the Mass is little changed."),
         ("1955", "Holy Week Reforms", "Pius XII reforms the Holy Week liturgy, the most significant change to the Mass since 1570."),
         ("1962", "The 1962 Missal", "Pope John XXIII issues the last edition of the Tridentine Missal, incorporating minor rubrical changes. This is the Missal used by traditional Catholics today."),
         ("1969", "Novus Ordo Missae", "Paul VI promulgates the new Mass. The traditional Mass is widely suppressed but never formally abrogated."),
@@ -446,7 +449,7 @@ struct GlossaryView: View {
         ("Proprium", "Proper", "The parts of the Mass that change according to the day or feast."),
         ("Ordinarium", "Ordinary", "The unchanging parts of the Mass (Kyrie, Gloria, Credo, etc.)."),
         ("Rubrica", "Rubric", "A liturgical instruction, printed in red in the Missal."),
-        ("Missa Cantata", "Sung Mass", "A Mass where the celebrant sings the prayers, with or without deacon and subdeacon."),
+        ("Missa Cantata", "Sung Mass", "A Mass where the celebrant sings the prayers, without deacon and subdeacon."),
         ("Missa Solemnis", "Solemn Mass", "A Mass celebrated with deacon and subdeacon, incense, and full ceremonies."),
         ("Missa Lecta", "Low Mass", "A Mass spoken (not sung) by a single priest, the most common weekday form."),
         ("Tempus per Annum", "Ordinary Time", "The weeks outside Advent, Christmas, Lent, and Easter."),

@@ -84,12 +84,14 @@ struct CalendarView: View {
         .onAppear {
             year = min(max(year, yearRange.lowerBound), yearRange.upperBound)
         }
+        .yieldsToDeepLinks($selectedDay)
         .sheet(item: $selectedDay, onDismiss: presentPendingProper) { day in
             DayDetailView(day: day, rite: rite) { proper in
                 pendingProper = proper
                 selectedDay = nil
             }
         }
+        .yieldsToDeepLinks($properToShow)
         .sheet(item: $properToShow) { proper in
             ProperView(proper: proper)
         }

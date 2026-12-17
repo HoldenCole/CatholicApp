@@ -1,5 +1,6 @@
 package com.lampstandhq.introibo.ui.missal
 
+import com.lampstandhq.introibo.ui.navigation.LocalLinkOpener
 import android.content.Intent
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -195,9 +196,11 @@ fun MissalScreen() {
             onDismissRequest = { showProperDetail = false },
             properties = androidx.compose.ui.window.DialogProperties(usePlatformDefaultWidth = false),
         ) {
+            val openLink = LocalLinkOpener.current
             ProperScreen(
                 proper = todayProper,
                 onDismiss = { showProperDetail = false },
+                onLinkTap = { showProperDetail = false; openLink(it) },
             )
         }
     }

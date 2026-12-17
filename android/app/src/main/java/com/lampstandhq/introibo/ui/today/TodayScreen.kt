@@ -1,5 +1,6 @@
 package com.lampstandhq.introibo.ui.today
 
+import com.lampstandhq.introibo.ui.navigation.LocalLinkOpener
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -450,18 +451,22 @@ fun TodayScreen(
             onDismissRequest = { showProper = null },
             properties = androidx.compose.ui.window.DialogProperties(usePlatformDefaultWidth = false),
         ) {
+            val openLink = LocalLinkOpener.current
             ProperScreen(
                 proper = properData,
                 onDismiss = { showProper = null },
+                onLinkTap = { showProper = null; openLink(it) },
             )
         }
     }
 
     // Offering prayer detail
     showOfferingPrayer?.let { prayer ->
+        val openLink = LocalLinkOpener.current
         PrayerDetailSheet(
             prayer = prayer,
             onDismiss = { showOfferingPrayer = null },
+            onLinkTap = { showOfferingPrayer = null; openLink(it) },
         )
     }
 }
@@ -984,7 +989,7 @@ private fun RosaryCard(
                 )
             }
             Text(
-                text = "Last prayed: ${rosaryLastDate.format(fmt)}",
+                text = ContentStore.uiString("today.last_prayed", "Last prayed: {0}").replace("{0}", com.lampstandhq.introibo.data.liturgical.VernacularDates.longDayMonth(rosaryLastDate)),
                 style = type.captionSm,
                 color = colors.tertiaryText,
                 modifier = Modifier.padding(top = 4.dp),
@@ -1080,7 +1085,7 @@ private fun nextObligationDay(discipline: PenanceDiscipline, rite: com.lampstand
     var d = java.time.LocalDate.now().plusDays(1)
     repeat(60) {
         val ctx = LiturgicalContext.forDate(d, discipline, rite)
-        if (ctx.penance.strict || (ctx.isFriday && !ctx.isSunday)) {
+        if (ctx.penance.strict || (ctx.isFriday && !ctx.isSunday && !ctx.penance.liftsAbstinence)) {
             return "${VernacularDates.weekdayLongDate(d)} (${ctx.penance.title})"
         }
         d = d.plusDays(1)

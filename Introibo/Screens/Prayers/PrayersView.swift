@@ -50,6 +50,7 @@ struct PrayersView: View {
             .background(Color.pageBackground.ignoresSafeArea())
             .navigationTitle("Oratio")
             .navigationBarTitleDisplayMode(.inline)
+            .yieldsToDeepLinks($selection)
             .sheet(item: $selection) { p in
                 PrayerDetailView(prayer: p)
             }
@@ -423,6 +424,7 @@ struct OccasionView: View {
         .background(Color.pageBackground.ignoresSafeArea())
         .navigationTitle(PrayersView.occasionLabel(occasion))
         .navigationBarTitleDisplayMode(.inline)
+        .yieldsToDeepLinks($selection)
         .sheet(item: $selection) { p in
             PrayerDetailView(prayer: p)
         }

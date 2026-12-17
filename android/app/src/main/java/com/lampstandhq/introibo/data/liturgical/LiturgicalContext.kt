@@ -88,7 +88,11 @@ data class Penance(
     val desc: String,
     val rubric: String,
     val strict: Boolean,
-)
+) {
+    /** A holy day of precept or a solemnity, on which the law of abstinence
+     *  ceases even on a Friday ("next obligation" must skip it). */
+    val liftsAbstinence: Boolean get() = latin == "Festum de Præcépto" || latin == "Sollémnitas"
+}
 
 // ---------------------------------------------------------------------------
 // LiturgicalContext
@@ -354,6 +358,22 @@ data class LiturgicalContext(
                 ContentStore.uiString("penance.sunday.desc", "No obligation of fasting or abstinence. Rest in the Lord and attend Holy Mass."),
                 "℟. Domínica", false)
 
+            // Holy days of precept (CIC 1917 c.1247 §1): abstinence and fast
+            // cease outside Lent (c.1252 §4). Under the "1962" setting's later
+            // rule (CIC 1983 c.1251) abstinence ceases on any solemnity, Lent
+            // included; a Lenten one keeps the Lenten fast card below.
+            val feast = feastLiftingAbstinence(date, easter, discipline)
+            if (feast != null && !isLent) {
+                return if (feast == AbstinenceFeast.PRECEPT)
+                    Penance(ContentStore.uiString("penance.precept.title", "Holy Day of Obligation"), "Festum de Præcépto",
+                        ContentStore.uiString("penance.precept.desc", "Attend Holy Mass. The law of abstinence does not bind today, even on a Friday."),
+                        "℟. Festum de Præcépto", false)
+                else
+                    Penance(ContentStore.uiString("penance.solemnity.title", "Solemnity"), "Sollémnitas",
+                        ContentStore.uiString("penance.solemnity.desc", "The law of abstinence does not bind on a solemnity, even on a Friday."),
+                        "℟. Sollémnitas", false)
+            }
+
             if (discipline != PenanceDiscipline.DISCIPLINE_1962 &&
                 isEmberDate(date, easter, pentecost, firstAdvent, dow, rite)) {
                 val desc = if (discipline == PenanceDiscipline.STRICT)
@@ -374,7 +394,14 @@ data class LiturgicalContext(
                 val fastDesc = if (discipline == PenanceDiscipline.STRICT)
                     ContentStore.uiString("penance.lent.fast_strict", "Fast: one full meal (no upper age limit). Two small collations permitted.")
                 else ContentStore.uiString("penance.lent.fast_1917", "Fast: one full meal and two small collations (ages 21–59).")
-                if (isFriday) return Penance(ContentStore.uiString("penance.lent_friday.title", "Lenten Friday: Fast & Abstinence"),
+                // Ash Wednesday: fast and abstinence in every discipline.
+                if (date == easter.minusDays(46)) return Penance(
+                    ContentStore.uiString("penance.ash_wednesday.title", "Ash Wednesday: Fast & Abstinence"),
+                    "Feria Quarta Cínerum",
+                    ContentStore.uiString("penance.lent_friday.desc", "{0} Complete abstinence from flesh-meat.").replace("{0}", fastDesc),
+                    "℟. Feria Quarta Cínerum", true)
+                if (isFriday && !(discipline == PenanceDiscipline.DISCIPLINE_1962 && feast != null))
+                    return Penance(ContentStore.uiString("penance.lent_friday.title", "Lenten Friday: Fast & Abstinence"),
                     "Feria Sexta in Quadragésima",
                     ContentStore.uiString("penance.lent_friday.desc", "{0} Complete abstinence from flesh-meat.").replace("{0}", fastDesc),
                     "℟. Quadragésima · Feria Sexta", true)
@@ -384,7 +411,7 @@ data class LiturgicalContext(
                         ContentStore.uiString("penance.lent_saturday.desc", "{0} Abstinence from flesh-meat (Saturday Lenten abstinence, 1917 Code).").replace("{0}", fastDesc),
                         "℟. Quadragésima · Sábbato", true)
                 return Penance(ContentStore.uiString("penance.lent_fast.title", "Lenten Fast"), "Ieiúnium Quadragesimále",
-                    ContentStore.uiString("penance.lent_fast.desc", "{0} Wednesdays are also days of abstinence.").replace("{0}", fastDesc),
+                    ContentStore.uiString("penance.lent_fast.desc", "{0}").replace("{0}", fastDesc),
                     "℟. ${feriaLatinNames[dow]} in Quadragésima", true)
             }
             if (season == LiturgicalSeason.ADVENT) {
@@ -392,10 +419,8 @@ data class LiturgicalContext(
                     return Penance(ContentStore.uiString("penance.advent_fast.title", "Advent Fast & Abstinence"), "Ieiúnium et Abstinéntia in Advéntu",
                         ContentStore.uiString("penance.advent_fast.desc", "Fast (one full meal, no upper age limit) and abstinence from flesh-meat (pre-1953 Advent discipline)."),
                         "℟. ${feriaLatinNames[dow]} in Advéntu", true)
-                if (discipline == PenanceDiscipline.DISCIPLINE_1917 && (isFriday || isSaturday))
-                    return Penance(ContentStore.uiString("penance.advent_abstinence.title", "Advent Abstinence"), "Abstinéntia in Advéntu",
-                        ContentStore.uiString("penance.advent_abstinence.desc", "Abstain from flesh-meat (Advent Friday/Saturday, 1917 Code)."),
-                        "℟. ${feriaLatinNames[dow]} in Advéntu", false)
+                // 1917 and 1962: Advent binds only on its Fridays (CIC 1917
+                // c.1252 §1 has no Advent Saturday abstinence).
                 if (isFriday) return Penance(ContentStore.uiString("penance.friday.title", "Friday Abstinence"), "Feria Sexta",
                     ContentStore.uiString("penance.friday.desc", "Abstain from the flesh of warm-blooded animals, in memory of the Passion of Our Lord."),
                     "℟. Feria Sexta", false)
@@ -409,6 +434,26 @@ data class LiturgicalContext(
             return Penance(ContentStore.uiString("penance.none.title", "No obligatory penance"), "Nulla pæniténtia obligatória",
                 ContentStore.uiString("penance.none.desc", "A free day. Voluntary mortifications are always meritorious; choose a small sacrifice as your daily offering."),
                 "℟. ${feriaLatinNames[dow]}", false)
+        }
+
+        enum class AbstinenceFeast { PRECEPT, SOLEMNITY }
+
+        /**
+         * The universal holy days of precept of CIC 1917 c.1247 §1 that can
+         * fall on a weekday (Christmas, the Circumcision, the Epiphany, St
+         * Joseph, the Ascension, Corpus Christi, Sts Peter and Paul, the
+         * Assumption, All Saints, the Immaculate Conception), and, under the
+         * "1962" setting's CIC 1983 rule, the other solemnities that can fall
+         * on a Friday (the Annunciation, St John the Baptist, the Sacred Heart).
+         * iOS mirror: LiturgicalContext.feastLiftingAbstinence.
+         */
+        fun feastLiftingAbstinence(date: LocalDate, easter: LocalDate, discipline: PenanceDiscipline): AbstinenceFeast? {
+            val md = date.monthValue * 100 + date.dayOfMonth
+            if (md in setOf(1225, 101, 106, 319, 629, 815, 1101, 1208) ||
+                date == easter.plusDays(39) || date == easter.plusDays(60)) return AbstinenceFeast.PRECEPT
+            if (discipline == PenanceDiscipline.DISCIPLINE_1962 &&
+                (md == 325 || md == 624 || date == easter.plusDays(68))) return AbstinenceFeast.SOLEMNITY
+            return null
         }
 
         /**
@@ -439,8 +484,10 @@ data class LiturgicalContext(
             val woy = weekOfYear(date)
             // Advent Ember: 3rd week of Advent
             if (woy == weekOfYear(firstAdvent) + 2) return true
-            // Lent Ember: week of Ash Wednesday
-            if (woy == weekOfYear(easter.minusDays(46))) return true
+            // Lent Ember: the week after the first Sunday of Lent, i.e. the week
+            // of Ash Wednesday + 7 (Easter - 39). Not Ash Wednesday's own week,
+            // which belongs to Quinquagesima.
+            if (woy == weekOfYear(easter.minusDays(39))) return true
             // Pentecost Ember: same Sunday-start week as Pentecost Sunday
             if (woy == weekOfYear(pentecost)) return true
             // September Ember: after the third Sunday of September, reckoned per rite.
@@ -547,10 +594,10 @@ val LiturgicalContext.isEmberDay: Boolean
             if (dateWeek == advent1Week + 2) return true
         }
 
-        // Lent ember: week after Ash Wednesday
+        // Lent ember: the week after the first Sunday of Lent (Ash Wednesday + 7)
         if (season == LiturgicalSeason.LENT) {
-            val ashWeek = weekOfYear(ashWednesday)
-            if (dateWeek == ashWeek) return true
+            val emberWeek = weekOfYear(ashWednesday.plusDays(7))
+            if (dateWeek == emberWeek) return true
         }
 
         // Pentecost ember: same Sunday-start week as Pentecost (iOS parity)

@@ -34,6 +34,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.lampstandhq.introibo.data.model.ReferenceEntry
 import com.lampstandhq.introibo.data.model.strippingEm
+import com.lampstandhq.introibo.ui.components.linkedAnnotatedString
+import com.lampstandhq.introibo.ui.components.BilingualLine
 import com.lampstandhq.introibo.storage.settings.LanguageMode
 import com.lampstandhq.introibo.data.content.ContentStore
 import com.lampstandhq.introibo.data.search.ContentType
@@ -127,7 +129,9 @@ fun ReferenceDetailScreen(
                 ) {
                     // Summary (drop cap style -- plain for now)
                     Text(
-                        text = entry.summary.strippingEm,
+                        // Through the inline-link parser (iOS ContextualLink.attributed):
+                        // a `<link>` is tappable; a link-free body reads as strippingEm.
+                        text = linkedAnnotatedString(entry.summary, colors.sanctuaryRed, onLinkTap),
                         style = type.body,
                         color = colors.primaryText,
                         lineHeight = type.body.fontSize * 1.25f,
@@ -136,17 +140,17 @@ fun ReferenceDetailScreen(
 
                     // History
                     entry.history?.let { history ->
-                        SectionBlock(title = "Historia", body = history)
+                        SectionBlock(title = "Historia", body = history, onLinkTap = onLinkTap)
                     }
 
                     // Practice
                     entry.practice?.let { practice ->
-                        SectionBlock(title = "Praxis", body = practice)
+                        SectionBlock(title = "Praxis", body = practice, onLinkTap = onLinkTap)
                     }
 
                     // Notes
                     entry.notes?.let { notes ->
-                        SectionBlock(title = "Notandum", body = notes)
+                        SectionBlock(title = "Notandum", body = notes, onLinkTap = onLinkTap)
                     }
 
                     // Scripture
@@ -171,7 +175,7 @@ fun ReferenceDetailScreen(
 }
 
 @Composable
-private fun SectionBlock(title: String, body: String) {
+private fun SectionBlock(title: String, body: String, onLinkTap: (DeepLinkTarget) -> Unit) {
     val colors = IntroiboTheme.colors
     val type = IntroiboType.current
 
@@ -181,7 +185,7 @@ private fun SectionBlock(title: String, body: String) {
     ) {
         SmallLabel(text = title, color = colors.sanctuaryRed)
         Text(
-            text = body.strippingEm,
+            text = linkedAnnotatedString(body, colors.sanctuaryRed, onLinkTap),
             style = type.bodySm,
             color = colors.secondaryText,
             lineHeight = type.bodySm.fontSize * 1.2f,
@@ -202,15 +206,7 @@ private fun ScriptureBlock(scripture: ReferenceEntry.Scripture) {
         verticalArrangement = Arrangement.spacedBy(6.dp),
     ) {
         SmallLabel(text = "Scriptura  ·  ${scripture.ref}", color = colors.sanctuaryRed)
-        Text(
-            text = scripture.lat,
-            style = type.bodyIt,
-            color = colors.primaryText,
-        )
-        Text(
-            text = scripture.eng,
-            style = type.captionSm.copy(fontStyle = FontStyle.Italic),
-            color = colors.secondaryText,
-        )
+        // Follows the Language setting, as on iOS (BilingualLine).
+        BilingualLine(lat = scripture.lat, eng = scripture.eng)
     }
 }

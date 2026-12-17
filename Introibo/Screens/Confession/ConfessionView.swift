@@ -41,6 +41,7 @@ struct ConfessionView: View {
         .sheet(isPresented: $showNotification) {
             NotificationScheduleSheet(scheduleId: "devotion.confession", title: ContentStore.shared.uiString("notif.devotion.confession", "Confession"), subtitle: ContentStore.shared.uiString("confession.remind", "Remind me to go to Confession"))
         }
+        .yieldsToDeepLinks($selectedGuide)
         .sheet(item: $selectedGuide) { guide in
             GuideReaderView(guide: guide)
         }

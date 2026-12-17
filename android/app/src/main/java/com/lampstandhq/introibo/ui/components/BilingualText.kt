@@ -111,7 +111,7 @@ fun BilingualLine(
  * the parsed [DeepLinkTarget]. A link-free body yields a single plain run
  * identical to `body.strippingEm`. Mirrors iOS `ContextualLink.attributed`.
  */
-private fun linkedAnnotatedString(
+internal fun linkedAnnotatedString(
     body: String,
     linkColor: Color,
     onLinkTap: (DeepLinkTarget) -> Unit,

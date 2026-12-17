@@ -1,5 +1,6 @@
 package com.lampstandhq.introibo.ui.rosary
 
+import com.lampstandhq.introibo.ui.navigation.LocalLinkOpener
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -86,6 +87,7 @@ fun RosaryFlowScreen(
 
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     val scope = rememberCoroutineScope()
+    val context = androidx.compose.ui.platform.LocalContext.current
 
     ModalBottomSheet(
         onDismissRequest = onDismiss,
@@ -163,6 +165,11 @@ fun RosaryFlowScreen(
                                         style = type.captionSm.copy(fontStyle = FontStyle.Italic),
                                         color = colors.secondaryText,
                                     )
+                                    if (mystery.ref.isNotEmpty()) Text(
+                                        text = mystery.ref,
+                                        style = type.captionSm,
+                                        color = colors.tertiaryText,
+                                    )
                                     Text(
                                         text = ContentStore.uiString("rosary.fruit", "Fruit: {0}").replace("{0}", mystery.fruit),
                                         style = type.captionSm.copy(fontStyle = FontStyle.Italic),
@@ -233,6 +240,8 @@ fun RosaryFlowScreen(
                                 if (stepIndex + 1 < steps.size) {
                                     stepIndex++
                                 } else {
+                                    // Recorded for the Today card's "Last prayed", as on iOS.
+                                    scope.launch { com.lampstandhq.introibo.storage.progress.UserProgressRepository(context).markRosaryPrayed(set.slug) }
                                     stepIndex = steps.size
                                 }
                             },
@@ -393,7 +402,8 @@ private fun CompletionView(
             SmallLabel(text = ContentStore.uiString("common.close", "Close"), color = colors.sanctuaryRed)
         }
         openPrayer?.let { p ->
-            PrayerDetailSheet(prayer = p, onDismiss = { openPrayer = null })
+            val openLink = LocalLinkOpener.current
+            PrayerDetailSheet(prayer = p, onDismiss = { openPrayer = null }, onLinkTap = { openPrayer = null; openLink(it) })
         }
     }
 }
@@ -419,10 +429,12 @@ private fun buildSteps(set: MysterySetData): List<RosaryStep> {
     s += RosaryStep(label = "Signum Crucis", latin = signum.first, english = signum.second, decade = 0)
     s += RosaryStep(label = "Credo", latin = credo.first, english = credo.second, decade = 0)
     s += RosaryStep(label = "Pater Noster", latin = pater.first, english = pater.second, decade = 0)
-    val virtues = listOf("Faith", "Hope", "Charity")
+    // For an increase of faith, hope and charity: Latin labels, like every
+    // other step's.
+    val virtues = listOf("Fides", "Spes", "Cáritas")
     for (i in 1..3) {
         s += RosaryStep(
-            label = "Ave María (${virtues[i - 1]})",
+            label = "Ave María  ·  ${virtues[i - 1]}",
             latin = ave.first, english = ave.second,
             decade = 0, beadInDecade = i,
         )
@@ -435,7 +447,8 @@ private fun buildSteps(set: MysterySetData): List<RosaryStep> {
             label = mystery.num,
             latin = mystery.title, english = mystery.eng,
             decade = dIdx, mystery = mystery,
-            meditation = mystery.body + "\n\n" + ContentStore.uiString("rosary.fruit", "Fruit: {0}").replace("{0}", mystery.fruit),
+            // The fruit is shown in the mystery box above.
+            meditation = mystery.body,
         )
         s += RosaryStep(label = "Pater Noster", latin = pater.first, english = pater.second, decade = dIdx, mystery = mystery)
         for (bead in 1..10) {
@@ -451,6 +464,13 @@ private fun buildSteps(set: MysterySetData): List<RosaryStep> {
 
     // Closing
     s += RosaryStep(label = "Salve Regína", latin = salve.first, english = salve.second, decade = 4)
+    // The Salve's versicle and the Rosary collect (Deus, cujus Unigénitus),
+    // lines 7–9 of the "Prayers after the Rosary".
+    ContentStore.prayer("precesPostRosarium")?.lines?.takeIf { it.size > 9 }?.let { after ->
+        val v = after[7]; val r = after[8]; val oremus = after[9]
+        s += RosaryStep(label = "Versículus", latin = v.lat + "\n" + r.lat, english = v.eng + "\n" + r.eng, decade = 4)
+        s += RosaryStep(label = "Orémus", latin = oremus.lat, english = oremus.eng, decade = 4)
+    }
     s += RosaryStep(label = "Signum Crucis", latin = signum.first, english = signum.second, decade = 4)
 
     return s

@@ -37,6 +37,7 @@ struct RosaryView: View {
         .sheet(isPresented: $showNotification) {
             NotificationScheduleSheet(scheduleId: "devotion.rosary", title: ContentStore.shared.uiString("rosary.title", "The Holy Rosary"), subtitle: ContentStore.shared.uiString("rosary.remind", "Remind me to pray the Rosary"))
         }
+        .yieldsToDeepLinks($selection)
         .sheet(item: $selection) { set in
             RosaryFlowView(set: set)
         }

@@ -82,8 +82,10 @@ struct ReferenceDetailView: View {
     }
 
     private func dropCapParagraph(_ text: String) -> some View {
-        let stripped = text.strippingEm
-        return Text(stripped)
+        // Through the inline-link parser, as every other detail view: a
+        // `<link>` (Penance → Act of Contrition) is a tappable link, and a
+        // link-free body reads exactly as `strippingEm`.
+        return Text(ContextualLink.attributed(text))
             .appFont(.body)
             .foregroundStyle(Color.primaryText)
             .lineSpacing(4)
@@ -94,7 +96,7 @@ struct ReferenceDetailView: View {
         VStack(alignment: .leading, spacing: 8) {
             Text(title)
                 .smallLabel(color: Color.sanctuaryRed)
-            Text(body.strippingEm)
+            Text(ContextualLink.attributed(body))
                 .appFont(.bodySm)
                 .foregroundStyle(Color.secondaryText)
                 .lineSpacing(3)
@@ -104,7 +106,8 @@ struct ReferenceDetailView: View {
 
     private func scriptureBlock(_ s: ReferenceEntry.Scripture) -> some View {
         VStack(alignment: .leading, spacing: 6) {
-            LanguageAwareText(latin: "Scriptura", english: "Scripture")
+            // Latin label, like Historia / Praxis / Notandum above.
+            Text("Scriptura")
                 .smallLabel(color: Color.sanctuaryRed)
             Text(s.ref)
                 .appFont(.captionSm)

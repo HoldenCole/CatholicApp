@@ -1,5 +1,6 @@
 package com.lampstandhq.introibo.ui.saints
 
+import com.lampstandhq.introibo.ui.navigation.LocalLinkOpener
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -90,9 +91,11 @@ fun SaintsScreen(
     }
 
     selection?.let { saint ->
+        val openLink = LocalLinkOpener.current
         SaintDetailScreen(
             saint = saint,
             onDismiss = { selection = null },
+            onLinkTap = { selection = null; openLink(it) },
         )
     }
 }

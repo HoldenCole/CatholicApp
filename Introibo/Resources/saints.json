@@ -97,7 +97,7 @@
           },
           {
             "t": "Pray the Angelus",
-            "d": "Recall the mystery of the Incarnation three times a day; morning, noon, and evening."
+            "d": "Recall the mystery of the Incarnation three times a day — morning, noon, and evening."
           }
         ]
       },
@@ -107,7 +107,7 @@
         "practices": [
           {
             "t": "Do Small Things with Great Love",
-            "d": "Seek out tiny acts of kindness; a smiling look, a kind word, a cheerfully-borne inconvenience."
+            "d": "Seek out tiny acts of kindness — a smiling look, a kind word, a cheerfully-borne inconvenience."
           },
           {
             "t": "Accept Every Cross",
@@ -171,7 +171,7 @@
           },
           {
             "t": "Attend Mass",
-            "d": "Thomas celebrated Mass daily with profound reverence; he wept at the Consecration."
+            "d": "Thomas celebrated Mass daily with profound reverence — he wept at the Consecration."
           },
           {
             "t": "Mental Prayer (30 min)",
@@ -233,7 +233,7 @@
     "slug": "benedict",
     "name": "St. Benedict of Nursia",
     "title": "Father of Western Monasticism",
-    "quote": "Ora et labora; Pray and work. Let nothing be preferred to the Work of God.",
+    "quote": "Ora et labora — Pray and work. Let nothing be preferred to the Work of God.",
     "sections": [
       {
         "lat": "Mane",
@@ -263,7 +263,7 @@
           },
           {
             "t": "Pray the Minor Hours",
-            "d": "Prime, Terce, Sext, None; short interruptions to remember God throughout the day."
+            "d": "Prime, Terce, Sext, None — short interruptions to remember God throughout the day."
           },
           {
             "t": "Hospitality",
@@ -319,7 +319,7 @@
         "practices": [
           {
             "t": "Morning Mental Prayer (1 hour)",
-            "d": "Enter the 'interior castle'; turn within to the soul's centre, where Christ dwells."
+            "d": "Enter the 'interior castle' — turn within to the soul's centre, where Christ dwells."
           },
           {
             "t": "Attend Mass",
@@ -345,7 +345,7 @@
           },
           {
             "t": "Offer Small Sacrifices",
-            "d": "Accept every inconvenience with patient endurance; 'patience attains all things.'"
+            "d": "Accept every inconvenience with patient endurance — 'patience attains all things.'"
           }
         ]
       },
@@ -397,7 +397,7 @@
           },
           {
             "t": "Morning Offering",
-            "d": "'Serviam'; I will serve. Offer the whole day to God through Mary."
+            "d": "'Serviam' — I will serve. Offer the whole day to God through Mary."
           },
           {
             "t": "Attend Holy Mass",
@@ -415,7 +415,7 @@
         "practices": [
           {
             "t": "Sanctify Your Work",
-            "d": "Work well, for the love of God. Turn every task into prayer. This is Opus Dei; 'the Work of God.'"
+            "d": "Work well, for the love of God. Turn every task into prayer. This is Opus Dei — 'the Work of God.'"
           },
           {
             "t": "Pray the Angelus",
@@ -497,7 +497,7 @@
           },
           {
             "t": "Practise Gentleness",
-            "d": "Above all, be gentle; with others, with yourself, with circumstances."
+            "d": "Above all, be gentle — with others, with yourself, with circumstances."
           },
           {
             "t": "Pray the Rosary",

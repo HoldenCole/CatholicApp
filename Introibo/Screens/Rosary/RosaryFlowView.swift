@@ -60,6 +60,11 @@ struct RosaryFlowView: View {
                                 .appFont(.captionSm)
                                 .italic()
                                 .foregroundStyle(Color.secondaryText)
+                            if !mystery.ref.isEmpty {
+                                Text(mystery.ref)
+                                    .appFont(.captionSm)
+                                    .foregroundStyle(Color.tertiaryText)
+                            }
                             Text(ContentStore.shared.uiString("rosary.fruit", "Fruit: {0}", mystery.fruit))
                                 .appFont(.captionSm)
                                 .italic()
@@ -238,6 +243,7 @@ struct RosaryFlowView: View {
             Spacer()
         }
         .background(Color.pageBackground.ignoresSafeArea())
+        .yieldsToDeepLinks($openPrayer)
         .sheet(item: $openPrayer) { p in
             PrayerDetailView(prayer: p)
         }
@@ -261,8 +267,10 @@ struct RosaryFlowView: View {
         s.append(RosaryStep(label: "Credo", latin: credo.0, english: credo.1, decade: 0))
         s.append(RosaryStep(label: "Pater Noster", latin: pater.0, english: pater.1, decade: 0))
         for i in 1...3 {
-            let virtue = ["Faith", "Hope", "Charity"][i - 1]
-            s.append(RosaryStep(label: "Ave María (\(virtue))", latin: ave.0, english: ave.1, decade: 0, beadInDecade: i))
+            // For an increase of faith, hope and charity: Latin labels, like
+            // every other step's.
+            let virtue = ["Fides", "Spes", "Cáritas"][i - 1]
+            s.append(RosaryStep(label: "Ave María  ·  \(virtue)", latin: ave.0, english: ave.1, decade: 0, beadInDecade: i))
         }
         s.append(RosaryStep(label: "Glória Patri", latin: gloria.0, english: gloria.1, decade: 0))
 
@@ -273,7 +281,8 @@ struct RosaryFlowView: View {
                 label: mystery.num,
                 latin: mystery.title, english: mystery.eng,
                 decade: dIdx, mystery: mystery,
-                meditation: mystery.body + "\n\n" + ContentStore.shared.uiString("rosary.fruit", "Fruit: {0}", mystery.fruit)
+                // The fruit is shown in the mystery box above.
+                meditation: mystery.body
             ))
 
             // Our Father
@@ -293,6 +302,13 @@ struct RosaryFlowView: View {
 
         // Closing
         s.append(RosaryStep(label: "Salve Regína", latin: salve.0, english: salve.1, decade: 4))
+        // The Salve's versicle and the Rosary collect (Deus, cujus
+        // Unigénitus), lines 7–9 of the "Prayers after the Rosary".
+        if let after = store.prayer(slug: "precesPostRosarium"), after.lines.count > 9 {
+            let v = after.lines[7], r = after.lines[8], oremus = after.lines[9]
+            s.append(RosaryStep(label: "Versículus", latin: v.lat + "\n" + r.lat, english: v.eng + "\n" + r.eng, decade: 4))
+            s.append(RosaryStep(label: "Orémus", latin: oremus.lat, english: oremus.eng, decade: 4))
+        }
         s.append(RosaryStep(label: "Signum Crucis", latin: signum.0, english: signum.1, decade: 4))
 
         steps = s

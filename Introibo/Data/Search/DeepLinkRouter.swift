@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 
 // MARK: - DeepLinkRouter (Phase 3: deep-link navigation)
 //
@@ -60,8 +61,32 @@ final class DeepLinkRouter {
     /// no-op if the target cannot be resolved.
     func open(_ target: DeepLinkTarget) {
         guard let resolved = Self.resolve(target, store: .shared) else { return }
-        requestedTab = Self.tab(for: target.type)
+        let tab = Self.tab(for: target.type)
+        // A link tapped inside a sheet a tab presented itself (a prayer, a
+        // saint, an hour…): the root cannot present over it, and iOS drops
+        // the second presentation silently. Ask those sheets to close
+        // (`yieldsToDeepLinks`), then present once they are gone. A link
+        // inside the root's own deep-link sheet just replaces its item.
+        if self.resolved == nil, Self.somethingPresented() {
+            dismissToken += 1
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { [self] in
+                requestedTab = tab
+                self.resolved = resolved
+            }
+            return
+        }
+        requestedTab = tab
         self.resolved = resolved
+    }
+
+    /// Bumped when the presented sheets must make way for a deep link.
+    var dismissToken = 0
+
+    private static func somethingPresented() -> Bool {
+        let root = UIApplication.shared.connectedScenes
+            .compactMap { ($0 as? UIWindowScene)?.keyWindow }
+            .first?.rootViewController
+        return root?.presentedViewController != nil
     }
 
     /// URL entry point — inline contextual links (`introibo://link?t=…`) and
@@ -167,5 +192,27 @@ final class DeepLinkRouter {
             guard let s = store.saint(slug: target.id) else { return nil }
             return .saint(s, anchor: target.position)
         }
+    }
+}
+
+
+// MARK: - Making way for deep links
+
+private struct YieldsToDeepLinks: ViewModifier {
+    let clear: () -> Void
+    func body(content: Content) -> some View {
+        content.onChange(of: DeepLinkRouter.shared.dismissToken) { _, _ in clear() }
+    }
+}
+
+extension View {
+    /// Closes the sheet bound to `item` when a link must open over it
+    /// (see `DeepLinkRouter.open`).
+    func yieldsToDeepLinks<T>(_ item: Binding<T?>) -> some View {
+        modifier(YieldsToDeepLinks { item.wrappedValue = nil })
+    }
+
+    func yieldsToDeepLinks(_ flag: Binding<Bool>) -> some View {
+        modifier(YieldsToDeepLinks { flag.wrappedValue = false })
     }
 }

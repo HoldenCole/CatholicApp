@@ -16,6 +16,16 @@ import SwiftUI
 struct RelatedLinksSection: View {
     let related: [RelatedLink]?
 
+    /// A link into the Liber reads as the article's own title, in the reader's
+    /// language; any other link keeps the label the data gives it.
+    static func label(_ link: RelatedLink, _ target: DeepLinkTarget) -> String {
+        if target.type == .reference || target.type == .calendar,
+           let entry = ContentStore.shared.reference.first(where: { $0.slug == target.id }) {
+            return entry.title
+        }
+        return link.label
+    }
+
     var body: some View {
         if let related, !related.isEmpty {
             VStack(alignment: .leading, spacing: 12) {
@@ -32,7 +42,7 @@ struct RelatedLinksSection: View {
                                     Image(systemName: "arrow.up.right")
                                         .appFont(.scaledSystem(11, weight: .regular))
                                         .foregroundStyle(Color.sanctuaryRed.opacity(0.7))
-                                    Text(link.label)
+                                    Text(Self.label(link, target))
                                         .appFont(.body)
                                         .foregroundStyle(Color.sanctuaryRed)
                                         .multilineTextAlignment(.leading)
