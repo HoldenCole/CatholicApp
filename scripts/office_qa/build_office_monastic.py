@@ -39,6 +39,14 @@ FIX_NAME = {"en": "office_monastic_fixes_en.json", "es": "office_monastic_fixes_
 
 # ---------- aligning a vernacular column with the Latin ----------
 
+
+def clean_marks(t):
+    """DO's "_" line (a hymn's stanza break) as a blank line, as
+    build_office_spanish.clean_marks: the "_" is never text."""
+    if not isinstance(t, str) or "_" not in t:
+        return t
+    return "\n".join("" if l.strip() == "_" else l for l in t.split("\n"))
+
 def shape(line):
     if line == "": return "BL"
     if line.startswith("§"): return "RU"
@@ -487,7 +495,7 @@ def main():
         open(os.path.join(o, "office_monastic.json"), "w", encoding="utf-8").write(doc + "\n")
         for k in ("es", "fr"):
             open(os.path.join(o, "office_monastic_%s.json" % k), "w", encoding="utf-8").write(
-                json.dumps(cols[k], ensure_ascii=False, separators=(",", ":")) + "\n")
+                json.dumps([clean_marks(v) for v in cols[k]], ensure_ascii=False, separators=(",", ":")) + "\n")
     print("dates", len(b.days), "hours", len(b.hours), "parts", len(b.parts), "texts", len(b.texts),
           "bytes", len(doc.encode()))
     print("texts without a translation:", dict(b.missing))

@@ -93,13 +93,32 @@ def render_line(l):
     return l
 
 
+def clean_marks(t):
+    """DO's "_" line (a stanza break in a hymn, a pause in a prayer) as the
+    blank line the apps split stanzas on; the "_" itself is never text."""
+    if not isinstance(t, str) or "_" not in t:
+        return t
+    return "\n".join("" if l.strip() == "_" else l for l in t.split("\n"))
+
+
+def clean_tree(v):
+    """clean_marks over every string of a JSON value."""
+    if isinstance(v, str):
+        return clean_marks(v)
+    if isinstance(v, list):
+        return [clean_tree(x) for x in v]
+    if isinstance(v, dict):
+        return {k: clean_tree(x) for k, x in v.items()}
+    return v
+
+
 def es_text(t):
     if not isinstance(t, str):
         return None
     t = unicodedata.normalize("NFC", t)
     t = re.sub(r"\{:[^}]*:\}", "", t)
     t = re.sub(r"<br\s*/?>", "\n", t)
-    t = "\n".join(render_line(l) if l.strip() else "" for l in t.split("\n"))
+    t = "\n".join(render_line(l) if l.strip() and l.strip() != "_" else "" for l in t.split("\n"))
     t = re.sub(r"[ \t]{2,}", " ", t).strip()
     return t or None
 
@@ -107,7 +126,25 @@ def es_text(t):
 AMEN = {"es": ". Amén.", "fr": ". Ainsi soit-il."}[LANG]
 
 
+def clean_only():
+    """--clean-only: apply clean_marks to the outputs already built (no DO
+    dumps needed), and copy them to both apps' assets byte-identically."""
+    for name in (f"office_texts_{LANG}.json", f"hours_parts_{LANG}.json"):
+        src = ES / name
+        if not src.exists():
+            continue
+        doc = clean_tree(load(src))
+        indent = 1
+        text = json.dumps(doc, ensure_ascii=False, indent=indent) + "\n"
+        for dst in (src, ASSETS / name, ROOT / "Introibo" / "Resources" / name):
+            if dst == src or dst.exists():
+                dst.write_text(text, encoding="utf-8")
+        print("cleaned", name)
+
+
 def main():
+    if "--clean-only" in sys.argv:
+        return clean_only()
     report = "--report" in sys.argv
     corpus = {}
     conflicts = Counter()
@@ -745,7 +782,7 @@ def main():
             if m:
                 parts_out[h["slug"]] = m
         with open(ES / f"hours_parts_{LANG}.json", "w", encoding="utf-8") as f:
-            json.dump(parts_out, f, ensure_ascii=False, indent=1)
+            json.dump(clean_tree(parts_out), f, ensure_ascii=False, indent=1)
             f.write("\n")
         print(f"hours_parts_{LANG}.json:", dict(hstats))
         if report:
@@ -754,7 +791,7 @@ def main():
 
     out = ES / f"office_texts_{LANG}.json"
     with open(out, "w", encoding="utf-8") as f:
-        json.dump(dict(sorted(used.items())), f, ensure_ascii=False, indent=1)
+        json.dump(clean_tree(dict(sorted(used.items()))), f, ensure_ascii=False, indent=1)
         f.write("\n")
     print(f"corpus {len(corpus)} Latin texts; {len(used)} used by the DO assets -> {out.relative_to(ROOT)}")
     if conflicts:
