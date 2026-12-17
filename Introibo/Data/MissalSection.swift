@@ -14,6 +14,22 @@ struct MissalSection: Identifiable, Decodable, Hashable {
 
     var id: String { slug }
 
+    /// The Prayers at the Foot of the Altar as said in Passiontide and at
+    /// Requiems: Psalm 42 (Júdica me … Sicut erat) and the antiphon repeated
+    /// after it are left out; the sign of the cross, the antiphon Introíbo
+    /// said once and the Adjutórium remain. Any other section is unchanged.
+    /// Android mirror: MissalSection.withoutPsalm42().
+    func withoutPsalm42() -> MissalSection {
+        guard slug == "preces",
+              let start = body.firstIndex(where: { $0.lat.contains("Júdica me, Deus") }),
+              let end = body.firstIndex(where: { $0.lat.contains("Adjutórium nostrum") }),
+              start < end else { return self }
+        var s = self
+        s.body = Array(body[..<start]) + Array(body[end...])
+        for i in s.body.indices where (s.body[i].rubric ?? "").contains("42") { s.body[i].rubric = nil }
+        return s
+    }
+
     struct Line: Decodable, Hashable {
         var lat: String
         var eng: String

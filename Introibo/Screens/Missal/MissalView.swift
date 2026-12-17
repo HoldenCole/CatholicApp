@@ -92,13 +92,18 @@ struct MissalView: View {
 
     @ViewBuilder
     private func interleavedMass(_ proper: MassProper) -> some View {
-        // Prayers at the Foot of the Altar
-        // In Passiontide and Requiem Masses, Psalm 42 (Judica me) is omitted;
-        // the priest goes directly to the Confiteor.
+        // Prayers at the Foot of the Altar. In Passiontide and Requiem Masses
+        // Psalm 42 (Júdica me) is left out; the rest is said.
         if ctx.season != .passion && proper.color != "black" {
             ordinarySection("preces")
+        } else if let preces = store.missal.first(where: { $0.slug == "preces" }) {
+            ordinarySectionBlock(preces.withoutPsalm42())
         }
         ordinarySection("confiteor")
+        // After the absolution: the versicles, then Aufer a nobis and Orámus te
+        // as the priest goes up to the altar.
+        ordinarySection("versiculi")
+        ordinarySection("aufer")
 
         // INTROIT (proper)
         // In Passiontide the Gloria Patri is omitted from the Introit.
@@ -458,8 +463,9 @@ struct MissalView: View {
         var items: [MassShareItem] = []
         let proper = todayProper
 
-        func addOrdinary(_ slug: String) {
-            guard let section = store.missal.first(where: { $0.slug == slug }) else { return }
+        func addOrdinary(_ slug: String, withoutPsalm42: Bool = false) {
+            guard let found = store.missal.first(where: { $0.slug == slug }) else { return }
+            let section = withoutPsalm42 ? found.withoutPsalm42() : found
             items.append(.ordinary(
                 title: section.title,
                 english: section.english,
@@ -472,15 +478,15 @@ struct MissalView: View {
                                      eng: eng.strippingEm, ref: ref))
         }
 
-        if let p = proper {
-            // Psalm 42 omitted in Passiontide and Requiem Masses
-            if ctx.season != .passion && p.color != "black" {
-                addOrdinary("preces")
-            }
+        // Psalm 42 is left out in Passiontide and Requiem Masses; the rest is said.
+        if let p = proper, ctx.season == .passion || p.color == "black" {
+            addOrdinary("preces", withoutPsalm42: true)
         } else {
             addOrdinary("preces")
         }
         addOrdinary("confiteor")
+        addOrdinary("versiculi")
+        addOrdinary("aufer")
 
         if let p = proper {
             // Strip Gloria Patri from introit in Passiontide

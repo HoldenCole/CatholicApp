@@ -213,12 +213,18 @@ private fun androidx.compose.foundation.lazy.LazyListScope.interleavedMassItems(
     rite: MissalRite,
     showLeonine: Boolean = true,
 ) {
-    // Prayers at the Foot of the Altar
-    // Omitted in Passiontide and Requiem Masses
+    // Prayers at the Foot of the Altar. In Passiontide and Requiem Masses
+    // Psalm 42 (Júdica me) is left out; the rest is said.
     if (ctx.season != LiturgicalSeason.PASSION && proper.color != "black") {
         ordinaryItem("preces")
+    } else {
+        ordinaryItem("preces", withoutPsalm42 = true)
     }
     ordinaryItem("confiteor")
+    // After the absolution: the versicles, then Aufer a nobis and Orámus te
+    // as the priest goes up to the altar.
+    ordinaryItem("versiculi")
+    ordinaryItem("aufer")
 
     // Introit
     item {
@@ -556,8 +562,9 @@ private fun androidx.compose.foundation.lazy.LazyListScope.canonWithProperInsert
     }
 }
 
-private fun androidx.compose.foundation.lazy.LazyListScope.ordinaryItem(slug: String) {
-    val section = ContentStore.missal.firstOrNull { it.slug == slug }
+private fun androidx.compose.foundation.lazy.LazyListScope.ordinaryItem(slug: String, withoutPsalm42: Boolean = false) {
+    val found = ContentStore.missal.firstOrNull { it.slug == slug }
+    val section = if (withoutPsalm42) found?.withoutPsalm42() else found
     if (section != null) {
         item(key = "ordinary_$slug") {
             OrdinarySectionBlock(section = section)
@@ -806,8 +813,9 @@ private fun buildFullMassItems(
 ): List<MassShareItem> {
     val items = mutableListOf<MassShareItem>()
 
-    fun addOrdinary(slug: String) {
-        val section = ContentStore.missal.firstOrNull { it.slug == slug } ?: return
+    fun addOrdinary(slug: String, withoutPsalm42: Boolean = false) {
+        val found = ContentStore.missal.firstOrNull { it.slug == slug } ?: return
+        val section = if (withoutPsalm42) found.withoutPsalm42() else found
         items.add(MassShareItem.Ordinary(
             title = section.title,
             english = section.english,
@@ -819,15 +827,15 @@ private fun buildFullMassItems(
         items.add(MassShareItem.ProperText(label, lat, eng, ref))
     }
 
-    // Psalm 42 omitted in Passiontide and Requiem Masses
-    if (proper != null) {
-        if (ctx.season != LiturgicalSeason.PASSION && proper.color != "black") {
-            addOrdinary("preces")
-        }
+    // Psalm 42 is left out in Passiontide and Requiem Masses; the rest is said.
+    if (proper != null && (ctx.season == LiturgicalSeason.PASSION || proper.color == "black")) {
+        addOrdinary("preces", withoutPsalm42 = true)
     } else {
         addOrdinary("preces")
     }
     addOrdinary("confiteor")
+    addOrdinary("versiculi")
+    addOrdinary("aufer")
 
     proper?.let { p ->
         val introit = if (ctx.season == LiturgicalSeason.PASSION) stripGloriaPatri(p.introit) else p.introit
