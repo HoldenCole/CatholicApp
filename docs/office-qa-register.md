@@ -190,6 +190,75 @@ right.) Fixed in this pass:
 - Rite switching audited: every call site passes the user's rite; no
   surface relies on the defaulted parameter.
 
+## Fixed in the December 2026 audit (texts that never reached the reader)
+Audit of a whole year (Advent 2026 – Advent 2027, 3 rites, en/es/fr) against
+Divinum Officium, after the Mass's Prayers at the Foot of the Altar were found
+missing. Both platforms; `OfficeAuditFixesTest` pins each on a day that showed it.
+- [wrong-content] French hymns (8,319 hymn-hours a year) and 31 Spanish texts
+  separated stanzas with DO's "_" line: the views showed the whole French hymn,
+  "_" lines and all, beside the first Latin stanza. Fixed at the source
+  (`build_office_spanish.py` / `build_office_monastic.py` `clean_marks`,
+  `--clean-only`); the views also split on "_". Unbroken translations that
+  match the Latin line for line are cut as the Latin is (Ave maris stella in French).
+- [wrong-content] English in the Spanish/French Office: "℣. Glory be to the
+  Father…" in Matins responsories (2,100 es / 1,399 fr hour-instances) and the
+  collects' English conclusion ("Through Jesus Christ…", every Compline in
+  Spanish). The frame now takes the overlay's vernacular (`OfficeFrame.vernacular`).
+- [wrong-content] The commemorated office's name (heading `title`, 1,009
+  Lauds/Vespers a year) was never drawn: both heading views draw it now, and
+  headings wrap (the Holy Saturday Compline rubric was clipped).
+- [wrong-content] Monastic Breviary: the antiphon was said twice after its psalm
+  (~760 hours a year) — the repeat check now ignores DO's ‡/† and looks past a rubric.
+- [wrong-content] Paschaltide: the ℣. inside every short responsory took a
+  spurious alleluia (DO leaves it bare); Compline's Custódi nos lacked its
+  alleluias and was said in the Easter octave; the invitatory, the psalm and
+  canticle antiphons of saints' and Our Lady's offices and Compline's Salva nos
+  lacked the Paschal alleluia (DO postprocess_ant).
+- [wrong-content] Passiontide: the Venite and the short responsories kept the
+  Glória Patri (DO: "Gloria omittitur").
+- [wrong-content] Vexilla Regis had the Exaltation's "In hac triúmphi glória"
+  in Passiontide and on May 3 (now "Hoc Passiónis témpore" / "Paschále quæ fers
+  gáudium", DO's English and French lines too).
+- [wrong-content] Prime's short responsory missed the office's own ℣. ([Versum
+  Prima]: Holy Family, Precious Blood, Seven Sorrows, Christ the King) and,
+  in the older books, the commemoration's doxology (Nat).
+- [wrong-content] Epiphany Matins printed "$ant" five times inside Psalm 94.
+- [wrong-content] 1960 rubrics: "Jube, Dómine" at Matins and Compline (DO), as
+  already at Prime; Compline's "Iube, dómne" misspelt in every book.
+- [wrong-content] Lone "_" lines inside collects (St Peter's Chair, St Paul).
+- [wrong-content] Our Lady's Saturday office used the weekday's absolution
+  and blessings instead of Commune C10's (DO).
+- [cosmetic] Empty "Antiphon" headings in the Triduum and Easter octave;
+  DO's "!" lines drawn as rubrics (not one-line headings); "!" stanzas inside
+  hymns (Vexilla, Pange lingua) drawn as rubrics; the Te Deum's reverences and
+  kneeling and the kneeling before Ave maris stella / Veni Creátor; the older
+  books' "Extra Chorum … Jube, Dómine" rubric, once per hour.
+- [cosmetic] Responsory and hymn columns paired by their ℟./℣. marks
+  (`OfficeLines`): a translation that breaks a line in two no longer shifts
+  the rest (Epiphany, Quinquagesima, Maundy Thursday; ~400 French responsories).
+- Tooling: compare.py checks antiphon endings and the short responsory whole
+  with its versicle (golden `ae`/`sr`, Kotlin golden test); do_extract keeps the
+  lines before a section title; compare_text draws titles, rubrics, references
+  and intoned antiphons and reads the dump's responsory fields.
+
+## Open — from the December 2026 audit
+22. [wrong-content] **Office of the Dead** is a hand-built template opened
+    unassembled for every book: Lauds has the Tridentine psalms (62 + 66,
+    148–150; DO for 1911 onward: 62 and 150), "Dómine, lábia" and the silent
+    Pater/Ave/Credo open hours that DO begins at once, the invitatory is not
+    woven, Ps 129/145 and the Kýrie stay in the 1955/1960 books. Needs building
+    from DO's Commune C9 per book (like the Monastic table).
+23. [minor] Spanish has no seasonal line for Vexilla Regis' "O Crux, ave"
+    (the app's Spanish keeps "en esta gloria de tu triunfo"); several Spanish
+    hymn translations have fewer stanzas than the Latin (Jesu Redemptor
+    omnium, Placare Christe, Verbum supernum), whose last Latin stanzas stand alone.
+24. [minor] Saturday-in-Advent Lauds antiphon reads "super nos Dóminus Deus
+    noster" (office_psalterium Day6 Laudes3) where DO's current files read
+    "super nos Deus noster".
+25. [minor] Pre-1955 Holy Saturday Compline: DO already adds the Paschal
+    alleluia (Véspere autem sábbati … allelúja); the app's office is not yet
+    Paschal there.
+
 ## Open — calendar/ordo layer
 16. [blocker] **ordo_1955 misses Cum nostra** (~10 dates/yr, DO-verified):
     abolished octaves of Stephen/John/Innocents still celebrated Jan 2-4;
