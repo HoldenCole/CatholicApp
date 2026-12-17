@@ -76,7 +76,10 @@ object AntiphonPlacement {
                     if (lat != null) {
                         val continues = next != null && next.type in psalmTypes && next.antiphonLat.isNullOrEmpty()
                         if (!continues) {
-                            val literal = next != null && next.type == "antiphon" && fold(next.lat) == fold(lat)
+                            // DO's own repeat, perhaps after a rubric ("Gloria omittitur"): the Special
+                            // scripts and the Monastic Breviary print it themselves
+                            val after = parts.subList(i + 1, parts.size).firstOrNull { it.type != "rubric" }
+                            val literal = after != null && after.type == "antiphon" && fold(after.lat) == fold(lat)
                             out.add(Run(head, i, lat, eng, literal))
                             head = -1; lat = null
                         }
@@ -119,6 +122,7 @@ object AntiphonPlacement {
         }
     }
 
+    /** The antiphon for comparison: no asterisk, no DO marks (‡ †), no punctuation. */
     private fun fold(s: String?): String =
-        (s ?: "").lowercase().replace("*", "").replace(Regex("""[\s.,:;!?]+"""), " ").trim()
+        (s ?: "").lowercase().replace("*", "").replace("‡", "").replace("†", "").replace(Regex("""[\s.,:;!?]+"""), " ").trim()
 }

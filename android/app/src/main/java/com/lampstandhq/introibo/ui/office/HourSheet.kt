@@ -52,6 +52,7 @@ import com.lampstandhq.introibo.data.model.Hour
 import com.lampstandhq.introibo.data.model.strippingEm
 import com.lampstandhq.introibo.data.content.AntiphonPlacement
 import com.lampstandhq.introibo.data.content.ContentStore
+import com.lampstandhq.introibo.data.content.OfficeLines
 import com.lampstandhq.introibo.data.content.VersicleMarks
 import com.lampstandhq.introibo.data.search.ContentType
 import com.lampstandhq.introibo.data.search.DeepLinkTarget
@@ -436,18 +437,14 @@ private fun HymnBlock(p: Hour.Part, onLinkTap: (DeepLinkTarget) -> Unit = {}) {
         }
 
         if (p.lat != null && p.eng != null) {
-            val latStanzas = p.lat.split("\n\n")
-            val engStanzas = p.eng.split("\n\n")
-            val count = maxOf(latStanzas.size, engStanzas.size)
-
             Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
-                for (i in 0 until count) {
-                    BilingualLine(
-                        lat = latStanzas.getOrElse(i) { "" },
-                        eng = engStanzas.getOrElse(i) { "" },
-                        sideBySide = true,
-                        onLinkTap = onLinkTap,
-                    )
+                for ((lat, eng) in OfficeLines.stanzas(p.lat, p.eng)) {
+                    // DO's "!" line inside a hymn is a rubric ("the following stanza is said kneeling")
+                    if (lat.startsWith("!")) {
+                        RubricBlock(Hour.Part(type = "rubric", lat = lat.removePrefix("!").trim(), eng = eng.removePrefix("!").trim().ifEmpty { null }))
+                    } else {
+                        BilingualLine(lat = lat, eng = eng, sideBySide = true, onLinkTap = onLinkTap)
+                    }
                 }
             }
         }
@@ -681,14 +678,9 @@ private fun ResponsoryBlock(p: Hour.Part, onLinkTap: (DeepLinkTarget) -> Unit = 
         }
         // Short / Breve responsory (lat/eng inline with ℟./℣. lines)
         else if (p.lat != null && p.eng != null) {
-            val latLines = p.lat.split("\n").filter { it.isNotBlank() }
-            val engLines = p.eng.split("\n").filter { it.isNotBlank() }
-            val count = maxOf(latLines.size, engLines.size)
-
+            // paired by their ℟./℣. marks, so a line the translation breaks in two cannot shift the rest
             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                for (i in 0 until count) {
-                    val latLine = latLines.getOrElse(i) { "" }
-                    val engLine = engLines.getOrElse(i) { "" }
+                for ((latLine, engLine) in OfficeLines.responsory(p.lat, p.eng)) {
                     val isVersicle = latLine.startsWith("℣") || latLine.startsWith("V.")
                     ResponsoryLine(lat = latLine, eng = engLine, indent = isVersicle, onLinkTap = onLinkTap)
                 }
@@ -712,14 +704,8 @@ private fun ResponsoryBreveBlock(p: Hour.Part, onLinkTap: (DeepLinkTarget) -> Un
         SmallLabel(text = com.lampstandhq.introibo.data.content.OfficeLabels.display(p.label) ?: "Resp. Breve", color = colors.sanctuaryRed)
 
         if (p.lat != null && p.eng != null) {
-            val latLines = p.lat.split("\n").filter { it.isNotBlank() }
-            val engLines = p.eng.split("\n").filter { it.isNotBlank() }
-            val count = maxOf(latLines.size, engLines.size)
-
             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                for (i in 0 until count) {
-                    val latLine = latLines.getOrElse(i) { "" }
-                    val engLine = engLines.getOrElse(i) { "" }
+                for ((latLine, engLine) in OfficeLines.responsory(p.lat, p.eng)) {
                     val isVersicle = latLine.startsWith("℣") || latLine.startsWith("V.")
                     ResponsoryLine(lat = latLine, eng = engLine, indent = isVersicle, onLinkTap = onLinkTap)
                 }
@@ -778,31 +764,49 @@ private fun HeadingBlock(p: Hour.Part) {
     val colors = IntroiboTheme.colors
     val type = IntroiboType.current
 
-    Row(
-        verticalAlignment = Alignment.CenterVertically,
+    Column(
+        horizontalAlignment = Alignment.CenterHorizontally,
         modifier = Modifier
             .fillMaxWidth()
             .padding(top = 10.dp),
     ) {
-        Box(
-            modifier = Modifier
-                .weight(1f)
-                .height(0.5.dp)
-                .background(colors.sanctuaryRed.copy(alpha = 0.3f)),
-        )
-        Text(
-            text = com.lampstandhq.introibo.data.content.OfficeLabels.display(p.label) ?: "",
-            style = type.titleM.copy(fontStyle = FontStyle.Italic),
-            color = colors.sanctuaryRed,
-            maxLines = 1,
-            modifier = Modifier.padding(horizontal = 10.dp),
-        )
-        Box(
-            modifier = Modifier
-                .weight(1f)
-                .height(0.5.dp)
-                .background(colors.sanctuaryRed.copy(alpha = 0.3f)),
-        )
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            modifier = Modifier.fillMaxWidth(),
+        ) {
+            Box(
+                modifier = Modifier
+                    .weight(1f)
+                    .height(0.5.dp)
+                    .background(colors.sanctuaryRed.copy(alpha = 0.3f)),
+            )
+            // wraps: a heading may be a long rubric, never clipped
+            Text(
+                text = com.lampstandhq.introibo.data.content.OfficeLabels.display(p.label) ?: "",
+                style = type.titleM.copy(fontStyle = FontStyle.Italic),
+                color = colors.sanctuaryRed,
+                textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+                modifier = Modifier
+                    .weight(4f, fill = false)
+                    .padding(horizontal = 10.dp),
+            )
+            Box(
+                modifier = Modifier
+                    .weight(1f)
+                    .height(0.5.dp)
+                    .background(colors.sanctuaryRed.copy(alpha = 0.3f)),
+            )
+        }
+        // The commemorated office's name ("S. Bibiánæ Vírginis et Mártyris")
+        p.title?.takeIf { it.isNotBlank() }?.let { title ->
+            Text(
+                text = title,
+                style = type.bodyIt,
+                color = colors.sanctuaryRed,
+                textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+                modifier = Modifier.padding(top = 4.dp, start = 10.dp, end = 10.dp),
+            )
+        }
     }
 }
 

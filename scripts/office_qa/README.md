@@ -71,6 +71,28 @@ writes the DO side as `<rite>.json.gz`, which
 every hour of the year and fails on any difference, so the comparison
 runs with the ordinary test suite.
 
+`compare.py` also checks each antiphon's last three words (a Paschal
+alleluia sits at the end, where the five-word key cannot see it) and every
+hour's short responsory whole: its lines from ℟.br. to the third ℟. (the
+℣. without an alleluia in Paschaltide, the Glória Patri or none in
+Passiontide) and the ℣./℟. after it (Prime's Exsúrge, Compline's Custódi
+nos). The golden carries both (`ae`, `sr`) and the Kotlin test checks them.
+`do_extract.py` keeps the lines DO prints inside a cell before the
+section's title (the "Jube, domne" and blessing before each Matins lesson)
+as a section of their own; extractions made before December 2026 lack them.
+`compare_text.py` draws a heading with its title (the commemorated office),
+rubrics, chapter and reading references and intoned antiphons as the views
+do, and reads the responsory fields under the dump's names (v1, r1, v2, r2).
+
+After the frame and the vernacular overlay, `OfficeFinish.kt` /
+`OfficeFinish.swift` make the last corrections that need the reader's
+language: DO's "_" lines, empty antiphon parts, "$ant" in the Epiphany's
+Psalm 94, Vexilla Regis' seasonal line, the kneeling rubrics of Ave maris
+stella, Veni Creátor and the Te Deum, "Jube, Dómine" under the 1960
+rubrics, Compline's Custódi nos in Paschaltide and the Easter octave, and the
+Paschal alleluia of every antiphon. `OfficeLines` pairs a hymn's stanzas
+and a responsory's lines for the views by their ℟./℣. marks.
+
 The golden holds two liturgical years (Advent 2025 to Advent 2027, from the
 Divinum Officium checkout of 23 November 2026): `compare.py --golden` was
 run once per year and the two `<rite>.json.gz` merged by date. A new year
@@ -181,6 +203,14 @@ with DO but for five hymns where DO's own output is at fault or carries a
 commemoration the apps do not see.
 
 ## Spanish
+
+DO separates a hymn's stanzas with a "_" line; the builders write it as a
+blank line (`clean_marks`), the line the views split stanzas on.
+`build_office_spanish.py [--lang fr] --clean-only` applies that to the
+outputs already built, without DO's dumps, and copies them to both apps.
+The frame's own texts (the Glória Patri of a responsory, a collect's
+conclusion, ℟. Amen, ℟. Deo grátias) take the overlay's vernacular
+(`OfficeFrame.vernacular`), since the parts they end may already carry it.
 
 `scripts/build_office_spanish.py` gathers the Spanish the app already
 carries for the same Latin texts into `spanish-translation/office_texts_es.json`

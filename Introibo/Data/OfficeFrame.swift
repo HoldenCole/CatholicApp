@@ -40,6 +40,14 @@ enum OfficeFrame {
     static var conclusions: [String: String] = [:]
     /// The template's Pater noster / Ave María / Credo part (Lauds), set by ContentStore.
     static var paterAveCredo: Hour.Part? = nil
+    /// The vernacular of one of the frame's Latin lines (Glória Patri, a collect's
+    /// conclusion, ℟. Amen., ℟. Deo grátias.) from the overlay; nil in English.
+    /// Set by ContentStore: the parts it frames may already carry their
+    /// vernacular (the lesson tables, the templates), which the overlay cannot
+    /// reach again once the frame has added English to them.
+    static var vernacular: ((String) -> String?)? = nil
+
+    private static func ver(_ lat: String, _ eng: String) -> String { vernacular?(lat) ?? eng }
 
     private static let gloria: [Hour.Part.Verse] = [
         .init(lat: "Glória Patri, et Fílio, * et Spirítui Sancto.", eng: "Glory be to the Father, and to the Son, * and to the Holy Ghost."),
@@ -89,15 +97,20 @@ enum OfficeFrame {
         let triduum = key.hasPrefix("quad6-4") || key.hasPrefix("quad6-5") || key.hasPrefix("quad6-6")
         let dead = c.office?.communeKey == "C12"
         let lentOrSept = dayName.hasPrefix("Quad")
+        // Passiontide (a temporal office): no Glória Patri at the invitatory and the short responsories
+        let passion: Bool = {
+            guard let o = c.office else { return false }
+            return dayName.has("^Quad[56]") && !o.sanctoral && !o.ruleHas("Gloria responsory")
+        }()
 
         pater(&out, c)
         opening(&out, lentOrSept)
         closing(&out)
         if !c.special {
-            invitatory(&out, dead)
+            invitatory(&out, dead, passion)
             gloriaPass(&out, triduum, dead)
             capitulum(&out)
-            responsoryBreve(&out)
+            responsoryBreve(&out, passion)
             if c.hourSlug == "matutinum" { matins(&out, c) }
             collects(&out, c)
             switch c.hourSlug {
@@ -197,7 +210,7 @@ enum OfficeFrame {
             guard p.type == "psalm" || p.type == "canticle", let vs = p.verses, !vs.isEmpty else { continue }
             if p.variationKey == "matutinum.psalm1" || p.variationKey == "matutinum.canticle" || (p.label ?? "").contains("Te Deum") { continue }
             if isBenedicite(p) || hasDoxology(p) { continue }
-            out[i].verses = vs + (dead ? requiem : gloria)
+            out[i].verses = vs + (dead ? requiem : gloria).map { Hour.Part.Verse(lat: $0.lat, eng: ver($0.lat, $0.eng)) }
         }
     }
 
@@ -208,7 +221,7 @@ enum OfficeFrame {
         return AntiphonPlacement.whole(String(t[r.upperBound...])).trimmingCharacters(in: .whitespaces)
     }
 
-    private static func invitatory(_ out: inout [Hour.Part], _ dead: Bool) {
+    private static func invitatory(_ out: inout [Hour.Part], _ dead: Bool, _ passion: Bool) {
         guard let ai = out.firstIndex(where: { $0.type == "antiphon" && $0.variationKey == "invit" && !($0.lat ?? "").isEmpty }),
               let pi = out.firstIndex(where: { $0.type == "psalm" && $0.variationKey == "matutinum.psalm1" && !($0.verses ?? []).isEmpty }),
               let alat = out[ai].lat, let vs = out[pi].verses else { return }
@@ -226,10 +239,13 @@ enum OfficeFrame {
                 nv.append(s.1 ? .init(lat: full, eng: efull) : .init(lat: hlf, eng: ehalf))
             }
         }
-        let dox = dead ? requiem : gloria
-        nv.append(.init(lat: "℣. " + dox[0].lat, eng: "℣. " + dox[0].eng))
-        nv.append(.init(lat: "℟. " + dox[1].lat, eng: "℟. " + dox[1].eng))
-        nv.append(.init(lat: hlf, eng: ehalf))
+        // Passiontide: "Gloria omittitur", the antiphon said whole again (DO)
+        if !passion {
+            let dox = dead ? requiem : gloria
+            nv.append(.init(lat: "℣. " + dox[0].lat, eng: ver("℣. " + dox[0].lat, "℣. " + dox[0].eng)))
+            nv.append(.init(lat: "℟. " + dox[1].lat, eng: ver("℟. " + dox[1].lat, "℟. " + dox[1].eng)))
+            nv.append(.init(lat: hlf, eng: ehalf))
+        }
         nv.append(.init(lat: full, eng: efull))
         out[pi].verses = nv
     }
@@ -241,30 +257,34 @@ enum OfficeFrame {
             let p = out[i]
             guard p.type == "capitulum", let lat = p.lat, !lat.isEmpty, !lat.contains("Deo grátias") else { continue }
             out[i].lat = lat + "\n℟. Deo grátias."
-            out[i].eng = p.eng.map { $0 + "\n℟. Thanks be to God." }
+            out[i].eng = p.eng.map { $0 + "\n" + ver("℟. Deo grátias.", "℟. Thanks be to God.") }
         }
     }
 
     // MARK: Short responsory
 
-    private static func breve(_ t: String) -> String {
+    private static let breveGloria = "^(℣\\.\\s*)?(Glória Patri|Gloria al Padre|Glory be|Gloire au Père)"
+
+    private static func breve(_ t: String, _ passion: Bool) -> String {
         var ls = t.components(separatedBy: "\n")
         guard let first = ls.first, first.hasPrefix("℟.br.") else { return t }
         if ls.count < 2 || !ls[1].hasPrefix("℟.") {
             ls.insert("℟. " + first.dropFirst("℟.br.".count).trimmingCharacters(in: .whitespaces), at: 1)
         }
-        for k in ls.indices where ls[k].hasPrefix("Glória Patri") || ls[k].hasPrefix("Gloria al Padre") || ls[k].hasPrefix("Glory be") {
+        // Passiontide: "Gloria omittitur", the repeat stays (DO)
+        if passion { ls.removeAll { $0.range(of: breveGloria, options: .regularExpression) != nil } }
+        for k in ls.indices where ls[k].hasPrefix("Glória Patri") || ls[k].hasPrefix("Gloria al Padre") || ls[k].hasPrefix("Glory be") || ls[k].hasPrefix("Gloire au Père") {
             ls[k] = "℣. " + ls[k]
         }
         return ls.joined(separator: "\n")
     }
 
-    private static func responsoryBreve(_ out: inout [Hour.Part]) {
+    private static func responsoryBreve(_ out: inout [Hour.Part], _ passion: Bool) {
         for i in out.indices {
             let p = out[i]
             guard p.type == "responsory", let lat = p.lat, lat.hasPrefix("℟.br.") else { continue }
-            out[i].lat = breve(lat)
-            out[i].eng = p.eng.map(breve)
+            out[i].lat = breve(lat, passion)
+            out[i].eng = p.eng.map { breve($0, passion) }
         }
     }
 
@@ -337,7 +357,7 @@ enum OfficeFrame {
         let (cl, ce) = conclusionText(conclusionCode(lat))
         var q = p
         q.lat = lat + "\n" + cl + "\n℟. Amen."
-        q.eng = p.eng.map { $0 + "\n" + ce + "\n℟. Amen." }
+        q.eng = p.eng.map { $0 + "\n" + ver(cl, ce) + "\n" + ver("℟. Amen.", "℟. Amen.") }
         return q
     }
 
@@ -408,8 +428,8 @@ enum OfficeFrame {
         let passion = o.dayName.has("^Quad[56]") && !o.sanctoral && !o.ruleHas("Gloria responsory")
         let dead = o.communeKey == "C12"
         let gl = dead ? "℣. Réquiem ætérnam dona eis, Dómine, * et lux perpétua lúceat eis." : "℣. Glória Patri, et Fílio, * et Spirítui Sancto."
-        let ge = dead ? "℣. Eternal rest grant unto them, O Lord, * and let perpetual light shine upon them." : "℣. Glory be to the Father, and to the Son, * and to the Holy Ghost."
-        let gloriaLine = "^(℣\\.|V\\.)?\\s*(Glória Patri|Glory be|Gloria al Padre|Réquiem ætérnam|Eternal rest|Descanso eterno)"
+        let ge = ver(gl, dead ? "℣. Eternal rest grant unto them, O Lord, * and let perpetual light shine upon them." : "℣. Glory be to the Father, and to the Son, * and to the Holy Ghost.")
+        let gloriaLine = "^(℣\\.|V\\.)?\\s*(Glória Patri|Glory be|Gloria al Padre|Gloire au Père|Réquiem ætérnam|Eternal rest|Descanso eterno|Dales, Señor|Donnez-leur)"
         func isGloria(_ l: String) -> Bool { l.range(of: gloriaLine, options: .regularExpression) != nil }
         for i in out.indices {
             let p = out[i]

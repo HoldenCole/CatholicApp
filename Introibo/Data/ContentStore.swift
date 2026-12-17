@@ -952,6 +952,9 @@ final class ContentStore {
 
         let primeMartyrology = UserDefaults.standard.object(forKey: SettingsKey.primeMartyrology) as? Bool ?? true
         OfficeFrame.paterAveCredo = hours.first { $0.slug == "laudes" }?.parts.first { $0.type == "pater" }
+        // The frame's own texts (Glória Patri, the collects' conclusions, Deo grátias) in the
+        // reader's vernacular where the overlay has them; nil in English.
+        OfficeFrame.vernacular = officeTextsES.isEmpty ? nil : { [weak self] lat in self?.officeVernacularLine(lat) }
         var assembled = officeAssembler.assemble(template: template, context: ctx, isFestal: isFestal, festalCompline: festalCompline, festalLittleHours: festalLittleHours, matinsNocturns: matinsNocturns, matinsTeDeum: matinsTeDeum, rite: rite, fallbackCollect: fallbackCollect, officeIsFerial: ferialOffice, primeMartyrology: primeMartyrology, resolution: resolution, effectiveTemporalKey: vespersOfFollowing ? tomorrowOrdo?.temporal : nil)
         let matinsNocturnsEff = resolution?.nocturns ?? matinsNocturns
         // The first nocturn's lessons and responsories as the assembler laid
@@ -1144,7 +1147,9 @@ final class ContentStore {
         // — after the commemorations and every other layer, before the Spanish.
         assembled.parts = OfficeFrame.apply(assembled.parts, OfficeFrame.Ctx(hourSlug: template.slug, rite: rite, dow: ctx.dayOfWeek, office: resolution?.office,
             lessons: resolution?.lessons ?? 3, nocturns: resolution?.nocturns ?? 1, special: resolution?.special != nil, template: template))
-        return stripNameMarks(applyDoxology(applyOfficeSpanish(applyOfficeEnglishGaps(assembled)), resolution, LDate.from(date), ctx.dayOfWeek, rite))
+        var finished = stripNameMarks(applyDoxology(applyOfficeSpanish(applyOfficeEnglishGaps(assembled)), resolution, LDate.from(date), ctx.dayOfWeek, rite))
+        finished.parts = OfficeFinish.apply(finished.parts, hourSlug: template.slug, rite: rite, office: resolution?.office, lang: vernacular.rawValue)
+        return finished
     }
 
     /// The key of office_texts_es.json: NFC, <br>/~ as spaces, whitespace collapsed.
@@ -1190,6 +1195,20 @@ final class ContentStore {
 
     /// The Spanish of every Latin text of the hour that the overlay knows
     /// (the parts the rubrics assemble carry English from Divinum Officium).
+    /// The overlay's vernacular for one Latin line, its ℣./℟. mark kept; the asterisk optional.
+    private func officeVernacularLine(_ lat: String) -> String? {
+        let mark = "^(℟\\.br\\.|℟\\.|℣\\.)\\s*"
+        func look(_ l: String) -> String? {
+            if let e = officeTextsES[Self.officeNorm(l)] { return e }
+            let t = l.trimmingCharacters(in: .whitespaces)
+            guard let r = t.range(of: mark, options: .regularExpression) else { return nil }
+            let m = t[r].trimmingCharacters(in: .whitespaces)
+            guard let e = officeTextsES[Self.officeNorm(String(t[r.upperBound...]))] else { return nil }
+            return m + " " + e.replacingOccurrences(of: mark, with: "", options: .regularExpression)
+        }
+        return look(lat) ?? look(lat.replacingOccurrences(of: "\\s*\\*\\s*", with: " ", options: .regularExpression))
+    }
+
     private func applyOfficeSpanish(_ hour: Hour) -> Hour {
         if officeTextsES.isEmpty { return hour }
         let mark = try! NSRegularExpression(pattern: "^(℟\\.br\\.|℟\\.|℣\\.|Ant\\.)\\s*")
@@ -1304,16 +1323,26 @@ final class ContentStore {
             case .english: ver = d.eng
             }
         }
-        func swap(_ text: String, _ dox: String) -> String {
-            guard let r = text.range(of: "\n\n", options: .backwards) else { return text }
-            return String(text[..<r.upperBound]) + dox
+        func swap(_ text: String, _ dox: String, _ stanzas: Int = 1) -> String {
+            var end = text.endIndex
+            var cut: Range<String.Index>? = nil
+            for _ in 0..<stanzas {
+                guard let r = text.range(of: "\n\n", options: .backwards, range: text.startIndex..<end) else { return text }
+                cut = r; end = r.lowerBound
+            }
+            guard let c = cut else { return text }
+            return String(text[..<c.upperBound]) + dox
         }
         var out = hour
         for i in out.parts.indices where out.parts[i].type == "hymn" {
             guard let l = out.parts[i].lat else { continue }
             guard table.starred.contains(Self.hymnKey(l)) else { continue }
             out.parts[i].lat = swap(l, lat)
-            if let e = out.parts[i].eng { out.parts[i].eng = swap(e, ver) }
+            // a translation that gives the doxology two stanzas (DO's English of Beáta nobis gáudia) loses both
+            if let e = out.parts[i].eng {
+                let extra = max(0, e.components(separatedBy: "\n\n").count - l.components(separatedBy: "\n\n").count)
+                out.parts[i].eng = swap(e, ver, 1 + extra)
+            }
         }
         return out
     }

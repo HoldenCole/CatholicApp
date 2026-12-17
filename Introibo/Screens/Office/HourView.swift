@@ -237,20 +237,29 @@ struct HourView: View {
                     .foregroundStyle(Color.primaryText)
             }
             if let lat = p.lat, let eng = p.eng {
-                let latStanzas = lat.components(separatedBy: "\n\n")
-                let engStanzas = eng.components(separatedBy: "\n\n")
-                let count = max(latStanzas.count, engStanzas.count)
+                let stanzas = OfficeLines.stanzas(lat, eng)
                 VStack(alignment: .leading, spacing: 14) {
-                    ForEach(0..<count, id: \.self) { i in
-                        BilingualLine(
-                            lat: i < latStanzas.count ? latStanzas[i] : "",
-                            eng: i < engStanzas.count ? engStanzas[i] : "",
-                            sideBySide: true
-                        )
+                    ForEach(0..<stanzas.count, id: \.self) { i in
+                        let pair = stanzas[i]
+                        // DO's "!" line inside a hymn is a rubric ("the following stanza is said kneeling")
+                        if pair.0.hasPrefix("!") {
+                            rubricBlock(stanzaRubric(pair.0, pair.1))
+                        } else {
+                            BilingualLine(lat: pair.0, eng: pair.1, sideBySide: true)
+                        }
                     }
                 }
             }
         }
+    }
+
+    /// A hymn's "!" stanza as a rubric part.
+    private func stanzaRubric(_ lat: String, _ eng: String) -> Hour.Part {
+        var r = Hour.Part(type: "rubric")
+        r.lat = String(lat.dropFirst()).trimmingCharacters(in: .whitespaces)
+        let e = (eng.hasPrefix("!") ? String(eng.dropFirst()) : eng).trimmingCharacters(in: .whitespaces)
+        r.eng = e.isEmpty ? nil : e
+        return r
     }
 
     private func simpleBlock(_ p: Hour.Part, labelFallback: String) -> some View {
@@ -420,20 +429,16 @@ struct HourView: View {
                         .padding(.top, 4)
                 }
             }
-            // Short / Breve responsory (lat/eng inline with R./V. lines)
+            // Short / Breve responsory (lat/eng inline with R./V. lines), paired by
+            // their ℟./℣. marks so a line the translation breaks in two cannot shift the rest
             else if let lat = p.lat, let eng = p.eng {
-                let latLines = lat.components(separatedBy: "\n")
-                let engLines = eng.components(separatedBy: "\n")
-                let count = max(latLines.count, engLines.count)
+                let lines = OfficeLines.responsory(lat, eng)
                 VStack(alignment: .leading, spacing: 6) {
-                    ForEach(0..<count, id: \.self) { i in
-                        let latLine = i < latLines.count ? latLines[i] : ""
-                        let engLine = i < engLines.count ? engLines[i] : ""
-                        let isVersicle = latLine.hasPrefix("\u{2123}") || latLine.hasPrefix("V.")
+                    ForEach(0..<lines.count, id: \.self) { i in
                         responsoryLine(
-                            lat: latLine,
-                            eng: engLine,
-                            indent: isVersicle
+                            lat: lines[i].0,
+                            eng: lines[i].1,
+                            indent: lines[i].0.hasPrefix("\u{2123}") || lines[i].0.hasPrefix("V.")
                         )
                     }
                 }
@@ -532,16 +537,11 @@ struct HourView: View {
             Text(OfficeLabels.display(p.label) ?? "Resp. Breve")
                 .smallLabel(color: Color.sanctuaryRed)
             if let lat = p.lat, let eng = p.eng {
-                let latLines = lat.components(separatedBy: "\n")
-                let engLines = eng.components(separatedBy: "\n")
-                let count = max(latLines.count, engLines.count)
+                let lines = OfficeLines.responsory(lat, eng)
                 VStack(alignment: .leading, spacing: 6) {
-                    ForEach(0..<count, id: \.self) { i in
-                        let latLine = i < latLines.count ? latLines[i] : ""
-                        let engLine = i < engLines.count ? engLines[i] : ""
-                        let isVersicle = latLine.hasPrefix("\u{2123}") || latLine.hasPrefix("V.")
-                        BilingualLine(lat: latLine, eng: engLine, sideBySide: true)
-                            .padding(.leading, isVersicle ? 16 : 0)
+                    ForEach(0..<lines.count, id: \.self) { i in
+                        BilingualLine(lat: lines[i].0, eng: lines[i].1, sideBySide: true)
+                            .padding(.leading, lines[i].0.hasPrefix("\u{2123}") || lines[i].0.hasPrefix("V.") ? 16 : 0)
                     }
                 }
             }
@@ -571,14 +571,28 @@ struct HourView: View {
     }
 
     private func headingBlock(_ p: Hour.Part) -> some View {
-        HStack(spacing: 10) {
-            Rectangle().fill(Color.sanctuaryRed.opacity(0.3)).frame(height: 0.5)
-            Text(OfficeLabels.display(p.label) ?? "")
-                .appFont(.titleM)
-                .italic()
-                .foregroundStyle(Color.sanctuaryRed)
-                .lineLimit(1)
-            Rectangle().fill(Color.sanctuaryRed.opacity(0.3)).frame(height: 0.5)
+        VStack(spacing: 4) {
+            HStack(spacing: 10) {
+                Rectangle().fill(Color.sanctuaryRed.opacity(0.3)).frame(height: 0.5)
+                // wraps: a heading may be a long rubric, never truncated
+                Text(OfficeLabels.display(p.label) ?? "")
+                    .appFont(.titleM)
+                    .italic()
+                    .foregroundStyle(Color.sanctuaryRed)
+                    .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .layoutPriority(1)
+                Rectangle().fill(Color.sanctuaryRed.opacity(0.3)).frame(height: 0.5)
+            }
+            // The commemorated office's name ("S. Bibiánæ Vírginis et Mártyris")
+            if let title = p.title, !title.trimmingCharacters(in: .whitespaces).isEmpty {
+                Text(title)
+                    .appFont(.bodyIt)
+                    .foregroundStyle(Color.sanctuaryRed)
+                    .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .frame(maxWidth: .infinity)
+            }
         }
         .padding(.top, 10)
     }

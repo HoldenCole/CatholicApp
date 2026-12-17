@@ -632,20 +632,32 @@ final class OfficeRubrics {
         return n
     }
 
+    /// DO postprocess_short_resp: inside the short responsory proper (℟.br. to
+    /// its third ℟.) the ℟. after the ℣. becomes "Allelúja, allelúja", every
+    /// other ℟. takes the double alleluia, and the ℣. is left as it is; a
+    /// ℣./℟. after it (the hour's versicle) takes a single alleluia.
     private func alleluiaResponsory(_ p: Hour.Part) -> Hour.Part {
         func conv(_ text: String?, _ eng: Bool) -> String? {
             guard let ls = text?.lines else { return nil }
             var out: [String] = []
             var afterV = false
+            var inProper = false
+            var rLines = 0
             for l in ls {
+                let gloria = l.contains("Glória Patri") || l.contains("Glory be")
                 if l.hasPrefix("℟.br.") {
-                    out.append("℟.br. " + (double(l.dropPrefix("℟.br.").trimmed, eng) ?? "")); afterV = false
+                    out.append("℟.br. " + (double(l.dropPrefix("℟.br.").trimmed, eng) ?? "")); afterV = false; inProper = true; rLines = 0
+                } else if inProper && l.hasPrefix("℣.") {
+                    out.append(l); afterV = !gloria
+                } else if inProper && l.hasPrefix("℟.") {
+                    out.append("℟. " + (afterV ? (eng ? "Alleluia, alleluia." : "Allelúja, allelúja.") : (double(l.dropPrefix("℟.").trimmed, eng) ?? "")))
+                    afterV = false
+                    rLines += 1
+                    if rLines >= 3 { inProper = false }
                 } else if l.hasPrefix("℣.") {
-                    out.append("℣. " + (single(l.dropPrefix("℣.").trimmed, eng) ?? "")); afterV = true
-                } else if l.hasPrefix("℟.") && afterV {
-                    out.append("℟. " + (eng ? "Alleluia, alleluia." : "Allelúja, allelúja.")); afterV = false
+                    out.append("℣. " + (single(l.dropPrefix("℣.").trimmed, eng) ?? ""))
                 } else if l.hasPrefix("℟.") {
-                    out.append("℟. " + (double(l.dropPrefix("℟.").trimmed, eng) ?? ""))
+                    out.append("℟. " + (single(l.dropPrefix("℟.").trimmed, eng) ?? ""))
                 } else {
                     out.append(l)
                 }
@@ -1893,8 +1905,11 @@ final class OfficeRubrics {
             let l = ll[i]; i += 1
             if l.isEmpty || l == "_" { if !plain.isEmpty { plain.append("") }; continue }
             if !(!l.isEmpty && !l.has(lineMarker)) { flushPlain() }
-            if l.hasPrefix("#") || l.hasPrefix("!") {
+            if l.hasPrefix("#") {
                 var h = Hour.Part(type: "heading"); h.label = String(l.dropFirst()).trimmed; out.append(h)
+            } else if l.hasPrefix("!") {
+                // DO's "!" line is a rubric (red, small), not a heading: drawn whole, wrapped
+                var r = Hour.Part(type: "rubric"); r.lat = String(l.dropFirst()).trimmed; out.append(r)
             } else if l.hasPrefix("$") {
                 let (ps, replaces) = prayerParts(String(l.dropFirst()).trimmed, o, out.last)
                 if replaces { out.removeLast() }
@@ -2431,11 +2446,16 @@ final class OfficeRubrics {
             !o.isC10 && (o.rank < 3 || o.dayName.hasPrefix("Quad6") || o.key == "quadp3-3") && !o.dayName.hasPrefix("Pasc")
         if let cap = psalt(feriaKey ? "Prima Feria" : "Prima Dominica") { out["prima.capitulum"] = rekey(cap, "prima.capitulum", "Capitulum") }
         // Responsory: the ℣ changes with the season.
+        // DO get_prima_responsory: the office's Doxology rule, else (not under the 1960
+        // rubrics, as DO prints them) its commemoration's
         var tr = tempora("Prima responsory", o, dow, rite)
-        if let m = o.rule.rmatch("Doxology=(Nat|Epi|Pasch|Asc|Corp|Heart)", ci: true) { tr = m[1] }
-        if !is1960(rite) && o.date.month == 8 && (16...22).contains(o.date.day) { tr = "Nat" }
+        let doxRule = "Doxology=(Nat|Epi|Pasch|Asc|Corp|Heart)"
+        var dox = o.rule.rmatch(doxRule, ci: true)
+        if dox == nil, !is1960(rite), let k = o.commemoratioKey { dox = officeFromKey(k, o.date, o.rite).rule.rmatch(doxRule, ci: true) }
+        if let m = dox { tr = m[1] }
+        else if !is1960(rite) && o.date.month == 8 && (16...22).contains(o.date.day) { tr = "Nat" }
         if is1960(rite) && o.date.month == 12 && (9...15).contains(o.date.day) && o.date.day != 12 { tr = "Adv" }
-        if is1960(rite) && (tr == "Corp" || tr == "Heart") { tr = "" }
+        if is1960(rite) && (tr == "Corp" || tr == "Heart" || (tr == "Nat" && o.rankHas("Dominica.*Post Pente"))) { tr = "" }
         if let base = psalt("Prima Responsory") {
             var lat = base.lat ?? ""
             var eng = base.eng
@@ -2444,6 +2464,14 @@ final class OfficeRubrics {
                 let vl = NSRegularExpression.escapedTemplate(for: "℣. " + (variant.lat ?? ""))
                 lat = lat.rreplace("℣\\. [^\n]*", vl)
                 if let e = eng, let ve = variant.eng { eng = e.rreplace("℣\\. [^\n]*", NSRegularExpression.escapedTemplate(for: "℣. " + ve)) }
+            }
+            // the office's own [Versum Prima] (the Holy Family, the Precious Blood, Christ the King...)
+            if let v = o.proper.sec("Versum Prima"),
+               let vl = v.lat?.components(separatedBy: "\n").first(where: { !$0.trimmed.isEmpty })?.trimmed, !vl.isEmpty {
+                lat = lat.rreplace("℣\\. [^\n]*", NSRegularExpression.escapedTemplate(for: "℣. " + vl))
+                if let e = eng, let ve = v.eng?.components(separatedBy: "\n").first(where: { !$0.trimmed.isEmpty })?.trimmed, !ve.isEmpty {
+                    eng = e.rreplace("℣\\. [^\n]*", NSRegularExpression.escapedTemplate(for: "℣. " + ve))
+                }
             }
             var p = base
             p.lat = lat; p.eng = eng; p.variationKey = "prima.responsory"; p.label = "Responsorium Breve"
@@ -2498,7 +2526,9 @@ final class OfficeRubrics {
             ant = psalt("Invit \(n)") ?? psalt("Invit Dominica")
         }
         if let p = proprium(o, "Invit", true) { ant = p }
-        if let a = ant { out["invit"] = antPart(a.lat, a.eng, "invit", "Invitatory Antiphon") }
+        // DO postprocess_ant: the Paschal alleluia (not in the Office of the Dead)
+        let paschal = alleluiaRequired(o.dayName) && !o.ruleHas("C9|C12")
+        if let a = ant { out["invit"] = antPart(paschal ? single(a.lat, false) : a.lat, paschal ? single(a.eng, true) : a.eng, "invit", "Invitatory Antiphon") }
     }
 
     private func hymnusMatutinum(_ o: Office, _ dow: Int, _ rite: MissalRite, _ out: inout [String: Hour.Part]) {
