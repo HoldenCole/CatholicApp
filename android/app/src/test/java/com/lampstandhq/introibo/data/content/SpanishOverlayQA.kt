@@ -69,7 +69,7 @@ class SpanishOverlayQA {
             "missal_es.json", "canon_variants_es.json", "ordo_names_es.json",
             "ui_strings_es.json", "missal_propers_es.json",
             "missal_readings_es.json", "stations_es.json", "saints_es.json",
-            "reference_es.json", "courses_es.json",
+            "reference_es.json",
             "psalter_es.json", "psalter_weekly_es.json",
             "psalter_weekly_parts_es.json",
             "hours_parts_es.json", "commune_office_es.json",
@@ -295,21 +295,11 @@ class SpanishOverlayQA {
             // The Septuagesima category fix holds: no stray lowercase bucket.
             assertTrue(ContentStore.reference.none { it.cat == "calendar" })
 
-            // Schola Latina: localized for Spanish speakers — the vowels
-            // lesson addresses a Spanish ear, phonetics are re-keyed to
-            // Spanish orthography, the Ave glosses use the received Spanish
-            // prayer, and the Latin card fronts are untouched.
-            val vowelsCourse = ContentStore.courses.first { it.slug == "vowels" }
-            assertEquals("Las vocales eclesiásticas", vowelsCourse.title)
-            assertEquals("De Vocalibus Ecclesiasticis", vowelsCourse.latin)
-            assertTrue(vowelsCourse.sections[0].html!!.contains("las cinco del español"))
-            val vowelCard = vowelsCourse.sections.first { it.type == "cards" }.items!![0]
-            assertEquals("Dóminus", vowelCard.lat)
-            assertEquals("DÓ-mi-nus", vowelCard.phon)
-            assertEquals("Señor, Amo", vowelCard.eng)
-            val aveCourse = ContentStore.courses.first { it.slug == "ave" }
-            val avePhrases = aveCourse.sections.first { it.type == "phrase" }.items!!
-            assertEquals("Dios te salve, María,", avePhrases[0].eng)
+            // Schola Latina: the Spanish course file, same Latin, Spanish teaching.
+            val lessonEs = ContentStore.schola.lesson("pater1")!!
+            assertEquals("Pater noster, qui es in cælis", lessonEs.latin)
+            assertTrue(lessonEs.title != "The Our Father, I")
+            assertEquals(16, ContentStore.schola.lessons.size)
 
             // The Psalter (Office tranche O1): Torres Amat — DO's psalter
             // was REJECTED where it pasted the modern copyrighted
@@ -480,7 +470,7 @@ class SpanishOverlayQA {
         assertEquals("Jesus Is Condemned to Death", ContentStore.stations.first().title)
         assertEquals("St. Padre Pio", ContentStore.saints.first { it.slug == "pio" }.name)
         assertEquals("Advent", ContentStore.reference.first { it.slug == "cal-advent" }.title)
-        assertEquals("Ecclesiastical Vowels", ContentStore.courses.first { it.slug == "vowels" }.title)
+        assertEquals("The Our Father, I", ContentStore.schola.lesson("pater1")!!.title)
         assertTrue(ContentStore.psalterTextData["psalm1"]!!["eng"]!![0]
             .startsWith("1:1 Blessed is the man"))
         assertEquals("O Lord, Thou wilt open my lips.",

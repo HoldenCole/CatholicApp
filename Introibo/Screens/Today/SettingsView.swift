@@ -434,7 +434,7 @@ struct SettingsView: View {
                 }
                 Button(ContentStore.shared.uiString("common.cancel", "Cancel"), role: .cancel) {}
             } message: {
-                Text(ContentStore.shared.uiString("settings.reset_confirm_sub", "This will clear your followed saint, streaks, rosary history, and mastered lessons. Settings are preserved."))
+                Text(ContentStore.shared.uiString("settings.reset_confirm_sub", "This will clear your followed saint, streaks, rosary history, and Schola progress. Settings are preserved."))
             }
         } footer: {
             Text(ContentStore.shared.uiString("settings.reset_footer", "Clears all local progress. Settings (rite, penance, theme) are not affected."))

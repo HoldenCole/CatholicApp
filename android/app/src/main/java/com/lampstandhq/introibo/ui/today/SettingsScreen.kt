@@ -697,7 +697,7 @@ fun SettingsScreen(
             title = { Text(ContentStore.uiString("settings.reset_confirm", "Clear all local progress?")) },
             text = {
                 Text(
-                    ContentStore.uiString("settings.reset_confirm_sub", "This will clear your followed saint, streaks, rosary history, and mastered lessons. Settings are preserved."),
+                    ContentStore.uiString("settings.reset_confirm_sub", "This will clear your followed saint, streaks, rosary history, and Schola progress. Settings are preserved."),
                 )
             },
             confirmButton = {

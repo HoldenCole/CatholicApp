@@ -52,7 +52,6 @@ ALLOWLIST = [
     ("MISSING", "temporal", "quad6-6r.oratio_3"),
     ("MISSING", "temporal", "quad6-6r.oratio_matutinum"),
     # Spanish phonetic respelling uses English 'ye' for the J sound
-    ("LEAK-EN", "courses", "ave.sections_es[1].items_es[4].phon_es"),
     # lectio4/lectio94 differ only by an i/j spelling (ejiceret/eiceret);
     # the shared Spanish is correct for both
     ("DUP", "sanctoral", "09-23.lectio4+lectio94"),
@@ -519,7 +518,7 @@ def main():
         elif isinstance(node, dict):
             for k, v in node.items():
                 walk_free(file, f"{key}.{k}", v)
-    for fname in ("saints_es.json", "reference_es.json", "courses_es.json",
+    for fname in ("saints_es.json", "reference_es.json",
                   "ui_strings_es.json", "confession_examen_es.json",
                   "confession_guides_es.json"):
         for k, v in load(fname).items():

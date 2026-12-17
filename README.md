@@ -245,7 +245,7 @@ Introibo/
     DailyPrayer.swift             Time and season-aware prayer rotation
     DailyPsalm.swift              30 rotating psalm verses
     OptionalPenance.swift         8 voluntary penances
-    Course.swift, Hour.swift, Saint.swift, Station.swift, etc.
+    Schola.swift, Hour.swift, Saint.swift, Station.swift, etc.
   Design/                        Design system
     Palette.swift                 Colour tokens and semantic theme colours
     Typography.swift              Font scales and SmallLabelStyle
@@ -268,7 +268,7 @@ Introibo/
     psalter.json, psalter_weekly.json, hymns_seasonal.json, canon_variants.json
     commune_office.json, saint_commune.json, saint_office_inherit.json
     mysteries.json, rosary_prayers.json, stations.json, saints.json,
-    courses.json, reference.json, marian_antiphons.json,
+    schola.json, reference.json, marian_antiphons.json,
     confession_examen.json, confession_guides.json
     *_golden.json                 Parity golden fixtures (link/search)
   Screens/                       All UI views
@@ -281,7 +281,7 @@ Introibo/
     Stations/                     StationsView (winding path and prayer)
     Office/                       OfficeView (clock dial), HourView
     Confession/                   ConfessionView, ExamenView, GuideReaderView
-    Learn/                        LearnView, CourseDetailView, FlashCard, QuizView
+    Learn/                        ScholaView (hub), ScholaLessonView, ScholaExerciseView, ScholaUI
     Reference/                    ReferenceView, ReferenceDetailView
     Saints/                       SaintsView, SaintDetailView
   Storage/                       Settings and UserProgress

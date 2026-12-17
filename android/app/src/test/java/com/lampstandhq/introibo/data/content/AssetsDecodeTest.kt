@@ -2,7 +2,6 @@ package com.lampstandhq.introibo.data.content
 
 import com.lampstandhq.introibo.data.model.ConfessionGuide
 import com.lampstandhq.introibo.data.model.MartyrologyData
-import com.lampstandhq.introibo.data.model.Course
 import com.lampstandhq.introibo.data.model.ExamenEntry
 import com.lampstandhq.introibo.data.model.Hour
 import com.lampstandhq.introibo.data.model.MarianAntiphonData
@@ -95,7 +94,10 @@ class AssetsDecodeTest {
         check("prayers.json", { decode<List<Prayer>>("prayers.json") }) { it.isNotEmpty() }
         check("reference.json", { decode<List<ReferenceEntry>>("reference.json") }) { it.isNotEmpty() }
         check("saints.json", { decode<List<Saint>>("saints.json") }) { it.isNotEmpty() }
-        check("courses.json", { decode<List<Course>>("courses.json") }) { it.isNotEmpty() }
+        check("schola.json", { decode<com.lampstandhq.introibo.data.model.ScholaCourse>("schola.json") }) { it.lessons.size == 16 }
+        for (name in listOf("schola_es.json", "schola_fr.json")) {
+            check(name, { decode<com.lampstandhq.introibo.data.model.ScholaCourse>(name) }) { it.lessons.size == 16 }
+        }
         check("missal.json", { decode<List<MissalSection>>("missal.json") }) { it.isNotEmpty() }
         check("mysteries.json", { decode<List<MysterySetData>>("mysteries.json") }) { it.isNotEmpty() }
         check("rosary_prayers.json", { decode<List<RosaryPrayer>>("rosary_prayers.json") }) { it.isNotEmpty() }
@@ -166,7 +168,7 @@ class AssetsDecodeTest {
         check("missal_readings_fr.json", { decode<Map<String, Map<String, String>>>("missal_readings_fr.json") }) { it.size > 500 }
         check("missal_fr.json", { decode<Map<String, kotlinx.serialization.json.JsonObject>>("missal_fr.json") }) { it.size == 47 }
         check("canon_variants_fr.json", { decode<Map<String, Map<String, Map<String, String>>>>("canon_variants_fr.json") }) { it.isNotEmpty() }
-        for (name in listOf("hours_parts_fr.json", "reference_fr.json", "saints_fr.json", "courses_fr.json", "martyrology_fr.json", "prayers_fr.json", "rosary_prayers_fr.json", "mysteries_fr.json", "stations_fr.json", "confession_examen_fr.json",
+        for (name in listOf("hours_parts_fr.json", "reference_fr.json", "saints_fr.json", "martyrology_fr.json", "prayers_fr.json", "rosary_prayers_fr.json", "mysteries_fr.json", "stations_fr.json", "confession_examen_fr.json",
             "confession_guides_fr.json", "daily_psalm_fr.json", "hours_fr.json")) {
             check(name, { decode<Map<String, kotlinx.serialization.json.JsonObject>>(name) }) { it.isNotEmpty() }
         }
@@ -199,7 +201,6 @@ class AssetsDecodeTest {
         check("stations_es.json", { decode<Map<String, Map<String, String>>>("stations_es.json") }) { it.size == 14 }
         check("saints_es.json", { decode<Map<String, kotlinx.serialization.json.JsonObject>>("saints_es.json") }) { it.size == 7 }
         check("reference_es.json", { decode<Map<String, kotlinx.serialization.json.JsonObject>>("reference_es.json") }) { it.size == 42 }
-        check("courses_es.json", { decode<Map<String, kotlinx.serialization.json.JsonObject>>("courses_es.json") }) { it.size == 10 }
         check("psalter_es.json", { decode<Map<String, kotlinx.serialization.json.JsonObject>>("psalter_es.json") }) { it.isNotEmpty() }
         check("psalter_weekly_es.json", { decode<Map<String, Map<String, List<String?>>>>("psalter_weekly_es.json") }) { it.isNotEmpty() }
         check("psalter_weekly_parts_es.json", { decode<Map<String, Map<String, String>>>("psalter_weekly_parts_es.json") }) { it.size == 6 }

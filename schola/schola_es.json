@@ -1,0 +1,7165 @@
+{
+ "version": 1,
+ "chapters": [
+  {
+   "id": "pronuntiatio",
+   "num": 1,
+   "latin": "Pronuntiatio",
+   "title": "La pronunciación",
+   "blurb": "Vocales, consonantes y acento"
+  },
+  {
+   "id": "oratio",
+   "num": 2,
+   "latin": "Oratio",
+   "title": "Las oraciones comunes",
+   "blurb": "Las oraciones y la gramática que encierran"
+  },
+  {
+   "id": "missa",
+   "num": 3,
+   "latin": "Missa",
+   "title": "El Ordinario de la Misa",
+   "blurb": "Lo que responden el monaguillo y el pueblo"
+  },
+  {
+   "id": "lectio",
+   "num": 4,
+   "latin": "Lectio",
+   "title": "Leer por tu cuenta",
+   "blurb": "Salmos, Evangelio y colectas"
+  }
+ ],
+ "lessons": [
+  {
+   "id": "vowels",
+   "chapter": "pronuntiatio",
+   "num": 1,
+   "title": "Vocales y diptongos",
+   "latin": "De vocálibus",
+   "summary": "Cinco vocales puras · æ y œ",
+   "words": [
+    "deus",
+    "dominus",
+    "caelum",
+    "poena",
+    "laus",
+    "amen",
+    "jesus"
+   ],
+   "pages": [
+    {
+     "type": "teach",
+     "title": "Cinco vocales, cinco sonidos",
+     "body": "Buena noticia: el latín de la Iglesia tiene las mismas cinco vocales que el español, y cada una tiene **un solo sonido puro** dondequiera que esté. Mantén el sonido firme. El inglés desliza una vocal en otra (*éi-men*); el latín, como el español, nunca lo hace (*Á-men*).\n\nLa vocal final se pronuncia entera, sin tragársela.",
+     "table": {
+      "caption": "Las cinco vocales",
+      "head": [
+       "Palabra",
+       "Vocal",
+       "Se dice"
+      ],
+      "rows": [
+       [
+        "Pater",
+        "a: como en *casa*",
+        "PA-ter"
+       ],
+       [
+        "Deus",
+        "e: como en *mesa*",
+        "DE-us"
+       ],
+       [
+        "Fílio",
+        "i: como en *misa*",
+        "FÍ-li-o"
+       ],
+       [
+        "Dóminus",
+        "o: como en *coro*",
+        "DÓ-mi-nus"
+       ],
+       [
+        "unum",
+        "u: como en *luna*",
+        "U-num"
+       ]
+      ]
+     },
+     "note": "Cuidado con las lecturas a la inglesa: nunca *ei* por *e*, *ai* por *i* ni *iu* por *u*."
+    },
+    {
+     "type": "exercise",
+     "kind": "match",
+     "prompt": "Une cada palabra con su pronunciación.",
+     "pairs": [
+      [
+       "Deus",
+       "DE-us"
+      ],
+      [
+       "Dóminus",
+       "DÓ-mi-nus"
+      ],
+      [
+       "Amen",
+       "Á-men"
+      ],
+      [
+       "unum",
+       "U-num"
+      ]
+     ],
+     "explain": "Cada vocal conserva su único sonido, como en español: la *e* de *mesa*, la *o* de *coro*, la *a* de *casa*, la *u* de *luna*."
+    },
+    {
+     "type": "teach",
+     "title": "æ, œ y au",
+     "body": "Las letras unidas *æ* y *œ* se pronuncian exactamente como una *e* sencilla: **e**. Así, *cælum* es CHE-lum y *pœnas* es PE-nas: un solo sonido, no dos.\n\nEl grupo *au* suena como en *aula*, en una sola sílaba: *laus* (LAUS), *Laudámus* (lau-DÁ-mus).\n\nCualquier otro par de vocales seguidas se pronuncia por separado: *De-us*, *Fí-li-i*.",
+     "example": {
+      "lat": "Regína cæli, lætáre, allelúja,",
+      "eng": "Reina del cielo, alégrate, aleluya,",
+      "gloss": [
+       {
+        "lat": "Regína",
+        "eng": "Reina"
+       },
+       {
+        "lat": "cæli",
+        "eng": "del cielo",
+        "mark": true
+       },
+       {
+        "lat": "lætáre",
+        "eng": "alégrate",
+        "mark": true
+       },
+       {
+        "lat": "allelúja",
+        "eng": "aleluya"
+       }
+      ]
+     },
+     "note": "*cæli* es CHE-li y *lætáre*, le-TÁ-re. Por qué la *c* suena *ch* lo verás en la próxima lección."
+    },
+    {
+     "type": "exercise",
+     "kind": "choose",
+     "prompt": "¿Qué sonido tiene la *æ* de *sǽcula*?",
+     "options": [
+      "e, una e sencilla",
+      "a-e, dos sonidos",
+      "i, como en sí",
+      "ai, como en aire"
+     ],
+     "answer": 0,
+     "explain": "La *æ* se escribe como una letra y se pronuncia como un solo sonido, una *e* sencilla: SÉ-cu-la."
+    },
+    {
+     "type": "teach",
+     "title": "Las tildes",
+     "body": "Los libros litúrgicos imprimen una tilde sobre una vocal en muchas palabras: *Dóminus*, *grátia*, *sǽcula*, *Kýrie*. Como la tilde española, indica **qué sílaba acentuar**.\n\nNo alarga la vocal ni cambia su sonido: *á* sigue siendo *a*, *ó* sigue siendo *o*. La lección 3 muestra dónde caen las tildes y por qué.",
+     "example": {
+      "lat": "Ave María, grátia plena, Dóminus tecum.",
+      "eng": "Dios te salve, María, llena eres de gracia; el Señor es contigo.",
+      "gloss": [
+       {
+        "lat": "Ave",
+        "eng": "salve"
+       },
+       {
+        "lat": "María",
+        "eng": "María",
+        "mark": true
+       },
+       {
+        "lat": "grátia",
+        "eng": "gracia",
+        "mark": true
+       },
+       {
+        "lat": "plena",
+        "eng": "llena"
+       },
+       {
+        "lat": "Dóminus",
+        "eng": "el Señor",
+        "mark": true
+       },
+       {
+        "lat": "tecum",
+        "eng": "contigo"
+       }
+      ]
+     }
+    },
+    {
+     "type": "exercise",
+     "kind": "choose",
+     "prompt": "En *Dóminus*, ¿qué te indica la tilde sobre la *ó*?",
+     "options": [
+      "Acentúa esta sílaba",
+      "Alarga esta vocal",
+      "Pronuncia esta o como au"
+     ],
+     "answer": 0,
+     "explain": "En los libros litúrgicos la tilde indica solo el acento. La *o* conserva su sonido de siempre: DÓ-mi-nus."
+    },
+    {
+     "type": "teach",
+     "title": "La i consonante: j",
+     "body": "Al comienzo de palabra ante otra vocal, o entre dos vocales, la *i* es consonante y suena como la **y** de *yo*, nunca como la *j* española. Los libros la imprimen *j*: *Jesus* (YE-sus), *ejus* (E-yus), *justum* (YUS-tum), *allelúja* (al-le-LÚ-ya).\n\nAlgunos textos imprimen *i* (*Iesu*, *eius*); el sonido es el mismo. La *y* de *Kýrie* se pronuncia *i*.",
+     "example": {
+      "lat": "Et in Jesum Christum, Fílium ejus únicum, Dóminum nostrum:",
+      "eng": "Y en Jesucristo, su único Hijo, nuestro Señor:",
+      "gloss": [
+       {
+        "lat": "Et in",
+        "eng": "y en"
+       },
+       {
+        "lat": "Jesum",
+        "eng": "Jesús",
+        "mark": true
+       },
+       {
+        "lat": "Christum",
+        "eng": "Cristo"
+       },
+       {
+        "lat": "Fílium",
+        "eng": "Hijo"
+       },
+       {
+        "lat": "ejus",
+        "eng": "de él, su",
+        "mark": true
+       },
+       {
+        "lat": "únicum",
+        "eng": "único"
+       },
+       {
+        "lat": "Dóminum nostrum",
+        "eng": "nuestro Señor"
+       }
+      ]
+     }
+    },
+    {
+     "type": "exercise",
+     "kind": "choose",
+     "prompt": "¿Cómo se pronuncia *ejus*?",
+     "options": [
+      "E-yus",
+      "E-jus",
+      "e-Í-us"
+     ],
+     "answer": 0,
+     "explain": "Entre dos vocales la *j* es consonante y suena como la *y* española, así que la palabra tiene dos sílabas: E-yus. Nunca la *j* áspera del español."
+    }
+   ],
+   "check": [
+    {
+     "kind": "choose",
+     "prompt": "¿Cómo se pronuncia la *i* de *Fílio*?",
+     "options": [
+      "i, como en misa",
+      "ai, como en baile",
+      "una i floja, casi e"
+     ],
+     "answer": 0,
+     "explain": "La *i* latina es siempre una *i* clara: FÍ-li-o."
+    },
+    {
+     "kind": "match",
+     "prompt": "Une cada palabra con su pronunciación.",
+     "pairs": [
+      [
+       "Deus",
+       "DE-us"
+      ],
+      [
+       "cælum",
+       "CHE-lum"
+      ],
+      [
+       "laus",
+       "LAUS"
+      ],
+      [
+       "Amen",
+       "Á-men"
+      ]
+     ],
+     "explain": "La *e* es *e*, la *æ* también es una *e* sencilla, *au* suena como en *aula* en una sílaba, y la *a* es *a*."
+    },
+    {
+     "kind": "choose",
+     "prompt": "¿Qué letras se pronuncian *e*, igual que una *e* sencilla?",
+     "options": [
+      "æ y œ",
+      "au",
+      "ei"
+     ],
+     "answer": 0,
+     "explain": "*Æ* y *œ* son un solo sonido, el mismo que *e*. *Au* suena *au*, y en *ei* se pronuncia cada vocal: *De-i*."
+    },
+    {
+     "kind": "fill",
+     "prompt": "¿Qué palabra se pronuncia *YE-sus*?",
+     "before": "Benedícta tu in muliéribus, et benedíctus fructus ventris tui, ",
+     "after": ".",
+     "eng": "Bendita tú eres entre todas las mujeres, y bendito es el fruto de tu vientre, Jesús.",
+     "options": [
+      "Jesus",
+      "Deus",
+      "ejus"
+     ],
+     "answer": 0,
+     "explain": "La *j* ante vocal suena como *y*, y la *e* es *e*: YE-sus. *Deus* es DE-us; *ejus* es E-yus."
+    },
+    {
+     "kind": "choose",
+     "prompt": "La tilde de *grátia* te indica…",
+     "options": [
+      "qué sílaba acentuar",
+      "que la a es larga",
+      "que la a suena ei"
+     ],
+     "answer": 0,
+     "explain": "La tilde de los libros indica solo el acento. La *a* sigue siendo *a*: GRÁ-tsi-a."
+    },
+    {
+     "kind": "choose",
+     "prompt": "¿Cómo se pronuncia *Dóminus*?",
+     "options": [
+      "DÓ-mi-nus",
+      "DÓ-mi-nos",
+      "do-MÍ-nus"
+     ],
+     "answer": 0,
+     "explain": "Vocales puras (*o*, *i*, *u*, nunca *-os* al final) y el acento en la *ó* marcada."
+    }
+   ]
+  },
+  {
+   "id": "consonants",
+   "chapter": "pronuntiatio",
+   "num": 2,
+   "title": "Consonantes",
+   "latin": "De consonántibus",
+   "summary": "C y g suaves · gn · ti",
+   "words": [
+    "pax",
+    "agnus",
+    "regnum",
+    "gratia",
+    "christus",
+    "regina",
+    "ecce",
+    "nihil"
+   ],
+   "pages": [
+    {
+     "type": "teach",
+     "title": "C: fuerte o suave",
+     "body": "Ante *e*, *i*, *æ*, *œ* o *y*, la *c* suena **ch**, como en *chico*: *pacem* (PA-chem), *cælis* (CHE-lis); nunca como la *c* española de *cena*. En los demás casos es **k**, como en *casa*: *Credo* (CRE-do). *Cálicem* tiene las dos: CÁ-li-chem.\n\nDoble ante *e* o *i*, *cc* suena **tch**: *ecce* (ET-che). Ante otras letras es una *k* doble: *peccáta* (pec-CÁ-ta).",
+     "table": {
+      "caption": "C fuerte y c suave",
+      "head": [
+       "Palabra",
+       "Se dice",
+       "Por qué"
+      ],
+      "rows": [
+       [
+        "Credo",
+        "CRE-do",
+        "ante r: k"
+       ],
+       [
+        "pacem",
+        "PA-chem",
+        "ante e: ch"
+       ],
+       [
+        "cælis",
+        "CHE-lis",
+        "ante æ: ch"
+       ],
+       [
+        "ecce",
+        "ET-che",
+        "cc ante e: tch"
+       ]
+      ]
+     }
+    },
+    {
+     "type": "exercise",
+     "kind": "choose",
+     "prompt": "¿Cómo se pronuncia la *c* de *pacem*?",
+     "options": [
+      "ch, como en chico",
+      "k, como en casa",
+      "z o s, como en cena"
+     ],
+     "answer": 0,
+     "explain": "La *c* va ante *e*, así que es suave: PA-chem."
+    },
+    {
+     "type": "teach",
+     "title": "G, y gn",
+     "body": "La *g* sigue el mismo patrón que la *c*. Ante *e*, *i*, *æ*, *œ* o *y* es suave, cercana a la *y* de *inyectar*, nunca la *j* española: *Regína* (re-YÍ-na), *unigénitum* (u-ni-YÉ-ni-tum). En los demás casos es fuerte, como en *gato*: *Glória*, *ego*.\n\nEl grupo *gn* es **ñ**: *Agnus* (A-ñus), *regnum* (RE-ñum), *dignum* (DI-ñum)."
+    },
+    {
+     "type": "exercise",
+     "kind": "choose",
+     "prompt": "¿Qué palabra tiene una *g* suave, como *y*?",
+     "options": [
+      "Regína",
+      "Glória",
+      "Agnus",
+      "ego"
+     ],
+     "answer": 0,
+     "explain": "En *Regína* la *g* va ante *i*, así que es suave: re-YÍ-na. Ante *l* u *o* es fuerte, y en *Agnus* se une a la *n* para sonar *ñ*."
+    },
+    {
+     "type": "teach",
+     "title": "sc y ti",
+     "body": "Ante *e*, *i*, *æ* u *œ*, el grupo *sc* suena **sh**, como el *shh* con que se pide silencio: *descéndit* (de-SHÉN-dit), *Súscipe* (SÚ-shi-pe). En *excélsis*, la *x* y la *c* juntas dan *k-sh*: ek-SHÉL-sis.\n\nEl grupo *ti* seguido de vocal suena **tsi**: *grátia* (GRÁ-tsi-a), *oratiónem* (o-ra-tsi-Ó-nem). Tras *s*, *t* o *x* se queda en *ti*: *hóstiam* (ÓS-ti-am)."
+    },
+    {
+     "type": "exercise",
+     "kind": "fill",
+     "prompt": "¿Qué palabra se pronuncia *GRÁ-tsi-a*?",
+     "before": "Ave María, ",
+     "after": " plena, Dóminus tecum.",
+     "eng": "Dios te salve, María, llena eres de gracia; el Señor es contigo.",
+     "options": [
+      "grátia",
+      "glória",
+      "María"
+     ],
+     "answer": 0,
+     "explain": "*ti* ante vocal suena *tsi*, y la tilde cae en la primera *a*: GRÁ-tsi-a."
+    },
+    {
+     "type": "teach",
+     "title": "Las demás letras",
+     "body": "La **h** es muda, como en español: *hódie* (Ó-di-e). En *mihi* y *nihil* se pronuncia **k**: MI-ki, NI-kil.\n\n*Ch* es *k*, *th* es *t*, *ph* es *f*. *Qu* es *ku*, como en *cuando*; *x* es *ks*; *j* es *y*. Las demás consonantes suenan casi como en español, y la *r* también.",
+     "table": {
+      "caption": "Ejemplos de la Misa",
+      "head": [
+       "Palabra",
+       "Se dice"
+      ],
+      "rows": [
+       [
+        "Christus",
+        "CRIS-tus"
+       ],
+       [
+        "cathólicam",
+        "ca-TÓ-li-cam"
+       ],
+       [
+        "Prophétas",
+        "pro-FÉ-tas"
+       ],
+       [
+        "qui",
+        "KUI"
+       ],
+       [
+        "pax",
+        "PAX"
+       ],
+       [
+        "Jesus",
+        "YE-sus"
+       ]
+      ]
+     }
+    },
+    {
+     "type": "exercise",
+     "kind": "match",
+     "prompt": "Une cada palabra con su pronunciación.",
+     "pairs": [
+      [
+       "Christus",
+       "CRIS-tus"
+      ],
+      [
+       "hódie",
+       "Ó-di-e"
+      ],
+      [
+       "mihi",
+       "MI-ki"
+      ],
+      [
+       "qui",
+       "KUI"
+      ],
+      [
+       "pax",
+       "PAX"
+      ]
+     ],
+     "explain": "*Ch* es *k*; la *h* es muda, salvo en *mihi* y *nihil*, donde es *k*; *qu* es *ku*; *x* es *ks*."
+    },
+    {
+     "type": "reading",
+     "title": "El Agnus Dei, línea por línea",
+     "lines": [
+      {
+       "lat": "Agnus Dei, qui tollis peccáta mundi: miserére nobis.",
+       "eng": "Cordero de Dios, que quitas los pecados del mundo: ten piedad de nosotros.",
+       "phon": "A-ñus DE-i, kui TOL-lis pec-CÁ-ta MUN-di: mi-se-RÉ-re NO-bis."
+      },
+      {
+       "lat": "Agnus Dei, qui tollis peccáta mundi: miserére nobis.",
+       "eng": "Cordero de Dios, que quitas los pecados del mundo: ten piedad de nosotros.",
+       "phon": "A-ñus DE-i, kui TOL-lis pec-CÁ-ta MUN-di: mi-se-RÉ-re NO-bis."
+      },
+      {
+       "lat": "Agnus Dei, qui tollis peccáta mundi: dona nobis pacem.",
+       "eng": "Cordero de Dios, que quitas los pecados del mundo: danos la paz.",
+       "phon": "A-ñus DE-i, kui TOL-lis pec-CÁ-ta MUN-di: DO-na NO-bis PA-chem."
+      }
+     ]
+    }
+   ],
+   "check": [
+    {
+     "kind": "choose",
+     "prompt": "¿Cómo se pronuncian las dos *c* de *Cálicem*?",
+     "options": [
+      "k, luego ch",
+      "ch, luego k",
+      "k, luego k"
+     ],
+     "answer": 0,
+     "explain": "La primera *c* va ante *a*, así que es fuerte; la segunda va ante *e*, así que es suave: CÁ-li-chem."
+    },
+    {
+     "kind": "choose",
+     "prompt": "¿Cómo se pronuncia *ecce*?",
+     "options": [
+      "ET-che",
+      "EK-ke",
+      "EK-se"
+     ],
+     "answer": 0,
+     "explain": "*cc* ante *e* suena *tch*: ET-che."
+    },
+    {
+     "kind": "match",
+     "prompt": "Une cada palabra con su pronunciación.",
+     "pairs": [
+      [
+       "Agnus",
+       "A-ñus"
+      ],
+      [
+       "regnum",
+       "RE-ñum"
+      ],
+      [
+       "Christus",
+       "CRIS-tus"
+      ],
+      [
+       "grátia",
+       "GRÁ-tsi-a"
+      ],
+      [
+       "nihil",
+       "NI-kil"
+      ]
+     ],
+     "explain": "*gn* es *ñ*, *ch* es *k*, *ti* ante vocal es *tsi*, y la *h* de *nihil* es *k*."
+    },
+    {
+     "kind": "choose",
+     "prompt": "¿En qué palabra es muda la *h*?",
+     "options": [
+      "hódie",
+      "mihi",
+      "nihil"
+     ],
+     "answer": 0,
+     "explain": "La *h* es muda en todas partes salvo en *mihi* y *nihil*, donde es *k*. Así, *hódie* es Ó-di-e."
+    },
+    {
+     "kind": "fill",
+     "prompt": "¿Qué palabra se pronuncia *PA-chem*?",
+     "before": "Agnus Dei, qui tollis peccáta mundi: dona nobis ",
+     "after": ".",
+     "eng": "Cordero de Dios, que quitas los pecados del mundo: danos la paz.",
+     "options": [
+      "pacem",
+      "pacis",
+      "pax"
+     ],
+     "answer": 0,
+     "explain": "La *c* ante *e* suena *ch*, así que *pacem* es PA-chem. *Pacis* es PA-chis; *pax* es PAX."
+    },
+    {
+     "kind": "choose",
+     "prompt": "¿Por qué la *ti* de *hóstiam* suena *ti* y no *tsi*?",
+     "options": [
+      "Va después de una s",
+      "Es tónica",
+      "Termina la palabra"
+     ],
+     "answer": 0,
+     "explain": "*ti* ante vocal suena *tsi*, salvo tras *s*, *t* o *x*: ÓS-ti-am."
+    }
+   ]
+  },
+  {
+   "id": "stress",
+   "chapter": "pronuntiatio",
+   "num": 3,
+   "title": "Sílabas y acento",
+   "latin": "De accéntu",
+   "summary": "Sílabas · leer el acento marcado",
+   "words": [
+    "gloria",
+    "saeculum",
+    "sanctus",
+    "peccatum",
+    "mundus",
+    "terra",
+    "misericordia"
+   ],
+   "pages": [
+    {
+     "type": "teach",
+     "title": "Contar sílabas",
+     "body": "Una palabra latina tiene tantas sílabas como vocales, contando *æ*, *œ* y *au* como una. Así, *Deus* es *De-us* (dos), *Dóminus* es *Dó-mi-nus* (tres) y *Fílii* es *Fí-li-i* (tres: se pronuncia cada *i*).\n\nCada sílaba se pronuncia con claridad, y una sílaba de cada palabra lleva el **acento**."
+    },
+    {
+     "type": "exercise",
+     "kind": "choose",
+     "prompt": "¿Cuántas sílabas tiene *Fílii*?",
+     "options": [
+      "tres",
+      "dos",
+      "cuatro"
+     ],
+     "answer": 0,
+     "explain": "Cada vocal forma una sílaba, y se pronuncian las dos *i* finales: *Fí-li-i*, FÍ-li-i."
+    },
+    {
+     "type": "teach",
+     "title": "Dos sílabas: acento en la primera",
+     "body": "Una palabra de dos sílabas se acentúa **siempre en la primera**: *Deus* (DE-us), *pacem* (PA-chem), *terra* (TE-rra), *sanctus* (SANC-tus), *Agnus* (A-ñus). A diferencia del español, no hay palabras agudas como *café*.\n\nComo no hay nada que decidir, los libros no ponen tilde en estas palabras.",
+     "example": {
+      "lat": "Sanctus, Sanctus, Sanctus, Dóminus Deus Sábaoth.",
+      "eng": "Santo, Santo, Santo es el Señor, Dios de los ejércitos.",
+      "gloss": [
+       {
+        "lat": "Sanctus",
+        "eng": "santo",
+        "mark": true
+       },
+       {
+        "lat": "Dóminus",
+        "eng": "Señor"
+       },
+       {
+        "lat": "Deus",
+        "eng": "Dios",
+        "mark": true
+       },
+       {
+        "lat": "Sábaoth",
+        "eng": "de los ejércitos"
+       }
+      ]
+     }
+    },
+    {
+     "type": "exercise",
+     "kind": "choose",
+     "prompt": "¿Cómo se pronuncia *Deus*?",
+     "options": [
+      "DE-us",
+      "de-US",
+      "DI-us"
+     ],
+     "answer": 0,
+     "explain": "Dos sílabas, así que el acento cae en la primera; y la *e* es *e*, nunca *i*."
+    },
+    {
+     "type": "teach",
+     "title": "Palabras más largas: sigue la tilde",
+     "body": "En una palabra de tres o más sílabas, el acento cae en la **penúltima** sílaba o en la **antepenúltima**: llana o esdrújula, nunca aguda. Cuál de las dos depende de la longitud de las vocales, que no se ve.\n\nPor eso los libros litúrgicos marcan la vocal tónica en estas palabras, y el lector simplemente se apoya en la tilde.",
+     "table": {
+      "caption": "Dónde cae la tilde",
+      "head": [
+       "Palabra",
+       "Se dice",
+       "Acento"
+      ],
+      "rows": [
+       [
+        "peccáta",
+        "pec-CÁ-ta",
+        "penúltima"
+       ],
+       [
+        "María",
+        "ma-RÍ-a",
+        "penúltima"
+       ],
+       [
+        "Dóminus",
+        "DÓ-mi-nus",
+        "antepenúltima"
+       ],
+       [
+        "grátia",
+        "GRÁ-tsi-a",
+        "antepenúltima"
+       ]
+      ]
+     },
+     "note": "Sobre la *æ* la tilde se imprime *ǽ*: *sǽcula*, SÉ-cu-la. De vez en cuando una palabra que empieza con mayúscula queda sin tilde (*Angelis*); la regla sigue valiendo: ÁN-ye-lis."
+    },
+    {
+     "type": "exercise",
+     "kind": "match",
+     "prompt": "Une cada palabra con su pronunciación.",
+     "pairs": [
+      [
+       "Dóminus",
+       "DÓ-mi-nus"
+      ],
+      [
+       "peccáta",
+       "pec-CÁ-ta"
+      ],
+      [
+       "misericórdia",
+       "mi-se-ri-CÓR-di-a"
+      ],
+      [
+       "Regína",
+       "re-YÍ-na"
+      ]
+     ],
+     "explain": "Cada palabra se acentúa en la vocal que lleva la tilde."
+    },
+    {
+     "type": "teach",
+     "title": "El acento puede moverse",
+     "body": "Cuando una palabra cambia de terminación, el acento puede desplazarse, y la tilde con él: *sǽcula* pasa a *sæculórum*, y *peccáta* a *peccatóribus*. Lee la tilde de la palabra que tienes delante.\n\nLas palabras cortas como *et*, *in*, *qui* y *pro* se apoyan en la palabra vecina, de modo que la frase fluye como una sola.",
+     "example": {
+      "lat": "et in sǽcula sæculórum. Amen.",
+      "eng": "y por los siglos de los siglos. Amén.",
+      "gloss": [
+       {
+        "lat": "et in",
+        "eng": "y por"
+       },
+       {
+        "lat": "sǽcula",
+        "eng": "los siglos",
+        "mark": true
+       },
+       {
+        "lat": "sæculórum",
+        "eng": "de los siglos",
+        "mark": true
+       },
+       {
+        "lat": "Amen.",
+        "eng": "Amén."
+       }
+      ]
+     },
+     "note": "Se dice: et in SÉ-cu-la se-cu-LÓ-rum. Á-men."
+    },
+    {
+     "type": "reading",
+     "title": "El Glória Patri, línea por línea",
+     "lines": [
+      {
+       "lat": "Glória Patri, et Fílio, et Spirítui Sancto.",
+       "eng": "Gloria al Padre, y al Hijo, y al Espíritu Santo.",
+       "phon": "GLÓ-ri-a PA-tri, et FÍ-li-o, et spi-RÍ-tu-i SANC-to."
+      },
+      {
+       "lat": "Sicut erat in princípio, et nunc, et semper,",
+       "eng": "Como era en el principio, ahora y siempre,",
+       "phon": "SI-cut E-rat in prin-CHÍ-pi-o, et nunc, et SEM-per,"
+      },
+      {
+       "lat": "et in sǽcula sæculórum. Amen.",
+       "eng": "y por los siglos de los siglos. Amén.",
+       "phon": "et in SÉ-cu-la se-cu-LÓ-rum. Á-men."
+      }
+     ]
+    },
+    {
+     "type": "exercise",
+     "kind": "build",
+     "prompt": "Construye la línea con las tildes tal como las imprimen los libros: «Gloria al Padre, y al Hijo, y al Espíritu Santo.»",
+     "extra": [
+      "Gloría",
+      "Spíritui"
+     ],
+     "explain": "*Glória* es GLÓ-ri-a y *Spirítui* es spi-RÍ-tu-i. *Patri* y *Sancto* tienen dos sílabas, así que no llevan tilde.",
+     "tiles": [
+      "Glória",
+      "Patri,",
+      "et",
+      "Fílio,",
+      "et",
+      "Spirítui",
+      "Sancto."
+     ]
+    }
+   ],
+   "check": [
+    {
+     "kind": "choose",
+     "prompt": "Una palabra de dos sílabas, como *terra*, se acentúa…",
+     "options": [
+      "en la primera sílaba",
+      "en la segunda sílaba",
+      "en ninguna de las dos"
+     ],
+     "answer": 0,
+     "explain": "Las palabras de dos sílabas se acentúan siempre en la primera: TE-rra."
+    },
+    {
+     "kind": "choose",
+     "prompt": "¿Cómo se pronuncia *sæculórum*?",
+     "options": [
+      "se-cu-LÓ-rum",
+      "SÉ-cu-lo-rum",
+      "se-CU-lo-rum"
+     ],
+     "answer": 0,
+     "explain": "La tilde está en la *ó*, así que esa sílaba es la tónica. En *sǽcula* estaba en la primera; con la terminación más larga se ha desplazado."
+    },
+    {
+     "kind": "fill",
+     "prompt": "¿Qué grafía marca el acento de *prin-CHÍ-pi-o*?",
+     "before": "Sicut erat in ",
+     "after": ", et nunc, et semper,",
+     "eng": "Como era en el principio, ahora y siempre,",
+     "options": [
+      "princípio",
+      "príncipio",
+      "principío"
+     ],
+     "answer": 0,
+     "explain": "El acento está en *-CHÍ-*, la antepenúltima sílaba, así que la tilde va sobre esa *i*: *princípio*."
+    },
+    {
+     "kind": "match",
+     "prompt": "Une cada palabra con su pronunciación.",
+     "pairs": [
+      [
+       "sǽcula",
+       "SÉ-cu-la"
+      ],
+      [
+       "sæculórum",
+       "se-cu-LÓ-rum"
+      ],
+      [
+       "peccáta",
+       "pec-CÁ-ta"
+      ],
+      [
+       "peccatóribus",
+       "pec-ca-TÓ-ri-bus"
+      ]
+     ],
+     "explain": "El acento sigue a la tilde, y se desplaza cuando la terminación crece."
+    },
+    {
+     "kind": "choose",
+     "prompt": "¿Por qué los libros no ponen tilde en *Deus* ni en *sanctus*?",
+     "options": [
+      "Las palabras de dos sílabas se acentúan siempre en la primera",
+      "Estas palabras no tienen acento",
+      "Todas sus vocales son breves"
+     ],
+     "answer": 0,
+     "explain": "Con dos sílabas no hay nada que decidir: se acentúa la primera. Los libros marcan solo las palabras de tres o más sílabas."
+    },
+    {
+     "kind": "build",
+     "prompt": "Construye la línea con las tildes tal como las imprimen los libros: «Santa María, Madre de Dios, ruega por nosotros, pecadores,»",
+     "extra": [
+      "Mária,",
+      "peccatoríbus,"
+     ],
+     "explain": "*María* es ma-RÍ-a y *peccatóribus* es pec-ca-TÓ-ri-bus. Las demás palabras tienen una o dos sílabas y no llevan tilde.",
+     "tiles": [
+      "Sancta",
+      "María,",
+      "Mater",
+      "Dei,",
+      "ora",
+      "pro",
+      "nobis",
+      "peccatóribus,"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "signum",
+   "chapter": "oratio",
+   "num": 4,
+   "title": "La señal de la cruz y el Gloria",
+   "latin": "In nómine Patris",
+   "summary": "Los casos · el genitivo · el dativo",
+   "words": [
+    "pater",
+    "filius",
+    "nomen",
+    "in",
+    "et",
+    "nunc",
+    "semper",
+    "principium"
+   ],
+   "pages": [
+    {
+     "type": "teach",
+     "title": "La función de una palabra está en su terminación",
+     "body": "El español muestra quién hace qué sobre todo con el orden y con preposiciones como *de* y *a*. El latín lo muestra con la **terminación** de cada palabra. Un sustantivo toma distintas terminaciones para distintas funciones, y cada una de estas formas se llama *caso*.\n\nAsí, *Pater*, *Patris* y *Patri* son una sola palabra, Padre, con tres funciones. No necesitas todos los casos a la vez: las oraciones los van presentando uno a uno.",
+     "table": {
+      "caption": "Una palabra, tres funciones",
+      "head": [
+       "Latín",
+       "Español"
+      ],
+      "rows": [
+       [
+        "Pater",
+        "Padre (el sujeto, o al hablarle)"
+       ],
+       [
+        "Patris",
+        "del Padre"
+       ],
+       [
+        "Patri",
+        "al Padre"
+       ]
+      ]
+     }
+    },
+    {
+     "type": "exercise",
+     "kind": "choose",
+     "prompt": "¿Por qué el latín cambia *Pater* en *Patris* o *Patri*?",
+     "options": [
+      "La terminación muestra la función de la palabra en la frase",
+      "Para ajustarse al ritmo de la oración",
+      "Porque la palabra aparece más adelante en la frase"
+     ],
+     "answer": 0,
+     "explain": "El latín pone el sentido en la terminación, no en el orden de las palabras. *Patris* significa «del Padre» dondequiera que esté."
+    },
+    {
+     "type": "teach",
+     "title": "El genitivo: «de»",
+     "body": "El **genitivo** es el caso de *de*. En la señal de la cruz las tres Personas van en genitivo, porque cada una depende de *nómine*: el nombre *del* Padre, *del* Hijo, *del* Espíritu Santo.\n\nCada sustantivo tiene su propia terminación de genitivo: *Patris*, *Fílii*. *Spíritus* resulta igual en genitivo; a su lado, *Sancti* (santo) lleva la terminación que muestra el caso.",
+     "example": {
+      "lat": "In nómine Patris, et Fílii, et Spíritus Sancti.",
+      "eng": "En el nombre del Padre, y del Hijo, y del Espíritu Santo.",
+      "gloss": [
+       {
+        "lat": "In",
+        "eng": "en"
+       },
+       {
+        "lat": "nómine",
+        "eng": "nombre"
+       },
+       {
+        "lat": "Patris",
+        "eng": "del Padre",
+        "mark": true
+       },
+       {
+        "lat": "et",
+        "eng": "y"
+       },
+       {
+        "lat": "Fílii",
+        "eng": "del Hijo",
+        "mark": true
+       },
+       {
+        "lat": "et",
+        "eng": "y"
+       },
+       {
+        "lat": "Spíritus Sancti",
+        "eng": "del Espíritu Santo",
+        "mark": true
+       }
+      ]
+     },
+     "table": {
+      "caption": "Forma simple y genitivo",
+      "rows": [
+       [
+        "Pater → Patris",
+        "Padre → del Padre"
+       ],
+       [
+        "Fílius → Fílii",
+        "Hijo → del Hijo"
+       ],
+       [
+        "Spíritus Sanctus → Spíritus Sancti",
+        "Espíritu Santo → del Espíritu Santo"
+       ]
+      ]
+     }
+    },
+    {
+     "type": "teach",
+     "title": "In nómine: «en el nombre»",
+     "body": "*Nómine* es una forma de *nomen*, nombre. Tras *in* con el sentido de «en», el latín usa un caso llamado **ablativo**, que volverá en el Avemaría; *nómine* es esa forma.\n\nAsí, la oración empieza con *in* y el ablativo, y luego tres genitivos que dicen de quién es el nombre. Fíjate: un solo nombre, no tres. Desde antiguo se ha visto en ese singular un signo del único Dios en tres Personas.",
+     "example": {
+      "lat": "In nómine Patris",
+      "eng": "En el nombre del Padre",
+      "gloss": [
+       {
+        "lat": "In",
+        "eng": "en"
+       },
+       {
+        "lat": "nómine",
+        "eng": "el nombre",
+        "mark": true
+       },
+       {
+        "lat": "Patris",
+        "eng": "del Padre"
+       }
+      ]
+     }
+    },
+    {
+     "type": "exercise",
+     "kind": "fill",
+     "before": "In nómine ",
+     "after": ", et Fílii, et Spíritus Sancti.",
+     "eng": "En el nombre del Padre, y del Hijo, y del Espíritu Santo.",
+     "options": [
+      "Patris",
+      "Pater",
+      "Fílii"
+     ],
+     "answer": 0,
+     "explain": "Cada Persona depende de *nómine*, así que cada una va en genitivo: *Patris*, «del Padre». *Pater* es la forma simple; *Fílii* también es genitivo, pero nombra al Hijo."
+    },
+    {
+     "type": "teach",
+     "title": "El dativo: «a»",
+     "body": "El Glória Patri da gloria *a* cada Persona, así que sus nombres van en **dativo**, el caso de *a* o *para*. El latín no necesita verbo aquí, igual que el español: *Glória Patri* es «Gloria al Padre».\n\nCompara las terminaciones con las de la señal de la cruz. Y escucha el acento: una sílaba añadida puede desplazarlo, *Spíritus* pero *Spirítui*.",
+     "example": {
+      "lat": "Glória Patri, et Fílio, et Spirítui Sancto.",
+      "eng": "Gloria al Padre, y al Hijo, y al Espíritu Santo.",
+      "gloss": [
+       {
+        "lat": "Glória",
+        "eng": "gloria"
+       },
+       {
+        "lat": "Patri",
+        "eng": "al Padre",
+        "mark": true
+       },
+       {
+        "lat": "et",
+        "eng": "y"
+       },
+       {
+        "lat": "Fílio",
+        "eng": "al Hijo",
+        "mark": true
+       },
+       {
+        "lat": "et",
+        "eng": "y"
+       },
+       {
+        "lat": "Spirítui Sancto",
+        "eng": "al Espíritu Santo",
+        "mark": true
+       }
+      ]
+     },
+     "table": {
+      "caption": "De y a",
+      "head": [
+       "Latín",
+       "Español"
+      ],
+      "rows": [
+       [
+        "Patris",
+        "del Padre"
+       ],
+       [
+        "Patri",
+        "al Padre"
+       ],
+       [
+        "Fílii",
+        "del Hijo"
+       ],
+       [
+        "Fílio",
+        "al Hijo"
+       ],
+       [
+        "Spíritus Sancti",
+        "del Espíritu Santo"
+       ],
+       [
+        "Spirítui Sancto",
+        "al Espíritu Santo"
+       ]
+      ]
+     }
+    },
+    {
+     "type": "exercise",
+     "kind": "match",
+     "prompt": "Une cada forma con su significado.",
+     "pairs": [
+      [
+       "Patris",
+       "del Padre"
+      ],
+      [
+       "Patri",
+       "al Padre"
+      ],
+      [
+       "Fílii",
+       "del Hijo"
+      ],
+      [
+       "Fílio",
+       "al Hijo"
+      ],
+      [
+       "Spirítui Sancto",
+       "al Espíritu Santo"
+      ]
+     ],
+     "explain": "La raíz se mantiene y la terminación cambia: *Patr-is*, *Patr-i*; *Fíli-i*, *Fíli-o*. La terminación hace el trabajo del «de» o del «a»."
+    },
+    {
+     "type": "teach",
+     "title": "Et, y el resto del Gloria",
+     "body": "*Et* significa «y». El latín lo repite ante cada Persona, *et Fílii, et Spíritus Sancti*, lo que da a ambas oraciones su ritmo sereno y ternario.\n\nEl Glória Patri continúa: como era *in princípio*, en el principio, *et nunc, et semper*, y ahora, y siempre. Ambas oraciones terminan con *Amen*, el «así sea» hebreo.",
+     "example": {
+      "lat": "Sicut erat in princípio, et nunc, et semper,",
+      "eng": "Como era en el principio, ahora y siempre,",
+      "gloss": [
+       {
+        "lat": "Sicut erat",
+        "eng": "como era"
+       },
+       {
+        "lat": "in princípio",
+        "eng": "en el principio"
+       },
+       {
+        "lat": "et",
+        "eng": "y",
+        "mark": true
+       },
+       {
+        "lat": "nunc",
+        "eng": "ahora"
+       },
+       {
+        "lat": "et",
+        "eng": "y",
+        "mark": true
+       },
+       {
+        "lat": "semper",
+        "eng": "siempre"
+       }
+      ]
+     },
+     "note": "*In sǽcula sæculórum* es, palabra por palabra, «por los siglos de los siglos»: el español lo traduce al pie de la letra."
+    },
+    {
+     "type": "exercise",
+     "kind": "build",
+     "prompt": "«Gloria al Padre, y al Hijo.»",
+     "extra": [
+      "Patris",
+      "Fílii"
+     ],
+     "explain": "La gloria se da *a* ellos, así que va el dativo: *Patri*, *Fílio*. *Patris* y *Fílii* significarían «del».",
+     "tiles": [
+      "Glória",
+      "Patri,",
+      "et",
+      "Fílio"
+     ]
+    },
+    {
+     "type": "reading",
+     "title": "Las dos oraciones, línea por línea",
+     "lines": [
+      {
+       "lat": "In nómine Patris, et Fílii, et Spíritus Sancti.",
+       "eng": "En el nombre del Padre, y del Hijo, y del Espíritu Santo.",
+       "phon": "in NÓ-mi-ne PA-tris, et FÍ-li-i, et SPÍ-ri-tus SANC-ti."
+      },
+      {
+       "lat": "Amen.",
+       "eng": "Amén.",
+       "phon": "Á-men."
+      },
+      {
+       "lat": "Glória Patri, et Fílio, et Spirítui Sancto.",
+       "eng": "Gloria al Padre, y al Hijo, y al Espíritu Santo.",
+       "phon": "GLÓ-ri-a PA-tri, et FÍ-li-o, et spi-RÍ-tu-i SANC-to."
+      },
+      {
+       "lat": "Sicut erat in princípio, et nunc, et semper,",
+       "eng": "Como era en el principio, ahora y siempre,",
+       "phon": "SI-cut E-rat in prin-CHÍ-pi-o, et nunc, et SEM-per,"
+      },
+      {
+       "lat": "et in sǽcula sæculórum. Amen.",
+       "eng": "y por los siglos de los siglos. Amén.",
+       "phon": "et in SÉ-cu-la se-cu-LÓ-rum. Á-men."
+      }
+     ]
+    }
+   ],
+   "check": [
+    {
+     "kind": "choose",
+     "prompt": "¿Qué forma significa «del Hijo»?",
+     "options": [
+      "Fílii",
+      "Fílio",
+      "Fílius"
+     ],
+     "answer": 0,
+     "side": "lat",
+     "explain": "El genitivo dice «de»: *Fílii*. *Fílio* es el dativo, «al Hijo»; *Fílius* es la forma simple."
+    },
+    {
+     "kind": "fill",
+     "before": "Glória ",
+     "after": ", et Fílio, et Spirítui Sancto.",
+     "eng": "Gloria al Padre, y al Hijo, y al Espíritu Santo.",
+     "options": [
+      "Patri",
+      "Patris",
+      "Pater"
+     ],
+     "answer": 0,
+     "explain": "La gloria se da *al* Padre: el dativo *Patri*, como *Fílio* y *Spirítui* después."
+    },
+    {
+     "kind": "match",
+     "prompt": "Une cada palabra con su significado.",
+     "pairs": [
+      [
+       "et",
+       "y"
+      ],
+      [
+       "nunc",
+       "ahora"
+      ],
+      [
+       "semper",
+       "siempre"
+      ],
+      [
+       "in princípio",
+       "en el principio"
+      ],
+      [
+       "Amen",
+       "así sea"
+      ]
+     ],
+     "explain": "Las cinco vienen del Glória Patri; *et* y *Amen* cierran también la señal de la cruz."
+    },
+    {
+     "kind": "choose",
+     "prompt": "En la señal de la cruz, ¿por qué *Patris* y no *Patri*?",
+     "options": [
+      "Es el nombre del Padre: el genitivo",
+      "La gloria se da al Padre: el dativo",
+      "Patris es el sujeto de la frase"
+     ],
+     "answer": 0,
+     "explain": "*Nómine* significa «el nombre», y las Personas dicen de quién es: genitivo, «de». *Patri*, «al Padre», pertenece al Glória Patri."
+    },
+    {
+     "kind": "build",
+     "prompt": "«En el nombre del Padre.»",
+     "extra": [
+      "Patri",
+      "nomen"
+     ],
+     "explain": "*In* rige el ablativo *nómine*, y el Padre va en genitivo, *Patris*. *Nomen* es la forma simple; *Patri* significaría «al Padre».",
+     "tiles": [
+      "In",
+      "nómine",
+      "Patris"
+     ]
+    },
+    {
+     "kind": "fill",
+     "before": "In nómine Patris, et Fílii, et Spíritus ",
+     "after": ".",
+     "eng": "En el nombre del Padre, y del Hijo, y del Espíritu Santo.",
+     "options": [
+      "Sancti",
+      "Sancto",
+      "Sanctus"
+     ],
+     "answer": 0,
+     "explain": "*Sancti* va en el mismo caso que *Spíritus*: el genitivo, «del Espíritu Santo». *Sancto* es el dativo del Glória Patri."
+    }
+   ]
+  },
+  {
+   "id": "ave",
+   "chapter": "oratio",
+   "num": 5,
+   "title": "El Avemaría",
+   "latin": "Ave María, grátia plena",
+   "summary": "Vocativo · primera declinación · qui",
+   "words": [
+    "ave",
+    "plenus",
+    "cum",
+    "benedictus",
+    "mulier",
+    "fructus",
+    "venter",
+    "mater",
+    "qui",
+    "orare",
+    "pro",
+    "peccator",
+    "hora",
+    "mors"
+   ],
+   "pages": [
+    {
+     "type": "teach",
+     "title": "Hablar a alguien: el vocativo",
+     "body": "Cuando hablamos *a* alguien, el latín pone el nombre en **vocativo**, el caso de la llamada. En la mayoría de los nombres es igual a la forma simple: *María*. Los de la segunda declinación en *-us* cambian a *-e*: *Dóminus*, el Señor, pasa a *Dómine*, oh Señor; los terminados en *-ius* se acortan en *-i*: *Fílius*, *Fili*.\n\n*Ave* es un saludo, «salve», de ahí «Dios te salve»: la palabra del ángel Gabriel en la Anunciación.",
+     "example": {
+      "lat": "Ave María, grátia plena",
+      "eng": "Dios te salve, María, llena eres de gracia",
+      "gloss": [
+       {
+        "lat": "Ave",
+        "eng": "salve"
+       },
+       {
+        "lat": "María",
+        "eng": "María (a quien se habla)",
+        "mark": true
+       },
+       {
+        "lat": "grátia plena",
+        "eng": "llena de gracia"
+       }
+      ]
+     },
+     "table": {
+      "caption": "Hablar de, hablar a",
+      "rows": [
+       [
+        "Dóminus",
+        "el Señor (hablando de él)"
+       ],
+       [
+        "Dómine",
+        "oh Señor (hablándole a él)"
+       ],
+       [
+        "María",
+        "María, u oh María: la misma forma"
+       ]
+      ]
+     }
+    },
+    {
+     "type": "exercise",
+     "kind": "choose",
+     "prompt": "¿Qué forma usamos al hablar *al* Señor?",
+     "options": [
+      "Dómine",
+      "Dóminus",
+      "Dómini"
+     ],
+     "answer": 0,
+     "side": "lat",
+     "explain": "Para dirigirse a alguien se usa el vocativo, y *Dóminus* cambia *-us* en *-e*: *Dómine*. *Dómini* significa «del Señor»."
+    },
+    {
+     "type": "teach",
+     "title": "Primera declinación: María, Maríæ",
+     "body": "Los sustantivos terminados en *-a*, como *María*, *grátia*, *hora* (hora) y *terra* (tierra), forman la **primera declinación** y comparten un mismo juego de terminaciones.\n\nEn singular, la terminación que hay que vigilar es *-æ*: significa «de» (genitivo) o «a» (dativo). Los títulos que la Iglesia da a Nuestra Señora están llenos de ella.",
+     "example": {
+      "lat": "beátæ Maríæ semper Vírginis",
+      "eng": "de la bienaventurada siempre Virgen María",
+      "gloss": [
+       {
+        "lat": "beátæ",
+        "eng": "de la bienaventurada"
+       },
+       {
+        "lat": "Maríæ",
+        "eng": "de María",
+        "mark": true
+       },
+       {
+        "lat": "semper",
+        "eng": "siempre"
+       },
+       {
+        "lat": "Vírginis",
+        "eng": "de la Virgen"
+       }
+      ]
+     },
+     "table": {
+      "caption": "María, primera declinación",
+      "head": [
+       "Latín",
+       "Uso"
+      ],
+      "rows": [
+       [
+        "María",
+        "María: sujeto, o a quien se habla"
+       ],
+       [
+        "Maríæ",
+        "de María; a María"
+       ],
+       [
+        "Maríam",
+        "a María, como objeto"
+       ],
+       [
+        "María",
+        "con María o por María (ablativo)"
+       ]
+      ]
+     },
+     "note": "La *æ* se pronuncia «e»: *Maríæ*, ma-RÍ-e."
+    },
+    {
+     "type": "exercise",
+     "kind": "fill",
+     "before": "Sancta ",
+     "after": ", Mater Dei, ora pro nobis peccatóribus,",
+     "eng": "Santa María, Madre de Dios, ruega por nosotros, pecadores,",
+     "options": [
+      "María",
+      "Maríæ",
+      "Maríam"
+     ],
+     "answer": 0,
+     "explain": "Le estamos hablando, así que va el vocativo, que en *María* es la forma simple. *Maríæ* significaría «de María»; *Maríam* es la forma de objeto."
+    },
+    {
+     "type": "teach",
+     "title": "Con y entre: el ablativo",
+     "body": "Algunas palabras cortas llevan **ablativo** detrás. *Cum*, con, se pega al final del pronombre: *tecum*, contigo; *nobíscum*, con nosotros; *vobíscum*, con vosotros. El español conserva esa fusión en *contigo* y *conmigo*. El latín suele omitir el verbo: *Dóminus tecum*, el Señor (es) contigo.\n\n*In* con ablativo significa «en» o «entre»: *in muliéribus*, entre las mujeres, de *múlier*, mujer.",
+     "example": {
+      "lat": "Benedícta tu in muliéribus",
+      "eng": "Bendita tú eres entre todas las mujeres",
+      "gloss": [
+       {
+        "lat": "Benedícta",
+        "eng": "bendita"
+       },
+       {
+        "lat": "tu",
+        "eng": "tú (eres)"
+       },
+       {
+        "lat": "in muliéribus",
+        "eng": "entre las mujeres",
+        "mark": true
+       }
+      ]
+     },
+     "table": {
+      "caption": "cum, unido al pronombre",
+      "rows": [
+       [
+        "tecum",
+        "contigo"
+       ],
+       [
+        "nobíscum",
+        "con nosotros"
+       ],
+       [
+        "vobíscum",
+        "con vosotros"
+       ]
+      ]
+     }
+    },
+    {
+     "type": "exercise",
+     "kind": "match",
+     "prompt": "Une cada expresión con su significado.",
+     "pairs": [
+      [
+       "tecum",
+       "contigo"
+      ],
+      [
+       "in muliéribus",
+       "entre las mujeres"
+      ],
+      [
+       "grátia plena",
+       "llena de gracia"
+      ],
+      [
+       "ventris tui",
+       "de tu vientre"
+      ],
+      [
+       "Mater Dei",
+       "Madre de Dios"
+      ]
+     ],
+     "explain": "*Tecum* e *in muliéribus* usan el ablativo. *Ventris* y *Dei* son genitivos, «de»."
+    },
+    {
+     "type": "teach",
+     "title": "Qui y quæ: «que»",
+     "body": "*Qui* significa «que» o «quien», y concuerda con la persona a la que se refiere: *qui* para un hombre, *quæ* para una mujer. El español «que» no cambia; el latín sí.\n\n*Qui* aparece en la próxima lección: *Pater noster, qui es in cælis*. Las antífonas de Nuestra Señora usan *quæ*: Madre del Redentor, *que* permaneces puerta abierta del cielo.",
+     "example": {
+      "lat": "Alma Redemptóris Mater, quæ pérvia cæli porta manes,",
+      "eng": "Madre amable del Redentor, que permaneces puerta abierta del cielo,",
+      "gloss": [
+       {
+        "lat": "Alma",
+        "eng": "amable, bondadosa"
+       },
+       {
+        "lat": "Redemptóris",
+        "eng": "del Redentor"
+       },
+       {
+        "lat": "Mater",
+        "eng": "Madre"
+       },
+       {
+        "lat": "quæ",
+        "eng": "que (ella)",
+        "mark": true
+       },
+       {
+        "lat": "pérvia cæli porta",
+        "eng": "puerta abierta del cielo"
+       },
+       {
+        "lat": "manes",
+        "eng": "permaneces"
+       }
+      ]
+     },
+     "table": {
+      "caption": "El relativo «que»",
+      "rows": [
+       [
+        "qui",
+        "que, quien (referido a un hombre)"
+       ],
+       [
+        "quæ",
+        "que, quien (referido a una mujer)"
+       ]
+      ]
+     }
+    },
+    {
+     "type": "teach",
+     "title": "Ora pro nobis: «ruega por nosotros»",
+     "body": "*Ora* es una petición dirigida a una persona: «ruega», de *oráre*, orar. *Pro*, por, rige ablativo: *pro nobis*, por nosotros. *Peccatóribus*, pecadores, va junto a *nobis* en el mismo caso: por nosotros, pecadores.\n\nLa oración termina *in hora mortis nostræ*: *mortis* es el genitivo de *mors*, muerte, así que «en la hora de nuestra muerte».",
+     "example": {
+      "lat": "ora pro nobis peccatóribus,",
+      "eng": "ruega por nosotros, pecadores,",
+      "gloss": [
+       {
+        "lat": "ora",
+        "eng": "ruega (petición)",
+        "mark": true
+       },
+       {
+        "lat": "pro nobis",
+        "eng": "por nosotros"
+       },
+       {
+        "lat": "peccatóribus",
+        "eng": "pecadores"
+       }
+      ]
+     }
+    },
+    {
+     "type": "exercise",
+     "kind": "build",
+     "prompt": "«Ruega por nosotros, pecadores.»",
+     "extra": [
+      "orat",
+      "peccátor"
+     ],
+     "explain": "*Ora* pide; *pro* rige ablativo, y *peccatóribus* concuerda con *nobis*. *Orat* sería «ella ruega», una afirmación; *peccátor* es un solo pecador, la forma simple.",
+     "tiles": [
+      "ora",
+      "pro",
+      "nobis",
+      "peccatóribus"
+     ]
+    },
+    {
+     "type": "reading",
+     "title": "El Avemaría, línea por línea",
+     "lines": [
+      {
+       "lat": "Ave María, grátia plena, Dóminus tecum.",
+       "eng": "Dios te salve, María, llena eres de gracia; el Señor es contigo.",
+       "phon": "A-ve ma-RÍ-a, GRÁ-tsi-a PLE-na, DÓ-mi-nus TE-cum."
+      },
+      {
+       "lat": "Benedícta tu in muliéribus, et benedíctus fructus ventris tui, Jesus.",
+       "eng": "Bendita tú eres entre todas las mujeres, y bendito es el fruto de tu vientre, Jesús.",
+       "phon": "be-ne-DÍC-ta tu in mu-li-É-ri-bus, et be-ne-DÍC-tus FRUC-tus VEN-tris TU-i, YE-sus."
+      },
+      {
+       "lat": "℟. Sancta María, Mater Dei, ora pro nobis peccatóribus,",
+       "eng": "℟. Santa María, Madre de Dios, ruega por nosotros, pecadores,",
+       "phon": "SANC-ta ma-RÍ-a, MA-ter DE-i, O-ra pro NO-bis pec-ca-TÓ-ri-bus,"
+      },
+      {
+       "lat": "nunc et in hora mortis nostræ. Amen.",
+       "eng": "ahora y en la hora de nuestra muerte. Amén.",
+       "phon": "nunc et in O-ra MOR-tis NOS-tre. Á-men."
+      }
+     ]
+    }
+   ],
+   "check": [
+    {
+     "kind": "choose",
+     "prompt": "¿Qué significa *tecum*?",
+     "options": [
+      "contigo",
+      "con nosotros",
+      "para ti",
+      "te"
+     ],
+     "answer": 0,
+     "explain": "*Cum*, con, se une a *te*, te: *tecum*, contigo. «Con nosotros» es *nobíscum*."
+    },
+    {
+     "kind": "fill",
+     "before": "Benedícta tu in ",
+     "after": ",",
+     "eng": "Bendita tú eres entre todas las mujeres,",
+     "options": [
+      "muliéribus",
+      "múlier",
+      "mulíeris"
+     ],
+     "answer": 0,
+     "explain": "*In* con el sentido de «entre» rige ablativo, aquí plural: *muliéribus*. *Múlier* es la forma simple; *mulíeris* significa «de una mujer»."
+    },
+    {
+     "kind": "choose",
+     "prompt": "¿Qué palabra se referiría a Nuestra Señora: «María, *que*…»?",
+     "options": [
+      "quæ",
+      "qui",
+      "cum"
+     ],
+     "answer": 0,
+     "side": "lat",
+     "explain": "*Quæ* es la forma de *qui* que se refiere a una mujer. *Cum* significa «con»."
+    },
+    {
+     "kind": "match",
+     "prompt": "Une cada palabra con su significado.",
+     "pairs": [
+      [
+       "Mater",
+       "madre"
+      ],
+      [
+       "hora",
+       "hora"
+      ],
+      [
+       "mors",
+       "muerte"
+      ],
+      [
+       "fructus",
+       "fruto"
+      ],
+      [
+       "venter",
+       "vientre"
+      ]
+     ],
+     "explain": "Las cinco vienen del Avemaría: *Mater Dei*, *fructus ventris tui*, *in hora mortis nostræ*."
+    },
+    {
+     "kind": "build",
+     "prompt": "«Santa María, Madre de Dios, ruega por nosotros.»",
+     "extra": [
+      "Maríæ",
+      "orat"
+     ],
+     "explain": "Le hablamos a ella, así que *María* (vocativo), y pedimos con *ora*. *Maríæ* significa «de María»; *orat*, «ella ruega».",
+     "tiles": [
+      "Sancta",
+      "María,",
+      "Mater",
+      "Dei,",
+      "ora",
+      "pro",
+      "nobis"
+     ]
+    },
+    {
+     "kind": "choose",
+     "prompt": "En *ora pro nobis*, ¿qué es *ora*?",
+     "options": [
+      "Una petición: «ruega»",
+      "Una afirmación: «ella ruega»",
+      "Un sustantivo: «oración»"
+     ],
+     "answer": 0,
+     "explain": "*Ora* es la forma de mandato de *oráre*, dirigida a una persona: le pedimos que ruegue."
+    }
+   ]
+  },
+  {
+   "id": "pater1",
+   "chapter": "oratio",
+   "num": 6,
+   "title": "El Padrenuestro, I",
+   "latin": "Pater noster, qui es in cælis",
+   "summary": "Tercera declinación · el deseo",
+   "words": [
+    "noster",
+    "tuus",
+    "esse",
+    "sanctificare",
+    "advenire",
+    "fieri",
+    "voluntas",
+    "sicut"
+   ],
+   "pages": [
+    {
+     "type": "teach",
+     "title": "Pater noster, qui es in cælis",
+     "body": "La oración empieza hablando a Dios: *Pater* va en vocativo, aquí igual a la forma simple. *Noster*, nuestro, va detrás del sustantivo, como en «Padre nuestro».\n\n*Qui es*: que eres. Ojo: el latín *es* equivale a «eres» (tú), no a «es»; viene de *esse*, ser, y el español reza aquí «estás». *In cælis* es *in* con ablativo, como en *in muliéribus*: en los cielos.",
+     "example": {
+      "lat": "Pater noster, qui es in cælis,",
+      "eng": "Padre nuestro, que estás en los cielos,",
+      "gloss": [
+       {
+        "lat": "Pater",
+        "eng": "Padre (a quien se habla)"
+       },
+       {
+        "lat": "noster",
+        "eng": "nuestro"
+       },
+       {
+        "lat": "qui",
+        "eng": "que"
+       },
+       {
+        "lat": "es",
+        "eng": "estás (tú eres)",
+        "mark": true
+       },
+       {
+        "lat": "in cælis",
+        "eng": "en los cielos"
+       }
+      ]
+     },
+     "table": {
+      "caption": "esse, ser",
+      "rows": [
+       [
+        "sum",
+        "soy"
+       ],
+       [
+        "es",
+        "eres"
+       ],
+       [
+        "est",
+        "él, ella es"
+       ]
+      ]
+     },
+     "note": "Más adelante en la oración: *sicut in cælo et in terra*, «así en la tierra como en el cielo». *In* vuelve a regir ablativo, ahora singular: *cælo*, *terra*."
+    },
+    {
+     "type": "exercise",
+     "kind": "choose",
+     "prompt": "¿Qué significa *es* en *qui es in cælis*?",
+     "options": [
+      "eres (tú)",
+      "es (él)",
+      "soy"
+     ],
+     "answer": 0,
+     "explain": "Hablamos al Padre, de tú: *es*, «eres». *Est* es «es»; *sum* es «soy»."
+    },
+    {
+     "type": "teach",
+     "title": "Los posesivos concuerdan",
+     "body": "*Noster* (nuestro) y *tuus* (tu) cambian de terminación según su sustantivo. *Nomen* y *regnum* son neutros, así que *tuum*; *volúntas* es femenino, así que *tua*; *Pater* es masculino, así que *noster*.\n\nEn español *nuestro* también concuerda (*nuestra muerte*), pero *tu* no cambia. En latín sí, y así muestra qué palabras van juntas.",
+     "table": {
+      "caption": "Tu y nuestro, según su sustantivo",
+      "rows": [
+       [
+        "Pater noster",
+        "Padre nuestro (masculino)"
+       ],
+       [
+        "nomen tuum",
+        "tu nombre (neutro)"
+       ],
+       [
+        "regnum tuum",
+        "tu reino (neutro)"
+       ],
+       [
+        "volúntas tua",
+        "tu voluntad (femenino)"
+       ]
+      ]
+     }
+    },
+    {
+     "type": "exercise",
+     "kind": "fill",
+     "before": "Fiat volúntas ",
+     "after": ", sicut in cælo et in terra.",
+     "eng": "Hágase tu voluntad, así en la tierra como en el cielo.",
+     "options": [
+      "tua",
+      "tuum",
+      "tuus"
+     ],
+     "answer": 0,
+     "explain": "*Volúntas* es femenino, así que el posesivo toma la terminación femenina, *tua*. *Tuum* va con los neutros *nomen* y *regnum*."
+    },
+    {
+     "type": "teach",
+     "title": "La tercera declinación: pater, patris",
+     "body": "*Pater* pertenece a la **tercera declinación**, la familia más numerosa de sustantivos latinos. Su forma simple puede terminar de muchas maneras, así que apréndela con el genitivo: el genitivo muestra la raíz a la que se añaden las demás terminaciones.\n\n*Pater, patris*: raíz *patr-*, de ahí *Patri*. *Nomen, nóminis*: raíz *nómin-*, de ahí *in nómine*. Ya conoces otras: *mater*, *mors*, *peccátor*.",
+     "table": {
+      "caption": "Forma simple y genitivo",
+      "head": [
+       "Latín",
+       "Español"
+      ],
+      "rows": [
+       [
+        "pater, patris",
+        "padre, del padre"
+       ],
+       [
+        "nomen, nóminis",
+        "nombre, del nombre"
+       ],
+       [
+        "mater, matris",
+        "madre, de la madre"
+       ],
+       [
+        "mors, mortis",
+        "muerte, de la muerte"
+       ],
+       [
+        "volúntas, voluntátis",
+        "voluntad, de la voluntad"
+       ]
+      ]
+     }
+    },
+    {
+     "type": "exercise",
+     "kind": "fill",
+     "before": "nunc et in hora ",
+     "after": " nostræ. Amen.",
+     "eng": "ahora y en la hora de nuestra muerte. Amén.",
+     "options": [
+      "mortis",
+      "mors",
+      "morte"
+     ],
+     "answer": 0,
+     "explain": "La hora *de* nuestra muerte: el genitivo. Los genitivos de la tercera declinación terminan en *-is*, como *Patris*."
+    },
+    {
+     "type": "teach",
+     "title": "Un deseo: el subjuntivo",
+     "body": "Tres peticiones son deseos, no afirmaciones. Para desear, el latín tiene una forma verbal, el **subjuntivo**, igual que el español, que lo conserva vivo: «santificado *sea*», «*venga*», «*hágase*».\n\n*Sanctificétur*: sea santificado. *Advéniat*: venga. *Fiat*: hágase, sea hecho. Una vocal cambiada o añadida marca el deseo.",
+     "example": {
+      "lat": "Sanctificétur nomen tuum.",
+      "eng": "Santificado sea el tu nombre.",
+      "gloss": [
+       {
+        "lat": "Sanctificétur",
+        "eng": "sea santificado",
+        "mark": true
+       },
+       {
+        "lat": "nomen",
+        "eng": "nombre"
+       },
+       {
+        "lat": "tuum",
+        "eng": "tu"
+       }
+      ]
+     },
+     "table": {
+      "caption": "Afirmación y deseo",
+      "head": [
+       "Latín",
+       "Español"
+      ],
+      "rows": [
+       [
+        "sanctificátur · sanctificétur",
+        "es santificado · sea santificado"
+       ],
+       [
+        "ádvenit · advéniat",
+        "viene · venga"
+       ],
+       [
+        "fit · fiat",
+        "se hace · hágase"
+       ]
+      ]
+     }
+    },
+    {
+     "type": "exercise",
+     "kind": "match",
+     "prompt": "Une cada forma con su significado.",
+     "pairs": [
+      [
+       "sanctificétur",
+       "sea santificado"
+      ],
+      [
+       "advéniat",
+       "venga"
+      ],
+      [
+       "fiat",
+       "hágase"
+      ],
+      [
+       "ádvenit",
+       "viene"
+      ]
+     ],
+     "explain": "Las formas de deseo dicen «que sea…», «que venga…»; *ádvenit* simplemente afirma un hecho."
+    },
+    {
+     "type": "reading",
+     "title": "La primera mitad, línea por línea",
+     "lines": [
+      {
+       "lat": "Pater noster, qui es in cælis, sanctificétur nomen tuum.",
+       "eng": "Padre nuestro, que estás en los cielos, santificado sea el tu nombre.",
+       "phon": "PA-ter NOS-ter, kui es in CHE-lis, sanc-ti-fi-CHÉ-tur NO-men TU-um."
+      },
+      {
+       "lat": "Advéniat regnum tuum. Fiat volúntas tua, sicut in cælo et in terra.",
+       "eng": "Venga a nos el tu reino. Hágase tu voluntad, así en la tierra como en el cielo.",
+       "phon": "ad-VÉ-ni-at RE-ñum TU-um. FI-at vo-LÚN-tas TU-a, SI-cut in CHE-lo et in TE-rra."
+      }
+     ]
+    }
+   ],
+   "check": [
+    {
+     "kind": "build",
+     "prompt": "«Venga a nos el tu reino.»",
+     "extra": [
+      "ádvenit",
+      "tua"
+     ],
+     "explain": "Un deseo, así que *advéniat*, «venga»; *regnum* es neutro, así que *tuum*. *Ádvenit* afirma un hecho; *tua* es femenino.",
+     "tiles": [
+      "Advéniat",
+      "regnum",
+      "tuum."
+     ]
+    },
+    {
+     "kind": "fill",
+     "before": "Pater noster, qui ",
+     "after": " in cælis,",
+     "eng": "Padre nuestro, que estás en los cielos,",
+     "options": [
+      "es",
+      "est",
+      "sum"
+     ],
+     "answer": 0,
+     "explain": "Hablamos al Padre, así que «tú eres»: *es*. *Est* es «es»; *sum* es «soy»."
+    },
+    {
+     "kind": "choose",
+     "prompt": "*Sanctificétur* es un deseo. ¿Qué significa?",
+     "options": [
+      "sea santificado",
+      "es santificado",
+      "santifícalo"
+     ],
+     "answer": 0,
+     "explain": "La terminación *-étur* es la forma de deseo (subjuntivo): «sea santificado». La afirmación simple sería *sanctificátur*."
+    },
+    {
+     "kind": "choose",
+     "prompt": "¿Por qué el latín dice *volúntas tua* pero *nomen tuum*?",
+     "options": [
+      "El posesivo concuerda con su sustantivo: volúntas es femenino, nomen neutro",
+      "Tua significa «tuya», tuum significa «tu»",
+      "Tua es el plural"
+     ],
+     "answer": 0,
+     "explain": "Los posesivos concuerdan con su sustantivo. Ambos significan «tu»; la terminación sigue el género del sustantivo."
+    },
+    {
+     "kind": "match",
+     "prompt": "Une cada palabra con su significado.",
+     "pairs": [
+      [
+       "nomen",
+       "nombre"
+      ],
+      [
+       "regnum",
+       "reino"
+      ],
+      [
+       "volúntas",
+       "voluntad"
+      ],
+      [
+       "terra",
+       "tierra"
+      ],
+      [
+       "sicut",
+       "así como"
+      ]
+     ],
+     "explain": "Las cinco vienen de la primera mitad del Pater Noster."
+    },
+    {
+     "kind": "build",
+     "prompt": "«Así en la tierra como en el cielo.»",
+     "extra": [
+      "cæli",
+      "terræ"
+     ],
+     "explain": "Primero *sicut*, luego dos lugares con *in* y el ablativo singular: *cælo*, *terra*. *Cæli* y *terræ* significarían «del cielo» y «de la tierra». El latín nombra antes el cielo.",
+     "tiles": [
+      "sicut",
+      "in",
+      "cælo",
+      "et",
+      "in",
+      "terra."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pater2",
+   "chapter": "oratio",
+   "num": 7,
+   "title": "El Padrenuestro, II",
+   "latin": "Panem nostrum quotidiánum",
+   "summary": "Mandatos · dativo · acusativo",
+   "words": [
+    "panis",
+    "quotidianus",
+    "dare",
+    "hodie",
+    "dimittere",
+    "debitum",
+    "debitor",
+    "ne",
+    "inducere",
+    "tentatio",
+    "sed",
+    "liberare",
+    "a",
+    "malum"
+   ],
+   "pages": [
+    {
+     "type": "teach",
+     "title": "Pedir: la forma de mandato",
+     "body": "La segunda mitad pasa de los deseos a las peticiones. Para pedir directamente a una persona, el latín usa el **imperativo**, la forma de mandato: *da*, da; *dimítte*, perdona; *líbera*, libra.\n\nA menudo es el verbo sin la *-re* final, como en español sin la *-r*: *dare*, *da*; *dimíttere*, *dimítte*; *liberáre*, *líbera*. Dicho a Dios, no es una exigencia, sino la sencilla petición de un hijo.",
+     "example": {
+      "lat": "Panem nostrum quotidiánum da nobis hódie,",
+      "eng": "El pan nuestro de cada día dánosle hoy,",
+      "gloss": [
+       {
+        "lat": "Panem",
+        "eng": "pan"
+       },
+       {
+        "lat": "nostrum",
+        "eng": "nuestro"
+       },
+       {
+        "lat": "quotidiánum",
+        "eng": "de cada día"
+       },
+       {
+        "lat": "da",
+        "eng": "da (mandato)",
+        "mark": true
+       },
+       {
+        "lat": "nobis",
+        "eng": "(a) nosotros"
+       },
+       {
+        "lat": "hódie",
+        "eng": "hoy"
+       }
+      ]
+     },
+     "table": {
+      "caption": "Verbo y mandato",
+      "rows": [
+       [
+        "dare · da",
+        "dar · da"
+       ],
+       [
+        "dimíttere · dimítte",
+        "perdonar · perdona"
+       ],
+       [
+        "liberáre · líbera",
+        "librar · libra"
+       ]
+      ]
+     }
+    },
+    {
+     "type": "exercise",
+     "kind": "choose",
+     "prompt": "¿Qué palabra es el mandato «da»?",
+     "options": [
+      "da",
+      "dare",
+      "dat"
+     ],
+     "answer": 0,
+     "side": "lat",
+     "explain": "*Da* es *dare* sin *-re*: el mandato. *Dare* es «dar»; *dat* es «él da»."
+    },
+    {
+     "type": "teach",
+     "title": "A quién y qué: dativo y acusativo",
+     "body": "Dos casos trabajan en *da nobis panem*. El **dativo** dice a quién: *nobis*, a nosotros (el *nos* de «dánosle»), como *Patri* en el Glória Patri. El **acusativo** dice qué: *panem*, pan, lo que se da (de *panis*).\n\n*Débita*, deudas, también es acusativo, y lo es *nos* en *líbera nos*, líbranos. Los posesivos concuerdan: *panem nostrum*, *débita nostra*.",
+     "example": {
+      "lat": "et dimítte nobis débita nostra,",
+      "eng": "y perdónanos nuestras deudas,",
+      "gloss": [
+       {
+        "lat": "et",
+        "eng": "y"
+       },
+       {
+        "lat": "dimítte",
+        "eng": "perdona (mandato)"
+       },
+       {
+        "lat": "nobis",
+        "eng": "a nosotros"
+       },
+       {
+        "lat": "débita",
+        "eng": "deudas (objeto)",
+        "mark": true
+       },
+       {
+        "lat": "nostra",
+        "eng": "nuestras"
+       }
+      ]
+     },
+     "table": {
+      "caption": "Quién recibe, y qué",
+      "rows": [
+       [
+        "nobis",
+        "a nosotros, para nosotros (dativo)"
+       ],
+       [
+        "nos",
+        "nos (acusativo)"
+       ],
+       [
+        "panem",
+        "pan (acusativo de panis)"
+       ],
+       [
+        "débita",
+        "deudas (acusativo plural de débitum)"
+       ]
+      ]
+     }
+    },
+    {
+     "type": "exercise",
+     "kind": "fill",
+     "before": "Panem nostrum quotidiánum da ",
+     "after": " hódie,",
+     "eng": "El pan nuestro de cada día dánosle hoy,",
+     "options": [
+      "nobis",
+      "nos",
+      "noster"
+     ],
+     "answer": 0,
+     "explain": "El pan se da *a* nosotros: el dativo, *nobis*. *Nos* es la forma de objeto («líbra*nos*»); *noster* significa «nuestro»."
+    },
+    {
+     "type": "teach",
+     "title": "Así como nosotros perdonamos",
+     "body": "*Dimíttimus*: perdonamos. En presente, la terminación *-mus* significa «nosotros», como la *-mos* española: *laudámus*, alabamos, en la Misa.\n\n*Debitóribus nostris* es dativo plural, «a nuestros deudores»: perdonamos *a* ellos, como pedimos a Dios que nos perdone *a* nosotros. El texto español lo dice tal cual, con deudas y deudores. *Sicut et nos*: así como también nosotros.",
+     "example": {
+      "lat": "sicut et nos dimíttimus debitóribus nostris.",
+      "eng": "así como nosotros perdonamos a nuestros deudores.",
+      "gloss": [
+       {
+        "lat": "sicut et",
+        "eng": "así como también"
+       },
+       {
+        "lat": "nos",
+        "eng": "nosotros"
+       },
+       {
+        "lat": "dimíttimus",
+        "eng": "perdonamos",
+        "mark": true
+       },
+       {
+        "lat": "debitóribus",
+        "eng": "a los deudores"
+       },
+       {
+        "lat": "nostris",
+        "eng": "nuestros"
+       }
+      ]
+     },
+     "table": {
+      "caption": "Un verbo, dos formas",
+      "rows": [
+       [
+        "dimítte",
+        "perdona (pedido a uno)"
+       ],
+       [
+        "dimíttimus",
+        "perdonamos"
+       ]
+      ]
+     }
+    },
+    {
+     "type": "exercise",
+     "kind": "match",
+     "prompt": "Une cada forma con su significado.",
+     "pairs": [
+      [
+       "dimíttimus",
+       "perdonamos"
+      ],
+      [
+       "dimítte",
+       "perdona"
+      ],
+      [
+       "debitóribus",
+       "a los deudores"
+      ],
+      [
+       "débita",
+       "deudas"
+      ]
+     ],
+     "explain": "*-mus* dice «nosotros»; la forma corta pide. *Debitóribus* es dativo plural, *débita* acusativo plural."
+    },
+    {
+     "type": "teach",
+     "title": "Ne indúcas: «no nos induzcas»",
+     "body": "Para pedir que algo *no* suceda, el latín usa *ne* con la forma de deseo: *ne nos indúcas*, literalmente «no nos induzcas». El texto español tradicional dice «no nos dejes caer». *Indúcas* es el subjuntivo de *indúcere*, introducir.\n\nEn *in tentatiónem*, *in* rige acusativo y significa «hacia dentro de». Compara *in cælis*, ablativo, «en los cielos»: el caso te dice si es lugar o movimiento.",
+     "example": {
+      "lat": "Et ne nos indúcas in tentatiónem:",
+      "eng": "Y no nos dejes caer en la tentación,",
+      "gloss": [
+       {
+        "lat": "Et",
+        "eng": "y"
+       },
+       {
+        "lat": "ne",
+        "eng": "no"
+       },
+       {
+        "lat": "nos",
+        "eng": "nos"
+       },
+       {
+        "lat": "indúcas",
+        "eng": "induzcas",
+        "mark": true
+       },
+       {
+        "lat": "in tentatiónem",
+        "eng": "en la tentación (hacia ella)"
+       }
+      ]
+     }
+    },
+    {
+     "type": "teach",
+     "title": "Sed líbera nos a malo",
+     "body": "*Sed* significa «mas» o «pero», como el «mas» del texto español. *Líbera nos*: líbranos, de nuevo un mandato, con *nos* como objeto.\n\n*A malo*: de mal. *A*, de, rige ablativo; ante vocal se convierte en *ab*, como en el *ab omni malo* de la letanía, de todo mal. *Malo* es el ablativo de *malum*, mal.",
+     "example": {
+      "lat": "sed líbera nos a malo.",
+      "eng": "mas líbranos de mal.",
+      "gloss": [
+       {
+        "lat": "sed",
+        "eng": "mas, pero"
+       },
+       {
+        "lat": "líbera",
+        "eng": "libra (mandato)"
+       },
+       {
+        "lat": "nos",
+        "eng": "nos"
+       },
+       {
+        "lat": "a malo",
+        "eng": "de mal",
+        "mark": true
+       }
+      ]
+     }
+    },
+    {
+     "type": "exercise",
+     "kind": "build",
+     "prompt": "«Mas líbranos de mal.»",
+     "extra": [
+      "nobis",
+      "malum"
+     ],
+     "explain": "*Nos* es el objeto de *líbera*; *a* rige ablativo, *malo*. *Nobis* significaría «a nosotros»; *malum* es la forma simple.",
+     "tiles": [
+      "sed",
+      "líbera",
+      "nos",
+      "a",
+      "malo."
+     ]
+    },
+    {
+     "type": "reading",
+     "title": "La segunda mitad, línea por línea",
+     "lines": [
+      {
+       "lat": "Panem nostrum quotidiánum da nobis hódie,",
+       "eng": "El pan nuestro de cada día dánosle hoy,",
+       "phon": "PA-nem NOS-trum kuo-ti-di-Á-num da NO-bis Ó-di-e,"
+      },
+      {
+       "lat": "et dimítte nobis débita nostra, sicut et nos dimíttimus debitóribus nostris.",
+       "eng": "y perdónanos nuestras deudas, así como nosotros perdonamos a nuestros deudores.",
+       "phon": "et di-MÍT-te NO-bis DÉ-bi-ta NOS-tra, SI-cut et nos di-MÍT-ti-mus de-bi-TÓ-ri-bus NOS-tris."
+      },
+      {
+       "lat": "Et ne nos indúcas in tentatiónem: sed líbera nos a malo.",
+       "eng": "Y no nos dejes caer en la tentación, mas líbranos de mal.",
+       "phon": "et ne nos in-DÚ-cas in ten-ta-tsi-Ó-nem: sed LÍ-be-ra nos a MA-lo."
+      },
+      {
+       "lat": "℟. Amen.",
+       "eng": "℟. Amén.",
+       "phon": "Á-men."
+      }
+     ]
+    }
+   ],
+   "check": [
+    {
+     "kind": "choose",
+     "prompt": "¿Qué significa *dimíttimus*?",
+     "options": [
+      "perdonamos",
+      "perdona",
+      "perdonan"
+     ],
+     "answer": 0,
+     "explain": "La terminación *-mus* significa «nosotros», como la *-mos* española. El mandato «perdona» es *dimítte*."
+    },
+    {
+     "kind": "fill",
+     "before": "Et ne nos indúcas in ",
+     "after": ":",
+     "eng": "Y no nos dejes caer en la tentación,",
+     "options": [
+      "tentatiónem",
+      "tentatióne",
+      "tentátio"
+     ],
+     "answer": 0,
+     "explain": "«Hacia» es movimiento, así que *in* rige acusativo: *tentatiónem*. El ablativo *tentatióne* significaría «dentro de la tentación», en reposo."
+    },
+    {
+     "kind": "build",
+     "prompt": "«El pan nuestro de cada día dánosle hoy.»",
+     "extra": [
+      "panis",
+      "nos"
+     ],
+     "explain": "El pan es el objeto, así que *panem*; se da *a* nosotros, así que *nobis*. *Panis* es la forma simple; *nos* sería el objeto, «nos».",
+     "tiles": [
+      "Panem",
+      "nostrum",
+      "quotidiánum",
+      "da",
+      "nobis",
+      "hódie,"
+     ]
+    },
+    {
+     "kind": "choose",
+     "prompt": "En *líbera nos a malo*, ¿qué significa *a*?",
+     "options": [
+      "de",
+      "a",
+      "y"
+     ],
+     "answer": 0,
+     "explain": "*A* (ante vocal *ab*) significa «de», con idea de alejarse, y rige ablativo: *a malo*, de mal. No es la preposición española *a*."
+    },
+    {
+     "kind": "match",
+     "prompt": "Une cada palabra con su significado.",
+     "pairs": [
+      [
+       "panis",
+       "pan"
+      ],
+      [
+       "hódie",
+       "hoy"
+      ],
+      [
+       "débitum",
+       "deuda"
+      ],
+      [
+       "tentátio",
+       "tentación"
+      ],
+      [
+       "malum",
+       "mal"
+      ]
+     ],
+     "explain": "Las cinco vienen de la segunda mitad del Pater Noster, aquí en su forma simple."
+    },
+    {
+     "kind": "fill",
+     "before": "sicut et nos dimíttimus ",
+     "after": " nostris.",
+     "eng": "así como nosotros perdonamos a nuestros deudores.",
+     "options": [
+      "debitóribus",
+      "debitóres",
+      "débita"
+     ],
+     "answer": 0,
+     "explain": "Perdonamos *a* nuestros deudores: el dativo plural, *debitóribus*, que concuerda con *nostris*. *Débita* son las deudas mismas."
+    }
+   ]
+  },
+  {
+   "id": "pronouns",
+   "chapter": "oratio",
+   "num": 8,
+   "title": "Me, te, nos",
+   "latin": "Te rogámus, audi nos",
+   "summary": "Pronombres · mandatos en plural · letanías",
+   "words": [
+    "ego",
+    "tu",
+    "nos",
+    "vos",
+    "audire",
+    "exaudire",
+    "misereri",
+    "rogare",
+    "kyrie",
+    "eleison",
+    "omnis"
+   ],
+   "pages": [
+    {
+     "type": "teach",
+     "title": "Yo y tú",
+     "body": "La oración es una persona que habla a otra, así que unas pocas palabras cortas llevan gran parte del peso. Los pronombres cambian según su función, como en español (*yo*, *me*, *mí*; *tú*, *te*, *ti*): *ego*, yo; *me*, me; *mihi*, a mí. *Tu*, tú; *te*, te; *tibi*, a ti.\n\nComo el español, el latín suele omitir *ego* y *tu*, porque la terminación del verbo ya dice quién: *rogámus*, rogamos.",
+     "example": {
+      "lat": "Fili Dei, te rogámus, audi nos.",
+      "eng": "Hijo de Dios, te rogamos, óyenos.",
+      "gloss": [
+       {
+        "lat": "Fili",
+        "eng": "Hijo (a quien se habla)"
+       },
+       {
+        "lat": "Dei",
+        "eng": "de Dios"
+       },
+       {
+        "lat": "te",
+        "eng": "te",
+        "mark": true
+       },
+       {
+        "lat": "rogámus",
+        "eng": "rogamos"
+       },
+       {
+        "lat": "audi",
+        "eng": "oye (mandato)"
+       },
+       {
+        "lat": "nos",
+        "eng": "nos"
+       }
+      ]
+     },
+     "table": {
+      "caption": "Yo y tú",
+      "head": [
+       "Latín",
+       "Español"
+      ],
+      "rows": [
+       [
+        "ego",
+        "yo"
+       ],
+       [
+        "me",
+        "me (objeto)"
+       ],
+       [
+        "mihi",
+        "a mí, para mí"
+       ],
+       [
+        "tu",
+        "tú"
+       ],
+       [
+        "te",
+        "te (objeto)"
+       ],
+       [
+        "tibi",
+        "a ti, para ti"
+       ]
+      ]
+     }
+    },
+    {
+     "type": "exercise",
+     "kind": "match",
+     "prompt": "Une cada pronombre con su significado.",
+     "pairs": [
+      [
+       "ego",
+       "yo"
+      ],
+      [
+       "me",
+       "me"
+      ],
+      [
+       "mihi",
+       "a mí"
+      ],
+      [
+       "te",
+       "te"
+      ],
+      [
+       "tibi",
+       "a ti"
+      ]
+     ],
+     "explain": "*Me* y *te* son objetos; *mihi* y *tibi* son dativos, «a» o «para»."
+    },
+    {
+     "type": "teach",
+     "title": "Nosotros y vosotros",
+     "body": "Los plurales son igual de cortos: *nos*, nosotros o nos; *nobis*, a nosotros, para nosotros. *Vos*, vosotros; *vobis*, a vosotros.\n\n*Nos* sirve igual de sujeto que de objeto, y *nobis* de dativo y de ablativo; las palabras de alrededor deciden. *Pro nobis*, por nosotros; *Dóminus vobíscum*, el Señor sea con vosotros.",
+     "example": {
+      "lat": "Christe, audi nos.",
+      "eng": "Cristo, óyenos.",
+      "gloss": [
+       {
+        "lat": "Christe",
+        "eng": "oh Cristo"
+       },
+       {
+        "lat": "audi",
+        "eng": "oye (mandato)"
+       },
+       {
+        "lat": "nos",
+        "eng": "nos",
+        "mark": true
+       }
+      ]
+     },
+     "table": {
+      "caption": "Nosotros y vosotros",
+      "head": [
+       "Latín",
+       "Español"
+      ],
+      "rows": [
+       [
+        "nos",
+        "nosotros; nos"
+       ],
+       [
+        "nobis",
+        "a nosotros, para nosotros"
+       ],
+       [
+        "vos",
+        "vosotros"
+       ],
+       [
+        "vobis",
+        "a vosotros, para vosotros"
+       ]
+      ]
+     }
+    },
+    {
+     "type": "exercise",
+     "kind": "fill",
+     "before": "Sancta María, ora pro ",
+     "after": ".",
+     "eng": "Santa María, ruega por nosotros.",
+     "options": [
+      "nobis",
+      "nos",
+      "vobis"
+     ],
+     "answer": 0,
+     "explain": "*Pro* rige ablativo: *nobis*. *Nos* es la forma de objeto; *vobis* sería «por vosotros»."
+    },
+    {
+     "type": "teach",
+     "title": "A uno, a varios: ora, oráte",
+     "body": "La petición a una persona y a varias es distinta, como en español «ruega» y «rogad». A un santo, *ora*, ruega. A todo un grupo, *oráte*, rogad: el plural añade *-te*.\n\nPor eso la Letanía de los Santos dice *Sancte Petre, ora pro nobis*, pero *Omnes sancti Apóstoli et Evangelístæ, oráte pro nobis*. En la Misa el sacerdote se vuelve al pueblo: *Oráte, fratres*, orad, hermanos.",
+     "example": {
+      "lat": "Omnes sancti Mártyres, oráte pro nobis.",
+      "eng": "Todos los santos Mártires, rogad por nosotros.",
+      "gloss": [
+       {
+        "lat": "Omnes",
+        "eng": "todos"
+       },
+       {
+        "lat": "sancti Mártyres",
+        "eng": "santos Mártires"
+       },
+       {
+        "lat": "oráte",
+        "eng": "rogad (a todos vosotros)",
+        "mark": true
+       },
+       {
+        "lat": "pro nobis",
+        "eng": "por nosotros"
+       }
+      ]
+     },
+     "table": {
+      "caption": "Uno y varios",
+      "rows": [
+       [
+        "ora",
+        "ruega (a uno)"
+       ],
+       [
+        "oráte",
+        "rogad (a varios)"
+       ],
+       [
+        "audi",
+        "oye (a uno)"
+       ],
+       [
+        "audíte",
+        "oíd (a varios)"
+       ]
+      ]
+     }
+    },
+    {
+     "type": "exercise",
+     "kind": "choose",
+     "prompt": "¿Qué dice la letanía a *Omnes sancti Ángeli*, todos los santos Ángeles?",
+     "options": [
+      "oráte pro nobis",
+      "ora pro nobis",
+      "orámus pro nobis"
+     ],
+     "answer": 0,
+     "side": "lat",
+     "explain": "Se habla a varios, así que va el mandato plural *oráte*. *Orámus* significa «rogamos»."
+    },
+    {
+     "type": "teach",
+     "title": "La estructura de una letanía",
+     "body": "Una letanía es una cadena de breves súplicas, cada una seguida de la misma respuesta. Aprende las respuestas y podrás rezar cualquier letanía del libro.\n\n*Audi nos* es «óyenos»; *exáudi nos* pide más: «escúchanos», óyenos y concédelo. Fíjate en *miserére nobis* pero *líbera nos*: algunos verbos rigen dativo, como en español «ten piedad *de* nosotros» frente a «líbra*nos*»; apréndelos como frases enteras.",
+     "table": {
+      "caption": "Las respuestas",
+      "rows": [
+       [
+        "Kýrie, eléison",
+        "Señor, ten piedad (griego)"
+       ],
+       [
+        "Christe, audi nos",
+        "Cristo, óyenos"
+       ],
+       [
+        "Christe, exáudi nos",
+        "Cristo, escúchanos"
+       ],
+       [
+        "miserére nobis",
+        "ten piedad de nosotros"
+       ],
+       [
+        "ora pro nobis",
+        "ruega por nosotros"
+       ],
+       [
+        "líbera nos, Dómine",
+        "líbranos, Señor"
+       ],
+       [
+        "te rogámus, audi nos",
+        "te rogamos, óyenos"
+       ]
+      ]
+     }
+    },
+    {
+     "type": "exercise",
+     "kind": "build",
+     "prompt": "«Líbranos, Señor.»",
+     "extra": [
+      "nobis",
+      "Dóminus"
+     ],
+     "explain": "*Líbera* lleva el objeto *nos*, y se habla al Señor: *Dómine*, vocativo. *Nobis* va con *miserére*; *Dóminus* es la forma simple.",
+     "tiles": [
+      "líbera",
+      "nos,",
+      "Dómine."
+     ]
+    },
+    {
+     "type": "reading",
+     "title": "De la Letanía de los Santos",
+     "lines": [
+      {
+       "lat": "V. Kýrie, eléison.",
+       "eng": "V. Señor, ten piedad.",
+       "phon": "KÍ-ri-e, e-LÉ-i-son."
+      },
+      {
+       "lat": "V. Christe, audi nos.",
+       "eng": "V. Cristo, óyenos.",
+       "phon": "CRIS-te, AU-di nos."
+      },
+      {
+       "lat": "R. Christe, exáudi nos.",
+       "eng": "R. Cristo, escúchanos.",
+       "phon": "CRIS-te, ex-ÁU-di nos."
+      },
+      {
+       "lat": "Pater de cælis, Deus,",
+       "eng": "Dios Padre celestial,",
+       "phon": "PA-ter de CHE-lis, DE-us,"
+      },
+      {
+       "lat": "℟. miserére nobis.",
+       "eng": "℟. ten piedad de nosotros.",
+       "phon": "mi-se-RÉ-re NO-bis."
+      },
+      {
+       "lat": "Sancta María, ora pro nobis.",
+       "eng": "Santa María, ruega por nosotros.",
+       "phon": "SANC-ta ma-RÍ-a, O-ra pro NO-bis."
+      },
+      {
+       "lat": "Omnes sancti Ángeli et Archángeli, oráte pro nobis.",
+       "eng": "Todos los santos Ángeles y Arcángeles, rogad por nosotros.",
+       "phon": "OM-nes SANC-ti ÁN-ye-li et ar-CÁN-ye-li, o-RÁ-te pro NO-bis."
+      },
+      {
+       "lat": "Ab omni peccáto, líbera nos, Dómine.",
+       "eng": "De todo pecado, líbranos, Señor.",
+       "phon": "ab OM-ni pec-CÁ-to, LÍ-be-ra nos, DÓ-mi-ne."
+      },
+      {
+       "lat": "Fili Dei, te rogámus, audi nos.",
+       "eng": "Hijo de Dios, te rogamos, óyenos.",
+       "phon": "FI-li DE-i, te ro-GÁ-mus, AU-di nos."
+      }
+     ]
+    }
+   ],
+   "check": [
+    {
+     "kind": "choose",
+     "prompt": "¿Qué significa *te rogámus*?",
+     "options": [
+      "te rogamos",
+      "tú nos ruegas",
+      "os rogamos"
+     ],
+     "answer": 0,
+     "explain": "*Rogámus* termina en *-mus*, «nosotros»; *te* es «te», el objeto. «Os» sería *vos*."
+    },
+    {
+     "kind": "fill",
+     "before": "Omnes sancti Mártyres, ",
+     "after": " pro nobis.",
+     "eng": "Todos los santos Mártires, rogad por nosotros.",
+     "options": [
+      "oráte",
+      "ora",
+      "orat"
+     ],
+     "answer": 0,
+     "explain": "Se habla a todos los Mártires juntos, así que va el mandato plural *oráte*. *Ora* es a uno; *orat* es «él ruega»."
+    },
+    {
+     "kind": "match",
+     "prompt": "Une cada respuesta con su significado.",
+     "pairs": [
+      [
+       "Kýrie, eléison",
+       "Señor, ten piedad"
+      ],
+      [
+       "miserére nobis",
+       "ten piedad de nosotros"
+      ],
+      [
+       "exáudi nos",
+       "escúchanos"
+      ],
+      [
+       "líbera nos",
+       "líbranos"
+      ],
+      [
+       "ora pro nobis",
+       "ruega por nosotros"
+      ]
+     ],
+     "explain": "Estas cinco respuestas sostienen casi todas las letanías del libro."
+    },
+    {
+     "kind": "choose",
+     "prompt": "¿Qué forma significa «a ti» o «para ti»?",
+     "options": [
+      "tibi",
+      "te",
+      "tu",
+      "mihi"
+     ],
+     "answer": 0,
+     "side": "lat",
+     "explain": "*Tibi* es el dativo de *tu*. *Te* es el objeto, «te»; *mihi* es «a mí»."
+    },
+    {
+     "kind": "build",
+     "prompt": "«Cristo, óyenos.»",
+     "extra": [
+      "nobis",
+      "Christus"
+     ],
+     "explain": "Se habla a Cristo, así que va el vocativo *Christe*; *audi* lleva el objeto *nos*. *Christus* es la forma simple; *nobis* significa «a nosotros».",
+     "tiles": [
+      "Christe,",
+      "audi",
+      "nos."
+     ]
+    },
+    {
+     "kind": "choose",
+     "prompt": "¿Por qué una letanía dice *ora pro nobis* a San Pedro, pero *oráte pro nobis* a todos los Apóstoles?",
+     "options": [
+      "Ora se dirige a una persona, oráte a varias",
+      "Oráte es más respetuoso",
+      "Ora se usa solo con santas"
+     ],
+     "answer": 0,
+     "explain": "El mandato añade *-te* cuando se habla a más de una persona, como el español añade *-d*: ruega, rogad."
+    }
+   ]
+  },
+  {
+   "id": "dialogues",
+   "chapter": "missa",
+   "num": 9,
+   "title": "Los diálogos",
+   "latin": "Dóminus vobíscum",
+   "summary": "Exhortaciones · las respuestas",
+   "words": [
+    "cor",
+    "sursum",
+    "habere",
+    "agere",
+    "dignus",
+    "justus",
+    "ire",
+    "missa"
+   ],
+   "pages": [
+    {
+     "type": "teach",
+     "title": "El Señor sea con vosotros",
+     "body": "El sacerdote se vuelve y saluda al pueblo: *Dóminus vobíscum*. No hay verbo. El latín suele omitir «ser» cuando el sentido está claro, y nosotros lo suplimos: «El Señor **sea** con vosotros».\n\n*Vobíscum* es *cum vobis*, «con vosotros», con *cum* pegado al final del pronombre. El latín lo hace con los pronombres personales: *mecum, tecum, nobíscum*, como el español *conmigo* y *contigo*.",
+     "example": {
+      "lat": "Dóminus vobíscum.",
+      "eng": "El Señor sea con vosotros.",
+      "gloss": [
+       {
+        "lat": "Dóminus",
+        "eng": "el Señor"
+       },
+       {
+        "lat": "vobíscum",
+        "eng": "con vosotros",
+        "mark": true
+       }
+      ]
+     },
+     "note": "Ya viste *tecum* en el Avemaría: *Dóminus tecum*, el Señor es contigo."
+    },
+    {
+     "type": "teach",
+     "title": "Y con tu espíritu",
+     "body": "La respuesta: *Et cum spíritu tuo*. Tras *cum* va el ablativo, *spíritu*. *Tuo*, «tu», es un adjetivo posesivo, y un posesivo toma el caso, el género y el número de su sustantivo. Aquí es masculino ablativo singular, para concordar con *spíritu*. Por eso la misma palabra aparece como *tuum* en *nomen tuum* y *tua* en *volúntas tua*.",
+     "example": {
+      "lat": "Et cum spíritu tuo.",
+      "eng": "Y con tu espíritu.",
+      "gloss": [
+       {
+        "lat": "Et",
+        "eng": "y"
+       },
+       {
+        "lat": "cum",
+        "eng": "con"
+       },
+       {
+        "lat": "spíritu",
+        "eng": "espíritu"
+       },
+       {
+        "lat": "tuo",
+        "eng": "tu",
+        "mark": true
+       }
+      ]
+     },
+     "table": {
+      "caption": "Una palabra, tres terminaciones",
+      "rows": [
+       [
+        "nomen tuum",
+        "tu nombre (neutro)"
+       ],
+       [
+        "volúntas tua",
+        "tu voluntad (femenino)"
+       ],
+       [
+        "cum spíritu tuo",
+        "con tu espíritu (masculino, ablativo)"
+       ]
+      ]
+     }
+    },
+    {
+     "type": "exercise",
+     "kind": "choose",
+     "prompt": "¿Por qué *tuo* y no *tuum* en *Et cum spíritu tuo*?",
+     "options": [
+      "Concuerda con spíritu, que va en ablativo tras cum",
+      "Tuo es el plural de tuum",
+      "Tuo significa «de ti»"
+     ],
+     "answer": 0,
+     "explain": "Un posesivo sigue a su sustantivo en caso, género y número. *Spíritu* es masculino ablativo tras *cum*, así que el posesivo es *tuo*."
+    },
+    {
+     "type": "teach",
+     "title": "Oremos: *Orémus*",
+     "body": "*Orémus* significa «oremos». Es el subjuntivo, el modo del deseo que viste en *sanctificétur*, con la terminación *-mus*, «nosotros»: un deseo para nosotros mismos, una invitación.\n\nLa señal es un cambio de vocal, exactamente como en español. Los verbos en *-áre* cambian su *a* por *e* (*oráre*, *orémus*: orar, oremos). Casi todos los demás toman *a* (*ágere*, *agámus*; *benedícere*, *benedicámus*: bendecir, bendigamos).",
+     "table": {
+      "caption": "Las exhortaciones de la Misa",
+      "head": [
+       "Latín",
+       "Español"
+      ],
+      "rows": [
+       [
+        "Orémus.",
+        "Oremos."
+       ],
+       [
+        "Grátias agámus.",
+        "Demos gracias."
+       ],
+       [
+        "Benedicámus Dómino.",
+        "Bendigamos al Señor."
+       ]
+      ]
+     },
+     "note": "*Grátias ágere*, literalmente «rendir gracias», es como el latín dice «dar gracias»."
+    },
+    {
+     "type": "exercise",
+     "kind": "fill",
+     "before": "Grátias ",
+     "after": " Dómino Deo nostro.",
+     "eng": "Demos gracias al Señor, nuestro Dios.",
+     "options": [
+      "agámus",
+      "ágimus",
+      "age"
+     ],
+     "answer": 0,
+     "explain": "«Demos» pide el subjuntivo, *agámus*. *Ágimus* afirma un hecho, «damos», como en el Glória; *age* es un mandato a una persona."
+    },
+    {
+     "type": "teach",
+     "title": "Levantad los corazones",
+     "body": "*Sursum corda*: «arriba los corazones». Tampoco aquí hay verbo; el misal español lo suple: «Levantad los corazones». *Corda* es el plural de *cor*, corazón, neutro de la tercera declinación, y los plurales neutros terminan en *-a*. El pueblo responde *Habémus ad Dóminum*, «los tenemos hacia el Señor», con la *-mus* de «nosotros».\n\nLuego *Dignum et justum est*: «Digno y justo es». Los adjetivos van en neutro porque el sujeto es un simple «ello».",
+     "example": {
+      "lat": "Sursum corda.",
+      "eng": "Levantad los corazones.",
+      "gloss": [
+       {
+        "lat": "Sursum",
+        "eng": "arriba, en alto"
+       },
+       {
+        "lat": "corda",
+        "eng": "corazones",
+        "mark": true
+       }
+      ]
+     }
+    },
+    {
+     "type": "exercise",
+     "kind": "build",
+     "prompt": "«Digno y justo es.»",
+     "tiles": [
+      "Dignum",
+      "et",
+      "justum",
+      "est."
+     ],
+     "extra": [
+      "dignus",
+      "sunt"
+     ],
+     "explain": "El sujeto es «ello», así que los adjetivos van en neutro, *dignum* y *justum*, con el singular *est*."
+    },
+    {
+     "type": "teach",
+     "title": "Por siempre; id",
+     "body": "Las oraciones dichas en voz alta terminan con *Per ómnia sǽcula sæculórum*, «por todos los siglos de los siglos», es decir, para siempre. *Sæculórum* es genitivo plural. El pueblo lo sella: *Amen*, el «así sea» hebreo.\n\nLa Misa se cierra con *Ite, Missa est*. *Ite* es el mandato plural «id» (a una persona, *i*). *Missa est* suele leerse «es la despedida», y de esa palabra, *Missa*, toma su nombre la Misa.",
+     "example": {
+      "lat": "Ite, Missa est.",
+      "eng": "Idos, la Misa ha terminado.",
+      "gloss": [
+       {
+        "lat": "Ite",
+        "eng": "id (todos vosotros)",
+        "mark": true
+       },
+       {
+        "lat": "Missa",
+        "eng": "la despedida"
+       },
+       {
+        "lat": "est",
+        "eng": "es"
+       }
+      ]
+     },
+     "note": "La respuesta, *Deo grátias*, es «gracias a Dios» (en el misal, «Demos gracias a Dios»): *Deo* es dativo."
+    },
+    {
+     "type": "exercise",
+     "kind": "match",
+     "prompt": "Une cada línea con su significado.",
+     "pairs": [
+      [
+       "Dóminus vobíscum.",
+       "El Señor sea con vosotros."
+      ],
+      [
+       "Sursum corda.",
+       "Levantad los corazones."
+      ],
+      [
+       "Orémus.",
+       "Oremos."
+      ],
+      [
+       "Ite, Missa est.",
+       "Idos, la Misa ha terminado."
+      ],
+      [
+       "Deo grátias.",
+       "Demos gracias a Dios."
+      ]
+     ],
+     "explain": "Estas pocas líneas contienen toda la parte del pueblo en los diálogos de la Misa."
+    },
+    {
+     "type": "reading",
+     "title": "El diálogo del Prefacio y la despedida",
+     "lines": [
+      {
+       "lat": "Per ómnia sǽcula sæculórum.",
+       "eng": "Por todos los siglos de los siglos.",
+       "phon": "per ÓM-ni-a SÉ-cu-la se-cu-LÓ-rum"
+      },
+      {
+       "lat": "Amen.",
+       "eng": "Amén.",
+       "phon": "Á-men"
+      },
+      {
+       "lat": "Dóminus vobíscum.",
+       "eng": "El Señor sea con vosotros.",
+       "phon": "DÓ-mi-nus vo-BÍS-cum"
+      },
+      {
+       "lat": "Et cum spíritu tuo.",
+       "eng": "Y con tu espíritu.",
+       "phon": "et cum SPÍ-ri-tu TU-o"
+      },
+      {
+       "lat": "Sursum corda.",
+       "eng": "Levantad los corazones.",
+       "phon": "SUR-sum COR-da"
+      },
+      {
+       "lat": "Habémus ad Dóminum.",
+       "eng": "Los tenemos levantados hacia el Señor.",
+       "phon": "a-BÉ-mus ad DÓ-mi-num"
+      },
+      {
+       "lat": "Grátias agámus Dómino Deo nostro.",
+       "eng": "Demos gracias al Señor, nuestro Dios.",
+       "phon": "GRÁ-tsi-as a-GÁ-mus DÓ-mi-no DE-o NOS-tro"
+      },
+      {
+       "lat": "Dignum et justum est.",
+       "eng": "Digno y justo es.",
+       "phon": "DI-ñum et YUS-tum est"
+      },
+      {
+       "lat": "Ite, Missa est.",
+       "eng": "Idos, la Misa ha terminado.",
+       "phon": "I-te, MIS-sa est"
+      },
+      {
+       "lat": "Deo grátias.",
+       "eng": "Demos gracias a Dios.",
+       "phon": "DE-o GRÁ-tsi-as"
+      }
+     ]
+    }
+   ],
+   "check": [
+    {
+     "kind": "choose",
+     "side": "lat",
+     "prompt": "El sacerdote dice *Dóminus vobíscum*. ¿Qué respondes?",
+     "options": [
+      "Et cum spíritu tuo.",
+      "Habémus ad Dóminum.",
+      "Deo grátias.",
+      "Amen."
+     ],
+     "answer": 0,
+     "explain": "«El Señor sea con vosotros» se responde «Y con tu espíritu», *Et cum spíritu tuo*."
+    },
+    {
+     "kind": "fill",
+     "before": "Sursum ",
+     "after": ".",
+     "eng": "Levantad los corazones.",
+     "options": [
+      "corda",
+      "cor",
+      "cordis"
+     ],
+     "answer": 0,
+     "explain": "Todos nuestros corazones, así que plural: *cor* es neutro, y los plurales neutros terminan en *-a*."
+    },
+    {
+     "kind": "choose",
+     "prompt": "¿Qué significa *Orémus*?",
+     "options": [
+      "Oremos",
+      "Oramos",
+      "Ora",
+      "Hemos orado"
+     ],
+     "answer": 0,
+     "explain": "La *-e-* del subjuntivo y la *-mus* de «nosotros» forman una invitación: oremos, igual que en español."
+    },
+    {
+     "kind": "build",
+     "prompt": "«Demos gracias al Señor, nuestro Dios.»",
+     "tiles": [
+      "Grátias",
+      "agámus",
+      "Dómino",
+      "Deo",
+      "nostro."
+     ],
+     "extra": [
+      "ágimus",
+      "Dóminum"
+     ],
+     "explain": "*Agámus* es «demos»; las gracias se dan **al** Señor, así que *Dómino Deo nostro* va en dativo."
+    },
+    {
+     "kind": "match",
+     "prompt": "Une cada palabra con su significado.",
+     "pairs": [
+      [
+       "cor",
+       "corazón"
+      ],
+      [
+       "dignus",
+       "digno"
+      ],
+      [
+       "justus",
+       "justo"
+      ],
+      [
+       "sursum",
+       "arriba"
+      ],
+      [
+       "Ite",
+       "id (dicho a varios)"
+      ]
+     ],
+     "explain": "Cada una viene del diálogo antes del Prefacio o de la despedida."
+    },
+    {
+     "kind": "fill",
+     "before": "Per ómnia sǽcula ",
+     "after": ".",
+     "eng": "Por todos los siglos de los siglos.",
+     "options": [
+      "sæculórum",
+      "sǽculi",
+      "sǽculo"
+     ],
+     "answer": 0,
+     "explain": "Siglos **de** los siglos: el genitivo plural, *sæculórum*."
+    }
+   ]
+  },
+  {
+   "id": "kyrie",
+   "chapter": "missa",
+   "num": 10,
+   "title": "Kýrie y Glória",
+   "latin": "Glória in excélsis",
+   "summary": "El Kyrie griego · el presente",
+   "words": [
+    "laudare",
+    "benedicere",
+    "adorare",
+    "glorificare",
+    "tollere",
+    "propter",
+    "magnus",
+    "solus"
+   ],
+   "pages": [
+    {
+     "type": "teach",
+     "title": "Una oración griega",
+     "body": "El Kýrie es la única oración griega del Ordinario, recuerdo de que la Iglesia primitiva rezaba en griego además de en latín. *Kýrie* es «oh Señor», un vocativo como *Dómine*; *eléison* es «ten piedad». *Christe, eléison*: «Cristo, ten piedad».\n\nEl sacerdote y el monaguillo alternan: *Kýrie* tres veces, *Christe* tres veces, *Kýrie* tres veces. Nueve súplicas en total.",
+     "example": {
+      "lat": "Kýrie, eléison.",
+      "eng": "Señor, ten piedad.",
+      "gloss": [
+       {
+        "lat": "Kýrie",
+        "eng": "oh Señor"
+       },
+       {
+        "lat": "eléison",
+        "eng": "ten piedad",
+        "mark": true
+       }
+      ]
+     }
+    },
+    {
+     "type": "exercise",
+     "kind": "choose",
+     "prompt": "¿Qué significa *eléison*?",
+     "options": [
+      "ten piedad",
+      "oh Señor",
+      "santo",
+      "óyenos"
+     ],
+     "answer": 0,
+     "explain": "*Eléison* es griego y significa «ten piedad», la misma súplica que el latín *miserére*."
+    },
+    {
+     "type": "teach",
+     "title": "Te alabamos",
+     "body": "En el Glória toda la Iglesia habla a una sola voz: *Laudámus te. Benedícimus te. Adorámus te. Glorificámus te.* Cada verbo está en presente y termina en *-mus*, «nosotros», la *-mos* del español: alabamos, bendecimos. *Te* es el acusativo, aquel a quien alabamos.\n\nLa vocal ante *-mus* depende del verbo: *-ámus* para los verbos en *-áre* (*laudáre*), *-imus* para verbos como *benedícere* y *ágere*.",
+     "table": {
+      "caption": "Las alabanzas del Glória",
+      "head": [
+       "Latín",
+       "Español"
+      ],
+      "rows": [
+       [
+        "Laudámus te.",
+        "Te alabamos."
+       ],
+       [
+        "Benedícimus te.",
+        "Te bendecimos."
+       ],
+       [
+        "Adorámus te.",
+        "Te adoramos."
+       ],
+       [
+        "Glorificámus te.",
+        "Te glorificamos."
+       ],
+       [
+        "Grátias ágimus tibi.",
+        "Te damos gracias."
+       ]
+      ]
+     },
+     "note": "Las gracias se dan **a** alguien, así que la última línea lleva *tibi*, el dativo. En español *te* sirve para ambos casos; el latín distingue *te* y *tibi*."
+    },
+    {
+     "type": "exercise",
+     "kind": "fill",
+     "before": "",
+     "after": " te.",
+     "eng": "Te bendecimos.",
+     "options": [
+      "Benedícimus",
+      "Benedicámus",
+      "Benedíctus"
+     ],
+     "answer": 0,
+     "explain": "*Benedícimus* dice lo que hacemos: «bendecimos». *Benedicámus* es la invitación «bendigamos»; *benedíctus* es «bendito»."
+    },
+    {
+     "type": "teach",
+     "title": "Tú que quitas",
+     "body": "*Qui tollis peccáta mundi*: «tú que quitas los pecados del mundo». La terminación *-s* marca «tú», una persona, exactamente como en español: *quitas*, *estás*. El verbo latino lleva la persona en su terminación, así que rara vez necesita pronombre. La línea siguiente funciona igual: *Qui sedes ad déxteram Patris*, «que estás sentado a la diestra del Padre».",
+     "table": {
+      "caption": "Un verbo, seis personas",
+      "rows": [
+       [
+        "laudo",
+        "alabo"
+       ],
+       [
+        "laudas",
+        "alabas"
+       ],
+       [
+        "laudat",
+        "alaba"
+       ],
+       [
+        "laudámus",
+        "alabamos"
+       ],
+       [
+        "laudátis",
+        "alabáis"
+       ],
+       [
+        "laudant",
+        "alaban"
+       ]
+      ]
+     }
+    },
+    {
+     "type": "exercise",
+     "kind": "choose",
+     "prompt": "En *qui tollis*, ¿qué te dice la terminación *-s*?",
+     "options": [
+      "El que quita es «tú», una persona",
+      "El verbo es plural",
+      "Es un mandato"
+     ],
+     "answer": 0,
+     "explain": "*-s* es la terminación de «tú»: hablamos directamente a Cristo, «tú que quitas»."
+    },
+    {
+     "type": "teach",
+     "title": "Los pecados del mundo",
+     "body": "*Peccáta* es el plural de *peccátum*, pecado, neutro de la segunda declinación; como *corda*, termina en *-a*. *Mundi* es el genitivo de *mundus*: «del mundo».\n\nDos frases más: *propter magnam glóriam tuam*, «por tu gran gloria» (el misal dice «inmensa»). *Propter* rige acusativo, y *magnam* concuerda con *glóriam*. Y *Tu solus Sanctus*: «Tú solo eres Santo», con «eres» sobrentendido.",
+     "example": {
+      "lat": "Qui tollis peccáta mundi",
+      "eng": "Tú que quitas los pecados del mundo",
+      "gloss": [
+       {
+        "lat": "Qui",
+        "eng": "que"
+       },
+       {
+        "lat": "tollis",
+        "eng": "quitas"
+       },
+       {
+        "lat": "peccáta",
+        "eng": "los pecados",
+        "mark": true
+       },
+       {
+        "lat": "mundi",
+        "eng": "del mundo"
+       }
+      ]
+     }
+    },
+    {
+     "type": "exercise",
+     "kind": "build",
+     "prompt": "«Te damos gracias por tu inmensa gloria.»",
+     "tiles": [
+      "Grátias",
+      "ágimus",
+      "tibi",
+      "propter",
+      "magnam",
+      "glóriam",
+      "tuam."
+     ],
+     "extra": [
+      "magna",
+      "te"
+     ],
+     "explain": "*Propter* rige acusativo, así que *magnam glóriam tuam*; las gracias se dan **a** ti, así que *tibi*."
+    },
+    {
+     "type": "reading",
+     "title": "Del Glória",
+     "lines": [
+      {
+       "lat": "Glória in excélsis Deo,",
+       "eng": "Gloria a Dios en las alturas,",
+       "phon": "GLÓ-ri-a in ek-SHÉL-sis DE-o"
+      },
+      {
+       "lat": "et in terra pax homínibus bonæ voluntátis.",
+       "eng": "y en la tierra paz a los hombres de buena voluntad.",
+       "phon": "et in TE-rra pax o-MÍ-ni-bus BO-ne vo-lun-TÁ-tis"
+      },
+      {
+       "lat": "Laudámus te. Benedícimus te.",
+       "eng": "Te alabamos. Te bendecimos.",
+       "phon": "lau-DÁ-mus te. be-ne-DÍ-chi-mus te"
+      },
+      {
+       "lat": "Adorámus te. Glorificámus te.",
+       "eng": "Te adoramos. Te glorificamos.",
+       "phon": "a-do-RÁ-mus te. glo-ri-fi-CÁ-mus te"
+      },
+      {
+       "lat": "Grátias ágimus tibi propter magnam glóriam tuam.",
+       "eng": "Te damos gracias por tu inmensa gloria.",
+       "phon": "GRÁ-tsi-as Á-yi-mus TI-bi PROP-ter MA-ñam GLÓ-ri-am TU-am"
+      },
+      {
+       "lat": "Qui tollis peccáta mundi, miserére nobis.",
+       "eng": "Tú que quitas los pecados del mundo, ten piedad de nosotros.",
+       "phon": "kui TOL-lis pec-CÁ-ta MUN-di, mi-se-RÉ-re NO-bis"
+      },
+      {
+       "lat": "Qui sedes ad déxteram Patris, miserére nobis.",
+       "eng": "Tú que estás sentado a la diestra del Padre, ten piedad de nosotros.",
+       "phon": "kui SE-des ad DÉKS-te-ram PA-tris, mi-se-RÉ-re NO-bis"
+      },
+      {
+       "lat": "Quóniam tu solus Sanctus. Tu solus Dóminus.",
+       "eng": "Porque tú solo eres Santo. Tú solo Señor.",
+       "phon": "KUÓ-ni-am tu SO-lus SANC-tus. tu SO-lus DÓ-mi-nus"
+      },
+      {
+       "lat": "Tu solus Altíssimus, Jesu Christe.",
+       "eng": "Tú solo Altísimo, Jesucristo.",
+       "phon": "tu SO-lus al-TÍS-si-mus, YE-su CRIS-te"
+      }
+     ]
+    }
+   ],
+   "check": [
+    {
+     "kind": "choose",
+     "prompt": "¿En qué lengua está el *Kýrie, eléison*?",
+     "options": [
+      "Griego",
+      "Hebreo",
+      "Latín"
+     ],
+     "answer": 0,
+     "explain": "Es griego, la única oración griega del Ordinario. *Amen*, *Hosánna* y *Sábaoth* son hebreas."
+    },
+    {
+     "kind": "match",
+     "prompt": "Une cada palabra con su significado.",
+     "pairs": [
+      [
+       "laudáre",
+       "alabar"
+      ],
+      [
+       "adoráre",
+       "adorar"
+      ],
+      [
+       "tóllere",
+       "quitar"
+      ],
+      [
+       "peccátum",
+       "pecado"
+      ],
+      [
+       "mundus",
+       "mundo"
+      ]
+     ],
+     "explain": "Las cinco vienen del Glória."
+    },
+    {
+     "kind": "fill",
+     "before": "Qui ",
+     "after": " peccáta mundi, miserére nobis.",
+     "eng": "Tú que quitas los pecados del mundo, ten piedad de nosotros.",
+     "options": [
+      "tollis",
+      "tollit",
+      "tóllimus"
+     ],
+     "answer": 0,
+     "explain": "Hablamos a Cristo, «tú que quitas», así que va la terminación de «tú», *-s*: *tollis*."
+    },
+    {
+     "kind": "choose",
+     "prompt": "¿Qué significa *Glorificámus te*?",
+     "options": [
+      "Te glorificamos",
+      "Que te glorifiquemos",
+      "Glorifícanos",
+      "Tú nos glorificas"
+     ],
+     "answer": 0,
+     "explain": "*-ámus* es el «nosotros» del presente; *te*, el acusativo, es aquel a quien glorificamos."
+    },
+    {
+     "kind": "build",
+     "prompt": "«Tú solo eres el Señor.»",
+     "tiles": [
+      "Tu",
+      "solus",
+      "Dóminus."
+     ],
+     "extra": [
+      "Dóminum",
+      "solum"
+     ],
+     "explain": "«Eres» se sobrentiende. *Dóminus* va en nominativo porque nombra al mismo sujeto, *tu*."
+    },
+    {
+     "kind": "fill",
+     "before": "Grátias ágimus tibi propter ",
+     "after": " glóriam tuam.",
+     "eng": "Te damos gracias por tu inmensa gloria.",
+     "options": [
+      "magnam",
+      "magna",
+      "magnæ"
+     ],
+     "answer": 0,
+     "explain": "*Magnam* concuerda con *glóriam*: femenino acusativo, tras *propter*."
+    }
+   ]
+  },
+  {
+   "id": "confiteor",
+   "chapter": "missa",
+   "num": 11,
+   "title": "El Confíteor",
+   "latin": "Confíteor Deo",
+   "summary": "He pecado · el perfecto",
+   "words": [
+    "confiteri",
+    "peccare",
+    "nimis",
+    "cogitatio",
+    "verbum",
+    "opus",
+    "culpa",
+    "meus",
+    "maximus",
+    "beatus",
+    "virgo",
+    "ideo",
+    "precari"
+   ],
+   "pages": [
+    {
+     "type": "teach",
+     "title": "Me confieso a…",
+     "body": "*Confíteor* significa «me confieso». Termina en *-or* y, sin embargo, su sentido es activo; hay unos pocos verbos así, y *precor*, «ruego», más adelante en la oración, es otro.\n\nNos confesamos **a** Dios y a los santos, así que cada nombre va en dativo: *Deo omnipoténti, beátæ Maríæ semper Vírgini*, y así hasta *tibi, pater*, el sacerdote.",
+     "example": {
+      "lat": "Confíteor Deo omnipoténti",
+      "eng": "Yo, pecador, me confieso a Dios todopoderoso",
+      "gloss": [
+       {
+        "lat": "Confíteor",
+        "eng": "me confieso"
+       },
+       {
+        "lat": "Deo",
+        "eng": "a Dios",
+        "mark": true
+       },
+       {
+        "lat": "omnipoténti",
+        "eng": "todopoderoso"
+       }
+      ]
+     },
+     "table": {
+      "caption": "A quién nos confesamos",
+      "rows": [
+       [
+        "beátæ Maríæ semper Vírgini",
+        "a la bienaventurada siempre Virgen María"
+       ],
+       [
+        "beáto Michaéli Archángelo",
+        "al bienaventurado San Miguel Arcángel"
+       ],
+       [
+        "beáto Joánni Baptístæ",
+        "al bienaventurado San Juan Bautista"
+       ],
+       [
+        "sanctis Apóstolis Petro et Paulo",
+        "a los santos Apóstoles San Pedro y San Pablo"
+       ],
+       [
+        "ómnibus Sanctis",
+        "a todos los Santos"
+       ]
+      ]
+     }
+    },
+    {
+     "type": "exercise",
+     "kind": "choose",
+     "prompt": "¿Por qué *Vírgini* y no *Virgo* en *Confíteor… beátæ Maríæ semper Vírgini*?",
+     "options": [
+      "Nos confesamos a ella, así que es dativo",
+      "Le hablamos directamente (vocativo)",
+      "Significa «de la Virgen»"
+     ],
+     "answer": 0,
+     "explain": "Aquella **a** quien nos confesamos va en dativo: *Vírgini*, de *virgo*."
+    },
+    {
+     "type": "teach",
+     "title": "He pecado",
+     "body": "*Quia peccávi nimis*: «que pequé gravemente», literalmente «en exceso». *Peccávi* es el tiempo perfecto, un acto acabado: «pequé» o «he pecado». La terminación *-i* es «yo»; la *-v-* que la precede es la marca de la mayoría de los verbos en *-áre*: *peccáre*, *peccávi*.\n\nEs la palabra del hijo pródigo en el Evangelio: *Pater, peccávi*, «Padre, he pecado».",
+     "table": {
+      "caption": "El perfecto de peccáre",
+      "rows": [
+       [
+        "peccávi",
+        "he pecado, pequé"
+       ],
+       [
+        "peccávit",
+        "ha pecado, pecó"
+       ],
+       [
+        "peccávimus",
+        "hemos pecado, pecamos"
+       ]
+      ]
+     }
+    },
+    {
+     "type": "exercise",
+     "kind": "fill",
+     "before": "quia ",
+     "after": " nimis cogitatióne, verbo et ópere",
+     "eng": "que pequé gravemente con el pensamiento, palabra y obra",
+     "options": [
+      "peccávi",
+      "pecco",
+      "peccávit",
+      "peccátum"
+     ],
+     "answer": 0,
+     "explain": "*Peccávi*, «he pecado»: un acto acabado, y la *-i* es «yo». *Pecco* es «peco», *peccávit* «ha pecado», *peccátum* el sustantivo «pecado»."
+    },
+    {
+     "type": "teach",
+     "title": "Con el pensamiento, palabra y obra",
+     "body": "*Cogitatióne, verbo et ópere*: «con el pensamiento, palabra y obra». Los tres son ablativos sin preposición. El ablativo solo puede decir **cómo**, por qué medio, se hace algo; el español necesita «con»: pecamos pensando, hablando, obrando.\n\nLos sustantivos son de declinaciones distintas, *cogitátio* y *opus* de la tercera, *verbum* de la segunda, así que las terminaciones difieren; el caso es el mismo.",
+     "example": {
+      "lat": "cogitatióne, verbo et ópere",
+      "eng": "con el pensamiento, palabra y obra",
+      "gloss": [
+       {
+        "lat": "cogitatióne",
+        "eng": "con el pensamiento",
+        "mark": true
+       },
+       {
+        "lat": "verbo",
+        "eng": "con la palabra",
+        "mark": true
+       },
+       {
+        "lat": "et",
+        "eng": "y"
+       },
+       {
+        "lat": "ópere",
+        "eng": "con la obra",
+        "mark": true
+       }
+      ]
+     }
+    },
+    {
+     "type": "teach",
+     "title": "Por mi culpa",
+     "body": "Golpeándose el pecho tres veces: *mea culpa, mea culpa, mea máxima culpa*. *Culpa* va aquí en ablativo, «por mi culpa»: de nuevo el ablativo solo, ahora indicando la **causa**. *Mea* concuerda con ella, femenino ablativo. En esta declinación el ablativo se parece al nominativo; el sentido muestra el caso.\n\n*Máxima* es el superlativo de *magnus*: grande, grandísimo. El español usa otro superlativo: «grandísima».",
+     "example": {
+      "lat": "mea máxima culpa",
+      "eng": "por mi grandísima culpa",
+      "gloss": [
+       {
+        "lat": "mea",
+        "eng": "mi"
+       },
+       {
+        "lat": "máxima",
+        "eng": "máxima, grandísima"
+       },
+       {
+        "lat": "culpa",
+        "eng": "por (mi) culpa",
+        "mark": true
+       }
+      ]
+     }
+    },
+    {
+     "type": "exercise",
+     "kind": "build",
+     "prompt": "«por mi grandísima culpa»",
+     "tiles": [
+      "mea",
+      "máxima",
+      "culpa."
+     ],
+     "extra": [
+      "meam",
+      "magna"
+     ],
+     "explain": "Las tres palabras son femenino ablativo: *mea máxima culpa*, la causa de nuestro pecado reconocida como propia."
+    },
+    {
+     "type": "teach",
+     "title": "Por tanto, ruego",
+     "body": "La segunda mitad pasa de confesar a pedir: *Ideo precor*, «por tanto, ruego». Los mismos santos son ahora aquellos a quienes rogamos, el objeto de *precor*, así que pasan al acusativo: *beátam Maríam semper Vírginem*, *omnes Sanctos*, *et te, pater*. En español ambos llevan «a»; en latín cambia la terminación.\n\nLo que les pedimos es *oráre*, el infinitivo: *oráre pro me*, «orar por mí» (el español dice «que ruegues por mí»).",
+     "table": {
+      "caption": "Confesarse a, rogar a",
+      "rows": [
+       [
+        "beátæ Maríæ semper Vírgini",
+        "a la bienaventurada siempre Virgen María (dativo: me confieso a ella)"
+       ],
+       [
+        "beátam Maríam semper Vírginem",
+        "a la bienaventurada siempre Virgen María (acusativo: le ruego a ella)"
+       ],
+       [
+        "tibi, pater",
+        "a ti, padre (dativo)"
+       ],
+       [
+        "te, pater",
+        "a ti, padre (acusativo)"
+       ]
+      ]
+     }
+    },
+    {
+     "type": "exercise",
+     "kind": "fill",
+     "before": "Ideo precor beátam Maríam semper ",
+     "after": ", … oráre pro me ad Dóminum Deum nostrum.",
+     "eng": "Por tanto, ruego a la bienaventurada siempre Virgen María… que ruegue por mí a Dios nuestro Señor.",
+     "options": [
+      "Vírginem",
+      "Vírgini",
+      "Virgo"
+     ],
+     "answer": 0,
+     "explain": "Ella es aquella a quien rogamos, el objeto de *precor*, así que va el acusativo *Vírginem*, en concordancia con *beátam Maríam*."
+    },
+    {
+     "type": "reading",
+     "title": "El Confíteor, tal como lo dice el monaguillo",
+     "lines": [
+      {
+       "lat": "Confíteor Deo omnipoténti,",
+       "eng": "Yo, pecador, me confieso a Dios todopoderoso,",
+       "phon": "con-FÍ-te-or DE-o om-ni-po-TÉN-ti"
+      },
+      {
+       "lat": "beátæ Maríæ semper Vírgini,",
+       "eng": "a la bienaventurada siempre Virgen María,",
+       "phon": "be-Á-te ma-RÍ-e SEM-per VÍR-yi-ni"
+      },
+      {
+       "lat": "beáto Michaéli Archángelo,",
+       "eng": "al bienaventurado San Miguel Arcángel,",
+       "phon": "be-Á-to mi-ca-É-li ar-CÁN-ye-lo"
+      },
+      {
+       "lat": "beáto Joánni Baptístæ,",
+       "eng": "al bienaventurado San Juan Bautista,",
+       "phon": "be-Á-to yo-ÁN-ni bap-TÍS-te"
+      },
+      {
+       "lat": "sanctis Apóstolis Petro et Paulo,",
+       "eng": "a los santos Apóstoles San Pedro y San Pablo,",
+       "phon": "SANC-tis a-PÓS-to-lis PE-tro et PAU-lo"
+      },
+      {
+       "lat": "ómnibus Sanctis, et tibi, pater:",
+       "eng": "a todos los Santos, y a ti, padre:",
+       "phon": "ÓM-ni-bus SANC-tis, et TI-bi, PA-ter"
+      },
+      {
+       "lat": "quia peccávi nimis cogitatióne, verbo et ópere:",
+       "eng": "que pequé gravemente con el pensamiento, palabra y obra:",
+       "phon": "KUI-a pec-CÁ-vi NI-mis co-yi-ta-tsi-Ó-ne, VER-bo et Ó-pe-re"
+      },
+      {
+       "lat": "mea culpa, mea culpa, mea máxima culpa.",
+       "eng": "por mi culpa, por mi culpa, por mi grandísima culpa.",
+       "phon": "ME-a CUL-pa, ME-a CUL-pa, ME-a MÁK-si-ma CUL-pa"
+      },
+      {
+       "lat": "Ideo precor beátam Maríam semper Vírginem,",
+       "eng": "Por tanto, ruego a la bienaventurada siempre Virgen María,",
+       "phon": "Í-de-o PRE-cor be-Á-tam ma-RÍ-am SEM-per VÍR-yi-nem"
+      },
+      {
+       "lat": "beátum Michaélem Archángelum, beátum Joánnem Baptístam,",
+       "eng": "al bienaventurado San Miguel Arcángel, al bienaventurado San Juan Bautista,",
+       "phon": "be-Á-tum mi-ca-É-lem ar-CÁN-ye-lum, be-Á-tum yo-ÁN-nem bap-TÍS-tam"
+      },
+      {
+       "lat": "sanctos Apóstolos Petrum et Paulum, omnes Sanctos, et te, pater,",
+       "eng": "a los santos Apóstoles San Pedro y San Pablo, a todos los Santos, y a ti, padre,",
+       "phon": "SANC-tos a-PÓS-to-los PE-trum et PAU-lum, OM-nes SANC-tos, et te, PA-ter"
+      },
+      {
+       "lat": "oráre pro me ad Dóminum Deum nostrum.",
+       "eng": "que ruegues por mí a Dios nuestro Señor.",
+       "phon": "o-RÁ-re pro me ad DÓ-mi-num DE-um NOS-trum"
+      }
+     ]
+    }
+   ],
+   "check": [
+    {
+     "kind": "choose",
+     "prompt": "¿Qué significa *peccávi*?",
+     "options": [
+      "he pecado",
+      "peco",
+      "pecado (el sustantivo)",
+      "que yo peque"
+     ],
+     "answer": 0,
+     "explain": "El perfecto: un acto acabado. *-v-* marca el perfecto de un verbo en *-áre*; *-i* es «yo»."
+    },
+    {
+     "kind": "match",
+     "prompt": "Une cada palabra con su significado.",
+     "pairs": [
+      [
+       "culpa",
+       "culpa"
+      ],
+      [
+       "verbum",
+       "palabra"
+      ],
+      [
+       "opus",
+       "obra"
+      ],
+      [
+       "cogitátio",
+       "pensamiento"
+      ],
+      [
+       "nimis",
+       "en exceso, gravemente"
+      ]
+     ],
+     "explain": "Todas son de la línea *peccávi nimis cogitatióne, verbo et ópere: mea culpa*."
+    },
+    {
+     "kind": "fill",
+     "before": "mea culpa, mea culpa, mea ",
+     "after": " culpa.",
+     "eng": "por mi culpa, por mi culpa, por mi grandísima culpa.",
+     "options": [
+      "máxima",
+      "magna",
+      "magnam"
+     ],
+     "answer": 0,
+     "explain": "«Grandísima» es el superlativo, *máxima*, femenino ablativo para concordar con *culpa*."
+    },
+    {
+     "kind": "choose",
+     "prompt": "En *Confíteor… et tibi, pater*, ¿por qué *tibi*?",
+     "options": [
+      "Me confieso a ti: el dativo",
+      "Tú eres quien se confiesa",
+      "Es el vocativo, que te llama"
+     ],
+     "answer": 0,
+     "explain": "Aquel **a** quien uno se confiesa va en dativo: *tibi*, a ti. *Pater* es el vocativo, que lo llama por su título."
+    },
+    {
+     "kind": "build",
+     "prompt": "«Por tanto, ruego… a ti, padre, que ruegues por mí.»",
+     "tiles": [
+      "Ideo",
+      "precor",
+      "te,",
+      "pater,",
+      "oráre",
+      "pro",
+      "me."
+     ],
+     "extra": [
+      "tibi,",
+      "oráte"
+     ],
+     "explain": "Aquel a quien rogamos es el objeto de *precor*, así que *te*, acusativo; lo que pedimos es el infinitivo *oráre*."
+    },
+    {
+     "kind": "fill",
+     "before": "Confíteor Deo omnipoténti, beátæ Maríæ semper ",
+     "after": ", …",
+     "eng": "Yo, pecador, me confieso a Dios todopoderoso, a la bienaventurada siempre Virgen María…",
+     "options": [
+      "Vírgini",
+      "Vírginem",
+      "Virgo"
+     ],
+     "answer": 0,
+     "explain": "Nos confesamos **a** ella, así que va el dativo *Vírgini*. *Vírginem* pertenece a *Ideo precor*, donde ella es a quien se ruega."
+    }
+   ]
+  },
+  {
+   "id": "sanctus",
+   "chapter": "missa",
+   "num": 12,
+   "title": "Sanctus y Agnus Dei",
+   "latin": "Sanctus, Sanctus, Sanctus",
+   "summary": "Hosanna · no soy digno",
+   "words": [
+    "sabaoth",
+    "hosanna",
+    "excelsus",
+    "venire",
+    "donare",
+    "intrare",
+    "sub",
+    "tectum",
+    "tantum",
+    "dicere",
+    "sanare",
+    "anima"
+   ],
+   "pages": [
+    {
+     "type": "teach",
+     "title": "Santo, santo, santo",
+     "body": "El Sanctus recoge el canto de los serafines en Isaías. *Sábaoth* es hebreo y significa «ejércitos», las huestes del cielo: *Dóminus Deus Sábaoth*, Señor, Dios de los ejércitos.\n\n*Pleni sunt cæli et terra glória tua*: «Llenos están los cielos y la tierra de tu gloria», en el mismo orden que el latín. *Pleni*, llenos, es plural porque cielo y tierra juntos son su sujeto. *Glória tua* es ablativo: llenos **de** tu gloria.",
+     "example": {
+      "lat": "Pleni sunt cæli et terra glória tua.",
+      "eng": "Llenos están los cielos y la tierra de tu gloria.",
+      "gloss": [
+       {
+        "lat": "Pleni",
+        "eng": "llenos",
+        "mark": true
+       },
+       {
+        "lat": "sunt",
+        "eng": "están"
+       },
+       {
+        "lat": "cæli et terra",
+        "eng": "los cielos y la tierra"
+       },
+       {
+        "lat": "glória tua",
+        "eng": "de tu gloria"
+       }
+      ]
+     }
+    },
+    {
+     "type": "exercise",
+     "kind": "choose",
+     "prompt": "¿Qué significa *Sábaoth*?",
+     "options": [
+      "de los ejércitos, las huestes del cielo",
+      "santo",
+      "en las alturas",
+      "salva, te rogamos"
+     ],
+     "answer": 0,
+     "explain": "*Sábaoth* es hebreo, conservado tal como la Iglesia lo recibió: *Deus Sábaoth*, Dios de los ejércitos."
+    },
+    {
+     "type": "teach",
+     "title": "Hosanna en las alturas",
+     "body": "*Hosánna* es hebreo: primero «salva, te rogamos», luego un grito de alabanza, como cantaba la multitud el Domingo de Ramos. *In excélsis* es «en las alturas»: *in* con ablativo para el lugar, y *-is*, el ablativo plural, «los lugares altos».\n\n*Benedíctus qui venit in nómine Dómini*: «Bendito el que viene en el nombre del Señor». *Venit*, viene, termina en *-t*, «él».",
+     "example": {
+      "lat": "Hosánna in excélsis.",
+      "eng": "Hosanna en las alturas.",
+      "gloss": [
+       {
+        "lat": "Hosánna",
+        "eng": "hosanna, alabanza"
+       },
+       {
+        "lat": "in",
+        "eng": "en"
+       },
+       {
+        "lat": "excélsis",
+        "eng": "las alturas",
+        "mark": true
+       }
+      ]
+     }
+    },
+    {
+     "type": "exercise",
+     "kind": "fill",
+     "before": "Benedíctus qui ",
+     "after": " in nómine Dómini.",
+     "eng": "Bendito el que viene en el nombre del Señor.",
+     "options": [
+      "venit",
+      "venis",
+      "vénimus"
+     ],
+     "answer": 0,
+     "explain": "«El que viene»: la terminación *-t* es «él». *Venis* es «vienes», *vénimus* «venimos»."
+    },
+    {
+     "type": "teach",
+     "title": "Danos la paz",
+     "body": "El Agnus Dei está hecho de lo que ya sabes: *Agnus Dei*, Cordero **de Dios**, un genitivo; *qui tollis*, tú que quitas; *miserére nobis*.\n\nLa tercera vez termina de otro modo: *dona nobis pacem*, «danos la paz». *Dona* es un mandato de *donáre*, dar, conceder; *nobis* es el dativo, «a nosotros»; *pacem*, el acusativo de *pax*, es lo que se da.",
+     "example": {
+      "lat": "dona nobis pacem",
+      "eng": "danos la paz",
+      "gloss": [
+       {
+        "lat": "dona",
+        "eng": "da, concede"
+       },
+       {
+        "lat": "nobis",
+        "eng": "a nosotros"
+       },
+       {
+        "lat": "pacem",
+        "eng": "la paz (lo que se da)",
+        "mark": true
+       }
+      ]
+     }
+    },
+    {
+     "type": "exercise",
+     "kind": "build",
+     "prompt": "«Cordero de Dios, que quitas los pecados del mundo: danos la paz.»",
+     "tiles": [
+      "Agnus",
+      "Dei,",
+      "qui",
+      "tollis",
+      "peccáta",
+      "mundi:",
+      "dona",
+      "nobis",
+      "pacem."
+     ],
+     "extra": [
+      "pax",
+      "Deus"
+     ],
+     "explain": "*Dei* es genitivo, «de Dios»; la paz es lo que se concede, así que va el acusativo *pacem*."
+    },
+    {
+     "type": "teach",
+     "title": "Señor, yo no soy digno",
+     "body": "*Dómine, non sum dignus, ut intres sub tectum meum*: «Señor, yo no soy digno de que entres bajo mi techo» (el misal dice «en mi morada»). *Ut* con subjuntivo dice de qué no se es digno: *intres*, «que entres», con el mismo subjuntivo que el español, de *intráre*, con el mismo cambio de *a* en *e* que *orémus*. *Sub tectum* rige acusativo porque es movimiento hacia debajo del techo.",
+     "example": {
+      "lat": "Dómine, non sum dignus, ut intres sub tectum meum",
+      "eng": "Señor, yo no soy digno de que entres en mi morada",
+      "gloss": [
+       {
+        "lat": "Dómine",
+        "eng": "oh Señor"
+       },
+       {
+        "lat": "non sum",
+        "eng": "no soy"
+       },
+       {
+        "lat": "dignus",
+        "eng": "digno"
+       },
+       {
+        "lat": "ut",
+        "eng": "de que"
+       },
+       {
+        "lat": "intres",
+        "eng": "entres",
+        "mark": true
+       },
+       {
+        "lat": "sub tectum meum",
+        "eng": "bajo mi techo"
+       }
+      ]
+     }
+    },
+    {
+     "type": "teach",
+     "title": "Di una sola palabra",
+     "body": "*Sed tantum dic verbo*: «pero di una sola palabra», literalmente «di solo con una palabra», pues *verbo* es ablativo. *Dic*, «di», es uno de los pocos mandatos cortos que han perdido su *-e* final (*dic, duc, fac*), como el español *di* y *haz*.\n\n*Et sanábitur ánima mea*: «y mi alma será sanada» (el misal: «será sana»). La *-bi-* marca el futuro, y *-ur* lo hace pasivo: algo que se le hace al alma.",
+     "example": {
+      "lat": "et sanábitur ánima mea",
+      "eng": "y mi alma será sana",
+      "gloss": [
+       {
+        "lat": "et",
+        "eng": "y"
+       },
+       {
+        "lat": "sanábitur",
+        "eng": "será sanada",
+        "mark": true
+       },
+       {
+        "lat": "ánima",
+        "eng": "alma"
+       },
+       {
+        "lat": "mea",
+        "eng": "mi"
+       }
+      ]
+     }
+    },
+    {
+     "type": "exercise",
+     "kind": "choose",
+     "prompt": "¿Qué significa *sanábitur*?",
+     "options": [
+      "será sanada",
+      "sana (mandato)",
+      "es sanada",
+      "ha sanado"
+     ],
+     "answer": 0,
+     "explain": "*-bi-* es la señal del futuro; *-ur* lo hace pasivo. El alma recibirá la curación."
+    },
+    {
+     "type": "reading",
+     "title": "Agnus Dei y Dómine, non sum dignus",
+     "lines": [
+      {
+       "lat": "Agnus Dei, qui tollis peccáta mundi: miserére nobis.",
+       "eng": "Cordero de Dios, que quitas los pecados del mundo: ten piedad de nosotros.",
+       "phon": "A-ñus DE-i, kui TOL-lis pec-CÁ-ta MUN-di: mi-se-RÉ-re NO-bis"
+      },
+      {
+       "lat": "Agnus Dei, qui tollis peccáta mundi: miserére nobis.",
+       "eng": "Cordero de Dios, que quitas los pecados del mundo: ten piedad de nosotros.",
+       "phon": "A-ñus DE-i, kui TOL-lis pec-CÁ-ta MUN-di: mi-se-RÉ-re NO-bis"
+      },
+      {
+       "lat": "Agnus Dei, qui tollis peccáta mundi: dona nobis pacem.",
+       "eng": "Cordero de Dios, que quitas los pecados del mundo: danos la paz.",
+       "phon": "A-ñus DE-i, kui TOL-lis pec-CÁ-ta MUN-di: DO-na NO-bis PA-chem"
+      },
+      {
+       "lat": "Dómine, non sum dignus,",
+       "eng": "Señor, yo no soy digno",
+       "phon": "DÓ-mi-ne, non sum DI-ñus"
+      },
+      {
+       "lat": "ut intres sub tectum meum:",
+       "eng": "de que entres en mi morada:",
+       "phon": "ut IN-tres sub TEC-tum ME-um"
+      },
+      {
+       "lat": "sed tantum dic verbo,",
+       "eng": "pero di una sola palabra",
+       "phon": "sed TAN-tum dic VER-bo"
+      },
+      {
+       "lat": "et sanábitur ánima mea.",
+       "eng": "y mi alma será sana.",
+       "phon": "et sa-NÁ-bi-tur Á-ni-ma ME-a"
+      }
+     ]
+    }
+   ],
+   "check": [
+    {
+     "kind": "match",
+     "prompt": "Une cada palabra con su significado.",
+     "pairs": [
+      [
+       "tectum",
+       "techo"
+      ],
+      [
+       "ánima",
+       "alma"
+      ],
+      [
+       "veníre",
+       "venir"
+      ],
+      [
+       "plenus",
+       "lleno"
+      ],
+      [
+       "sanáre",
+       "sanar"
+      ]
+     ],
+     "explain": "Estas palabras sostienen el Sanctus y el *Dómine, non sum dignus*."
+    },
+    {
+     "kind": "fill",
+     "before": "Agnus Dei, qui tollis peccáta mundi: dona nobis ",
+     "after": ".",
+     "eng": "Cordero de Dios, que quitas los pecados del mundo: danos la paz.",
+     "options": [
+      "pacem",
+      "pax",
+      "pacis"
+     ],
+     "answer": 0,
+     "explain": "La paz es lo que se concede, el objeto de *dona*: el acusativo *pacem*."
+    },
+    {
+     "kind": "choose",
+     "prompt": "En *Hosánna in excélsis*, ¿qué es *excélsis*?",
+     "options": [
+      "Ablativo plural tras in: en las alturas",
+      "Genitivo plural: de las alturas",
+      "Acusativo: hacia las alturas"
+     ],
+     "answer": 0,
+     "explain": "*In* con ablativo marca el lugar; *-is* es el ablativo plural: en los lugares altos."
+    },
+    {
+     "kind": "build",
+     "prompt": "«Señor, yo no soy digno de que entres bajo mi techo»",
+     "tiles": [
+      "Dómine,",
+      "non",
+      "sum",
+      "dignus,",
+      "ut",
+      "intres",
+      "sub",
+      "tectum",
+      "meum"
+     ],
+     "extra": [
+      "intrat",
+      "tecto"
+     ],
+     "explain": "*Ut* rige el subjuntivo *intres*; al entrar bajo el techo, *sub* rige el acusativo *tectum*."
+    },
+    {
+     "kind": "fill",
+     "before": "sed tantum ",
+     "after": " verbo, et sanábitur ánima mea.",
+     "eng": "pero di una sola palabra y mi alma será sana.",
+     "options": [
+      "dic",
+      "dicit",
+      "dícimus"
+     ],
+     "answer": 0,
+     "explain": "Pedimos al Señor que hable: el mandato *dic*, «di». *Dicit* es «dice», *dícimus* «decimos»."
+    },
+    {
+     "kind": "choose",
+     "prompt": "*Pleni sunt cæli et terra glória tua.* ¿Qué significa *pleni*?",
+     "options": [
+      "llenos",
+      "santos",
+      "benditos",
+      "altos"
+     ],
+     "answer": 0,
+     "explain": "*Pleni*, llenos, en plural por el cielo y la tierra juntos; *glória tua* dice de qué están llenos."
+    }
+   ]
+  },
+  {
+   "id": "credo",
+   "chapter": "missa",
+   "num": 13,
+   "title": "El Credo",
+   "latin": "Credo in unum Deum",
+   "summary": "Creer en · participios",
+   "words": [
+    "credere",
+    "unus",
+    "omnipotens",
+    "factor",
+    "nasci",
+    "facere",
+    "crucifigere",
+    "pati",
+    "sepelire",
+    "resurgere",
+    "tertius",
+    "dies",
+    "exspectare",
+    "mortuus"
+   ],
+   "pages": [
+    {
+     "type": "teach",
+     "title": "Creo en",
+     "body": "*Credo* es «creo»: la terminación *-o* es «yo», igual que en español. Con *in* y el acusativo significa creer **en** alguien, darle la propia fe: *Credo in unum Deum*, «Creo en un solo Dios».\n\nCompara *in* con ablativo, que marca el lugar: *in cælis*, en los cielos. La misma palabra, otro caso, otro sentido; el español usa «en» para ambos.",
+     "example": {
+      "lat": "Credo in unum Deum.",
+      "eng": "Creo en un solo Dios.",
+      "gloss": [
+       {
+        "lat": "Credo",
+        "eng": "creo"
+       },
+       {
+        "lat": "in",
+        "eng": "en"
+       },
+       {
+        "lat": "unum",
+        "eng": "un (solo)"
+       },
+       {
+        "lat": "Deum",
+        "eng": "Dios (acusativo)",
+        "mark": true
+       }
+      ]
+     },
+     "note": "El Credo termina como empezó, con «yo»: *Et exspécto resurrectiónem mortuórum*, «Y espero la resurrección de los muertos»."
+    },
+    {
+     "type": "exercise",
+     "kind": "fill",
+     "before": "Credo in unum ",
+     "after": ".",
+     "eng": "Creo en un solo Dios.",
+     "options": [
+      "Deum",
+      "Deo",
+      "Deus"
+     ],
+     "answer": 0,
+     "explain": "Tras *credo in* va el acusativo: *unum Deum*."
+    },
+    {
+     "type": "teach",
+     "title": "Creador del cielo y de la tierra",
+     "body": "Todo lo que se dice luego de Dios sigue en acusativo, porque describe al mismo *Deum*: *Patrem omnipoténtem, factórem cæli et terræ*. Es la aposición, más nombres para una misma persona, cada uno en su caso.\n\n*Patrem, omnipoténtem, factórem* son de la tercera declinación, donde el acusativo termina en *-em*. *Cæli et terræ* son genitivos: Creador **del** cielo y **de la** tierra.",
+     "example": {
+      "lat": "Patrem omnipoténtem, factórem cæli et terræ",
+      "eng": "Padre todopoderoso, Creador del cielo y de la tierra",
+      "gloss": [
+       {
+        "lat": "Patrem",
+        "eng": "Padre"
+       },
+       {
+        "lat": "omnipoténtem",
+        "eng": "todopoderoso"
+       },
+       {
+        "lat": "factórem",
+        "eng": "creador, hacedor",
+        "mark": true
+       },
+       {
+        "lat": "cæli et terræ",
+        "eng": "del cielo y de la tierra"
+       }
+      ]
+     }
+    },
+    {
+     "type": "exercise",
+     "kind": "build",
+     "prompt": "«Padre todopoderoso, Creador del cielo y de la tierra»",
+     "tiles": [
+      "Patrem",
+      "omnipoténtem,",
+      "factórem",
+      "cæli",
+      "et",
+      "terræ"
+     ],
+     "extra": [
+      "Pater",
+      "factor"
+     ],
+     "explain": "Todo describe a *Deum*, así que todo va en acusativo, *-em*; cielo y tierra van en genitivo, «de»."
+    },
+    {
+     "type": "teach",
+     "title": "Nacido, hecho, crucificado",
+     "body": "El Credo cuenta la vida de Cristo con participios, adjetivos formados de verbos, como en español: *natum*, nacido; *factum*, hecho; *crucifíxus*, crucificado; *passus*, que padeció; *sepúltus*, sepultado.\n\nComo adjetivos, toman el caso de aquel a quien describen: *natum*, acusativo, para el Hijo en quien creemos; *crucifíxus*, nominativo, donde él es el sujeto. Con *est* forman un pasado: *sepúltus est*, fue sepultado.",
+     "table": {
+      "caption": "Participios pasados del Credo",
+      "rows": [
+       [
+        "natus",
+        "nacido"
+       ],
+       [
+        "factus",
+        "hecho"
+       ],
+       [
+        "crucifíxus",
+        "crucificado"
+       ],
+       [
+        "passus",
+        "que padeció"
+       ],
+       [
+        "sepúltus",
+        "sepultado"
+       ]
+      ]
+     }
+    },
+    {
+     "type": "exercise",
+     "kind": "match",
+     "prompt": "Une cada participio con su significado.",
+     "pairs": [
+      [
+       "natum",
+       "nacido"
+      ],
+      [
+       "factum",
+       "hecho"
+      ],
+      [
+       "crucifíxus",
+       "crucificado"
+      ],
+      [
+       "passus",
+       "que padeció"
+      ],
+      [
+       "sepúltus",
+       "sepultado"
+      ]
+     ],
+     "explain": "Cada uno es un adjetivo formado de un verbo, que dice lo que se hizo a Cristo o lo que él hizo."
+    },
+    {
+     "type": "teach",
+     "title": "Resucitó",
+     "body": "*Ex María Vírgine*: «de María Virgen». *Ex*, de, desde dentro, rige ablativo, aquí *Vírgine*, de *virgo*.\n\n*Et resurréxit tértia die*: «y resucitó al tercer día». *Resurréxit* es el perfecto, un acto acabado, como *peccávi*; su terminación *-it* es «él». *Tértia die* es un ablativo sin preposición, y dice **cuándo**.",
+     "example": {
+      "lat": "Et resurréxit tértia die",
+      "eng": "Y resucitó al tercer día",
+      "gloss": [
+       {
+        "lat": "Et",
+        "eng": "y"
+       },
+       {
+        "lat": "resurréxit",
+        "eng": "resucitó",
+        "mark": true
+       },
+       {
+        "lat": "tértia die",
+        "eng": "al tercer día"
+       }
+      ]
+     }
+    },
+    {
+     "type": "exercise",
+     "kind": "choose",
+     "prompt": "¿Qué te dice *resurréxit*?",
+     "options": [
+      "Resucitó: un acto acabado",
+      "Está resucitando ahora",
+      "Resucitará",
+      "Levántate"
+     ],
+     "answer": 0,
+     "explain": "Es el perfecto, como *peccávi*: un acto concluido, con *-it* para «él»."
+    },
+    {
+     "type": "reading",
+     "title": "Del Credo",
+     "lines": [
+      {
+       "lat": "Credo in unum Deum, Patrem omnipoténtem, factórem cæli et terræ,",
+       "eng": "Creo en un solo Dios, Padre todopoderoso, Creador del cielo y de la tierra,",
+       "phon": "CRE-do in U-num DE-um, PA-trem om-ni-po-TÉN-tem, fac-TÓ-rem CHE-li et TE-rre"
+      },
+      {
+       "lat": "visibílium ómnium et invisibílium.",
+       "eng": "de todo lo visible y lo invisible.",
+       "phon": "vi-si-BÍ-li-um ÓM-ni-um et in-vi-si-BÍ-li-um"
+      },
+      {
+       "lat": "Et in unum Dóminum Jesum Christum, Fílium Dei unigénitum.",
+       "eng": "Y en un solo Señor Jesucristo, Hijo unigénito de Dios.",
+       "phon": "et in U-num DÓ-mi-num YE-sum CRIS-tum, FÍ-li-um DE-i u-ni-YÉ-ni-tum"
+      },
+      {
+       "lat": "Et ex Patre natum ante ómnia sǽcula.",
+       "eng": "Y nacido del Padre antes de todos los siglos.",
+       "phon": "et ex PA-tre NA-tum AN-te ÓM-ni-a SÉ-cu-la"
+      },
+      {
+       "lat": "Génitum, non factum, consubstantiálem Patri:",
+       "eng": "Engendrado, no creado, consubstancial al Padre:",
+       "phon": "YÉ-ni-tum, non FAC-tum, con-sub-stan-tsi-Á-lem PA-tri"
+      },
+      {
+       "lat": "Et incarnátus est de Spíritu Sancto ex María Vírgine: et homo factus est.",
+       "eng": "Y se encarnó por obra del Espíritu Santo de María Virgen: y se hizo hombre.",
+       "phon": "et in-car-NÁ-tus est de SPÍ-ri-tu SANC-to ex ma-RÍ-a VÍR-yi-ne: et O-mo FAC-tus est"
+      },
+      {
+       "lat": "Crucifíxus étiam pro nobis: sub Póntio Piláto passus, et sepúltus est.",
+       "eng": "Fue crucificado también por nosotros: padeció bajo Poncio Pilato, y fue sepultado.",
+       "phon": "cru-chi-FÍK-sus É-tsi-am pro NO-bis: sub PÓN-tsi-o pi-LÁ-to PAS-sus, et se-PÚL-tus est"
+      },
+      {
+       "lat": "Et resurréxit tértia die, secúndum Scriptúras.",
+       "eng": "Y resucitó al tercer día, según las Escrituras.",
+       "phon": "et re-sur-RÉK-sit TÉR-tsi-a DI-e, se-CÚN-dum scrip-TÚ-ras"
+      },
+      {
+       "lat": "Et exspécto resurrectiónem mortuórum.",
+       "eng": "Y espero la resurrección de los muertos.",
+       "phon": "et eks-PÉC-to re-sur-rec-tsi-Ó-nem mor-tu-Ó-rum"
+      },
+      {
+       "lat": "Et vitam ventúri sǽculi. Amen.",
+       "eng": "Y la vida del siglo venidero. Amén.",
+       "phon": "et VI-tam ven-TÚ-ri SÉ-cu-li. Á-men"
+      }
+     ]
+    }
+   ],
+   "check": [
+    {
+     "kind": "choose",
+     "prompt": "En *Credo in unum Deum*, ¿por qué *Deum*?",
+     "options": [
+      "Tras credo in, aquel en quien se cree va en acusativo",
+      "Es el vocativo, que habla a Dios",
+      "Significa «de Dios»"
+     ],
+     "answer": 0,
+     "explain": "*Credo in* rige acusativo: la fe sale **hacia** Dios. *In* con ablativo indicaría lugar."
+    },
+    {
+     "kind": "match",
+     "prompt": "Une cada palabra con su significado.",
+     "pairs": [
+      [
+       "crédere",
+       "creer"
+      ],
+      [
+       "unus",
+       "uno"
+      ],
+      [
+       "omnípotens",
+       "todopoderoso"
+      ],
+      [
+       "factor",
+       "hacedor"
+      ],
+      [
+       "exspectáre",
+       "esperar, aguardar"
+      ]
+     ],
+     "explain": "Las cinco abren o cierran el Credo."
+    },
+    {
+     "kind": "fill",
+     "before": "Et incarnátus est de Spíritu Sancto ex María ",
+     "after": ": et homo factus est.",
+     "eng": "Y se encarnó por obra del Espíritu Santo de María Virgen: y se hizo hombre.",
+     "options": [
+      "Vírgine",
+      "Virgo",
+      "Vírginem"
+     ],
+     "answer": 0,
+     "explain": "*Ex* rige ablativo: *ex María Vírgine*."
+    },
+    {
+     "kind": "choose",
+     "prompt": "*Crucifíxus étiam pro nobis… et sepúltus est.* ¿Qué es *sepúltus*?",
+     "options": [
+      "Un participio pasado: sepultado",
+      "Un presente: él sepulta",
+      "Un mandato: sepulta"
+     ],
+     "answer": 0,
+     "explain": "*Sepúltus* es un adjetivo formado de *sepelíre*; con *est* dice lo que se hizo: fue sepultado."
+    },
+    {
+     "kind": "build",
+     "prompt": "«Y resucitó al tercer día.»",
+     "tiles": [
+      "Et",
+      "resurréxit",
+      "tértia",
+      "die."
+     ],
+     "extra": [
+      "resúrgit",
+      "tértio"
+     ],
+     "explain": "*Resurréxit* es el perfecto, un acto acabado; *tértia die*, un ablativo solo, dice cuándo."
+    },
+    {
+     "kind": "fill",
+     "before": "Et exspécto resurrectiónem ",
+     "after": ".",
+     "eng": "Y espero la resurrección de los muertos.",
+     "options": [
+      "mortuórum",
+      "mórtuos",
+      "mórtui"
+     ],
+     "answer": 0,
+     "explain": "La resurrección **de** los muertos: el genitivo plural, *mortuórum*."
+    }
+   ]
+  },
+  {
+   "id": "psalms",
+   "chapter": "lectio",
+   "num": 14,
+   "title": "Los Salmos",
+   "latin": "Laudáte Dóminum, omnes gentes",
+   "summary": "Paralelismo · leer un salmo",
+   "words": [
+    "gens",
+    "populus",
+    "is",
+    "quoniam",
+    "veritas",
+    "manere",
+    "aeternus",
+    "super"
+   ],
+   "pages": [
+    {
+     "type": "teach",
+     "title": "Cada verso lo dice dos veces",
+     "body": "La poesía hebrea no rima sonidos; rima pensamientos. Cada verso de un salmo tiene dos mitades, y la segunda repite la primera con otras palabras, o le responde.\n\nLos libros imprimen un asterisco en el punto de giro. Cuando el salmo se canta en el coro, los cantores hacen allí una breve pausa antes de la segunda mitad.",
+     "example": {
+      "lat": "Laudáte Dóminum, omnes gentes: * laudáte eum, omnes pópuli:",
+      "eng": "Alabad al Señor, todas las gentes: alabadle, todos los pueblos.",
+      "gloss": [
+       {
+        "lat": "Laudáte",
+        "eng": "alabad (todos vosotros)"
+       },
+       {
+        "lat": "Dóminum",
+        "eng": "al Señor"
+       },
+       {
+        "lat": "omnes gentes",
+        "eng": "todas las gentes",
+        "mark": true
+       },
+       {
+        "lat": "*",
+        "eng": "pausa"
+       },
+       {
+        "lat": "laudáte",
+        "eng": "alabad"
+       },
+       {
+        "lat": "eum",
+        "eng": "le, a él"
+       },
+       {
+        "lat": "omnes pópuli",
+        "eng": "todos los pueblos",
+        "mark": true
+       }
+      ]
+     },
+     "note": "*Laudáte* es un mandato plural, como *oráte* y como el español «alabad»: el salmista llama a todos a la vez."
+    },
+    {
+     "kind": "choose",
+     "side": "lat",
+     "prompt": "En *Laudáte Dóminum, omnes gentes: laudáte eum, omnes pópuli*, ¿qué palabra de la segunda mitad hace eco de *Dóminum*?",
+     "options": [
+      "eum",
+      "pópuli",
+      "omnes",
+      "laudáte"
+     ],
+     "answer": 0,
+     "explain": "*Eum* significa «le, a él»: la segunda mitad vuelve a nombrar al Señor con un pronombre, igual que *pópuli* (pueblos) repite *gentes* (naciones).",
+     "type": "exercise"
+    },
+    {
+     "type": "teach",
+     "title": "Que una mitad explique la otra",
+     "body": "El paralelismo es una herramienta del lector. Cuando una palabra de una mitad es nueva para ti, mira al otro lado del asterisco, o a la palabra emparejada con ella: su pareja suele ser una palabra conocida.\n\nEn el Salmo 22, *virga* y *báculus* van juntos, los dos instrumentos del pastor. Si sabes que *virga* es «vara», puedes adivinar *báculus*; aquí el español te lo regala: «báculo», el cayado.",
+     "example": {
+      "lat": "Virga tua, et báculus tuus: * ipsa me consoláta sunt.",
+      "eng": "Tu vara y tu báculo han sido mi consuelo.",
+      "gloss": [
+       {
+        "lat": "Virga tua",
+        "eng": "tu vara"
+       },
+       {
+        "lat": "et báculus tuus",
+        "eng": "y tu báculo",
+        "mark": true
+       },
+       {
+        "lat": "ipsa",
+        "eng": "ellos, esos mismos"
+       },
+       {
+        "lat": "me",
+        "eng": "me"
+       },
+       {
+        "lat": "consoláta sunt",
+        "eng": "han consolado"
+       }
+      ]
+     },
+     "table": {
+      "caption": "Parejas que suelen responderse",
+      "rows": [
+       [
+        "gentes · pópuli",
+        "naciones · pueblos"
+       ],
+       [
+        "misericórdia · véritas",
+        "misericordia · verdad"
+       ],
+       [
+        "cælum · terra",
+        "cielo · tierra"
+       ]
+      ]
+     }
+    },
+    {
+     "kind": "match",
+     "prompt": "Une cada palabra del Salmo 116 con su significado.",
+     "pairs": [
+      [
+       "gentes",
+       "naciones"
+      ],
+      [
+       "pópuli",
+       "pueblos"
+      ],
+      [
+       "misericórdia",
+       "misericordia"
+      ],
+      [
+       "véritas",
+       "verdad"
+      ],
+      [
+       "in ætérnum",
+       "para siempre"
+      ]
+     ],
+     "explain": "El salmo las coloca en parejas: naciones con pueblos, misericordia con verdad. Aprende una de la pareja y la otra viene sola.",
+     "type": "exercise"
+    },
+    {
+     "type": "teach",
+     "title": "Quóniam: la mitad que responde",
+     "body": "No toda segunda mitad repite. A menudo un salmo primero invita a alabar y luego da el motivo, empezando con *quóniam*, «porque».\n\nEl Salmo 116 hace las dos cosas. El versículo 1 dice «alabad» dos veces; el versículo 2 dice por qué: la misericordia de Dios se ha confirmado sobre nosotros, y su verdad permanece para siempre. *Misericórdia* y *véritas* forman también una pareja.",
+     "example": {
+      "lat": "Quóniam confirmáta est super nos misericórdia ejus: * et véritas Dómini manet in ætérnum.",
+      "eng": "Porque su misericordia se ha confirmado sobre nosotros: y la verdad del Señor permanece para siempre.",
+      "gloss": [
+       {
+        "lat": "Quóniam",
+        "eng": "porque",
+        "mark": true
+       },
+       {
+        "lat": "confirmáta est",
+        "eng": "se ha confirmado, se ha afianzado"
+       },
+       {
+        "lat": "super nos",
+        "eng": "sobre nosotros"
+       },
+       {
+        "lat": "misericórdia ejus",
+        "eng": "su misericordia"
+       },
+       {
+        "lat": "et véritas Dómini",
+        "eng": "y la verdad del Señor"
+       },
+       {
+        "lat": "manet",
+        "eng": "permanece"
+       },
+       {
+        "lat": "in ætérnum",
+        "eng": "para siempre"
+       }
+      ]
+     },
+     "note": "*Ejus* es el genitivo de *is*: «de él», es decir, «su»."
+    },
+    {
+     "kind": "fill",
+     "before": "Quóniam confirmáta est super nos misericórdia ejus: * et véritas Dómini manet in ",
+     "after": ".",
+     "eng": "Porque su misericordia se ha confirmado sobre nosotros: y la verdad del Señor permanece para siempre.",
+     "options": [
+      "ætérnum",
+      "ætérna",
+      "ætérnus"
+     ],
+     "answer": 0,
+     "explain": "*In ætérnum* es una expresión fija, «hacia lo eterno», es decir, para siempre. *In* rige aquí acusativo, así que la terminación es *-um*. La encontrarás al final de muchos versículos.",
+     "type": "exercise"
+    },
+    {
+     "type": "teach",
+     "title": "El Glória Patri cierra el salmo",
+     "body": "En el Oficio, cada salmo termina con el *Glória Patri*, que aprendiste en la lección 4. Se imprime con su propio asterisco, porque se canta como un versículo más.\n\nAsí los salmos de Israel se rezan como oración cristiana: lo que cantó David, la Iglesia lo devuelve como gloria al Padre, al Hijo y al Espíritu Santo.",
+     "example": {
+      "lat": "Glória Patri, et Fílio, * et Spirítui Sancto.",
+      "eng": "Gloria al Padre, y al Hijo, y al Espíritu Santo.",
+      "gloss": [
+       {
+        "lat": "Glória",
+        "eng": "gloria"
+       },
+       {
+        "lat": "Patri",
+        "eng": "al Padre",
+        "mark": true
+       },
+       {
+        "lat": "et Fílio",
+        "eng": "y al Hijo"
+       },
+       {
+        "lat": "et Spirítui Sancto",
+        "eng": "y al Espíritu Santo"
+       }
+      ]
+     },
+     "table": {
+      "caption": "Su segundo versículo",
+      "rows": [
+       [
+        "Sicut erat in princípio,",
+        "Como era en el principio,"
+       ],
+       [
+        "et nunc, et semper, *",
+        "ahora y siempre,"
+       ],
+       [
+        "et in sǽcula sæculórum. Amen.",
+        "y por los siglos de los siglos. Amén."
+       ]
+      ]
+     },
+     "note": "*Erat*, «era», vuelve en la próxima lección, en la primera línea del Evangelio de San Juan."
+    },
+    {
+     "kind": "build",
+     "prompt": "«Como era en el principio»",
+     "extra": [
+      "est",
+      "ætérnum"
+     ],
+     "explain": "*Erat* es «era»; *in princípio*, «en el principio», es *in* con ablativo, como en *in cælis*.",
+     "type": "exercise",
+     "tiles": [
+      "Sicut",
+      "erat",
+      "in",
+      "princípio"
+     ]
+    },
+    {
+     "type": "reading",
+     "title": "El Salmo 116, versículo a versículo",
+     "lines": [
+      {
+       "lat": "Laudáte Dóminum, omnes gentes: *",
+       "eng": "Alabad al Señor, todas las gentes:",
+       "phon": "lau-DÁ-te DÓ-mi-num, OM-nes YEN-tes"
+      },
+      {
+       "lat": "laudáte eum, omnes pópuli:",
+       "eng": "alabadle, todos los pueblos.",
+       "phon": "lau-DÁ-te E-um, OM-nes PÓ-pu-li"
+      },
+      {
+       "lat": "Quóniam confirmáta est super nos misericórdia ejus: *",
+       "eng": "Porque su misericordia se ha confirmado sobre nosotros:",
+       "phon": "KUÓ-ni-am con-fir-MÁ-ta est SU-per nos mi-se-ri-CÓR-di-a E-yus"
+      },
+      {
+       "lat": "et véritas Dómini manet in ætérnum.",
+       "eng": "y la verdad del Señor permanece para siempre.",
+       "phon": "et VÉ-ri-tas DÓ-mi-ni MA-net in e-TÉR-num"
+      },
+      {
+       "lat": "Glória Patri, et Fílio, *",
+       "eng": "Gloria al Padre, y al Hijo,",
+       "phon": "GLÓ-ri-a PA-tri, et FÍ-li-o"
+      },
+      {
+       "lat": "et Spirítui Sancto.",
+       "eng": "y al Espíritu Santo.",
+       "phon": "et spi-RÍ-tu-i SANC-to"
+      },
+      {
+       "lat": "Sicut erat in princípio, et nunc, et semper, *",
+       "eng": "Como era en el principio, ahora y siempre,",
+       "phon": "SI-cut E-rat in prin-CHÍ-pi-o, et nunc, et SEM-per"
+      },
+      {
+       "lat": "et in sǽcula sæculórum. Amen.",
+       "eng": "y por los siglos de los siglos. Amén.",
+       "phon": "et in SÉ-cu-la se-cu-LÓ-rum. Á-men"
+      }
+     ]
+    }
+   ],
+   "check": [
+    {
+     "kind": "choose",
+     "prompt": "¿Qué marca el asterisco en un versículo de un salmo?",
+     "options": [
+      "la pausa entre las dos mitades",
+      "una palabra en la que inclinarse",
+      "el final del salmo",
+      "un versículo que puede omitirse"
+     ],
+     "answer": 0,
+     "explain": "Cada versículo tiene dos mitades; el asterisco marca el giro, donde el coro hace una pausa antes de la segunda."
+    },
+    {
+     "kind": "match",
+     "prompt": "Une cada palabra con su significado.",
+     "pairs": [
+      [
+       "gens",
+       "nación"
+      ],
+      [
+       "pópulus",
+       "pueblo"
+      ],
+      [
+       "misericórdia",
+       "misericordia"
+      ],
+      [
+       "véritas",
+       "verdad"
+      ]
+     ],
+     "explain": "Las cuatro vienen del Salmo 116, el más breve de todos, que las empareja de dos en dos."
+    },
+    {
+     "kind": "fill",
+     "before": "Quóniam confirmáta est super nos ",
+     "after": " ejus:",
+     "eng": "Porque su misericordia se ha confirmado sobre nosotros:",
+     "options": [
+      "misericórdia",
+      "misericórdiam",
+      "misericórdiæ"
+     ],
+     "answer": 0,
+     "explain": "*Misericórdia* es el sujeto de *confirmáta est* (es lo que se afianza), así que va en nominativo."
+    },
+    {
+     "kind": "choose",
+     "prompt": "En *Virga tua, et báculus tuus*, *virga* es «vara». ¿Qué será con más probabilidad *báculus*?",
+     "options": [
+      "báculo, cayado",
+      "oveja",
+      "mesa",
+      "enemigo"
+     ],
+     "answer": 0,
+     "explain": "Las dos palabras forman pareja, los dos instrumentos del pastor. El paralelismo permite adivinar una a partir de la otra: tu vara y tu báculo."
+    },
+    {
+     "kind": "build",
+     "prompt": "«Alabad al Señor, todas las gentes.»",
+     "extra": [
+      "Dóminus",
+      "pópulus"
+     ],
+     "explain": "*Dóminum* va en acusativo, porque es aquel a quien se alaba; *laudáte* es el mandato plural, dirigido a *omnes gentes*.",
+     "tiles": [
+      "Laudáte",
+      "Dóminum,",
+      "omnes",
+      "gentes."
+     ]
+    },
+    {
+     "kind": "choose",
+     "prompt": "¿Qué introduce *quóniam*?",
+     "options": [
+      "el motivo: «porque»",
+      "una pregunta: «¿por qué?»",
+      "un mandato: «alabad»"
+     ],
+     "answer": 0,
+     "explain": "*Quóniam* abre la mitad o el versículo que da el motivo: alabad al Señor, *porque* su misericordia se ha confirmado sobre nosotros."
+    }
+   ]
+  },
+  {
+   "id": "vulgate",
+   "chapter": "lectio",
+   "num": 15,
+   "title": "La Vulgata",
+   "latin": "In princípio erat Verbum",
+   "summary": "Juan 1 · erat y factum est",
+   "words": [
+    "apud",
+    "vita",
+    "lux",
+    "tenebrae",
+    "homo",
+    "caro",
+    "mittere",
+    "habitare",
+    "videre"
+   ],
+   "pages": [
+    {
+     "type": "teach",
+     "title": "Erat: era, y seguía siendo",
+     "body": "La Vulgata es la Biblia latina de San Jerónimo, la Biblia de la Iglesia durante dieciséis siglos. Su página más conocida cierra casi toda Misa tradicional: el Último Evangelio, Juan 1, 1-14.\n\nEmpieza con *erat*, «era». Es el **imperfecto**: no un momento del pasado, sino un estado que duraba, como el *era* español frente a *fue*. Antes de que nada fuera hecho, el Verbo ya era.",
+     "example": {
+      "lat": "In princípio erat Verbum, et Verbum erat apud Deum, et Deus erat Verbum.",
+      "eng": "En el principio era el Verbo, y el Verbo estaba en Dios, y el Verbo era Dios.",
+      "gloss": [
+       {
+        "lat": "In princípio",
+        "eng": "en el principio"
+       },
+       {
+        "lat": "erat",
+        "eng": "era",
+        "mark": true
+       },
+       {
+        "lat": "Verbum",
+        "eng": "el Verbo"
+       },
+       {
+        "lat": "apud Deum",
+        "eng": "en Dios, junto a Dios"
+       },
+       {
+        "lat": "et Deus erat Verbum",
+        "eng": "y el Verbo era Dios"
+       }
+      ]
+     },
+     "note": "En *Deus erat Verbum* ambos sustantivos van en nominativo. Juan sigue hablando del Verbo, así que se lee «el Verbo era Dios». El español traduce *erat* por «era» o «estaba», pero siempre en imperfecto."
+    },
+    {
+     "kind": "choose",
+     "prompt": "*In ipso vita erat*, «En Él estaba la vida». ¿Qué dice *erat* de esa vida?",
+     "options": [
+      "estaba allí desde siempre",
+      "empezó en un momento dado",
+      "vendrá más tarde"
+     ],
+     "answer": 0,
+     "explain": "*Erat* es imperfecto: un estado pasado que duraba. La vida no empezó en un momento; estaba en el Verbo desde siempre.",
+     "type": "exercise"
+    },
+    {
+     "type": "teach",
+     "title": "Factum est y fuit: lo que sucedió",
+     "body": "Frente a ese *erat* duradero, Juan coloca sucesos, como el pretérito español. *Factum est* significa «fue hecho» o «se hizo»: algo realizado y concluido. Viene de *fíeri*, «llegar a ser, ser hecho»; ya viste *factum* en el Credo.\n\n*Fuit* es el perfecto de *esse*. *Fuit homo missus a Deo*: «hubo un hombre enviado de Dios», Juan el Bautista, que aparece en un momento de la historia.",
+     "example": {
+      "lat": "Ómnia per ipsum facta sunt: et sine ipso factum est nihil, quod factum est.",
+      "eng": "Todas las cosas fueron hechas por Él: y sin Él nada se hizo de cuanto ha sido hecho.",
+      "gloss": [
+       {
+        "lat": "Ómnia",
+        "eng": "todas las cosas"
+       },
+       {
+        "lat": "per ipsum",
+        "eng": "por Él"
+       },
+       {
+        "lat": "facta sunt",
+        "eng": "fueron hechas",
+        "mark": true
+       },
+       {
+        "lat": "sine ipso",
+        "eng": "sin Él"
+       },
+       {
+        "lat": "factum est",
+        "eng": "se hizo",
+        "mark": true
+       },
+       {
+        "lat": "nihil",
+        "eng": "nada"
+       },
+       {
+        "lat": "quod factum est",
+        "eng": "de cuanto ha sido hecho"
+       }
+      ]
+     },
+     "table": {
+      "caption": "Dos clases de pasado",
+      "head": [
+       "Latín",
+       "Español"
+      ],
+      "rows": [
+       [
+        "erat",
+        "era (un estado que dura)"
+       ],
+       [
+        "fuit",
+        "fue, hubo (un suceso)"
+       ],
+       [
+        "factum est",
+        "fue hecho, se hizo (una cosa)"
+       ],
+       [
+        "facta sunt",
+        "fueron hechas (muchas cosas)"
+       ]
+      ]
+     }
+    },
+    {
+     "kind": "match",
+     "prompt": "Une cada forma con su significado.",
+     "pairs": [
+      [
+       "erat",
+       "era (duradero)"
+      ],
+      [
+       "fuit",
+       "hubo (un suceso)"
+      ],
+      [
+       "factum est",
+       "fue hecho"
+      ],
+      [
+       "facta sunt",
+       "fueron hechas"
+      ]
+     ],
+     "explain": "*Erat* pinta el fondo; *fuit* y *factum est* cuentan lo que pasó. *Facta sunt* es plural porque *ómnia*, «todas las cosas», es plural.",
+     "type": "exercise"
+    },
+    {
+     "type": "teach",
+     "title": "Lux y ténebræ",
+     "body": "La luz y las tinieblas recorren todo el prólogo. *Lux*, «luz», es de la tercera declinación: *lux, lucis*. *Ténebræ*, «tinieblas», es un sustantivo que el latín usa solo en plural, como el español, así que su verbo también va en plural: *ténebræ… non comprehendérunt*, «las tinieblas no la comprendieron».\n\n*Hóminum* es el genitivo plural de *homo*, «hombre»: *lux hóminum*, «la luz de los hombres».",
+     "example": {
+      "lat": "In ipso vita erat, et vita erat lux hóminum: et lux in ténebris lucet, et ténebræ eam non comprehendérunt.",
+      "eng": "En Él estaba la vida, y la vida era la luz de los hombres: y la luz luce en las tinieblas, y las tinieblas no la comprendieron.",
+      "gloss": [
+       {
+        "lat": "In ipso",
+        "eng": "en Él"
+       },
+       {
+        "lat": "vita",
+        "eng": "vida"
+       },
+       {
+        "lat": "lux hóminum",
+        "eng": "la luz de los hombres"
+       },
+       {
+        "lat": "in ténebris",
+        "eng": "en las tinieblas",
+        "mark": true
+       },
+       {
+        "lat": "lucet",
+        "eng": "luce, brilla"
+       },
+       {
+        "lat": "ténebræ",
+        "eng": "las tinieblas",
+        "mark": true
+       },
+       {
+        "lat": "eam",
+        "eng": "la (a la luz)"
+       },
+       {
+        "lat": "non comprehendérunt",
+        "eng": "no comprendieron"
+       }
+      ]
+     },
+     "note": "*Eam* es femenino porque *lux* es femenino; en español también: «no **la** comprendieron»."
+    },
+    {
+     "kind": "fill",
+     "before": "In ipso vita erat, et vita erat lux ",
+     "after": ":",
+     "eng": "En Él estaba la vida, y la vida era la luz de los hombres:",
+     "options": [
+      "hóminum",
+      "homo",
+      "hóminem"
+     ],
+     "answer": 0,
+     "explain": "«De los hombres» es un genitivo, y el genitivo plural de *homo* es *hóminum*. *Homo* es el nominativo, *hóminem* el acusativo.",
+     "type": "exercise"
+    },
+    {
+     "type": "teach",
+     "title": "Et Verbum caro factum est",
+     "body": "El versículo 14 es la cumbre del prólogo; ante estas palabras todos se arrodillan. *Caro, carnis* es «carne».\n\nFíjate: *factum*, no *facta*. Concuerda con *Verbum*, que es neutro, no con *caro*, que es femenino. El Verbo es quien se hizo.\n\nLuego dos perfectos: *habitávit*, «habitó», y *vídimus*, «vimos». La terminación *-mus* significa «nosotros».",
+     "example": {
+      "lat": "Et Verbum caro factum est, et habitávit in nobis:",
+      "eng": "Y el Verbo se hizo carne, y habitó entre nosotros:",
+      "gloss": [
+       {
+        "lat": "Et Verbum",
+        "eng": "y el Verbo"
+       },
+       {
+        "lat": "caro",
+        "eng": "carne",
+        "mark": true
+       },
+       {
+        "lat": "factum est",
+        "eng": "se hizo, fue hecho",
+        "mark": true
+       },
+       {
+        "lat": "et habitávit",
+        "eng": "y habitó"
+       },
+       {
+        "lat": "in nobis",
+        "eng": "entre nosotros"
+       }
+      ]
+     }
+    },
+    {
+     "kind": "build",
+     "prompt": "«Y el Verbo se hizo carne.»",
+     "extra": [
+      "erat",
+      "facta",
+      "carnis"
+     ],
+     "explain": "*Factum* concuerda con *Verbum*, el sujeto neutro; *caro* va en nominativo, porque nombra aquello en que el Verbo se hizo.",
+     "type": "exercise",
+     "tiles": [
+      "Et",
+      "Verbum",
+      "caro",
+      "factum",
+      "est."
+     ]
+    },
+    {
+     "type": "reading",
+     "title": "Juan 1, 1-5 y 14, frase a frase",
+     "lines": [
+      {
+       "lat": "In princípio erat Verbum,",
+       "eng": "En el principio era el Verbo,",
+       "phon": "in prin-CHÍ-pi-o E-rat VER-bum"
+      },
+      {
+       "lat": "et Verbum erat apud Deum,",
+       "eng": "y el Verbo estaba en Dios,",
+       "phon": "et VER-bum E-rat A-pud DE-um"
+      },
+      {
+       "lat": "et Deus erat Verbum.",
+       "eng": "y el Verbo era Dios.",
+       "phon": "et DE-us E-rat VER-bum"
+      },
+      {
+       "lat": "Hoc erat in princípio apud Deum.",
+       "eng": "Él estaba en el principio en Dios.",
+       "phon": "oc E-rat in prin-CHÍ-pi-o A-pud DE-um"
+      },
+      {
+       "lat": "Ómnia per ipsum facta sunt:",
+       "eng": "Todas las cosas fueron hechas por Él:",
+       "phon": "ÓM-ni-a per IP-sum FAC-ta sunt"
+      },
+      {
+       "lat": "et sine ipso factum est nihil, quod factum est.",
+       "eng": "y sin Él nada se hizo de cuanto ha sido hecho.",
+       "phon": "et SI-ne IP-so FAC-tum est NI-kil, kuod FAC-tum est"
+      },
+      {
+       "lat": "In ipso vita erat,",
+       "eng": "En Él estaba la vida,",
+       "phon": "in IP-so VI-ta E-rat"
+      },
+      {
+       "lat": "et vita erat lux hóminum:",
+       "eng": "y la vida era la luz de los hombres:",
+       "phon": "et VI-ta E-rat lux Ó-mi-num"
+      },
+      {
+       "lat": "et lux in ténebris lucet,",
+       "eng": "y la luz luce en las tinieblas,",
+       "phon": "et lux in TÉ-ne-bris LU-chet"
+      },
+      {
+       "lat": "et ténebræ eam non comprehendérunt.",
+       "eng": "y las tinieblas no la comprendieron.",
+       "phon": "et TÉ-ne-bre E-am non com-pre-en-DÉ-runt"
+      },
+      {
+       "lat": "Et Verbum caro factum est,",
+       "eng": "Y el Verbo se hizo carne,",
+       "phon": "et VER-bum CA-ro FAC-tum est"
+      },
+      {
+       "lat": "et habitávit in nobis:",
+       "eng": "y habitó entre nosotros:",
+       "phon": "et a-bi-TÁ-vit in NO-bis"
+      },
+      {
+       "lat": "et vídimus glóriam ejus,",
+       "eng": "y vimos su gloria,",
+       "phon": "et VÍ-di-mus GLÓ-ri-am E-yus"
+      },
+      {
+       "lat": "glóriam quasi Unigéniti a Patre,",
+       "eng": "gloria como del Unigénito del Padre,",
+       "phon": "GLÓ-ri-am KUA-si u-ni-YÉ-ni-ti a PA-tre"
+      },
+      {
+       "lat": "plenum grátiæ et veritátis.",
+       "eng": "lleno de gracia y de verdad.",
+       "phon": "PLE-num GRÁ-tsi-e et ve-ri-TÁ-tis"
+      }
+     ]
+    }
+   ],
+   "check": [
+    {
+     "kind": "choose",
+     "prompt": "¿Qué significa *in princípio*?",
+     "options": [
+      "en el principio",
+      "al final",
+      "en el mundo",
+      "en la luz"
+     ],
+     "answer": 0,
+     "explain": "*Princípium* es «principio», e *in* con ablativo da *in princípio*. También lo dice el Glória Patri: *Sicut erat in princípio*."
+    },
+    {
+     "kind": "fill",
+     "before": "et lux in ",
+     "after": " lucet,",
+     "eng": "y la luz luce en las tinieblas,",
+     "options": [
+      "ténebris",
+      "ténebræ",
+      "tenebrárum"
+     ],
+     "answer": 0,
+     "explain": "*In* con el sentido de «en» rige ablativo, y el ablativo del plural *ténebræ* es *ténebris*."
+    },
+    {
+     "kind": "match",
+     "prompt": "Une cada sustantivo con su significado.",
+     "pairs": [
+      [
+       "lux",
+       "luz"
+      ],
+      [
+       "vita",
+       "vida"
+      ],
+      [
+       "caro",
+       "carne"
+      ],
+      [
+       "homo",
+       "hombre"
+      ],
+      [
+       "ténebræ",
+       "tinieblas"
+      ]
+     ],
+     "explain": "Estos cinco sustantivos sostienen todo el prólogo: la vida que era luz, que brilla en las tinieblas, para los hombres, hecha carne."
+    },
+    {
+     "kind": "choose",
+     "side": "lat",
+     "prompt": "¿Qué forma cuenta algo que sucedió, y no un estado duradero?",
+     "options": [
+      "fuit",
+      "erat",
+      "manet"
+     ],
+     "answer": 0,
+     "explain": "*Fuit* es perfecto: un suceso, concluido. *Erat* (imperfecto) y *manet* (presente) describen estados que continúan."
+    },
+    {
+     "kind": "build",
+     "prompt": "«En Él estaba la vida.»",
+     "extra": [
+      "vitam",
+      "est"
+     ],
+     "explain": "*Vita* es el sujeto, así que va en nominativo, no *vitam*; *erat* es el «era/estaba» duradero.",
+     "tiles": [
+      "In",
+      "ipso",
+      "vita",
+      "erat."
+     ]
+    },
+    {
+     "kind": "choose",
+     "prompt": "¿Por qué San Juan escribe *ténebræ… comprehendérunt*, con el verbo en plural?",
+     "options": [
+      "Ténebræ es plural en latín",
+      "El verbo es un mandato",
+      "Hay muchas luces"
+     ],
+     "answer": 0,
+     "explain": "El latín usa *ténebræ*, «tinieblas», solo en plural, igual que el español, así que el verbo que lo acompaña también va en plural."
+    }
+   ]
+  },
+  {
+   "id": "collect",
+   "chapter": "lectio",
+   "num": 16,
+   "title": "La colecta",
+   "latin": "Deus, qui… da, quǽsumus",
+   "summary": "Invocación · petición · conclusión",
+   "words": [
+    "quaesumus",
+    "praestare",
+    "tribuere",
+    "concedere",
+    "ecclesia",
+    "vivere",
+    "regnare",
+    "unitas",
+    "meritum",
+    "prex",
+    "per"
+   ],
+   "pages": [
+    {
+     "type": "teach",
+     "title": "Tres partes, siempre",
+     "body": "Tras *Orémus*, el sacerdote dice o canta la colecta, la oración propia del día, que reúne en una las oraciones de todos. Casi todas las colectas están construidas igual.\n\nPrimero nombra a Dios y recuerda lo que ha hecho. Luego pide, con *quǽsumus*, «te rogamos», y *ut*, «que». Por último viene la conclusión, por Cristo. Unos dos puntos suelen marcar el paso de la alabanza a la petición.",
+     "table": {
+      "caption": "El mapa de una colecta",
+      "head": [
+       "Latín",
+       "Parte"
+      ],
+      "rows": [
+       [
+        "Deus, qui…",
+        "invocación: Dios, y lo que ha hecho"
+       ],
+       [
+        "da, quǽsumus, ut…",
+        "petición: lo que pedimos"
+       ],
+       [
+        "Per Dóminum nostrum…",
+        "conclusión: por Cristo"
+       ]
+      ]
+     }
+    },
+    {
+     "type": "teach",
+     "title": "Deus, qui…: alabar antes de pedir",
+     "body": "La invocación es una oración de relativo: «Oh Dios, que…». Nombra algo que Dios ha hecho, a menudo ligado a la fiesta, y su verbo suele ir en perfecto y en segunda persona. La terminación *-sti* es la *-ste* del español: *decorásti*, «adornaste»; *docuísti*, «enseñaste».\n\nLa alabanza va primero: recordamos lo que Dios ha hecho, y luego le pedimos que actúe ahora por nosotros.",
+     "example": {
+      "lat": "Deus, qui beátum Nicoláum Pontíficem innúmeris decorásti miráculis:",
+      "eng": "Oh Dios, que honraste al santo obispo Nicolás con innumerables milagros:",
+      "gloss": [
+       {
+        "lat": "Deus",
+        "eng": "oh Dios"
+       },
+       {
+        "lat": "qui",
+        "eng": "que"
+       },
+       {
+        "lat": "beátum Nicoláum Pontíficem",
+        "eng": "al bienaventurado obispo Nicolás"
+       },
+       {
+        "lat": "innúmeris",
+        "eng": "con innumerables"
+       },
+       {
+        "lat": "decorásti",
+        "eng": "adornaste, honraste",
+        "mark": true
+       },
+       {
+        "lat": "miráculis",
+        "eng": "milagros"
+       }
+      ]
+     },
+     "note": "El verbo suele esperar al final de la oración. Mantén la frase abierta hasta que llegue."
+    },
+    {
+     "kind": "choose",
+     "prompt": "*Deus, qui univérsum mundum beáti Pauli Apóstoli prædicatióne docuísti*: ¿qué significa *docuísti*?",
+     "options": [
+      "enseñaste",
+      "enseñó",
+      "enseña (mandato)",
+      "enseñamos"
+     ],
+     "answer": 0,
+     "explain": "La terminación *-sti* es «tú» en el perfecto, como la *-ste* española. La colecta habla a Dios, que enseñó a todo el mundo con la predicación de San Pablo.",
+     "type": "exercise"
+    },
+    {
+     "type": "teach",
+     "title": "Da, quǽsumus, ut…: la petición",
+     "body": "La petición es un mandato suavizado. Su verbo es un imperativo que casi siempre significa «concede»: *da*, *præsta*, *tríbue*, *concéde*. A su lado va *quǽsumus*, «te rogamos», la palabra humilde de la colecta.\n\nLuego *ut* con subjuntivo dice lo que pedimos, como aprendiste en el Ordinario: «concédenos que…».",
+     "example": {
+      "lat": "Da nobis, quǽsumus, Dómine: ut et mundi cursus pacífice nobis tuo órdine dirigátur; et Ecclésia tua tranquílla devotióne lætétur.",
+      "eng": "Concédenos, Señor, te suplicamos, que sea dirigida por el orden de tu providencia la marcha del mundo; y que tu Iglesia se alegre en tu servicio con la tranquilidad.",
+      "gloss": [
+       {
+        "lat": "Da nobis",
+        "eng": "concédenos",
+        "mark": true
+       },
+       {
+        "lat": "quǽsumus",
+        "eng": "te rogamos",
+        "mark": true
+       },
+       {
+        "lat": "Dómine",
+        "eng": "oh Señor"
+       },
+       {
+        "lat": "ut",
+        "eng": "que"
+       },
+       {
+        "lat": "et mundi cursus",
+        "eng": "tanto la marcha del mundo"
+       },
+       {
+        "lat": "pacífice nobis",
+        "eng": "pacíficamente para nosotros"
+       },
+       {
+        "lat": "tuo órdine dirigátur",
+        "eng": "sea dirigida por tu orden"
+       },
+       {
+        "lat": "et Ecclésia tua",
+        "eng": "como tu Iglesia"
+       },
+       {
+        "lat": "tranquílla devotióne",
+        "eng": "con tranquila devoción"
+       },
+       {
+        "lat": "lætétur",
+        "eng": "se alegre"
+       }
+      ]
+     },
+     "table": {
+      "caption": "Maneras de decir «concede»",
+      "rows": [
+       [
+        "da",
+        "da, concede"
+       ],
+       [
+        "præsta",
+        "otorga, procura"
+       ],
+       [
+        "tríbue",
+        "concede, otorga"
+       ],
+       [
+        "concéde",
+        "concede, permite"
+       ]
+      ]
+     }
+    },
+    {
+     "kind": "choose",
+     "side": "lat",
+     "prompt": "Busca la petición. *Famíliam tuam, quǽsumus, Dómine, contínua pietáte custódi: ut a cunctis adversitátibus, te protegénte, sit líbera…* ¿Qué palabra es la petición misma?",
+     "options": [
+      "custódi",
+      "quǽsumus",
+      "Famíliam",
+      "sit"
+     ],
+     "answer": 0,
+     "explain": "*Custódi*, «guarda», es el imperativo: «Guarda, Señor, te rogamos, a tu familia». Esta colecta se salta la frase con *qui* y pide enseguida. *Sit líbera*, «sea libre», es el subjuntivo tras *ut*.",
+     "type": "exercise"
+    },
+    {
+     "type": "teach",
+     "title": "Per Dóminum nostrum…: la conclusión",
+     "body": "La Iglesia ora al Padre, por el Hijo, en la unidad del Espíritu Santo, y la conclusión lo dice. Los misales a menudo imprimen solo sus primeras palabras, *Per Dóminum*; el sacerdote la dice entera, y el pueblo responde *Amen*.\n\nCuando la colecta se dirige a Cristo mismo, como en Adviento, la conclusión pasa a ser *Qui vivis et regnas*, «que vives y reinas».",
+     "table": {
+      "caption": "La conclusión completa",
+      "rows": [
+       [
+        "Per Dóminum nostrum Jesum Christum, Fílium tuum:",
+        "Por nuestro Señor Jesucristo, tu Hijo,"
+       ],
+       [
+        "qui tecum vivit et regnat",
+        "que vive y reina contigo"
+       ],
+       [
+        "in unitáte Spíritus Sancti, Deus,",
+        "en la unidad del Espíritu Santo, Dios,"
+       ],
+       [
+        "per ómnia sǽcula sæculórum. Amen.",
+        "por todos los siglos de los siglos. Amén."
+       ]
+      ]
+     },
+     "note": "*Vivit* y *regnat*, «vive y reina», están en presente: Cristo vive y reina ahora."
+    },
+    {
+     "kind": "fill",
+     "before": "Per Dóminum nostrum Jesum Christum, Fílium tuum: qui tecum vivit et ",
+     "after": " in unitáte Spíritus Sancti, Deus, per ómnia sǽcula sæculórum.",
+     "eng": "Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo, Dios, por todos los siglos de los siglos.",
+     "options": [
+      "regnat",
+      "regnas",
+      "regnant"
+     ],
+     "answer": 0,
+     "explain": "*Vivit* es «vive», así que su pareja es *regnat*, «reina». *Regnas*, «reinas», pertenece a la otra conclusión, *Qui vivis et regnas*.",
+     "type": "exercise"
+    },
+    {
+     "type": "reading",
+     "title": "La colecta de San Nicolás, línea por línea",
+     "lines": [
+      {
+       "lat": "Deus, qui beátum Nicoláum Pontíficem innúmeris decorásti miráculis:",
+       "eng": "Oh Dios, que honraste al santo obispo Nicolás con innumerables milagros:",
+       "phon": "DE-us, kui be-Á-tum ni-co-LÁ-um pon-TÍ-fi-chem in-NÚ-me-ris de-co-RÁS-ti mi-RÁ-cu-lis"
+      },
+      {
+       "lat": "tríbue, quǽsumus;",
+       "eng": "concédenos, te suplicamos,",
+       "phon": "TRÍ-bu-e, KUÉ-su-mus"
+      },
+      {
+       "lat": "ut ejus méritis et précibus",
+       "eng": "que por sus méritos y oraciones",
+       "phon": "ut E-yus MÉ-ri-tis et PRÉ-chi-bus"
+      },
+      {
+       "lat": "a gehénnæ incéndiis liberémur.",
+       "eng": "seamos librados de las llamas del infierno.",
+       "phon": "a ye-ÉN-ne in-CHÉN-di-is li-be-RÉ-mur"
+      },
+      {
+       "lat": "Per Dóminum nostrum Jesum Christum, Fílium tuum:",
+       "eng": "Por nuestro Señor Jesucristo, tu Hijo,",
+       "phon": "per DÓ-mi-num NOS-trum YE-sum CRIS-tum, FÍ-li-um TU-um"
+      },
+      {
+       "lat": "qui tecum vivit et regnat",
+       "eng": "que vive y reina contigo",
+       "phon": "kui TE-cum VI-vit et RE-ñat"
+      },
+      {
+       "lat": "in unitáte Spíritus Sancti, Deus,",
+       "eng": "en la unidad del Espíritu Santo, Dios,",
+       "phon": "in u-ni-TÁ-te SPÍ-ri-tus SANC-ti, DE-us"
+      },
+      {
+       "lat": "per ómnia sǽcula sæculórum.",
+       "eng": "por todos los siglos de los siglos.",
+       "phon": "per ÓM-ni-a SÉ-cu-la se-cu-LÓ-rum"
+      },
+      {
+       "lat": "Amen.",
+       "eng": "Amén.",
+       "phon": "Á-men"
+      }
+     ]
+    }
+   ],
+   "check": [
+    {
+     "kind": "match",
+     "prompt": "Une cada palabra con su significado.",
+     "pairs": [
+      [
+       "quǽsumus",
+       "te rogamos"
+      ],
+      [
+       "præsta",
+       "otorga"
+      ],
+      [
+       "Ecclésia",
+       "Iglesia"
+      ],
+      [
+       "vivit",
+       "vive"
+      ],
+      [
+       "regnat",
+       "reina"
+      ]
+     ],
+     "explain": "Estas palabras vuelven en casi todas las colectas del Misal: la petición, la Iglesia por quien pedimos y Cristo por quien lo pedimos."
+    },
+    {
+     "kind": "choose",
+     "prompt": "En una colecta, ¿qué hace la frase *Deus, qui…*?",
+     "options": [
+      "recuerda lo que Dios ha hecho",
+      "pide lo que necesitamos",
+      "cierra la oración por Cristo",
+      "responde al pueblo"
+     ],
+     "answer": 0,
+     "explain": "La frase con *qui* es la invocación: alaba a Dios por una obra suya, antes de que la petición pida nada."
+    },
+    {
+     "kind": "fill",
+     "before": "tríbue, quǽsumus; ut ejus méritis et précibus a gehénnæ incéndiis ",
+     "after": ".",
+     "eng": "concédenos, te suplicamos, que por sus méritos y oraciones seamos librados de las llamas del infierno.",
+     "options": [
+      "liberémur",
+      "liberámur",
+      "liberáre"
+     ],
+     "answer": 0,
+     "explain": "Tras *ut*, «que», el verbo va en subjuntivo, como en español: *liberémur*, «seamos librados». *Liberámur* lo afirmaría como un hecho: «somos librados»."
+    },
+    {
+     "kind": "choose",
+     "side": "lat",
+     "prompt": "La colecta de Adviento empieza *Excita, quǽsumus, Dómine, poténtiam tuam, et veni*, «Despierta, Señor, tu poder, y ven». ¿Cómo termina?",
+     "options": [
+      "Qui vivis et regnas…",
+      "Per Dóminum nostrum…",
+      "Dóminus vobíscum."
+     ],
+     "answer": 0,
+     "explain": "«Ven» se dice a Cristo, así que la colecta se dirige a él, y termina *Qui vivis et regnas*: «que vives y reinas»."
+    },
+    {
+     "kind": "build",
+     "prompt": "«Por nuestro Señor Jesucristo»",
+     "extra": [
+      "Dómine",
+      "noster"
+     ],
+     "explain": "*Per*, «por», rige acusativo: *Dóminum nostrum Jesum Christum*. *Dómine* es el vocativo, que se usa al hablar al Señor.",
+     "tiles": [
+      "Per",
+      "Dóminum",
+      "nostrum",
+      "Jesum",
+      "Christum"
+     ]
+    },
+    {
+     "kind": "choose",
+     "prompt": "¿Qué añade *quǽsumus* a un mandato como *da*?",
+     "options": [
+      "«te rogamos», que lo hace humilde",
+      "«pronto», que lo hace urgente",
+      "«hoy», que nombra la fiesta"
+     ],
+     "answer": 0,
+     "explain": "*Quǽsumus* convierte «concede» en «concede, te rogamos»: pedimos como siervos, no como quien manda."
+    }
+   ]
+  }
+ ],
+ "words": [
+  {
+   "id": "deus",
+   "lat": "Deus",
+   "phon": "DE-us",
+   "eng": "Dios",
+   "note": "sustantivo, 2.ª declinación, masculino"
+  },
+  {
+   "id": "dominus",
+   "lat": "Dóminus",
+   "phon": "DÓ-mi-nus",
+   "eng": "Señor",
+   "note": "sustantivo, 2.ª declinación, masculino"
+  },
+  {
+   "id": "caelum",
+   "lat": "cælum",
+   "phon": "CHE-lum",
+   "eng": "cielo",
+   "note": "sustantivo, 2.ª declinación, neutro"
+  },
+  {
+   "id": "poena",
+   "lat": "pœna",
+   "phon": "PE-na",
+   "eng": "castigo, pena",
+   "note": "sustantivo, 1.ª declinación, femenino"
+  },
+  {
+   "id": "laus",
+   "lat": "laus",
+   "phon": "LAUS",
+   "eng": "alabanza",
+   "note": "sustantivo, 3.ª declinación, femenino"
+  },
+  {
+   "id": "amen",
+   "lat": "Amen",
+   "phon": "Á-men",
+   "eng": "amén; así sea",
+   "note": "palabra hebrea, indeclinable"
+  },
+  {
+   "id": "jesus",
+   "lat": "Jesus",
+   "phon": "YE-sus",
+   "eng": "Jesús",
+   "note": "nombre propio, irregular (Jesu, Jesum)"
+  },
+  {
+   "id": "pax",
+   "lat": "pax",
+   "phon": "PAX",
+   "eng": "paz",
+   "note": "sustantivo, 3.ª declinación, femenino"
+  },
+  {
+   "id": "agnus",
+   "lat": "agnus",
+   "phon": "A-ñus",
+   "eng": "cordero",
+   "note": "sustantivo, 2.ª declinación, masculino"
+  },
+  {
+   "id": "regnum",
+   "lat": "regnum",
+   "phon": "RE-ñum",
+   "eng": "reino",
+   "note": "sustantivo, 2.ª declinación, neutro"
+  },
+  {
+   "id": "gratia",
+   "lat": "grátia",
+   "phon": "GRÁ-tsi-a",
+   "eng": "gracia; (en plural) gracias",
+   "note": "sustantivo, 1.ª declinación, femenino"
+  },
+  {
+   "id": "christus",
+   "lat": "Christus",
+   "phon": "CRIS-tus",
+   "eng": "Cristo",
+   "note": "nombre propio, 2.ª declinación, masculino"
+  },
+  {
+   "id": "regina",
+   "lat": "regína",
+   "phon": "re-YÍ-na",
+   "eng": "reina",
+   "note": "sustantivo, 1.ª declinación, femenino"
+  },
+  {
+   "id": "ecce",
+   "lat": "ecce",
+   "phon": "ET-che",
+   "eng": "he aquí",
+   "note": "interjección"
+  },
+  {
+   "id": "nihil",
+   "lat": "nihil",
+   "phon": "NI-kil",
+   "eng": "nada",
+   "note": "sustantivo, indeclinable, neutro"
+  },
+  {
+   "id": "gloria",
+   "lat": "glória",
+   "phon": "GLÓ-ri-a",
+   "eng": "gloria",
+   "note": "sustantivo, 1.ª declinación, femenino"
+  },
+  {
+   "id": "saeculum",
+   "lat": "sǽculum",
+   "phon": "SÉ-cu-lum",
+   "eng": "siglo, mundo; in sǽcula sæculórum, por los siglos de los siglos",
+   "note": "sustantivo, 2.ª declinación, neutro"
+  },
+  {
+   "id": "sanctus",
+   "lat": "sanctus",
+   "phon": "SANC-tus",
+   "eng": "santo; (como sustantivo) santo",
+   "note": "adjetivo, 1.ª y 2.ª declinación"
+  },
+  {
+   "id": "peccatum",
+   "lat": "peccátum",
+   "phon": "pec-CÁ-tum",
+   "eng": "pecado",
+   "note": "sustantivo, 2.ª declinación, neutro"
+  },
+  {
+   "id": "mundus",
+   "lat": "mundus",
+   "phon": "MUN-dus",
+   "eng": "mundo",
+   "note": "sustantivo, 2.ª declinación, masculino"
+  },
+  {
+   "id": "terra",
+   "lat": "terra",
+   "phon": "TE-rra",
+   "eng": "tierra",
+   "note": "sustantivo, 1.ª declinación, femenino"
+  },
+  {
+   "id": "misericordia",
+   "lat": "misericórdia",
+   "phon": "mi-se-ri-CÓR-di-a",
+   "eng": "misericordia",
+   "note": "sustantivo, 1.ª declinación, femenino"
+  },
+  {
+   "id": "pater",
+   "lat": "Pater",
+   "phon": "PA-ter",
+   "eng": "padre",
+   "note": "patris, m. · 3.ª declinación · Patri = al Padre"
+  },
+  {
+   "id": "filius",
+   "lat": "Fílius",
+   "phon": "FÍ-li-us",
+   "eng": "hijo",
+   "note": "fílii, m. · 2.ª declinación · Fílii = del Hijo, Fílio = al Hijo"
+  },
+  {
+   "id": "nomen",
+   "lat": "nomen",
+   "phon": "NO-men",
+   "eng": "nombre",
+   "note": "nóminis, n. · 3.ª declinación · in nómine = en el nombre"
+  },
+  {
+   "id": "in",
+   "lat": "in",
+   "phon": "in",
+   "eng": "en, entre; hacia",
+   "note": "con ablativo: en, entre · con acusativo: hacia, a"
+  },
+  {
+   "id": "et",
+   "lat": "et",
+   "phon": "et",
+   "eng": "y; también",
+   "note": "et nos = también nosotros"
+  },
+  {
+   "id": "nunc",
+   "lat": "nunc",
+   "phon": "nunc",
+   "eng": "ahora"
+  },
+  {
+   "id": "semper",
+   "lat": "semper",
+   "phon": "SEM-per",
+   "eng": "siempre"
+  },
+  {
+   "id": "principium",
+   "lat": "princípium",
+   "phon": "prin-CHÍ-pi-um",
+   "eng": "principio",
+   "note": "princípii, n. · 2.ª declinación · in princípio = en el principio"
+  },
+  {
+   "id": "ave",
+   "lat": "Ave",
+   "phon": "A-ve",
+   "eng": "salve, Dios te salve",
+   "note": "un saludo"
+  },
+  {
+   "id": "plenus",
+   "lat": "plenus",
+   "phon": "PLE-nus",
+   "eng": "lleno",
+   "note": "plena con un sustantivo femenino: grátia plena"
+  },
+  {
+   "id": "cum",
+   "lat": "cum",
+   "phon": "cum",
+   "eng": "con",
+   "note": "con ablativo · unido a pronombres: tecum, nobíscum, vobíscum"
+  },
+  {
+   "id": "benedictus",
+   "lat": "benedíctus",
+   "phon": "be-ne-DÍC-tus",
+   "eng": "bendito",
+   "note": "benedícta con un sustantivo femenino"
+  },
+  {
+   "id": "mulier",
+   "lat": "múlier",
+   "phon": "MÚ-li-er",
+   "eng": "mujer",
+   "note": "mulíeris, f. · 3.ª declinación · in muliéribus = entre las mujeres"
+  },
+  {
+   "id": "fructus",
+   "lat": "fructus",
+   "phon": "FRUC-tus",
+   "eng": "fruto",
+   "note": "fructus, m. · 4.ª declinación"
+  },
+  {
+   "id": "venter",
+   "lat": "venter",
+   "phon": "VEN-ter",
+   "eng": "vientre",
+   "note": "ventris, m. · 3.ª declinación · ventris tui = de tu vientre"
+  },
+  {
+   "id": "mater",
+   "lat": "Mater",
+   "phon": "MA-ter",
+   "eng": "madre",
+   "note": "matris, f. · 3.ª declinación · Mater Dei = Madre de Dios"
+  },
+  {
+   "id": "qui",
+   "lat": "qui",
+   "phon": "kui",
+   "eng": "que, quien, el cual",
+   "note": "quæ cuando se refiere a una mujer"
+  },
+  {
+   "id": "orare",
+   "lat": "oráre",
+   "phon": "o-RÁ-re",
+   "eng": "orar, rogar",
+   "note": "verbo · ora = ruega (a uno) · oráte = rogad (a varios)"
+  },
+  {
+   "id": "pro",
+   "lat": "pro",
+   "phon": "pro",
+   "eng": "por, en favor de",
+   "note": "con ablativo: pro nobis"
+  },
+  {
+   "id": "peccator",
+   "lat": "peccátor",
+   "phon": "pec-CÁ-tor",
+   "eng": "pecador",
+   "note": "peccatóris, m. · 3.ª declinación · peccatóribus = pecadores"
+  },
+  {
+   "id": "hora",
+   "lat": "hora",
+   "phon": "O-ra",
+   "eng": "hora",
+   "note": "horæ, f. · 1.ª declinación"
+  },
+  {
+   "id": "mors",
+   "lat": "mors",
+   "phon": "mors",
+   "eng": "muerte",
+   "note": "mortis, f. · 3.ª declinación · hora mortis = la hora de la muerte"
+  },
+  {
+   "id": "noster",
+   "lat": "noster",
+   "phon": "NOS-ter",
+   "eng": "nuestro",
+   "note": "nostra, nostrum · concuerda con su sustantivo"
+  },
+  {
+   "id": "tuus",
+   "lat": "tuus",
+   "phon": "TU-us",
+   "eng": "tu, tuyo (de una persona)",
+   "note": "tua, tuum · concuerda con su sustantivo"
+  },
+  {
+   "id": "esse",
+   "lat": "esse",
+   "phon": "ES-se",
+   "eng": "ser",
+   "note": "verbo · es = tú eres · est = es"
+  },
+  {
+   "id": "sanctificare",
+   "lat": "sanctificáre",
+   "phon": "sanc-ti-fi-CÁ-re",
+   "eng": "santificar, hacer santo",
+   "note": "verbo · sanctificétur = sea santificado"
+  },
+  {
+   "id": "advenire",
+   "lat": "adveníre",
+   "phon": "ad-ve-NÍ-re",
+   "eng": "venir, llegar",
+   "note": "verbo · advéniat = venga"
+  },
+  {
+   "id": "fieri",
+   "lat": "fíeri",
+   "phon": "FÍ-e-ri",
+   "eng": "hacerse, llegar a ser",
+   "note": "verbo · fiat = hágase, sea hecho"
+  },
+  {
+   "id": "voluntas",
+   "lat": "volúntas",
+   "phon": "vo-LÚN-tas",
+   "eng": "voluntad",
+   "note": "voluntátis, f. · 3.ª declinación"
+  },
+  {
+   "id": "sicut",
+   "lat": "sicut",
+   "phon": "SI-cut",
+   "eng": "como, así como"
+  },
+  {
+   "id": "panis",
+   "lat": "panis",
+   "phon": "PA-nis",
+   "eng": "pan",
+   "note": "panis, m. · 3.ª declinación · panem = pan (objeto)"
+  },
+  {
+   "id": "quotidianus",
+   "lat": "quotidiánus",
+   "phon": "kuo-ti-di-Á-nus",
+   "eng": "de cada día, cotidiano",
+   "note": "quotidiánum con panem"
+  },
+  {
+   "id": "dare",
+   "lat": "dare",
+   "phon": "DA-re",
+   "eng": "dar",
+   "note": "verbo · da = da (mandato)"
+  },
+  {
+   "id": "hodie",
+   "lat": "hódie",
+   "phon": "Ó-di-e",
+   "eng": "hoy, este día"
+  },
+  {
+   "id": "dimittere",
+   "lat": "dimíttere",
+   "phon": "di-MÍT-te-re",
+   "eng": "perdonar, soltar",
+   "note": "verbo · dimítte = perdona · dimíttimus = perdonamos"
+  },
+  {
+   "id": "debitum",
+   "lat": "débitum",
+   "phon": "DÉ-bi-tum",
+   "eng": "deuda",
+   "note": "débiti, n. · 2.ª declinación · débita = deudas"
+  },
+  {
+   "id": "debitor",
+   "lat": "débitor",
+   "phon": "DÉ-bi-tor",
+   "eng": "deudor",
+   "note": "debitóris, m. · 3.ª declinación · debitóribus = a los deudores"
+  },
+  {
+   "id": "ne",
+   "lat": "ne",
+   "phon": "ne",
+   "eng": "no (en un deseo o una petición)",
+   "note": "con la forma de deseo: ne nos indúcas = no nos induzcas"
+  },
+  {
+   "id": "inducere",
+   "lat": "indúcere",
+   "phon": "in-DÚ-che-re",
+   "eng": "introducir, inducir",
+   "note": "verbo · ne indúcas = no induzcas"
+  },
+  {
+   "id": "tentatio",
+   "lat": "tentátio",
+   "phon": "ten-TÁ-tsi-o",
+   "eng": "tentación",
+   "note": "tentatiónis, f. · 3.ª declinación"
+  },
+  {
+   "id": "sed",
+   "lat": "sed",
+   "phon": "sed",
+   "eng": "mas, pero"
+  },
+  {
+   "id": "liberare",
+   "lat": "liberáre",
+   "phon": "li-be-RÁ-re",
+   "eng": "librar, liberar",
+   "note": "verbo · líbera = libra (mandato)"
+  },
+  {
+   "id": "a",
+   "lat": "a, ab",
+   "phon": "a, ab",
+   "eng": "de, desde",
+   "note": "con ablativo · ab ante vocal: ab omni malo"
+  },
+  {
+   "id": "malum",
+   "lat": "malum",
+   "phon": "MA-lum",
+   "eng": "mal",
+   "note": "mali, n. · 2.ª declinación · a malo = de mal"
+  },
+  {
+   "id": "ego",
+   "lat": "ego",
+   "phon": "E-go",
+   "eng": "yo",
+   "note": "me = me · mihi = a mí"
+  },
+  {
+   "id": "tu",
+   "lat": "tu",
+   "phon": "tu",
+   "eng": "tú",
+   "note": "te = te · tibi = a ti · tecum = contigo"
+  },
+  {
+   "id": "nos",
+   "lat": "nos",
+   "phon": "nos",
+   "eng": "nosotros, nos",
+   "note": "nobis = a nosotros, para nosotros"
+  },
+  {
+   "id": "vos",
+   "lat": "vos",
+   "phon": "vos",
+   "eng": "vosotros",
+   "note": "vobis = a vosotros · vobíscum = con vosotros"
+  },
+  {
+   "id": "audire",
+   "lat": "audíre",
+   "phon": "au-DÍ-re",
+   "eng": "oír",
+   "note": "verbo · audi = oye (mandato)"
+  },
+  {
+   "id": "exaudire",
+   "lat": "exaudíre",
+   "phon": "ex-au-DÍ-re",
+   "eng": "escuchar con favor, atender",
+   "note": "verbo · exáudi = escucha (mandato)"
+  },
+  {
+   "id": "misereri",
+   "lat": "miseréri",
+   "phon": "mi-se-RÉ-ri",
+   "eng": "tener piedad, compadecerse",
+   "note": "verbo · miserére nobis = ten piedad de nosotros"
+  },
+  {
+   "id": "rogare",
+   "lat": "rogáre",
+   "phon": "ro-GÁ-re",
+   "eng": "rogar, pedir",
+   "note": "verbo · te rogámus = te rogamos"
+  },
+  {
+   "id": "kyrie",
+   "lat": "Kýrie",
+   "phon": "KÍ-ri-e",
+   "eng": "Señor (griego)",
+   "note": "griego, conservado en el rito latino: oh Señor"
+  },
+  {
+   "id": "eleison",
+   "lat": "eléison",
+   "phon": "e-LÉ-i-son",
+   "eng": "ten piedad (griego)",
+   "note": "Kýrie, eléison = Señor, ten piedad"
+  },
+  {
+   "id": "omnis",
+   "lat": "omnis",
+   "phon": "OM-nis",
+   "eng": "todo, cada",
+   "note": "3.ª declinación · omnes sancti = todos los santos · ab omni malo"
+  },
+  {
+   "id": "cor",
+   "lat": "cor",
+   "phon": "cor",
+   "eng": "corazón",
+   "note": "cordis, 3.ª declinación, neutro; plural corda"
+  },
+  {
+   "id": "sursum",
+   "lat": "sursum",
+   "phon": "SUR-sum",
+   "eng": "arriba, en alto",
+   "note": "adverbio; no cambia"
+  },
+  {
+   "id": "habere",
+   "lat": "habére",
+   "phon": "a-BÉ-re",
+   "eng": "tener",
+   "note": "2.ª conjugación; habémus, tenemos"
+  },
+  {
+   "id": "agere",
+   "lat": "ágere",
+   "phon": "Á-ye-re",
+   "eng": "hacer, rendir; grátias ágere, dar gracias",
+   "note": "3.ª conjugación; agámus, demos; ágimus, damos"
+  },
+  {
+   "id": "dignus",
+   "lat": "dignus",
+   "phon": "DI-ñus",
+   "eng": "digno, conveniente",
+   "note": "adjetivo, -a, -um; dignum est, es digno, es justo"
+  },
+  {
+   "id": "justus",
+   "lat": "justus",
+   "phon": "YUS-tus",
+   "eng": "justo",
+   "note": "adjetivo, -a, -um"
+  },
+  {
+   "id": "ire",
+   "lat": "ire",
+   "phon": "I-re",
+   "eng": "ir",
+   "note": "irregular; ite, id (a varios)"
+  },
+  {
+   "id": "missa",
+   "lat": "Missa",
+   "phon": "MIS-sa",
+   "eng": "la Misa; la despedida",
+   "note": "1.ª declinación, femenino; de Ite, Missa est"
+  },
+  {
+   "id": "laudare",
+   "lat": "laudáre",
+   "phon": "lau-DÁ-re",
+   "eng": "alabar",
+   "note": "1.ª conjugación; laudámus, alabamos"
+  },
+  {
+   "id": "benedicere",
+   "lat": "benedícere",
+   "phon": "be-ne-DÍ-che-re",
+   "eng": "bendecir",
+   "note": "3.ª conjugación; benedícimus, bendecimos"
+  },
+  {
+   "id": "adorare",
+   "lat": "adoráre",
+   "phon": "a-do-RÁ-re",
+   "eng": "adorar",
+   "note": "1.ª conjugación; adorámus, adoramos"
+  },
+  {
+   "id": "glorificare",
+   "lat": "glorificáre",
+   "phon": "glo-ri-fi-CÁ-re",
+   "eng": "glorificar",
+   "note": "1.ª conjugación; glorificámus, glorificamos"
+  },
+  {
+   "id": "tollere",
+   "lat": "tóllere",
+   "phon": "TÓL-le-re",
+   "eng": "quitar, levantar",
+   "note": "3.ª conjugación; tollis, quitas"
+  },
+  {
+   "id": "propter",
+   "lat": "propter",
+   "phon": "PROP-ter",
+   "eng": "por, a causa de, en atención a",
+   "note": "preposición con acusativo"
+  },
+  {
+   "id": "magnus",
+   "lat": "magnus",
+   "phon": "MA-ñus",
+   "eng": "grande",
+   "note": "adjetivo, -a, -um; superlativo máximus"
+  },
+  {
+   "id": "solus",
+   "lat": "solus",
+   "phon": "SO-lus",
+   "eng": "solo, único",
+   "note": "adjetivo, -a, -um; Tu solus Sanctus"
+  },
+  {
+   "id": "confiteri",
+   "lat": "confitéri",
+   "phon": "con-fi-TÉ-ri",
+   "eng": "confesar",
+   "note": "Confíteor, me confieso; parece pasivo, pero es activo"
+  },
+  {
+   "id": "peccare",
+   "lat": "peccáre",
+   "phon": "pec-CÁ-re",
+   "eng": "pecar",
+   "note": "1.ª conjugación; perfecto peccávi, he pecado"
+  },
+  {
+   "id": "nimis",
+   "lat": "nimis",
+   "phon": "NI-mis",
+   "eng": "en exceso, demasiado",
+   "note": "adverbio; no cambia"
+  },
+  {
+   "id": "cogitatio",
+   "lat": "cogitátio",
+   "phon": "co-yi-TÁ-tsi-o",
+   "eng": "pensamiento",
+   "note": "cogitatiónis, 3.ª declinación, femenino; cogitatióne, con el pensamiento"
+  },
+  {
+   "id": "verbum",
+   "lat": "verbum",
+   "phon": "VER-bum",
+   "eng": "palabra",
+   "note": "2.ª declinación, neutro; verbo, con la palabra"
+  },
+  {
+   "id": "opus",
+   "lat": "opus",
+   "phon": "O-pus",
+   "eng": "obra",
+   "note": "óperis, 3.ª declinación, neutro; ópere, con la obra"
+  },
+  {
+   "id": "culpa",
+   "lat": "culpa",
+   "phon": "CUL-pa",
+   "eng": "culpa",
+   "note": "1.ª declinación, femenino; mea culpa, por mi culpa"
+  },
+  {
+   "id": "meus",
+   "lat": "meus",
+   "phon": "ME-us",
+   "eng": "mi, mío",
+   "note": "posesivo, -a, -um; concuerda con su sustantivo: mea culpa"
+  },
+  {
+   "id": "maximus",
+   "lat": "máximus",
+   "phon": "MÁK-si-mus",
+   "eng": "máximo; grandísimo",
+   "note": "superlativo de magnus, -a, -um"
+  },
+  {
+   "id": "beatus",
+   "lat": "beátus",
+   "phon": "be-Á-tus",
+   "eng": "bienaventurado, dichoso",
+   "note": "adjetivo, -a, -um; beátæ Maríæ, a la bienaventurada María"
+  },
+  {
+   "id": "virgo",
+   "lat": "virgo",
+   "phon": "VIR-go",
+   "eng": "virgen",
+   "note": "Vírginis, 3.ª declinación, femenino"
+  },
+  {
+   "id": "ideo",
+   "lat": "ideo",
+   "phon": "Í-de-o",
+   "eng": "por tanto, por eso",
+   "note": "adverbio; no cambia"
+  },
+  {
+   "id": "precari",
+   "lat": "precári",
+   "phon": "pre-CÁ-ri",
+   "eng": "rogar, suplicar",
+   "note": "precor, ruego; parece pasivo, pero es activo"
+  },
+  {
+   "id": "sabaoth",
+   "lat": "Sábaoth",
+   "phon": "SÁ-ba-ot",
+   "eng": "de los ejércitos (las huestes del cielo)",
+   "note": "hebreo; no cambia"
+  },
+  {
+   "id": "hosanna",
+   "lat": "hosánna",
+   "phon": "o-SÁN-na",
+   "eng": "hosanna: salva, te rogamos; un grito de alabanza",
+   "note": "hebreo; no cambia"
+  },
+  {
+   "id": "excelsus",
+   "lat": "excélsus",
+   "phon": "ek-SHÉL-sus",
+   "eng": "alto, excelso",
+   "note": "adjetivo, -a, -um; in excélsis, en las alturas"
+  },
+  {
+   "id": "venire",
+   "lat": "veníre",
+   "phon": "ve-NÍ-re",
+   "eng": "venir",
+   "note": "4.ª conjugación; venit, viene"
+  },
+  {
+   "id": "donare",
+   "lat": "donáre",
+   "phon": "do-NÁ-re",
+   "eng": "dar, conceder",
+   "note": "1.ª conjugación; dona, da (mandato)"
+  },
+  {
+   "id": "intrare",
+   "lat": "intráre",
+   "phon": "in-TRÁ-re",
+   "eng": "entrar",
+   "note": "1.ª conjugación; ut intres, que entres"
+  },
+  {
+   "id": "sub",
+   "lat": "sub",
+   "phon": "sub",
+   "eng": "bajo, debajo de",
+   "note": "preposición; acusativo para el movimiento hacia debajo, ablativo para el reposo"
+  },
+  {
+   "id": "tectum",
+   "lat": "tectum",
+   "phon": "TEC-tum",
+   "eng": "techo",
+   "note": "2.ª declinación, neutro"
+  },
+  {
+   "id": "tantum",
+   "lat": "tantum",
+   "phon": "TAN-tum",
+   "eng": "solo, solamente",
+   "note": "adverbio; no cambia"
+  },
+  {
+   "id": "dicere",
+   "lat": "dícere",
+   "phon": "DÍ-che-re",
+   "eng": "decir, hablar",
+   "note": "3.ª conjugación; dic, di (mandato)"
+  },
+  {
+   "id": "sanare",
+   "lat": "sanáre",
+   "phon": "sa-NÁ-re",
+   "eng": "sanar, curar",
+   "note": "1.ª conjugación; sanábitur, será sanado"
+  },
+  {
+   "id": "anima",
+   "lat": "ánima",
+   "phon": "Á-ni-ma",
+   "eng": "alma",
+   "note": "1.ª declinación, femenino"
+  },
+  {
+   "id": "credere",
+   "lat": "crédere",
+   "phon": "CRÉ-de-re",
+   "eng": "creer",
+   "note": "3.ª conjugación; credo in, creo en (con acusativo)"
+  },
+  {
+   "id": "unus",
+   "lat": "unus",
+   "phon": "U-nus",
+   "eng": "uno",
+   "note": "adjetivo, -a, -um; unum Deum"
+  },
+  {
+   "id": "omnipotens",
+   "lat": "omnípotens",
+   "phon": "om-NÍ-po-tens",
+   "eng": "todopoderoso",
+   "note": "omnipoténtis, adjetivo de la 3.ª declinación"
+  },
+  {
+   "id": "factor",
+   "lat": "factor",
+   "phon": "FAC-tor",
+   "eng": "hacedor, creador",
+   "note": "factóris, 3.ª declinación, masculino"
+  },
+  {
+   "id": "nasci",
+   "lat": "nasci",
+   "phon": "NA-shi",
+   "eng": "nacer",
+   "note": "natus, nacido; parece pasivo, pero es activo"
+  },
+  {
+   "id": "facere",
+   "lat": "fácere",
+   "phon": "FÁ-che-re",
+   "eng": "hacer",
+   "note": "3.ª conjugación; factus, hecho"
+  },
+  {
+   "id": "crucifigere",
+   "lat": "crucifígere",
+   "phon": "cru-chi-FÍ-ye-re",
+   "eng": "crucificar",
+   "note": "3.ª conjugación; crucifíxus, crucificado"
+  },
+  {
+   "id": "pati",
+   "lat": "pati",
+   "phon": "PA-ti",
+   "eng": "padecer",
+   "note": "passus, que padeció; parece pasivo, pero es activo"
+  },
+  {
+   "id": "sepelire",
+   "lat": "sepelíre",
+   "phon": "se-pe-LÍ-re",
+   "eng": "sepultar",
+   "note": "4.ª conjugación; sepúltus, sepultado"
+  },
+  {
+   "id": "resurgere",
+   "lat": "resúrgere",
+   "phon": "re-SÚR-ye-re",
+   "eng": "resucitar",
+   "note": "3.ª conjugación; perfecto resurréxit, resucitó"
+  },
+  {
+   "id": "tertius",
+   "lat": "tértius",
+   "phon": "TÉR-tsi-us",
+   "eng": "tercero",
+   "note": "adjetivo, -a, -um; tértia die, al tercer día"
+  },
+  {
+   "id": "dies",
+   "lat": "dies",
+   "phon": "DI-es",
+   "eng": "día",
+   "note": "diéi, 5.ª declinación; ablativo die"
+  },
+  {
+   "id": "exspectare",
+   "lat": "exspectáre",
+   "phon": "eks-pec-TÁ-re",
+   "eng": "esperar, aguardar",
+   "note": "1.ª conjugación; exspécto, espero"
+  },
+  {
+   "id": "mortuus",
+   "lat": "mórtuus",
+   "phon": "MÓR-tu-us",
+   "eng": "muerto",
+   "note": "adjetivo, -a, -um; mortuórum, de los muertos"
+  },
+  {
+   "id": "gens",
+   "lat": "gens",
+   "phon": "yens",
+   "eng": "nación, pueblo",
+   "note": "gens, gentis, f., 3.ª declinación; omnes gentes, todas las naciones (los gentiles)"
+  },
+  {
+   "id": "populus",
+   "lat": "pópulus",
+   "phon": "PÓ-pu-lus",
+   "eng": "pueblo",
+   "note": "2.ª declinación, masculino; omnes pópuli, todos los pueblos"
+  },
+  {
+   "id": "is",
+   "lat": "is, ea, id",
+   "phon": "is, E-a, id",
+   "eng": "él, ella, ello",
+   "note": "eum, le, a él; eam, la, a ella; ejus, su, de él, de ella"
+  },
+  {
+   "id": "quoniam",
+   "lat": "quóniam",
+   "phon": "KUÓ-ni-am",
+   "eng": "porque, pues",
+   "note": "abre la mitad del versículo que da el motivo"
+  },
+  {
+   "id": "veritas",
+   "lat": "véritas",
+   "phon": "VÉ-ri-tas",
+   "eng": "verdad",
+   "note": "véritas, veritátis, f., 3.ª declinación; plenum grátiæ et veritátis"
+  },
+  {
+   "id": "manere",
+   "lat": "manére",
+   "phon": "ma-NÉ-re",
+   "eng": "permanecer, quedarse",
+   "note": "manet, permanece"
+  },
+  {
+   "id": "aeternus",
+   "lat": "ætérnus",
+   "phon": "e-TÉR-nus",
+   "eng": "eterno, perpetuo",
+   "note": "in ætérnum, para siempre"
+  },
+  {
+   "id": "super",
+   "lat": "super",
+   "phon": "SU-per",
+   "eng": "sobre, encima de",
+   "note": "preposición; super nos, sobre nosotros"
+  },
+  {
+   "id": "apud",
+   "lat": "apud",
+   "phon": "A-pud",
+   "eng": "en, junto a",
+   "note": "preposición con acusativo; apud Deum, en Dios, junto a Dios"
+  },
+  {
+   "id": "vita",
+   "lat": "vita",
+   "phon": "VI-ta",
+   "eng": "vida",
+   "note": "1.ª declinación, femenino"
+  },
+  {
+   "id": "lux",
+   "lat": "lux",
+   "phon": "lux",
+   "eng": "luz",
+   "note": "lux, lucis, f., 3.ª declinación; lucet, luce"
+  },
+  {
+   "id": "tenebrae",
+   "lat": "ténebræ",
+   "phon": "TÉ-ne-bre",
+   "eng": "tinieblas",
+   "note": "1.ª declinación, femenino, solo en plural; in ténebris, en las tinieblas"
+  },
+  {
+   "id": "homo",
+   "lat": "homo",
+   "phon": "O-mo",
+   "eng": "hombre, ser humano",
+   "note": "homo, hóminis, m., 3.ª declinación; lux hóminum, la luz de los hombres"
+  },
+  {
+   "id": "caro",
+   "lat": "caro",
+   "phon": "CA-ro",
+   "eng": "carne",
+   "note": "caro, carnis, f., 3.ª declinación"
+  },
+  {
+   "id": "mittere",
+   "lat": "míttere",
+   "phon": "MÍT-te-re",
+   "eng": "enviar",
+   "note": "missus, enviado: homo missus a Deo, un hombre enviado de Dios"
+  },
+  {
+   "id": "habitare",
+   "lat": "habitáre",
+   "phon": "a-bi-TÁ-re",
+   "eng": "habitar",
+   "note": "habitávit, habitó"
+  },
+  {
+   "id": "videre",
+   "lat": "vidére",
+   "phon": "vi-DÉ-re",
+   "eng": "ver",
+   "note": "vídimus, vimos"
+  },
+  {
+   "id": "quaesumus",
+   "lat": "quǽsumus",
+   "phon": "KUÉ-su-mus",
+   "eng": "te rogamos, te suplicamos",
+   "note": "de quæso, pido; puesto junto a un mandato lo hace humilde"
+  },
+  {
+   "id": "praestare",
+   "lat": "præstáre",
+   "phon": "pres-TÁ-re",
+   "eng": "otorgar, procurar",
+   "note": "præsta, otorga (mandato)"
+  },
+  {
+   "id": "tribuere",
+   "lat": "tribúere",
+   "phon": "tri-BÚ-e-re",
+   "eng": "conceder, otorgar",
+   "note": "tríbue, concede (mandato)"
+  },
+  {
+   "id": "concedere",
+   "lat": "concédere",
+   "phon": "con-CHÉ-de-re",
+   "eng": "conceder, permitir",
+   "note": "concéde, concede (mandato)"
+  },
+  {
+   "id": "ecclesia",
+   "lat": "Ecclésia",
+   "phon": "e-KLÉ-si-a",
+   "eng": "la Iglesia",
+   "note": "1.ª declinación, femenino"
+  },
+  {
+   "id": "vivere",
+   "lat": "vívere",
+   "phon": "VÍ-ve-re",
+   "eng": "vivir",
+   "note": "vivit, vive; vivis, vives"
+  },
+  {
+   "id": "regnare",
+   "lat": "regnáre",
+   "phon": "re-ÑÁ-re",
+   "eng": "reinar",
+   "note": "regnat, reina; regnas, reinas"
+  },
+  {
+   "id": "unitas",
+   "lat": "únitas",
+   "phon": "Ú-ni-tas",
+   "eng": "unidad",
+   "note": "únitas, unitátis, f., 3.ª declinación; in unitáte, en la unidad"
+  },
+  {
+   "id": "meritum",
+   "lat": "méritum",
+   "phon": "MÉ-ri-tum",
+   "eng": "mérito",
+   "note": "2.ª declinación, neutro; ejus méritis, por sus méritos"
+  },
+  {
+   "id": "prex",
+   "lat": "prex",
+   "phon": "prex",
+   "eng": "oración, ruego",
+   "note": "prex, precis, f., 3.ª declinación; sobre todo en plural: précibus, por las oraciones"
+  },
+  {
+   "id": "per",
+   "lat": "per",
+   "phon": "per",
+   "eng": "por, a través de",
+   "note": "preposición con acusativo; per Dóminum, por el Señor"
+  }
+ ]
+}

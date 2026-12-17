@@ -72,10 +72,6 @@ class TodayViewModel(application: Application) : AndroidViewModel(application) {
         viewModelScope, SharingStarted.WhileSubscribed(5_000), emptySet()
     )
 
-    val masteredLessons = progressRepo.masteredLessons.stateIn(
-        viewModelScope, SharingStarted.WhileSubscribed(5_000), emptySet()
-    )
-
     val followedSaint = progressRepo.followedSaint.stateIn(
         viewModelScope, SharingStarted.WhileSubscribed(5_000), null
     )

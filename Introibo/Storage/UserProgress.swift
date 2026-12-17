@@ -19,8 +19,10 @@ enum ProgressKey {
     static let rosaryLastDate = "rosary.lastDate"   // ISO date of last completion
     static let rosaryLastSet = "rosary.lastSet"     // mystery set key
 
-    // Schola
-    static let learnMastered = "learn.mastered"     // JSON-encoded [String]
+    // Schola (1.4): JSON-encoded ScholaProgress. The 1.3 "learn.mastered"
+    // list belonged to the old course and is no longer read.
+    static let schola = "schola.progress"
+
 }
 
 /// A tiny facade over UserDefaults so views can query and mutate user
@@ -94,20 +96,14 @@ enum UserProgress {
 
     // MARK: - Schola
 
-    static func masteredLessons() -> Set<String> {
-        guard let data = defaults.data(forKey: ProgressKey.learnMastered),
-              let arr = try? JSONDecoder().decode([String].self, from: data) else {
-            return []
-        }
-        return Set(arr)
+    static func schola() -> ScholaProgress {
+        guard let data = defaults.data(forKey: ProgressKey.schola),
+              let p = try? JSONDecoder().decode(ScholaProgress.self, from: data) else { return ScholaProgress() }
+        return p
     }
 
-    static func setMastered(_ slug: String, mastered: Bool) {
-        var current = masteredLessons()
-        if mastered { current.insert(slug) } else { current.remove(slug) }
-        if let data = try? JSONEncoder().encode(Array(current).sorted()) {
-            defaults.set(data, forKey: ProgressKey.learnMastered)
-        }
+    static func setSchola(_ p: ScholaProgress) {
+        if let data = try? JSONEncoder().encode(p) { defaults.set(data, forKey: ProgressKey.schola) }
     }
 
     // MARK: - Prayer Rule
@@ -224,7 +220,7 @@ enum UserProgress {
     static func resetAll() {
         PrayerNotificationManager.cancelAll()
         for key in defaults.dictionaryRepresentation().keys {
-            if key.hasPrefix("saints.") || key.hasPrefix("rosary.") || key.hasPrefix("learn.") || key.hasPrefix("prayers.") || key.hasPrefix("notifications.") {
+            if key.hasPrefix("saints.") || key.hasPrefix("rosary.") || key.hasPrefix("learn.") || key.hasPrefix("schola.") || key.hasPrefix("prayers.") || key.hasPrefix("notifications.") {
                 defaults.removeObject(forKey: key)
             }
         }

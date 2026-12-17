@@ -6,7 +6,7 @@ import com.lampstandhq.introibo.data.liturgical.LiturgicalSeason
 import com.lampstandhq.introibo.storage.settings.MissalRite
 import com.lampstandhq.introibo.storage.settings.VernacularLanguage
 import com.lampstandhq.introibo.data.model.ConfessionGuide
-import com.lampstandhq.introibo.data.model.Course
+import com.lampstandhq.introibo.data.model.ScholaCourse
 import com.lampstandhq.introibo.data.model.ExamenEntry
 import com.lampstandhq.introibo.data.model.Hour
 import com.lampstandhq.introibo.data.model.MarianAntiphonData
@@ -67,7 +67,8 @@ object ContentStore {
         private set
     var saints: List<Saint> = emptyList()
         private set
-    var courses: List<Course> = emptyList()
+    /** The Schola Latina course in the applied vernacular (schola_<lang>.json, else schola.json). */
+    var schola: ScholaCourse = ScholaCourse()
         private set
     var missal: List<MissalSection> = emptyList()
         private set
@@ -133,7 +134,7 @@ object ContentStore {
         prayers          = load("prayers.json")            ?: emptyList()
         reference        = load("reference.json")          ?: emptyList()
         saints           = load("saints.json")             ?: emptyList()
-        courses          = load("courses.json")            ?: emptyList()
+        schola           = loadSchola()
         missal           = load("missal.json")             ?: emptyList()
         mysterySets      = load("mysteries.json")          ?: emptyList()
         rosaryPrayers    = load("rosary_prayers.json")     ?: emptyList()
@@ -332,28 +333,6 @@ object ContentStore {
     )
 
     @kotlinx.serialization.Serializable
-    private data class CourseES(
-        val title_es: String,
-        val intro_es: String,
-        val sections_es: List<SectionES>,
-    ) {
-        @kotlinx.serialization.Serializable
-        data class SectionES(
-            val label_es: String? = null,
-            val html_es: String? = null,
-            val note_es: String? = null,
-            val items_es: List<CardES>? = null,
-            val rows_es: List<List<String>>? = null,
-        )
-
-        @kotlinx.serialization.Serializable
-        data class CardES(
-            val eng_es: String? = null,
-            val phon_es: String? = null,
-        )
-    }
-
-    @kotlinx.serialization.Serializable
     private data class ReferenceES(
         val title_es: String,
         val summary_es: String,
@@ -458,7 +437,7 @@ object ContentStore {
         stations = load("stations.json") ?: emptyList()
         saints = load("saints.json") ?: emptyList()
         reference = load("reference.json") ?: emptyList()
-        courses = load("courses.json") ?: emptyList()
+        schola = loadSchola()
         psalterTextData = load("psalter.json") ?: emptyMap()
         psalterWeeklyData = load("psalter_weekly.json") ?: emptyMap()
         communeOffice = load("commune_office.json") ?: emptyMap()
@@ -744,49 +723,6 @@ object ContentStore {
             // by the verse ref the code carries.
             loadOverlay<Map<String, DailyPsalmES>>("daily_psalm")?.let { es ->
                 dailyPsalmES = es.mapValues { it.value.english_es }
-            }
-            // Schola Latina courses: localized (not merely translated) for
-            // Spanish speakers — the lessons address a Spanish ear and the
-            // phonetic respellings are re-keyed to Spanish orthography.
-            // Aligned by section/item index; the Latin words are untouched.
-            loadOverlay<Map<String, CourseES>>("courses")?.let { es ->
-                courses = courses.map { c ->
-                    val o = es[c.slug] ?: return@map c
-                    c.copy(
-                        title = o.title_es,
-                        intro = o.intro_es,
-                        sections = if (o.sections_es.size == c.sections.size) {
-                            c.sections.mapIndexed { i, sec ->
-                                val se = o.sections_es[i]
-                                sec.copy(
-                                    label = if (sec.label != null) se.label_es ?: sec.label else sec.label,
-                                    html = if (sec.html != null) se.html_es ?: sec.html else sec.html,
-                                    note = if (sec.note != null) se.note_es ?: sec.note else sec.note,
-                                    // a table's cells, where the overlay has the same shape
-                                    rows = if (sec.rows != null && se.rows_es != null &&
-                                        se.rows_es.size == sec.rows.size &&
-                                        se.rows_es.indices.all { r -> se.rows_es[r].size == sec.rows[r].size }
-                                    ) se.rows_es else sec.rows,
-                                    items = if (sec.items != null && se.items_es != null &&
-                                        se.items_es.size == sec.items.size
-                                    ) {
-                                        sec.items.mapIndexed { j, card ->
-                                            val ce = se.items_es[j]
-                                            card.copy(
-                                                eng = if (card.eng != null) ce.eng_es ?: card.eng else card.eng,
-                                                phon = if (card.phon != null) ce.phon_es ?: card.phon else card.phon,
-                                            )
-                                        }
-                                    } else {
-                                        sec.items
-                                    },
-                                )
-                            }
-                        } else {
-                            c.sections
-                        },
-                    )
-                }
             }
             // Reference encyclopedia: English-side prose per slug (title,
             // summary, history, practice, notes, and the scripture quote's
@@ -2145,6 +2081,17 @@ object ContentStore {
             android.util.Log.e("ContentStore", "Failed to load $filename: ${e.message}")
             null
         }
+    }
+
+    /** The course is a whole file per language, not an overlay; English is the fallback. */
+    private fun loadSchola(): ScholaCourse {
+        val code = appliedVernacular.rawValue
+        if (code != "en") readAsset("schola_$code.json")?.let { text ->
+            try { return json.decodeFromString<ScholaCourse>(text) } catch (e: Exception) {
+                android.util.Log.e("ContentStore", "Failed to load schola_$code.json: ${e.message}")
+            }
+        }
+        return load("schola.json") ?: ScholaCourse()
     }
 
     private inline fun <reified T> load(filename: String): T? {

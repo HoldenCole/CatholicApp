@@ -13,7 +13,8 @@ final class ContentStore {
     private(set) var prayers:        [Prayer]          = []
     private(set) var reference:      [ReferenceEntry]  = []
     private(set) var saints:         [Saint]           = []
-    private(set) var courses:        [Course]          = []
+    /// The Schola Latina course in the applied vernacular (schola_<lang>.json, else schola.json).
+    private(set) var schola:         ScholaCourse      = ScholaCourse()
     private(set) var missal:         [MissalSection]   = []
     private(set) var mysterySets:    [MysterySetData]  = []
     private(set) var rosaryPrayers:  [RosaryPrayer]    = []
@@ -97,7 +98,7 @@ final class ContentStore {
         prayers           = load("prayers",            as: [Prayer].self)              ?? []
         reference         = load("reference",          as: [ReferenceEntry].self)      ?? []
         saints            = load("saints",             as: [Saint].self)               ?? []
-        courses           = load("courses",            as: [Course].self)              ?? []
+        schola            = loadSchola()
         missal            = load("missal",             as: [MissalSection].self)       ?? []
         mysterySets       = load("mysteries",          as: [MysterySetData].self)      ?? []
         rosaryPrayers     = load("rosary_prayers",     as: [RosaryPrayer].self)        ?? []
@@ -294,22 +295,6 @@ final class ContentStore {
         let antiphonEng: String?
         let verses: [String?]?
     }
-    private struct CourseES: Decodable {
-        let title_es: String
-        let intro_es: String
-        let sections_es: [SectionES]
-        struct SectionES: Decodable {
-            let label_es: String?
-            let html_es: String?
-            let note_es: String?
-            let items_es: [CardES]?
-            let rows_es: [[String]]?
-        }
-        struct CardES: Decodable {
-            let eng_es: String?
-            let phon_es: String?
-        }
-    }
     private struct ReferenceES: Decodable {
         let title_es: String
         let summary_es: String
@@ -370,6 +355,7 @@ final class ContentStore {
 
     private func applyVernacularOverlay(_ lang: VernacularLanguage, reloadSources: Bool) {
         vernacular = lang
+        schola = loadSchola()
         dailyPsalmES = [:]
         if reloadSources {
             prayers         = load("prayers",          as: [Prayer].self)             ?? []
@@ -384,7 +370,6 @@ final class ContentStore {
             stations        = load("stations",         as: [Station].self)            ?? []
             saints          = load("saints",           as: [Saint].self)              ?? []
             reference       = load("reference",        as: [ReferenceEntry].self)     ?? []
-            courses         = load("courses",          as: [Course].self)             ?? []
             psalterTextData   = load("psalter",        as: [String: [String: [String]]].self) ?? [:]
             psalterWeeklyData = load("psalter_weekly", as: [String: [String: Hour.Part]].self) ?? [:]
             communeOffice     = load("commune_office", as: [String: [String: Hour.Part]].self) ?? [:]
@@ -674,38 +659,6 @@ final class ContentStore {
                     entry[fkey] = part
                 }
                 hymnsSeasonalData[season] = entry
-            }
-        }
-        // Schola Latina courses: localized (not merely translated) for
-        // Spanish speakers — the lessons address a Spanish ear and the
-        // phonetic respellings are re-keyed to Spanish orthography. Aligned
-        // by section/item index; the Latin words themselves are untouched.
-        if let es = loadOverlay("courses", as: [String: CourseES].self) {
-            courses = courses.map { c in
-                guard let o = es[c.slug] else { return c }
-                var m = c
-                m.title = o.title_es
-                m.intro = o.intro_es
-                if o.sections_es.count == m.sections.count {
-                    for i in m.sections.indices {
-                        let se = o.sections_es[i]
-                        if m.sections[i].label != nil, let t = se.label_es { m.sections[i].label = t }
-                        if m.sections[i].html != nil, let t = se.html_es { m.sections[i].html = t }
-                        if m.sections[i].note != nil, let t = se.note_es { m.sections[i].note = t }
-                        // a table's cells, where the overlay has the same shape
-                        if let rows = m.sections[i].rows, let t = se.rows_es, t.count == rows.count,
-                           zip(t, rows).allSatisfy({ $0.count == $1.count }) { m.sections[i].rows = t }
-                        if var items = m.sections[i].items, let ie = se.items_es,
-                           ie.count == items.count {
-                            for j in items.indices {
-                                if items[j].eng != nil, let t = ie[j].eng_es { items[j].eng = t }
-                                if items[j].phon != nil, let t = ie[j].phon_es { items[j].phon = t }
-                            }
-                            m.sections[i].items = items
-                        }
-                    }
-                }
-                return m
             }
         }
         // Reference encyclopedia: English-side prose per slug (title, summary,
@@ -2033,6 +1986,16 @@ final class ContentStore {
             assertionFailure("Failed to decode \(name).json: \(error)")
             return nil
         }
+    }
+
+    /// The course is a whole file per language, not an overlay; English is the fallback.
+    private func loadSchola() -> ScholaCourse {
+        let code = vernacular.rawValue
+        if code != "en", let url = Bundle.main.url(forResource: "schola_\(code)", withExtension: "json") {
+            do { return try JSONDecoder().decode(ScholaCourse.self, from: Data(contentsOf: url)) }
+            catch { assertionFailure("Failed to decode schola_\(code).json: \(error)") }
+        }
+        return load("schola", as: ScholaCourse.self) ?? ScholaCourse()
     }
 
     private func load<T: Decodable>(_ name: String, as type: T.Type) -> T? {

@@ -31,7 +31,6 @@ FILES = [
     "stations_es.json",
     "saints_es.json",
     "reference_es.json",
-    "courses_es.json",
     "psalter_es.json",
     "psalter_weekly_es.json",
     "psalter_weekly_parts_es.json",

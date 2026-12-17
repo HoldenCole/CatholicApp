@@ -335,15 +335,12 @@ so integration cannot silently misalign.
   cal-septuagesima's stray `"cat": "calendar"` (→ "Calendarium") in the
   English source, which had broken its grouping, deep-link type, and
   search category.
-- Schola Latina courses — **COMPLETE: `courses_es.json`**, all 10
-  courses, LOCALIZED rather than merely translated: the lessons address
-  a Spanish ear (the vowels course teaches that Latin vowels ARE the
-  Spanish five; the consonant and stress courses lean on the ñ, the
-  «ch», and the written tilde Spanish speakers already know), every
-  phonetic respelling is re-keyed to Spanish orthography ("DÓ-mi-nus",
-  "re-YÍ-na", "A-ñus" — the English-keyed "DOH-mee-noos" style would
-  mislead a Spanish reader), and the Ave/Pater phrase glosses use the
-  received Spanish prayer wordings. The Latin card fronts are untouched.
+- Schola Latina (1.4) — the course is a whole file per language,
+  `schola/schola_es.json` (copied to the assets by
+  `scripts/schola/build_schola.py`, which also checks that its structure,
+  ids, Latin and answers match `schola.json`). Localized for a Spanish
+  ear, with pronunciation respelled in Spanish orthography ("DÓ-mi-nus").
+  It replaced the 1.3 `courses_es.json`.
   Aligned by section/item index with exact-count validation. (The
   `table` sections' rows are not decoded or displayed by either app
   today, so they have no Spanish side; if a table renderer is added,

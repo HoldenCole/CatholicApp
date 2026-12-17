@@ -1,7 +1,6 @@
 package com.lampstandhq.introibo.data.content
 
 import com.lampstandhq.introibo.data.model.ConfessionGuide
-import com.lampstandhq.introibo.data.model.Course
 import com.lampstandhq.introibo.data.model.ExamenEntry
 import com.lampstandhq.introibo.data.model.Hour
 import com.lampstandhq.introibo.data.model.MarianAntiphonData
@@ -66,7 +65,7 @@ class ContentAuditDump {
             "hours" to json.encodeToJsonElement(ListSerializer(Hour.serializer()), s.hours),
             "saints" to json.encodeToJsonElement(ListSerializer(Saint.serializer()), s.saints),
             "reference" to json.encodeToJsonElement(ListSerializer(ReferenceEntry.serializer()), s.reference),
-            "courses" to json.encodeToJsonElement(ListSerializer(Course.serializer()), s.courses),
+            "schola" to json.encodeToJsonElement(com.lampstandhq.introibo.data.model.ScholaCourse.serializer(), s.schola),
             "daily_psalm" to json.encodeToJsonElement(MapSerializer(String.serializer(), String.serializer()), s.dailyPsalmES),
             "ordo_names" to json.encodeToJsonElement(MapSerializer(String.serializer(), String.serializer()), field("ordoNamesEn")),
         )

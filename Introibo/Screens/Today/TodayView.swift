@@ -2,7 +2,7 @@ import SwiftUI
 
 // The Hódie tab — the app's home screen.
 // Shows today's liturgical date, penance, devotions, rosary card,
-// followed-saint card, and schola progress. Mirrors prototype/today.html.
+// followed-saint card. Mirrors prototype/today.html.
 
 struct TodayView: View {
     /// The day's liturgical context, computed once per day, rite, discipline
@@ -211,7 +211,6 @@ struct TodayView: View {
             prayerRuleCard
             devotionsSection
             rosaryCard
-            scholaCard
         }
         .padding(.horizontal, 28)
         .padding(.top, 24)
@@ -704,23 +703,6 @@ struct TodayView: View {
         .padding(16)
         .overlay(Rectangle().stroke(Color.sanctuaryRed.opacity(0.3), lineWidth: 1))
         .contentShape(Rectangle())
-    }
-
-    // MARK: - Schola
-
-    private var scholaCard: some View {
-        NavigationLink(destination: LearnView()) {
-            VStack(alignment: .leading, spacing: 8) {
-                let mastered = UserProgress.masteredLessons()
-                sectionLabel("Schola", subtitle: ContentStore.shared.uiString("today.schola.sub", "Latin learning"))
-                Text(ContentStore.shared.uiString("today.mastered", "Mastered: {0} of {1} lessons").replacingOccurrences(of: "{0}", with: "\(mastered.count)").replacingOccurrences(of: "{1}", with: "\(ContentStore.shared.courses.count)"))
-                    .appFont(.bodySm)
-                    .foregroundStyle(Color.secondaryText)
-            }
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .contentShape(Rectangle())
-        }
-        .buttonStyle(.plain)
     }
 
     // MARK: - Next obligation

@@ -13,6 +13,7 @@ import kotlinx.coroutines.flow.map
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
+import com.lampstandhq.introibo.data.schola.ScholaProgress
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.time.temporal.ChronoUnit
@@ -47,8 +48,9 @@ private object ProgressKey {
     const val ROSARY_LAST_DATE = "rosary.lastDate"     // ISO date of last completion
     const val ROSARY_LAST_SET = "rosary.lastSet"       // mystery set key
 
-    // Schola
-    const val LEARN_MASTERED = "learn.mastered"        // JSON-encoded List<String>
+    // Schola (1.4): JSON-encoded ScholaProgress. The 1.3 "learn.mastered"
+    // list belonged to the old course and is no longer read.
+    const val SCHOLA = "schola.progress"
 }
 
 // ---------------------------------------------------------------------------
@@ -158,29 +160,22 @@ class UserProgressRepository(private val context: Context) {
     }
 
     // -----------------------------------------------------------------------
-    // Schola — mastered lessons
+    // Schola — lessons and the word review (one JSON record; see ScholaProgress)
     // -----------------------------------------------------------------------
 
-    private val learnMasteredKey = stringPreferencesKey(ProgressKey.LEARN_MASTERED)
+    private val scholaKey = stringPreferencesKey(ProgressKey.SCHOLA)
 
-    val masteredLessons: Flow<Set<String>> = context.progressDataStore.data.map { prefs ->
-        val raw = prefs[learnMasteredKey] ?: return@map emptySet()
-        try {
-            json.decodeFromString<List<String>>(raw).toSet()
-        } catch (_: Exception) {
-            emptySet()
-        }
+    val schola: Flow<ScholaProgress> = context.progressDataStore.data.map { prefs ->
+        prefs[scholaKey]?.let { runCatching { json.decodeFromString<ScholaProgress>(it) }.getOrNull() }
+            ?: ScholaProgress()
     }
 
-    suspend fun setMastered(slug: String, mastered: Boolean) {
+    /** Apply [change] to the stored record atomically. */
+    suspend fun updateSchola(change: (ScholaProgress) -> ScholaProgress) {
         context.progressDataStore.edit { prefs ->
-            val current = prefs[learnMasteredKey]?.let {
-                try { json.decodeFromString<List<String>>(it).toMutableSet() }
-                catch (_: Exception) { mutableSetOf() }
-            } ?: mutableSetOf()
-
-            if (mastered) current.add(slug) else current.remove(slug)
-            prefs[learnMasteredKey] = json.encodeToString(current.sorted())
+            val current = prefs[scholaKey]?.let { runCatching { json.decodeFromString<ScholaProgress>(it) }.getOrNull() }
+                ?: ScholaProgress()
+            prefs[scholaKey] = json.encodeToString(change(current))
         }
     }
 
@@ -311,6 +306,7 @@ class UserProgressRepository(private val context: Context) {
                 name.startsWith("saints.") ||
                     name.startsWith("rosary.") ||
                     name.startsWith("learn.") ||
+                    name.startsWith("schola.") ||
                     name.startsWith("prayers.")
             }
             keysToRemove.forEach { prefs.remove(it) }

@@ -16,7 +16,7 @@ from collections import Counter
 PAIRS = {"prayers": "prayers", "rosary_prayers": "rosaryPrayers", "mysteries": "mysterySets", "stations": "stations",
          "confession_examen": "examen", "confession_guides": "confessionGuides", "missal": "missal",
          "canon_variants": "canonVariants", "marian_antiphons": "marianAntiphons", "martyrology": "martyrology",
-         "hours": "hours", "saints": "saints", "reference": "reference", "courses": "courses",
+         "hours": "hours", "saints": "saints", "reference": "reference", "schola": "schola",
          "daily_psalm": "dailyPsalmES", "ordo_names": "ordoNamesEn"}
 
 

@@ -158,12 +158,10 @@ enum FeatureTutorial: String, CaseIterable, Identifiable {
 
         case .learn:
             return [
-                TutorialStep(id: "learn.1", text: ContentStore.shared.uiString("tutorial.step.learn.1", "Learn Ecclesiastical Latin with ten structured lessons."), spotlightElementID: nil, pillPosition: .top),
-                TutorialStep(id: "learn.2", text: ContentStore.shared.uiString("tutorial.step.learn.2", "Each lesson covers pronunciation, grammar, or prayer vocabulary."), spotlightElementID: nil, pillPosition: .top),
-                TutorialStep(id: "learn.3", text: ContentStore.shared.uiString("tutorial.step.learn.3", "Flashcards help you memorize key Latin words and phrases."), spotlightElementID: nil, pillPosition: .center),
-                TutorialStep(id: "learn.4", text: ContentStore.shared.uiString("tutorial.step.learn.4", "Take quizzes to test your knowledge. Score high to mark a lesson as mastered."), spotlightElementID: nil, pillPosition: .center),
-                TutorialStep(id: "learn.5", text: ContentStore.shared.uiString("tutorial.step.learn.5", "A daily flashcard appears on the Today screen, rotating through the vocabulary."), spotlightElementID: nil, pillPosition: .center),
-                TutorialStep(id: "learn.6", text: ContentStore.shared.uiString("tutorial.step.learn.6", "Your mastery progress is shown with a progress ring on the Schola tab."), spotlightElementID: nil, pillPosition: .bottom),
+                TutorialStep(id: "learn.1", text: ContentStore.shared.uiString("tutorial.step.learn.1", "Learn to read the Latin of the Mass in sixteen short lessons, from pronunciation to the collects."), spotlightElementID: nil, pillPosition: .top),
+                TutorialStep(id: "learn.2", text: ContentStore.shared.uiString("tutorial.step.learn.2", "Each lesson teaches a few ideas, then gives you exercises: choose, match, build a phrase, fill a gap."), spotlightElementID: nil, pillPosition: .top),
+                TutorialStep(id: "learn.3", text: ContentStore.shared.uiString("tutorial.step.learn.3", "Pass the check at the end to seal a lesson. Its words join Repetitio, a short review that comes back when you need it."), spotlightElementID: nil, pillPosition: .center),
+                TutorialStep(id: "learn.4", text: ContentStore.shared.uiString("tutorial.step.learn.4", "Vocabularium lists every word you have met. Nothing here leaves the Schola tab."), spotlightElementID: nil, pillPosition: .center),
             ]
 
         case .confession:

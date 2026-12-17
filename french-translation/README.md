@@ -61,8 +61,9 @@ files). Text the code still hard-codes in English, and plural or
 word-order assumptions French cannot satisfy from a data file, are listed
 in the commit that added it.
 
-`reference_fr.json`, `saints_fr.json` and `courses_fr.json` are the
-learning pages, translated by hand from the English: the 42 reference
+`reference_fr.json` and `saints_fr.json` are the
+learning pages (the Schola course is `schola/schola_fr.json`, a whole
+file checked by `scripts/schola/build_schola.py`), translated by hand from the English: the 42 reference
 articles (Scripture quoted in the Crampon and Fillion wording the app
 already carries), the 7 saints' pages (prayers reused from
 `prayers_fr.json`), and the 10 Latin lessons, rewritten for a French

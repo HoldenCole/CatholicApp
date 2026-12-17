@@ -45,7 +45,7 @@ if let out = env["CONTENT_AUDIT_OUT"] {
         for c in m.children { strings(c.value, into: &acc) }
     }
     let wanted = ["prayers", "rosaryPrayers", "mysterySets", "stations", "examen", "confessionGuides", "missal",
-                  "canonVariants", "marianAntiphons", "martyrology", "hours", "saints", "reference", "courses",
+                  "canonVariants", "marianAntiphons", "martyrology", "hours", "saints", "reference", "schola",
                   "dailyPsalmES", "ordoNamesEn", "uiStringsES"]
     var doc: [String: [String]] = [:]
     for c in Mirror(reflecting: store).children {

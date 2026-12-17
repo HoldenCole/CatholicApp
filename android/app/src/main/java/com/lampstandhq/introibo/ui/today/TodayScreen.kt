@@ -160,7 +160,6 @@ fun TodayScreen(
     val discipline by vm.discipline.collectAsState()
     val prayerRule by vm.prayerRule.collectAsState()
     val completedPrayers by vm.completedPrayers.collectAsState()
-    val masteredLessons by vm.masteredLessons.collectAsState()
     val followedSaint by vm.followedSaint.collectAsState()
     val rosaryLastDate by vm.rosaryLastDate.collectAsState()
     val showUpcomingFeasts by vm.showUpcomingFeasts.collectAsState()
@@ -433,16 +432,6 @@ fun TodayScreen(
                 ctx = ctx,
                 rosaryLastDate = rosaryLastDate,
                 onNavigateRosary = onNavigateRosary,
-                modifier = Modifier.padding(horizontal = 28.dp),
-            )
-        }
-
-        item { Spacer(Modifier.height(24.dp)) }
-
-        // Schola card
-        item {
-            ScholaCard(
-                masteredLessons = masteredLessons,
                 modifier = Modifier.padding(horizontal = 28.dp),
             )
         }
@@ -1001,25 +990,6 @@ private fun RosaryCard(
                 modifier = Modifier.padding(top = 4.dp),
             )
         }
-    }
-}
-
-@Composable
-private fun ScholaCard(
-    masteredLessons: Set<String>,
-    modifier: Modifier = Modifier,
-) {
-    val colors = IntroiboTheme.colors
-    val type = IntroiboType.current
-
-    Column(modifier = modifier.fillMaxWidth()) {
-        SectionLabel(title = "Schola", subtitle = ContentStore.uiString("today.schola.sub", "Latin learning"))
-        Spacer(Modifier.height(8.dp))
-        Text(
-            text = ContentStore.uiString("today.mastered", "Mastered: {0} of {1} lessons").replace("{0}", "${masteredLessons.size}").replace("{1}", "${ContentStore.courses.size}"),
-            style = type.bodySm,
-            color = colors.secondaryText,
-        )
     }
 }
 
