@@ -53,6 +53,16 @@ object OfficeFrame {
     var conclusions: Map<String, String> = emptyMap()
     /** The template's Pater noster / Ave María / Credo part (Lauds), set by ContentStore. */
     var paterAveCredo: Hour.Part? = null
+    /**
+     * The vernacular of one of the frame's Latin lines (Glória Patri, a collect's
+     * conclusion, ℟. Amen., ℟. Deo grátias.) from the overlay; null in English.
+     * Set by ContentStore: the parts it frames may already carry their
+     * vernacular (the lesson tables, the templates), which the overlay cannot
+     * reach again once the frame has added English to them.
+     */
+    var vernacular: ((String) -> String?)? = null
+
+    private fun ver(lat: String, eng: String): String = vernacular?.invoke(lat) ?: eng
 
     private val GLORIA = listOf(
         Hour.Part.Verse("Glória Patri, et Fílio, * et Spirítui Sancto.", "Glory be to the Father, and to the Son, * and to the Holy Ghost."),
@@ -113,15 +123,17 @@ object OfficeFrame {
         val triduum = key.startsWith("quad6-4") || key.startsWith("quad6-5") || key.startsWith("quad6-6")
         val dead = o?.communeKey == "C12"
         val lentOrSept = dayName.startsWith("Quad")
+        // Passiontide (a temporal office): no Glória Patri at the invitatory and the short responsories
+        val passion = o != null && Regex("^Quad[56]").containsMatchIn(dayName) && !o.sanctoral && !o.ruleHas("Gloria responsory")
 
         pater(out, c)
         opening(out, lentOrSept)
         closing(out)
         if (!c.special) {
-            invitatory(out, dead)
+            invitatory(out, dead, passion)
             gloria(out, triduum, dead)
             capitulum(out)
-            responsoryBreve(out)
+            responsoryBreve(out, passion)
             if (c.hourSlug == "matutinum") matins(out, c)
             collects(out, c)
             when (c.hourSlug) {
@@ -219,13 +231,13 @@ object OfficeFrame {
             if (vs.isEmpty()) continue
             if (p.variationKey == "matutinum.psalm1" || p.variationKey == "matutinum.canticle" || (p.label ?: "").contains("Te Deum")) continue
             if (isBenedicite(p) || hasDoxology(p)) continue
-            out[i] = p.copy(verses = vs + (if (dead) REQUIEM else GLORIA))
+            out[i] = p.copy(verses = vs + (if (dead) REQUIEM else GLORIA).map { it.copy(eng = ver(it.lat, it.eng)) })
         }
     }
 
     // ---- The invitatory inside the Venite ----
 
-    private fun invitatory(out: MutableList<Hour.Part>, dead: Boolean) {
+    private fun invitatory(out: MutableList<Hour.Part>, dead: Boolean, passion: Boolean) {
         val ai = out.indexOfFirst { it.type == "antiphon" && it.variationKey == "invit" && !it.lat.isNullOrBlank() }
         if (ai < 0) return
         val pi = out.indexOfFirst { (it.type == "psalm") && it.variationKey == "matutinum.psalm1" && !it.verses.isNullOrEmpty() }
@@ -245,10 +257,13 @@ object OfficeFrame {
             val s = starts.firstOrNull { v.lat.startsWith(it.first) } ?: continue
             nv.add(if (s.second) Hour.Part.Verse(full, efull) else Hour.Part.Verse(half, ehalf))
         }
-        val dox = if (dead) REQUIEM else GLORIA
-        nv.add(Hour.Part.Verse("℣. " + dox[0].lat, "℣. " + dox[0].eng))
-        nv.add(Hour.Part.Verse("℟. " + dox[1].lat, "℟. " + dox[1].eng))
-        nv.add(Hour.Part.Verse(half, ehalf))
+        // Passiontide: "Gloria omittitur", the antiphon said whole again (DO)
+        if (!passion) {
+            val dox = if (dead) REQUIEM else GLORIA
+            nv.add(Hour.Part.Verse("℣. " + dox[0].lat, ver("℣. " + dox[0].lat, "℣. " + dox[0].eng)))
+            nv.add(Hour.Part.Verse("℟. " + dox[1].lat, ver("℟. " + dox[1].lat, "℟. " + dox[1].eng)))
+            nv.add(Hour.Part.Verse(half, ehalf))
+        }
         nv.add(Hour.Part.Verse(full, efull))
         out[pi] = out[pi].copy(verses = nv)
     }
@@ -259,25 +274,29 @@ object OfficeFrame {
         for (i in out.indices) {
             val p = out[i]
             if (p.type != "capitulum" || p.lat.isNullOrBlank() || p.lat.contains("Deo grátias")) continue
-            out[i] = p.copy(lat = p.lat + "\n℟. Deo grátias.", eng = p.eng?.let { "$it\n℟. Thanks be to God." })
+            out[i] = p.copy(lat = p.lat + "\n℟. Deo grátias.", eng = p.eng?.let { "$it\n" + ver("℟. Deo grátias.", "℟. Thanks be to God.") })
         }
     }
 
     // ---- Short responsory ----
 
-    private fun breve(t: String): String {
+    private val BREVE_GLORIA = Regex("^(℣\\.\\s*)?(Glória Patri|Gloria al Padre|Glory be|Gloire au Père)")
+
+    private fun breve(t: String, passion: Boolean): String {
         val ls = t.split("\n").toMutableList()
         if (ls.isEmpty() || !ls[0].startsWith("℟.br.")) return t
         if (ls.size < 2 || !ls[1].startsWith("℟.")) ls.add(1, "℟. " + ls[0].removePrefix("℟.br.").trim())
-        for (k in ls.indices) if (ls[k].startsWith("Glória Patri") || ls[k].startsWith("Gloria al Padre") || ls[k].startsWith("Glory be")) ls[k] = "℣. " + ls[k]
+        // Passiontide: "Gloria omittitur", the repeat stays (DO)
+        if (passion) ls.removeAll { BREVE_GLORIA.containsMatchIn(it) }
+        for (k in ls.indices) if (ls[k].startsWith("Glória Patri") || ls[k].startsWith("Gloria al Padre") || ls[k].startsWith("Glory be") || ls[k].startsWith("Gloire au Père")) ls[k] = "℣. " + ls[k]
         return ls.joinToString("\n")
     }
 
-    private fun responsoryBreve(out: MutableList<Hour.Part>) {
+    private fun responsoryBreve(out: MutableList<Hour.Part>, passion: Boolean) {
         for (i in out.indices) {
             val p = out[i]
             if (p.type != "responsory" || !(p.lat ?: "").startsWith("℟.br.")) continue
-            out[i] = p.copy(lat = breve(p.lat!!), eng = p.eng?.let { breve(it) })
+            out[i] = p.copy(lat = breve(p.lat!!, passion), eng = p.eng?.let { breve(it, passion) })
         }
     }
 
@@ -364,11 +383,11 @@ object OfficeFrame {
                 }
                 if (lastOfRun && !hasConclusion(p.lat)) {
                     val (cl, ce) = conclusionText(conclusionCode(p.lat))
-                    out[i] = p.copy(lat = p.lat + "\n" + cl + "\n℟. Amen.", eng = p.eng?.let { "$it\n$ce\n℟. Amen." })
+                    out[i] = p.copy(lat = p.lat + "\n" + cl + "\n℟. Amen.", eng = p.eng?.let { "$it\n" + ver(cl, ce) + "\n" + ver("℟. Amen.", "℟. Amen.") })
                 }
             } else if (!hasConclusion(p.lat) && vk != null) {
                 val (cl, ce) = conclusionText(conclusionCode(p.lat))
-                out[i] = p.copy(lat = p.lat + "\n" + cl + "\n℟. Amen.", eng = p.eng?.let { "$it\n$ce\n℟. Amen." })
+                out[i] = p.copy(lat = p.lat + "\n" + cl + "\n℟. Amen.", eng = p.eng?.let { "$it\n" + ver(cl, ce) + "\n" + ver("℟. Amen.", "℟. Amen.") })
             }
             i++
         }
@@ -406,8 +425,8 @@ object OfficeFrame {
         val passion = Regex("^Quad[56]").containsMatchIn(o.dayName) && !o.sanctoral && !o.ruleHas("Gloria responsory")
         val dead = o.communeKey == "C12"
         val gl = if (dead) "℣. Réquiem ætérnam dona eis, Dómine, * et lux perpétua lúceat eis." else "℣. Glória Patri, et Fílio, * et Spirítui Sancto."
-        val ge = if (dead) "℣. Eternal rest grant unto them, O Lord, * and let perpetual light shine upon them." else "℣. Glory be to the Father, and to the Son, * and to the Holy Ghost."
-        val gloriaLine = Regex("^(℣\\.|V\\.)?\\s*(Glória Patri|Glory be|Gloria al Padre|Réquiem ætérnam|Eternal rest|Descanso eterno)")
+        val ge = ver(gl, if (dead) "℣. Eternal rest grant unto them, O Lord, * and let perpetual light shine upon them." else "℣. Glory be to the Father, and to the Son, * and to the Holy Ghost.")
+        val gloriaLine = Regex("^(℣\\.|V\\.)?\\s*(Glória Patri|Glory be|Gloria al Padre|Gloire au Père|Réquiem ætérnam|Eternal rest|Descanso eterno|Dales, Señor|Donnez-leur)")
         for (i in out.indices) {
             val p = out[i]
             if (p.type != "responsory") continue

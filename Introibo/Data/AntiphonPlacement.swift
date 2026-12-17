@@ -91,7 +91,10 @@ enum AntiphonPlacement {
                 if let l = lat {
                     let continues = next != nil && psalmTypes.contains(next!.type) && (next!.antiphonLat ?? "").isEmpty
                     if !continues {
-                        let literal = next != nil && next!.type == "antiphon" && fold(next!.lat) == fold(l)
+                        // DO's own repeat, perhaps after a rubric ("Gloria omittitur"): the Special
+                        // scripts and the Monastic Breviary print it themselves
+                        let after = parts[(i + 1)...].first { $0.type != "rubric" }
+                        let literal = after != nil && after!.type == "antiphon" && fold(after!.lat) == fold(l)
                         out.append(Run(head: head, last: i, lat: l, eng: eng, literalAfter: literal))
                         head = -1; lat = nil
                     }
@@ -138,9 +141,12 @@ enum AntiphonPlacement {
         return out
     }
 
+    /// The antiphon for comparison: no asterisk, no DO marks (‡ †), no punctuation.
     private static func fold(_ s: String?) -> String {
         (s ?? "").lowercased()
             .replacingOccurrences(of: "*", with: "")
+            .replacingOccurrences(of: "‡", with: "")
+            .replacingOccurrences(of: "†", with: "")
             .replacingOccurrences(of: #"[\s.,:;!?]+"#, with: " ", options: .regularExpression)
             .trimmingCharacters(in: .whitespaces)
     }

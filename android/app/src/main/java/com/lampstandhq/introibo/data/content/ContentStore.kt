@@ -1370,6 +1370,9 @@ object ContentStore {
         }
 
         OfficeFrame.paterAveCredo = hours.firstOrNull { it.slug == "laudes" }?.parts?.firstOrNull { it.type == "pater" }
+        // The frame's own texts (Glória Patri, the collects' conclusions, Deo grátias) in the
+        // reader's vernacular where the overlay has them; null in English.
+        OfficeFrame.vernacular = if (officeTextsES.isEmpty()) null else { lat -> officeVernacularLine(lat) }
         var assembled = officeAssembler.assemble(template, ctx, isFestal, festalCompline, festalLittleHours, matinsNocturns, matinsTeDeum, rite, fallbackCollect, ferialOffice, primeMartyrology, resolution, if (vespersOfFollowing) tomorrowOrdo?.temporal else null)
         val matinsNocturnsEff = resolution?.nocturns ?: matinsNocturns
         // The first nocturn's lessons and responsories as the assembler laid
@@ -1576,7 +1579,8 @@ object ContentStore {
         // — after the commemorations and every other layer, before the Spanish.
         assembled = assembled.copy(parts = OfficeFrame.apply(assembled.parts, OfficeFrame.Ctx(template.slug, rite, ctx.dayOfWeek, resolution?.office,
             resolution?.lessons ?: 3, resolution?.nocturns ?: 1, resolution?.special != null, template)))
-        return stripNameMarks(applyDoxology(applyOfficeSpanish(applyOfficeEnglishGaps(assembled)), resolution, date, ctx.dayOfWeek, rite))
+        val finished = stripNameMarks(applyDoxology(applyOfficeSpanish(applyOfficeEnglishGaps(assembled)), resolution, date, ctx.dayOfWeek, rite))
+        return finished.copy(parts = OfficeFinish.apply(finished.parts, template.slug, rite, resolution?.office, appliedVernacular.rawValue))
     }
 
     /** The rubrics engine's Spanish lookups: the templated collects and
@@ -1617,6 +1621,18 @@ object ContentStore {
 
     /** The Spanish of every Latin text of the hour that the overlay knows
      *  (the parts the rubrics assemble carry English from Divinum Officium). */
+    /** The overlay's vernacular for one Latin line, its ℣./℟. mark kept; the asterisk optional. */
+    private fun officeVernacularLine(lat: String): String? {
+        val mark = Regex("^(℟\\.br\\.|℟\\.|℣\\.)\\s*")
+        fun look(l: String): String? {
+            officeTextsES[officeNorm(l)]?.let { return it }
+            val m = mark.find(l.trim()) ?: return null
+            val e = officeTextsES[officeNorm(l.trim().substring(m.range.last + 1))] ?: return null
+            return m.groupValues[1] + " " + mark.replace(e, "")
+        }
+        return look(lat) ?: look(lat.replace(Regex("\\s*\\*\\s*"), " "))
+    }
+
     private fun applyOfficeSpanish(hour: Hour): Hour {
         if (officeTextsES.isEmpty()) return hour
         val mark = Regex("^(℟\\.br\\.|℟\\.|℣\\.|Ant\\.)\\s*")
@@ -1787,14 +1803,19 @@ object ContentStore {
                 else -> d.eng
             }
         }
-        fun swap(text: String, dox: String): String {
-            val i = text.lastIndexOf("\n\n")
-            return if (i < 0) text else text.substring(0, i + 2) + dox
+        fun swap(text: String, dox: String, stanzas: Int = 1): String {
+            var i = text.length
+            repeat(stanzas) { i = text.lastIndexOf("\n\n", i - 1).takeIf { it >= 0 } ?: return text }
+            return text.substring(0, i + 2) + dox
         }
         return hour.copy(parts = hour.parts.map { p ->
             val l = p.lat
             if (p.type != "hymn" || l == null || hymnKey(l) !in table.starred) p
-            else p.copy(lat = swap(l, lat), eng = p.eng?.let { swap(it, ver) })
+            else {
+                // a translation that gives the doxology two stanzas (DO's English of Beáta nobis gáudia) loses both
+                val extra = maxOf(0, (p.eng?.split("\n\n")?.size ?: 0) - l.split("\n\n").size)
+                p.copy(lat = swap(l, lat), eng = p.eng?.let { swap(it, ver, 1 + extra) })
+            }
         })
     }
 
