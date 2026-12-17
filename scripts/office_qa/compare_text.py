@@ -48,6 +48,14 @@ def split_lines(s):
 def whole(a):
     return re.sub(r"\s*\*\s*", " ", a).strip()
 
+
+def intoned(a):
+    """AntiphonPlacement.intoned: the antiphon up to the asterisk, a final comma made a period."""
+    head = re.sub(r"\s+\*.*", "", a, flags=re.S).strip()
+    if not head:
+        return a.strip()
+    return head[:-1] + "." if head.endswith(",") else head
+
 def app_lines(parts):
     out = []
     # antiphon runs (AntiphonPlacement.runs)
@@ -73,27 +81,38 @@ def app_lines(parts):
             head = -1; lat = None
     for i, p in enumerate(parts):
         t = p.get("type")
+        # the reference the views print above a chapter or a reading
+        if t in ("capitulum", "reading", "lectio") and p.get("ref"):
+            out.append(p["ref"])
         if t == "vr":
             if p.get("lat"): out += split_lines(p["lat"])
             if p.get("latR"): out += split_lines(p["latR"])
         elif t in ("hymn", "pater", "confiteor", "antiphon", "collect", "closing", "capitulum", "reading", "lectio", "responsory_breve", "preces", "marian", "invitatory"):
             if t == "marian" and p.get("title"): pass
-            if p.get("lat"): out += ["Ant. " + p["lat"]] if t == "antiphon" else split_lines(p["lat"])
+            if p.get("lat"):
+                if t == "antiphon":
+                    out.append("Ant. " + (intoned(p["lat"]) if p.get("intoned") else p["lat"]))
+                else:
+                    out += split_lines(p["lat"])
             if p.get("verses"):
                 out += [v["lat"] if isinstance(v, dict) else v for v in p["verses"]]
         elif t in PSALM_TYPES:
-            if p.get("ant"): out.append("Ant. " + p["ant"])
+            if p.get("ant"): out.append("Ant. " + (intoned(p["ant"]) if p.get("intoned") else p["ant"]))
             for v in p.get("verses") or []:
                 out.append(v["lat"] if isinstance(v, dict) else v)
             if i in repeats: out.append("Ant. " + whole(repeats[i]))
         elif t == "responsory":
-            if p.get("v1Lat"):
-                for k in ("v1Lat", "r1Lat", "v2Lat", "r2Lat"):
-                    if p.get(k): out.append(p[k])
+            # OfficeJsonDump writes the structured fields as v1/r1/v2/r2 (the model's v1Lat...)
+            if p.get("v1Lat") or p.get("v1"):
+                for k in ("v1Lat", "r1Lat", "v2Lat", "r2Lat", "v1", "r1", "v2", "r2"):
+                    if p.get(k): out += split_lines(p[k])
             elif p.get("lat"):
                 out += split_lines(p["lat"])
         elif t == "heading":
-            if p.get("label"): out.append(p["label"])
+            # the heading view draws the label and, beneath it, the title (a commemoration's office)
+            if p.get("label"): out.append(p["label"] + (" " + p["title"] if p.get("title") else ""))
+        elif t in ("rubric", "text"):
+            out += split_lines(p.get("lat"))
         # doxology / suppressed: nothing rendered
     return [l for l in out if l.strip()]
 

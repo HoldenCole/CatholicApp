@@ -62,6 +62,14 @@ def parse(html_text, hour):
         m = SECTION_RE.search(cell)
         name = m.group(1).strip() if m else ""
         rubric = (m.group(2) or "").strip() if m else ""
+        # DO prints some lines before a section's title inside the same cell
+        # (the "Jube, domne" and blessing before each Matins lesson): keep them,
+        # as a section of their own, so the comparisons see them
+        if m:
+            pre = [clean_line(l) for l in re.split(r"<br\s*/?>", cell[:m.start()])]
+            pre = [l for l in pre if l]
+            if pre:
+                sections.append({"name": "", "rubric": "", "lines": pre})
         rest = cell[m.end():] if m else cell
         lines = [clean_line(l) for l in re.split(r"<br\s*/?>", rest)]
         lines = [l for l in lines if l]

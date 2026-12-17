@@ -9,6 +9,10 @@ Checks (each a category in the report):
   psalms      the ordered list of psalms/canticles (number + range) and
               each one's verse count
   antiphons   the ordered antiphon texts (first 5 words)
+  antiphon-endings  the same antiphons' last 3 words (a Paschal alleluia), the invitatory's too
+  short-responsory  every hour's ℟.br.: its lines whole (the ℣. without an alleluia in
+              Paschaltide, the Glória Patri or none in Passiontide) and the ℣./℟. after it
+              (Prime's Exsúrge, Compline's Custódi nos)
   hymn        the hymn's first line
   capitulum   the chapter's first words
   versicle    the ℣. lines (first 5 words each), in order
@@ -116,8 +120,15 @@ def merge_laudate(ps):
     return out
 
 
-def do_antiphons(sections):
+def last_words(s, n):
+    return " ".join(norm(s).split()[-n:])
+
+
+def do_antiphons(sections, ends=False):
+    """The antiphons DO prints, in order, each once (first 5 words); with
+    ends=True the last 3 words of each one's fullest form instead."""
     out = []
+    full = []
     open_ant = None
     header_seen = False   # a "Psalmus"/"Canticum" header since the last antiphon
     other_text = False    # anything but psalm verses since the last antiphon
@@ -143,13 +154,16 @@ def do_antiphons(sections):
                 if open_ant is not None and (t == open_ant or t.startswith(open_ant + " ") or open_ant.startswith(t + " ")):
                     if len(t) > len(out[-1]):
                         out[-1] = t
+                    if len(norm(l[5:])) > len(norm(full[-1])):
+                        full[-1] = l[5:]
                     open_ant = None
                     continue
                 out.append(t)
+                full.append(l[5:])
                 open_ant = t
             elif l.strip() and not re.match(r"^\d+:\d+", l) and not is_gloria(l):
                 other_text = True
-    return out
+    return [last_words(f, 3) for f in full] if ends else out
 
 
 def do_lines(sections, pred):
@@ -304,13 +318,61 @@ def app_psalms(parts):
     return out
 
 
-def app_antiphons(parts):
+def app_antiphons(parts, ends=False):
     out = []
     for p in parts:
         a = p.get("ant") if p.get("type") in ("psalm", "canticle") else (p.get("lat") if p.get("type") == "antiphon" else None)
         if a:
-            out.append(words(a, 5))
+            out.append(last_words(a, 3) if ends else words(a, 5))
     return out
+
+
+def breve_lines(lines):
+    """A short responsory's lines (from ℟.br. to its third ℟.) whole and
+    normalised, a Glória Patri as "gloria"; then the ℣./℟. after it."""
+    out, after = [], []
+    r = -1
+    for l in lines:
+        l = l.strip()
+        if not l:
+            continue
+        if r < 0:
+            if l.startswith(("℟.br.", "R.br.")):
+                r = 0
+                out.append(norm(l))
+            continue
+        if r < 3:
+            if is_gloria(re.sub(r"^(℣\.|V\.)\s*", "", l)):
+                out.append("gloria")
+            elif l.startswith(("℟.", "R.")):
+                r += 1
+                out.append(norm(l))
+            elif l.startswith(("℣.", "V.")):
+                out.append(norm(l))
+            continue
+        if l.startswith(("℣.", "V.", "℟.", "R.")) and len(after) < 2:
+            after.append(norm(l))
+        else:
+            break
+    return out, after
+
+
+def do_short_responsory(sections):
+    for sec in sections:
+        if any(l.startswith("℟.br.") for l in sec["lines"]):
+            return breve_lines(sec["lines"])
+    return None
+
+
+def app_short_responsory(parts):
+    for i, p in enumerate(parts):
+        if p.get("type") == "responsory" and (p.get("lat") or "").startswith("℟.br."):
+            ls, after = breve_lines(p["lat"].split("\n"))
+            nxt = parts[i + 1] if i + 1 < len(parts) else None
+            if nxt and nxt.get("type") == "vr" and not norm(nxt.get("lat") or "").startswith(("domine exaudi", "benedicamus")):
+                after = [norm(x) for x in ((nxt.get("lat") or "").split("\n") + (nxt.get("latR") or "").split("\n")) if x.strip()][:2]
+            return ls, after
+    return None
 
 
 def first_line(s):
@@ -415,6 +477,10 @@ def golden_hour(hour, do_sections):
         "re": None if hour == "matutinum" else do_responsory(do_sections),
         "co": do_collects(do_sections),
     }
+    de = do_antiphons(do_sections, True)
+    g["ae"] = None if broken else (sorted(de) if hour == "completorium" else de)
+    sr = do_short_responsory(do_sections)
+    g["sr"] = None if sr is None else [sr[0], sr[1]]
     if hour == "matutinum":
         n, td = do_lessons(do_sections)
         g["le"] = [n, td]
@@ -455,6 +521,15 @@ def compare_hour(rite, date, hour, app_parts, do_sections, flags):
         aa, da = sorted(aa), sorted(da)
     if aa != da:
         flag("antiphons", "app %s | DO %s" % (aa, da))
+    if aa == da:
+        ae, de = app_antiphons(app_parts, True), do_antiphons(do_sections, True)
+        if hour == "completorium":
+            ae, de = sorted(ae), sorted(de)
+        if ae != de and not any(len(sec["name"]) == 1 for sec in do_sections):
+            flag("antiphon-endings", "app %s | DO %s" % (ae, de))
+    asr, dsr = app_short_responsory(app_parts), do_short_responsory(do_sections)
+    if dsr is not None and asr != dsr:
+        flag("short-responsory", "app %s | DO %s" % (asr, dsr))
     ah, dh = app_hymn(app_parts), do_hymn(do_sections)
     if (ah or dh) and ah != dh:
         flag("hymn", "app %r | DO %r" % (ah, dh))

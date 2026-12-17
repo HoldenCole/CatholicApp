@@ -27,8 +27,9 @@ import java.util.zip.GZIPInputStream
  *
  * src/test/resources/office_golden/<rite>.json.gz holds what Divinum
  * Officium prints for each hour, reduced to the features
- * scripts/office_qa/compare.py checks (psalms, antiphons, hymn, capitulum,
- * versicles, short responsory, collects, lessons, the Marian antiphon, the
+ * scripts/office_qa/compare.py checks (psalms, antiphons and their last
+ * words, hymn, capitulum, versicles, short responsory and its lines whole
+ * with the versicle after it, collects, lessons, the Marian antiphon, the
  * preces) and normalised the same way; this test reduces the app's own
  * assembly identically and demands equality. Regenerate the golden with
  * compare.py --golden after re-extracting DO (scripts/office_qa/README).
@@ -86,6 +87,16 @@ class OfficeDivinumOfficiumGoldenTest {
                     var aa = appAntiphons(parts)
                     if (slug == "completorium") aa = aa.sorted()
                     diff("antiphons", aa, strings(it))
+                    // the antiphons' last words (a Paschal alleluia), when the antiphons themselves agree
+                    if (aa == strings(it)) g["ae"]?.takeIf { e -> e !is JsonNull }?.let { e ->
+                        var ae = appAntiphons(parts, ends = true)
+                        if (slug == "completorium") ae = ae.sorted()
+                        diff("antiphon endings", ae, strings(e))
+                    }
+                }
+                g["sr"]?.takeIf { it !is JsonNull }?.let { sr ->
+                    val exp = sr.jsonArray.map { l -> l.jsonArray.map { it.jsonPrimitive.content } }
+                    diff("short responsory", appShortResponsory(parts), exp)
                 }
                 diff("hymn", appHymn(parts), str(g["hy"]))
                 if (slug != "matutinum") diff("capitulum", appCapitulum(parts), str(g["ca"]))
@@ -172,13 +183,48 @@ class OfficeDivinumOfficiumGoldenTest {
         return (if (m != null) "Ps${m.groupValues[1]}:" else "Cant:") + words(x.first, 3)
     }
 
-    private fun appAntiphons(parts: List<Hour.Part>): List<String> {
+    private fun appAntiphons(parts: List<Hour.Part>, ends: Boolean = false): List<String> {
         val out = ArrayList<String>()
         for (p in parts) {
             val a = if (p.type == "psalm" || p.type == "canticle") p.antiphonLat else if (p.type == "antiphon") p.lat else null
-            if (!a.isNullOrEmpty()) out += words(a, 5)
+            if (!a.isNullOrEmpty()) out += if (ends) norm(a).split(" ").filter { it.isNotEmpty() }.takeLast(3).joinToString(" ") else words(a, 5)
         }
         return out
+    }
+
+    /** compare.py breve_lines: the ℟.br. block's lines whole (a Glória Patri as "gloria"), then the ℣./℟. after it. */
+    private fun breveLines(lines: List<String>): Pair<List<String>, List<String>> {
+        val out = ArrayList<String>(); val after = ArrayList<String>()
+        var r = -1
+        for (l0 in lines) {
+            val l = l0.trim()
+            if (l.isEmpty()) continue
+            if (r < 0) {
+                if (l.startsWith("℟.br.") || l.startsWith("R.br.")) { r = 0; out += norm(l) }
+                continue
+            }
+            if (r < 3) {
+                when {
+                    isGloria(l.replace(Regex("^(℣\\.|V\\.)\\s*"), "")) -> out += "gloria"
+                    l.startsWith("℟.") || l.startsWith("R.") -> { r++; out += norm(l) }
+                    l.startsWith("℣.") || l.startsWith("V.") -> out += norm(l)
+                }
+                continue
+            }
+            if ((l.startsWith("℣.") || l.startsWith("V.") || l.startsWith("℟.") || l.startsWith("R.")) && after.size < 2) after += norm(l) else break
+        }
+        return out to after
+    }
+
+    private fun appShortResponsory(parts: List<Hour.Part>): List<List<String>>? {
+        val i = parts.indexOfFirst { it.type == "responsory" && (it.lat ?: "").startsWith("℟.br.") }
+        if (i < 0) return null
+        var (ls, after) = breveLines(parts[i].lat!!.split("\n"))
+        val nxt = parts.getOrNull(i + 1)
+        if (nxt != null && nxt.type == "vr" && !norm(nxt.lat ?: "").startsWith("domine exaudi") && !norm(nxt.lat ?: "").startsWith("benedicamus")) {
+            after = ((nxt.lat ?: "").split("\n") + (nxt.latR ?: "").split("\n")).filter { it.isNotBlank() }.map { norm(it) }.take(2)
+        }
+        return listOf(ls, after)
     }
 
     private fun appHymn(parts: List<Hour.Part>): String? =
