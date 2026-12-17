@@ -26,7 +26,16 @@ data class ConfessionGuide(
     val title: String,
     val subtitle: String? = null,
     val steps: List<Step>,
+    /** A closing prayer (Liber II: St Catherine's), shown after the steps. */
+    val prayer: GuidePrayer? = null,
 ) {
+    @Serializable
+    data class GuidePrayer(
+        val label: String,
+        val text: String,
+        val attribution: String? = null,
+    )
+
     @Serializable
     data class Step(
         val num: String,       // i, ii, iii, ...

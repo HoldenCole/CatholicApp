@@ -389,12 +389,6 @@ private fun PrayStationView(
                         color = colors.muted,
                     )
                 }
-                Text(
-                    text = "Pater Noster  ·  Ave María  ·  Glória Patri",
-                    style = type.captionSm.copy(fontStyle = FontStyle.Italic),
-                    color = colors.goldLeaf,
-                    modifier = Modifier.padding(top = 4.dp),
-                )
             }
 
             // Meditation
@@ -404,6 +398,14 @@ private fun PrayStationView(
                 color = colors.ivory,
                 lineHeight = type.body.fontSize * 1.25f,
                 modifier = Modifier.padding(top = 10.dp),
+            )
+
+            // Said after the meditation, before the Stabat Mater verse.
+            Text(
+                text = "Pater Noster  ·  Ave María  ·  Glória Patri",
+                style = type.captionSm.copy(fontStyle = FontStyle.Italic),
+                color = colors.goldLeaf,
+                modifier = Modifier.padding(top = 6.dp),
             )
 
             HorizontalDivider(color = colors.goldLeaf.copy(alpha = 0.3f))

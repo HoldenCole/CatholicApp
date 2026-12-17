@@ -480,6 +480,8 @@ private fun DayDetail(
                             if (ctx.isFirstFriday) flags.add(ContentStore.uiString("flag.first_friday", "First Friday"))
                             if (ctx.isFirstSaturday) flags.add(ContentStore.uiString("flag.first_saturday", "First Saturday"))
                             if (ctx.isEmberDay) flags.add(ContentStore.uiString("flag.ember_day", "Ember Day"))
+                            if (day.isVigil) flags.add(ContentStore.uiString("flag.vigil", "Vigil"))
+                            if (day.isOctaveDay) flags.add(ContentStore.uiString("flag.octave", "Within an Octave"))
                             if (day.isSunday) flags.add(ContentStore.uiString("flag.sunday_obligation", "Sunday Obligation"))
                             val html = com.lampstandhq.introibo.export.MassHTMLExporter.calendarDayHTML(
                                 latinTitle = title, englishTitle = day.englishName,

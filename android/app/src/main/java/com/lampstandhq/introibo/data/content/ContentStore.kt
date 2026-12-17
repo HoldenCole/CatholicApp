@@ -316,6 +316,13 @@ object ContentStore {
     private data class GuideES(
         val title_es: String,
         val steps_es: List<GuideStepES>,
+        val prayer_es: GuidePrayerES? = null,
+    )
+    @Serializable
+    private data class GuidePrayerES(
+        val label_es: String,
+        val text_es: String,
+        val attribution_es: String? = null,
     )
     @Serializable
     private data class DailyPsalmES(
@@ -715,6 +722,9 @@ object ContentStore {
                         title = o.title_es,
                         steps = g.steps.mapIndexed { i, st ->
                             st.copy(title = o.steps_es[i].title_es, body = o.steps_es[i].body_es)
+                        },
+                        prayer = g.prayer?.let { p ->
+                            o.prayer_es?.let { ConfessionGuide.GuidePrayer(it.label_es, it.text_es, it.attribution_es ?: p.attribution) } ?: p
                         },
                     )
                 }

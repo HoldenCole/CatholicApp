@@ -145,11 +145,14 @@ fun PrayerDetailSheet(
                             .padding(horizontal = 28.dp)
                             .padding(top = if (index == 0) 20.dp else 12.dp),
                     ) {
-                        if (index == 0) {
-                            // Drop cap for first line
+                        // Drop cap on the first line, following the Language
+                        // setting as iOS does: beside the English in Both, alone
+                        // in Latin-only; a plain line in vernacular-only.
+                        val mode = com.lampstandhq.introibo.ui.components.currentLanguageMode()
+                        if (index == 0 && mode != com.lampstandhq.introibo.storage.settings.LanguageMode.VERNACULAR) {
                             DropCapLine(
                                 lat = line.lat.strippingEm,
-                                eng = line.eng.strippingEm,
+                                eng = if (mode == com.lampstandhq.introibo.storage.settings.LanguageMode.LATIN_ONLY) "" else line.eng.strippingEm,
                             )
                         } else {
                             BilingualLine(
@@ -225,8 +228,8 @@ private fun DropCapLine(lat: String, eng: String) {
             }
         }
 
-        // English
-        Text(
+        // English (none in Latin-only mode)
+        if (eng.isNotEmpty()) Text(
             text = eng,
             style = type.bodySm.copy(fontStyle = FontStyle.Italic),
             color = colors.secondaryText,

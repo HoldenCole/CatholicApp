@@ -674,6 +674,8 @@ private struct DayDetailView: View {
         if ctx.isFirstFriday { flags.append(ContentStore.shared.uiString("flag.first_friday", "First Friday")) }
         if ctx.isFirstSaturday { flags.append(ContentStore.shared.uiString("flag.first_saturday", "First Saturday")) }
         if ctx.isEmberDay { flags.append(ContentStore.shared.uiString("flag.ember_day", "Ember Day")) }
+        if day.isVigil { flags.append(ContentStore.shared.uiString("flag.vigil", "Vigil")) }
+        if day.isOctaveDay { flags.append(ContentStore.shared.uiString("flag.octave", "Within an Octave")) }
         if day.isSunday { flags.append(ContentStore.shared.uiString("flag.sunday_obligation", "Sunday Obligation")) }
 
         let colourHex: String? = day.colour.map {
@@ -691,7 +693,7 @@ private struct DayDetailView: View {
             latinTitle: title,
             englishTitle: day.englishName,
             longDate: LongDateFormatter.format(day.date),
-            colour: day.colour?.rawValue.capitalized,
+            colour: day.colour.map { Self.colourLabel($0) },
             colourHex: colourHex,
             season: ctx.englishName,
             flags: flags,

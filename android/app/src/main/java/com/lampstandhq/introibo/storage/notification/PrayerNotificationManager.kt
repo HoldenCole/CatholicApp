@@ -1,5 +1,6 @@
 package com.lampstandhq.introibo.storage.notification
 
+import com.lampstandhq.introibo.data.model.strippingEm
 import com.lampstandhq.introibo.data.content.ContentStore
 
 import android.app.AlarmManager
@@ -211,11 +212,14 @@ class PrayerNotificationManager(private val context: Context) {
 
             id.startsWith("prayer.") -> {
                 val slug = id.removePrefix("prayer.")
-                // On Android we don't have the content store at alarm-schedule
-                // time, so we pass the slug as the title. The full title can
-                // be resolved at display time if a ContentStore reference is
-                // available; otherwise the slug is a reasonable fallback.
-                slug.replaceFirstChar { it.uppercase() } to ""
+                // The store is loaded by IntroiboApp.onCreate, before any
+                // alarm is scheduled. As iOS: the prayer's title, and its first
+                // Latin line as the body; the slug only if the prayer is gone.
+                val prayer = ContentStore.prayer(slug)
+                if (prayer != null)
+                    prayer.title.strippingEm to (prayer.lines.firstOrNull()?.lat?.strippingEm?.take(80) ?: "")
+                else
+                    slug.replaceFirstChar { it.uppercase() } to ""
             }
 
             else -> "Introibo" to ContentStore.uiString("notif.body.prayers", "Time for your prayers.")

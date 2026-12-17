@@ -136,8 +136,30 @@ fun GuideReaderScreen(
                     guide.steps.forEach { step ->
                         StepBlock(step)
                     }
+                    guide.prayer?.let { PrayerBlock(it) }
                 }
             }
+        }
+    }
+}
+
+@Composable
+private fun PrayerBlock(prayer: ConfessionGuide.GuidePrayer) {
+    val colors = IntroiboTheme.colors
+    val type = IntroiboType.current
+    Column(
+        modifier = Modifier.fillMaxWidth().padding(top = 12.dp),
+        verticalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+        com.lampstandhq.introibo.ui.components.SmallLabel(text = prayer.label, color = colors.sanctuaryRed)
+        Text(
+            text = prayer.text,
+            style = type.bodyIt,
+            color = colors.primaryText,
+            lineHeight = type.bodyIt.fontSize * 1.3f,
+        )
+        prayer.attribution?.let {
+            Text(text = it, style = type.captionSm.copy(fontStyle = FontStyle.Italic), color = colors.tertiaryText)
         }
     }
 }

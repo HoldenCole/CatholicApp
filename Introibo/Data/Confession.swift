@@ -22,8 +22,16 @@ struct ConfessionGuide: Identifiable, Decodable, Hashable {
     var title: String
     let subtitle: String?
     var steps: [Step]
+    /// A closing prayer (Liber II: St Catherine's), shown after the steps.
+    var prayer: GuidePrayer? = nil
 
     var id: String { slug }
+
+    struct GuidePrayer: Decodable, Hashable {
+        var label: String
+        var text: String
+        var attribution: String?
+    }
 
     struct Step: Decodable, Hashable {
         let num: String       // i, ii, iii, ...

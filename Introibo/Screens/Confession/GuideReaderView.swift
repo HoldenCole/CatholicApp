@@ -32,6 +32,9 @@ struct GuideReaderView: View {
                         ForEach(Array(guide.steps.enumerated()), id: \.offset) { _, step in
                             stepBlock(step)
                         }
+                        if let prayer = guide.prayer {
+                            prayerBlock(prayer)
+                        }
                     }
                     .padding(.horizontal, 28)
                     .padding(.vertical, 24)
@@ -71,6 +74,25 @@ struct GuideReaderView: View {
         .background(
             LinearGradient(colors: [Color.walnut, Color.walnutHi], startPoint: .top, endPoint: .bottom)
         )
+    }
+
+    private func prayerBlock(_ prayer: ConfessionGuide.GuidePrayer) -> some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text(prayer.label)
+                .smallLabel(color: Color.sanctuaryRed)
+            Text(prayer.text)
+                .appFont(.bodyIt)
+                .foregroundStyle(Color.primaryText)
+                .lineSpacing(4)
+            if let attribution = prayer.attribution {
+                Text(attribution)
+                    .appFont(.captionSm)
+                    .italic()
+                    .foregroundStyle(Color.tertiaryText)
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(.top, 12)
     }
 
     private func stepBlock(_ step: ConfessionGuide.Step) -> some View {

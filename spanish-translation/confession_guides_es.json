@@ -71,6 +71,11 @@
         "title_es": "Oración de Santa Catalina de Siena",
         "body_es": "¡Oh Dios eterno, oh Trinidad eterna, que por la unión de tu naturaleza divina has hecho tan preciosa la Sangre de tu Hijo unigénito! ¡Oh Trinidad eterna, tú eres un mar profundo en el que cuanto más busco, más encuentro; y cuanto más encuentro, más te busco! Tú eres el fuego que siempre arde sin consumirse. Tú eres el fuego que consume con tu calor todo amor propio del alma. ¡Oh Trinidad eterna, oh Deidad! Tú, oh abismo de caridad, estás loca de amor por tu criatura. ¡Oh Verdad eterna, oh Fuego eterno, oh Sabiduría eterna! Concede que mi alma te alabe siempre. Revísteme, revísteme de ti mismo, oh Verdad eterna, para que recorra el curso de esta vida mortal en verdadera obediencia y en la luz de la santísima fe. Amén."
       }
-    ]
+    ],
+    "prayer_es": {
+      "label_es": "Oratio S. Catharinæ · Oración de santa Catalina",
+      "text_es": "Espíritu Santo, ven a mi corazón;\npor tu poder voy hacia ti, oh Dios,\ny concédeme caridad con temor.\n\nGuárdame, oh Cristo, de todo mal pensamiento;\ncaliéntame con tu dulce amor,\npara que toda carga me parezca ligera.\n\nPadre mío santo y dulce Señor mío,\nayúdame siempre en todas mis obras.\nCristo amor, Cristo amor.",
+      "attribution_es": "Compuesta por santa Catalina de Siena en Rocca d’Orcia, en 1377, tras haber aprendido a escribir de modo milagroso."
+    }
   }
 }

@@ -71,6 +71,11 @@
         "title_fr": "Prière de sainte Catherine de Sienne",
         "body_fr": "Ô Dieu éternel, ô Trinité éternelle, qui, par l’union de votre nature divine, avez rendu si précieux le Sang de votre Fils unique ! Ô Trinité éternelle, vous êtes une mer profonde où plus je cherche, plus je trouve ; et plus je trouve, plus je vous cherche. Vous êtes le feu qui brûle toujours sans se consumer. Vous êtes le feu qui consume par votre ardeur toute forme d’amour-propre dans l’âme. Ô Trinité éternelle, ô Déité ! Vous, ô abîme de charité, vous êtes fou d’amour pour votre créature. Ô Vérité éternelle, ô Feu éternel, ô Sagesse éternelle ! Accordez que mon âme vous loue à jamais. Revêtez-moi, revêtez-moi de vous-même, ô Vérité éternelle, afin que je parcoure le cours de cette vie mortelle dans une vraie obéissance et dans la lumière de la très sainte foi. Ainsi soit-il."
       }
-    ]
+    ],
+    "prayer_fr": {
+      "label_fr": "Oratio S. Catharinæ · Prière de sainte Catherine",
+      "text_fr": "Esprit Saint, venez en mon cœur ;\npar votre puissance, je vais vers vous, ô Dieu,\net accordez-moi la charité avec la crainte.\n\nGardez-moi, ô Christ, de toute mauvaise pensée ;\nréchauffez-moi de votre doux amour,\nafin que tout fardeau me semble léger.\n\nMon saint Père et mon doux Seigneur,\naidez-moi toujours dans toutes mes œuvres.\nChrist amour, Christ amour.",
+      "attribution_fr": "Composée par sainte Catherine de Sienne à Rocca d’Orcia en 1377, après avoir miraculeusement appris à écrire."
+    }
   }
 }

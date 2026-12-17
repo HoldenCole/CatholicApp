@@ -264,6 +264,8 @@ private struct PrayStationView: View {
                         .lineSpacing(4)
                         .padding(.top, 10)
 
+                    paterAveGloria
+
                     Divider().background(Color.goldLeaf.opacity(0.3))
                         .padding(.vertical, 8)
 
@@ -307,15 +309,18 @@ private struct PrayStationView: View {
                     .italic()
                     .foregroundStyle(Color.muted)
             }
-            VStack(alignment: .leading, spacing: 2) {
-                Text("Pater Noster  ·  Ave María  ·  Glória Patri")
-                    .appFont(.captionSm)
-                    .italic()
-                    .foregroundStyle(Color.goldLeaf)
-                    .padding(.top, 4)
-            }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    /// Said after the meditation, before the Stabat Mater verse.
+    private var paterAveGloria: some View {
+        Text("Pater Noster  ·  Ave María  ·  Glória Patri")
+            .appFont(.captionSm)
+            .italic()
+            .foregroundStyle(Color.goldLeaf)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(.top, 6)
     }
 
     private var stabatBlock: some View {

@@ -277,6 +277,12 @@ final class ContentStore {
     private struct GuideES: Decodable {
         let title_es: String
         let steps_es: [GuideStepES]
+        let prayer_es: PrayerES?
+        struct PrayerES: Decodable {
+            let label_es: String
+            let text_es: String
+            let attribution_es: String?
+        }
     }
     private struct DailyPsalmES: Decodable {
         let english_es: String
@@ -610,6 +616,10 @@ final class ContentStore {
                 for i in g2.steps.indices {
                     g2.steps[i].title = o.steps_es[i].title_es
                     g2.steps[i].body = o.steps_es[i].body_es
+                }
+                if let p = o.prayer_es, g2.prayer != nil {
+                    g2.prayer = ConfessionGuide.GuidePrayer(label: p.label_es, text: p.text_es,
+                                                            attribution: p.attribution_es ?? g2.prayer?.attribution)
                 }
                 return g2
             }
