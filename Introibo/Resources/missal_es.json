@@ -893,10 +893,10 @@
     ]
   },
   "ultimum-palm-sunday": {
-    "english_es": "El Último Evangelio · Domingo de Ramos (anterior a 1955)",
+    "english_es": "El Último Evangelio · Domingo de Ramos",
     "body_es": [
       {
-        "rubric_es": "El Domingo de Ramos en el rito anterior a 1955, el Último Evangelio es la perícopa de la entrada en Jerusalén (Mt 21, 1-9), en lugar del Prólogo de San Juan.",
+        "rubric_es": "El Domingo de Ramos, cuando la bendición de los ramos no ha precedido a la Misa, el Último Evangelio es el de la bendición (Mt 21, 1-9), en lugar del Prólogo de San Juan.",
         "eng_es": "℣. El Señor sea con vosotros. ℟. Y con tu espíritu. Continuación ✠ del santo Evangelio según San Mateo. ℟. Gloria a ti, Señor."
       },
       {
@@ -947,6 +947,21 @@
       {
         "rubric_es": null,
         "eng_es": "Sacratísimo Corazón de Jesús, ten piedad de nosotros. (×3)"
+      }
+    ]
+  },
+  "ultimum-epiphany": {
+    "english_es": "El Último Evangelio · Natividad del Señor (antes de 1960)",
+    "body_es": [
+      {
+        "rubric_es": "En la tercera Misa de Navidad (antes de 1960), cuyo Evangelio es el Prólogo de San Juan, el Último Evangelio es el de la Epifanía (Mt 2, 1-12).",
+        "eng_es": "℣. El Señor sea con vosotros. ℟. Y con tu espíritu. Continuación ✠ del santo Evangelio según San Mateo. ℟. Gloria a ti, Señor."
+      },
+      {
+        "eng_es": "Habiendo, pues, nacido Jesús en Belén de Judá, reinando Herodes, he aquí que unos magos vinieron del oriente a Jerusalén, preguntando: ¿Dónde está el nacido rey de los judíos? Porque nosotros vimos en oriente su estrella, y hemos venido con el fin de adorarle. Oyendo esto el rey Herodes, se turbó, y con él toda Jerusalén. Y convocando a todos los príncipes de los sacerdotes y a los escribas del pueblo, les preguntaba en dónde había de nacer el Cristo, o Mesías. A lo cual ellos respondieron: En Belén de Judá; que así está escrito en el profeta: Y tú, Belén tierra de Judá, no eres ciertamente la menor entre las principales ciudades de Judá, porque de ti es de donde ha de salir el caudillo que rija mi pueblo de Israel. Entonces Herodes, llamando en secreto, o a solas, a los magos, averiguó cuidadosamente de ellos el tiempo en que la estrella les apareció. Y encaminándoles a Belén, les dijo: Id e informaos puntualmente de lo que hay de ese niño, y habiéndole hallado, dadme aviso, para ir yo también a adorarle. Luego que oyeron esto al rey, partieron. Y he aquí que la estrella que habían visto en oriente iba delante de ellos, hasta cuando, llegando sobre el sitio en que estaba el niño, se paró. A la vista de la estrella se regocijaron por extremo; y entrando en la casa hallaron al niño con María, su madre, y postrándose le adoraron; y abiertos sus cofres le ofrecieron presentes de oro, incienso y mirra. Y habiendo recibido en sueños un aviso del cielo para que no volviesen a Herodes, regresaron a su país por otro camino."
+      },
+      {
+        "eng_es": "℟. Demos gracias a Dios."
       }
     ]
   }

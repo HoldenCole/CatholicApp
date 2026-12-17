@@ -19,6 +19,10 @@
     "pentecost": {
       "lat": "Communicántes, et diem sacratíssimum Pentecóstes celebrántes, quo Spíritus Sanctus Apóstolis innúmeris linguis appáruit: sed et memóriam venerántes, in primis gloriósæ semper Vírginis Maríæ, Genetrícis Dei et Dómini nostri Jesu Christi: sed et beatórum Apostolórum ac Mártyrum tuórum, Petri et Pauli, Andréæ, Jacóbi, Joánnis, Thomæ, Jacóbi, Philíppi, Bartholomǽi, Matthǽi, Simónis et Thaddǽi: Lini, Cleti, Cleméntis, Xysti, Cornélii, Cypriáni, Lauréntii, Chrysógoni, Joánnis et Pauli, Cosmæ et Damiáni: et ómnium Sanctórum tuórum; quorum méritis precibúsque concédas, ut in ómnibus protectiónis tuæ muniámur auxílio. Per eúndem Christum, Dóminum nostrum. Amen.",
       "eng": "Communicating, and celebrating the most holy day of Pentecost, on which the Holy Ghost appeared to the Apostles in countless tongues: and also reverencing the memory, first of the glorious Mary, ever Virgin, Mother of God and our Lord Jesus Christ: and also of the blessed Apostles and Martyrs, Peter and Paul, Andrew, James, John, Thomas, James, Philip, Bartholomew, Matthew, Simon, and Thaddeus; Linus, Cletus, Clement, Xystus, Cornelius, Cyprian, Lawrence, Chrysogonus, John and Paul, Cosmas and Damian, and of all Thy Saints, through whose merits and prayers, grant that we may in all things be defended by the help of Thy protection. Through the same Christ our Lord. Amen."
+    },
+    "holy_thursday": {
+      "lat": "Communicántes, et diem sacratíssimum celebrántes, quo Dóminus noster Jesus Christus pro nobis est tráditus: sed et memóriam venerántes, in primis gloriósæ semper Vírginis Maríæ, Genetrícis ejúsdem Dei et Dómini nostri Jesu Christi: sed et beatórum Apostolórum ac Mártyrum tuórum, Petri et Pauli, Andréæ, Jacóbi, Joánnis, Thomæ, Jacóbi, Philíppi, Bartholomǽi, Matthǽi, Simónis et Thaddǽi: Lini, Cleti, Cleméntis, Xysti, Cornélii, Cypriáni, Lauréntii, Chrysógoni, Joánnis et Pauli, Cosmæ et Damiáni: et ómnium Sanctórum tuórum; quorum méritis precibúsque concédas, ut in ómnibus protectiónis tuæ muniámur auxílio. Per eúndem Christum, Dóminum nostrum. Amen.",
+      "eng": "Communicating, and celebrating the most sacred day on which our Lord Jesus Christ was betrayed for us: and also reverencing the memory, first of the glorious ever-Virgin Mary, Mother of the same God and our Lord Jesus Christ: and also of the blessed Apostles and Martyrs, Peter and Paul, Andrew, James, John, Thomas, James, Philip, Bartholomew, Matthew, Simon, and Thaddeus; Linus, Cletus, Clement, Xystus, Cornelius, Cyprian, Lawrence, Chrysogonus, John and Paul, Cosmas and Damian, and of all Thy Saints, through whose merits and prayers, grant that we may in all things be defended by the help of Thy protection. Through the same Christ our Lord. Amen."
     }
   },
   "hanc_igitur": {
@@ -29,6 +33,16 @@
     "pentecost": {
       "lat": "Hanc ígitur oblatiónem servitútis nostræ, sed et cunctæ famíliæ tuæ, quam tibi offérimus pro his quoque, quos regeneráre dignátus es ex aqua et Spíritu Sancto, tríbuens eis remissiónem ómnium peccatórum, quǽsumus, Dómine, ut placátus accípias: diésque nostros in tua pace dispónas, atque ab ætérna damnatióne nos éripi, et in electórum tuórum júbeas grege numerári. Per Christum Dóminum nostrum. Amen.",
       "eng": "We therefore beseech Thee, O Lord, graciously to accept this oblation of our service, and that of Thy whole family, which we make unto Thee on behalf of these also, whom Thou hast vouchsafed to bring to a new birth by water and the Holy Ghost, granting them remission of all their sins: and to dispose our days in Thy peace, and to command that we be saved from eternal damnation, and numbered in the flock of Thine elect. Through Christ our Lord. Amen."
+    },
+    "holy_thursday": {
+      "lat": "Hanc ígitur oblatiónem servitútis nostræ, sed et cunctæ famíliæ tuæ, quam tibi offérimus ob diem, in qua Dóminus noster Jesus Christus trádidit discípulis suis Córporis et Sánguinis sui mystéria celebránda: quǽsumus, Dómine, ut placátus accípias: diésque nostros in tua pace dispónas, atque ab ætérna damnatióne nos éripi, et in electórum tuórum júbeas grege numerári. Per Christum, Dóminum nostrum. Amen.",
+      "eng": "We therefore beseech Thee, O Lord, graciously to accept this oblation of our service, as also of Thy whole family, which we make unto Thee in memory of the day on which our Lord Jesus Christ gave to His disciples the mysteries of His Body and Blood to be celebrated; and to dispose our days in Thy peace, preserve us from eternal damnation, and rank us in the number of Thine Elect. Through the same Christ our Lord. Amen."
+    }
+  },
+  "qui_pridie": {
+    "holy_thursday": {
+      "lat": "Qui prídie, quam pro nostra omniúmque salúte paterétur, hoc est hódie, accépit panem in sanctas ac venerábiles manus suas, et elevátis óculis in cælum, ad te Deum Patrem suum omnipoténtem, tibi grátias agens, benedíxit, fregit, dedítque discípulis suis, dicens: Accípite, et manducáte ex hoc omnes:",
+      "eng": "Who the day before He suffered for our salvation and that of all men, that is, on this day, took bread into His holy and venerable hands, and with His eyes lifted up towards heaven, unto Thee, God, His almighty Father, giving thanks to Thee, He blessed, broke, and gave it to His disciples, saying: Take, and eat ye all of this:"
     }
   }
 }

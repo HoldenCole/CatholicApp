@@ -14,6 +14,9 @@
   },
   "pentecost": {
    "eng_fr": "Unis dans une même communion et célébrant le jour très saint de la Pentecôte, où l’Esprit Saint est apparu aux apôtres sous la forme d’innombrables langues de feu, nous vénérons d’abord la mémoire de la glorieuse Marie toujours vierge, mère de notre Dieu et Seigneur Jésus-Christ, puis de vos bienheureux apôtres et martyrs, Pierre et Paul, André, Jacques, Jean, Thomas, Jacques, Philippe, Barthélémy, Matthieu, Simon et Jude, Lin, Clet, Clément, Xyste, Corneille, Cyprien, Laurent, Chrysogone, Jean et Paul, Côme et Damien, et de tous vos saints. À leurs prières et par leurs mérites, accordez-nous d’être fortifiés en toute occasion par le secours de votre protection. Par le même Christ notre Seigneur. Ainsi soit-il."
+  },
+  "holy_thursday": {
+   "eng_fr": "Unis dans une même communion et célébrant le jour très saint où notre Seigneur Jésus-Christ a été livré pour nous, nous vénérons d’abord la mémoire de la glorieuse Marie toujours vierge, mère de notre même Dieu et Seigneur Jésus-Christ, puis de vos bienheureux apôtres et martyrs, Pierre et Paul, André, Jacques, Jean, Thomas, Jacques, Philippe, Barthélémy, Matthieu, Simon et Jude, Lin, Clet, Clément, Xyste, Corneille, Cyprien, Laurent, Chrysogone, Jean et Paul, Côme et Damien, et de tous vos saints. À leurs prières et par leurs mérites, accordez-nous d’être fortifiés en toute occasion par le secours de votre protection. Par le même Christ notre Seigneur. Ainsi soit-il."
   }
  },
  "hanc_igitur": {
@@ -22,6 +25,14 @@
   },
   "pentecost": {
    "eng_fr": "Cette oblation donc de notre ministère, mais aussi de votre famille entière, aujourd’hui spécialement pour ceux que vous avez daigné régénérer par l’eau et l’Esprit-Saint en leur accordant la rémission de tous leurs péchés, nous vous prions, Seigneur, de l’accepter avec bienveillance, de disposer nos jours dans votre paix, et d’ordonner que nous soyons arrachés à la damnation éternelle et comptés dans la troupe de vos élus. Par le Christ notre Seigneur. Ainsi soit-il."
+  },
+  "holy_thursday": {
+   "eng_fr": "Cette oblation donc de notre ministère, mais aussi de votre famille entière, que nous vous offrons en mémoire du jour où notre Seigneur Jésus-Christ a confié à ses disciples la célébration des mystères de son Corps et de son Sang, nous vous prions, Seigneur, de l’accepter avec bienveillance, de disposer nos jours dans votre paix, et d’ordonner que nous soyons arrachés à la damnation éternelle et comptés dans la troupe de vos élus. Par le Christ notre Seigneur. Ainsi soit-il."
+  }
+ },
+ "qui_pridie": {
+  "holy_thursday": {
+   "eng_fr": "La veille du jour où il a souffert pour notre salut et celui de tous, c’est-à-dire aujourd’hui, il a pris du pain dans ses mains saintes et vénérables et, les yeux levés au ciel vers vous, Dieu son Père tout-puissant, vous rendant grâces, l’a béni, rompu et donné à ses disciples, en disant : « Prenez et mangez tous de ceci :"
   }
  }
 }
