@@ -71,6 +71,7 @@ def align(lat, ver):
         return out
     a, b = [shape(x) for x in lat], [shape(x) for x in ver]
     sm = difflib.SequenceMatcher(None, a, b, autojunk=False)
+    lead = {}   # lines the translation adds, kept with the Latin line after them
     for op, i1, i2, j1, j2 in sm.get_opcodes():
         if op == "equal" or (op == "replace" and i2 - i1 == j2 - j1):
             for k in range(i2 - i1):
@@ -82,10 +83,17 @@ def align(lat, ver):
                 out[i1 + k] = ver[j1 + k]
             if j2 - j1 > n:
                 out[i1 + n - 1] = " ".join([out[i1 + n - 1]] + ver[j1 + n:j2])
-        elif op == "insert" and i1 > 0 and out[i1 - 1] is not None and all(x != "" for x in ver[j1:j2]):
+        elif op == "insert" and i1 > 0 and a[i1 - 1] != "RU" and out[i1 - 1] is not None and all(x != "" for x in ver[j1:j2]):
             # lines the translation adds (a verse it divides in two, the Credo
             # in more lines): kept, with the Latin line before them
             out[i1 - 1] = "\n".join([out[i1 - 1]] + ver[j1:j2])
+        elif op == "insert" and i1 < len(lat) and all(x != "" for x in ver[j1:j2]):
+            # before the first line, or after a rubric (whose vernacular they are
+            # not: the Credo after "Credo dicitur secreto…")
+            lead[i1] = ver[j1:j2]
+    for i, extra in lead.items():
+        if out[i] is not None:
+            out[i] = "\n".join(extra + [out[i]])
     return out
 
 
