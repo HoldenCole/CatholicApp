@@ -717,12 +717,12 @@
   "onboarding.rite.1955.desc": "Anterior a las reformas de Semana Santa de 1955. Conserva el Domingo de Ramos, el Viernes Santo y la Vigilia Pascual antiguos.",
   "onboarding.rite.pre1955.title": "Rúbricas anteriores a 1955",
   "onboarding.rite.pre1955.desc": "Las rúbricas tradicionales completas, anteriores a toda simplificación del siglo XX.",
-  "onboarding.penance.1962.title": "Código de 1962",
-  "onboarding.penance.1962.desc": "Abstinencia los viernes. Ayuno cuaresmal (de 21 a 59 años). La disciplina tradicional habitual.",
+  "onboarding.penance.1962.title": "Disciplina de 1962",
+  "onboarding.penance.1962.desc": "La ley vigente en 1962: abstinencia los viernes; ayuno cuaresmal (de 21 a 59 años) con abstinencia el Miércoles de Ceniza y los viernes y sábados de Cuaresma; ayuno en las Témporas y en las vigilias.",
   "onboarding.penance.1917.title": "Código de 1917",
-  "onboarding.penance.1917.desc": "Más estricto. Incluye el ayuno de Adviento, los ayunos de vigilia y reglas de abstinencia más amplias.",
+  "onboarding.penance.1917.desc": "El Código de 1917 tal como se promulgó: las mismas obligaciones, pero el ayuno del Sábado Santo termina a mediodía.",
   "onboarding.penance.strict.title": "Tradicional plena",
-  "onboarding.penance.strict.desc": "La observancia más estricta. Ayuno de Témporas, todas las vigilias tradicionales, abstinencia los sábados.",
+  "onboarding.penance.strict.desc": "Más antigua y más estricta: añade el ayuno de los miércoles y viernes de Adviento, sin límite superior de edad.",
   "onboarding.langmode.both_desc": "Uno junto al otro. Ve las dos lenguas a la vez.",
   "onboarding.langmode.latin_desc": "Sumérgete en la lengua sagrada.",
   "onboarding.langmode.vernacular_desc": "Lee en lengua vernácula.",
@@ -870,5 +870,8 @@
   "penance.precept.desc": "Asiste a la Santa Misa. Hoy no obliga la ley de la abstinencia, aunque sea viernes.",
   "penance.solemnity.title": "Solemnidad",
   "penance.solemnity.desc": "En una solemnidad no obliga la ley de la abstinencia, aunque sea viernes.",
-  "penance.ash_wednesday.title": "Miércoles de Ceniza: ayuno y abstinencia"
+  "penance.ash_wednesday.title": "Miércoles de Ceniza: ayuno y abstinencia",
+  "penance.holy_saturday.title": "Sábado Santo: ayuno y abstinencia",
+  "penance.holy_saturday.desc_1962": "{0} Abstinencia de carne. Ambos duran hasta la medianoche (reforma de la Semana Santa de 1955).",
+  "penance.holy_saturday.desc_noon": "{0} Abstinencia de carne. Ambos terminan a mediodía (Código de 1917, c. 1252 §4)."
 }

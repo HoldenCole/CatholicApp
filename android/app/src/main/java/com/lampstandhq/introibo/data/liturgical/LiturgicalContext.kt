@@ -91,9 +91,9 @@ data class Penance(
     val rubric: String,
     val strict: Boolean,
 ) {
-    /** A holy day of precept or a solemnity, on which the law of abstinence
-     *  ceases even on a Friday ("next obligation" must skip it). */
-    val liftsAbstinence: Boolean get() = latin == "Festum de Præcépto" || latin == "Sollémnitas"
+    /** A holy day of precept, on which the law of abstinence ceases even on
+     *  a Friday ("next obligation" must skip it). */
+    val liftsAbstinence: Boolean get() = latin == "Festum de Præcépto"
 }
 
 // ---------------------------------------------------------------------------
@@ -370,31 +370,22 @@ data class LiturgicalContext(
                 "℟. Domínica", false)
 
             // Holy days of precept (CIC 1917 c.1247 §1): abstinence and fast
-            // cease outside Lent (c.1252 §4). Under the "1962" setting's later
-            // rule (CIC 1983 c.1251) abstinence ceases on any solemnity, Lent
-            // included; a Lenten one keeps the Lenten fast card below.
-            val feast = feastLiftingAbstinence(date, easter, discipline)
-            if (feast != null && !isLent) {
-                return if (feast == AbstinenceFeast.PRECEPT)
-                    Penance(ContentStore.uiString("penance.precept.title", "Holy Day of Obligation"), "Festum de Præcépto",
-                        ContentStore.uiString("penance.precept.desc", "Attend Holy Mass. The law of abstinence does not bind today, even on a Friday."),
-                        "℟. Festum de Præcépto", false)
-                else
-                    Penance(ContentStore.uiString("penance.solemnity.title", "Solemnity"), "Sollémnitas",
-                        ContentStore.uiString("penance.solemnity.desc", "The law of abstinence does not bind on a solemnity, even on a Friday."),
-                        "℟. Sollémnitas", false)
-            }
+            // cease outside Lent (c.1252 §4), in every discipline.
+            if (isHolyDayOfPrecept(date, easter) && !isLent)
+                return Penance(ContentStore.uiString("penance.precept.title", "Holy Day of Obligation"), "Festum de Præcépto",
+                    ContentStore.uiString("penance.precept.desc", "Attend Holy Mass. The law of abstinence does not bind today, even on a Friday."),
+                    "℟. Festum de Præcépto", false)
 
-            if (discipline != PenanceDiscipline.DISCIPLINE_1962 &&
-                isEmberDate(date, easter, pentecost, firstAdvent, dow, rite)) {
+            // Ember days: fast + abstinence (Wed/Fri/Sat of the Ember weeks)
+            if (isEmberDate(date, easter, pentecost, firstAdvent, dow, rite)) {
                 val desc = if (discipline == PenanceDiscipline.STRICT)
                     ContentStore.uiString("penance.ember.desc_strict", "Fast (one full meal, no upper age limit) and complete abstinence from flesh-meat.")
                 else ContentStore.uiString("penance.ember.desc_1917", "Fast (one full meal and two collations, ages 21–59) and abstinence from flesh-meat.")
                 return Penance(ContentStore.uiString("penance.ember.title", "Ember Day: Fast & Abstinence"), "Quattuor Témporum", desc,
                     "℟. Quattuor Témporum", true)
             }
-            if (discipline != PenanceDiscipline.DISCIPLINE_1962 &&
-                isVigilFast(date, pentecost)) {
+            // Vigils of Christmas, Pentecost, the Assumption and All Saints
+            if (isVigilFast(date, pentecost)) {
                 val desc = if (discipline == PenanceDiscipline.STRICT)
                     ContentStore.uiString("penance.vigil.desc_strict", "Fast (one full meal, no upper age limit) and abstinence.")
                 else ContentStore.uiString("penance.vigil.desc_1917", "Fast (one full meal and two collations, ages 21–59) and abstinence.")
@@ -411,12 +402,22 @@ data class LiturgicalContext(
                     "Feria Quarta Cínerum",
                     ContentStore.uiString("penance.lent_friday.desc", "{0} Complete abstinence from flesh-meat.").replace("{0}", fastDesc),
                     "℟. Feria Quarta Cínerum", true)
-                if (isFriday && !(discipline == PenanceDiscipline.DISCIPLINE_1962 && feast != null))
+                if (isFriday)
                     return Penance(ContentStore.uiString("penance.lent_friday.title", "Lenten Friday: Fast & Abstinence"),
                     "Feria Sexta in Quadragésima",
                     ContentStore.uiString("penance.lent_friday.desc", "{0} Complete abstinence from flesh-meat.").replace("{0}", fastDesc),
                     "℟. Quadragésima · Feria Sexta", true)
-                if (isSaturday && discipline != PenanceDiscipline.DISCIPLINE_1962)
+                // Holy Saturday: until midnight since the 1955 Holy Week
+                // reform, until noon under the 1917 Code as promulgated.
+                if (date == easter.minusDays(1)) return Penance(
+                    ContentStore.uiString("penance.holy_saturday.title", "Holy Saturday: Fast & Abstinence"),
+                    "Sábbato Sancto",
+                    (if (discipline == PenanceDiscipline.DISCIPLINE_1962)
+                        ContentStore.uiString("penance.holy_saturday.desc_1962", "{0} Abstinence from flesh-meat. Both last until midnight (Holy Week reform of 1955).")
+                    else ContentStore.uiString("penance.holy_saturday.desc_noon", "{0} Abstinence from flesh-meat. Both end at noon (1917 Code, c. 1252 §4).")).replace("{0}", fastDesc),
+                    "℟. Sábbato Sancto", true)
+                // Saturdays in Lent are days of abstinence as well as fast (c.1252 §2)
+                if (isSaturday)
                     return Penance(ContentStore.uiString("penance.lent_saturday.title", "Lenten Saturday: Fast & Abstinence"),
                         "Sábbato in Quadragésima",
                         ContentStore.uiString("penance.lent_saturday.desc", "{0} Abstinence from flesh-meat (Saturday Lenten abstinence, 1917 Code).").replace("{0}", fastDesc),
@@ -447,24 +448,17 @@ data class LiturgicalContext(
                 "℟. ${feriaLatinNames[dow]}", false)
         }
 
-        enum class AbstinenceFeast { PRECEPT, SOLEMNITY }
-
         /**
          * The universal holy days of precept of CIC 1917 c.1247 §1 that can
-         * fall on a weekday (Christmas, the Circumcision, the Epiphany, St
+         * fall on a weekday: Christmas, the Circumcision, the Epiphany, St
          * Joseph, the Ascension, Corpus Christi, Sts Peter and Paul, the
-         * Assumption, All Saints, the Immaculate Conception), and, under the
-         * "1962" setting's CIC 1983 rule, the other solemnities that can fall
-         * on a Friday (the Annunciation, St John the Baptist, the Sacred Heart).
-         * iOS mirror: LiturgicalContext.feastLiftingAbstinence.
+         * Assumption, All Saints, the Immaculate Conception.
+         * iOS mirror: LiturgicalContext.isHolyDayOfPrecept.
          */
-        fun feastLiftingAbstinence(date: LocalDate, easter: LocalDate, discipline: PenanceDiscipline): AbstinenceFeast? {
+        fun isHolyDayOfPrecept(date: LocalDate, easter: LocalDate): Boolean {
             val md = date.monthValue * 100 + date.dayOfMonth
-            if (md in setOf(1225, 101, 106, 319, 629, 815, 1101, 1208) ||
-                date == easter.plusDays(39) || date == easter.plusDays(60)) return AbstinenceFeast.PRECEPT
-            if (discipline == PenanceDiscipline.DISCIPLINE_1962 &&
-                (md == 325 || md == 624 || date == easter.plusDays(68))) return AbstinenceFeast.SOLEMNITY
-            return null
+            return md in setOf(1225, 101, 106, 319, 629, 815, 1101, 1208) ||
+                date == easter.plusDays(39) || date == easter.plusDays(60)
         }
 
         /**

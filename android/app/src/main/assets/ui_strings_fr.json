@@ -717,12 +717,12 @@
   "onboarding.rite.1955.desc": "Avant les réformes de la Semaine sainte de 1955. Conserve les anciens rites du dimanche des Rameaux, du Vendredi saint et de la Vigile pascale.",
   "onboarding.rite.pre1955.title": "Rubriques d’avant 1955",
   "onboarding.rite.pre1955.desc": "Les rubriques traditionnelles les plus complètes, avant toute simplification du XXe siècle.",
-  "onboarding.penance.1962.title": "Code de 1962",
-  "onboarding.penance.1962.desc": "Abstinence du vendredi. Jeûne du Carême (de 21 à 59 ans). La discipline traditionnelle habituelle.",
+  "onboarding.penance.1962.title": "Discipline de 1962",
+  "onboarding.penance.1962.desc": "La loi en vigueur en 1962 : abstinence le vendredi ; jeûne du Carême (de 21 à 59 ans) avec abstinence le mercredi des Cendres et les vendredis et samedis de Carême ; jeûne des Quatre-Temps et des vigiles.",
   "onboarding.penance.1917.title": "Code de 1917",
-  "onboarding.penance.1917.desc": "Plus strict. Comprend le jeûne de l’Avent, les jeûnes des vigiles et des règles d’abstinence plus étendues.",
+  "onboarding.penance.1917.desc": "Le Code de 1917 tel qu’il fut promulgué : les mêmes obligations, mais le jeûne du Samedi saint finit à midi.",
   "onboarding.penance.strict.title": "Tradition complète",
-  "onboarding.penance.strict.desc": "L’observance la plus stricte. Jeûne des Quatre-Temps, toutes les vigiles traditionnelles, abstinence du samedi.",
+  "onboarding.penance.strict.desc": "Plus ancienne et plus stricte : ajoute le jeûne des mercredis et vendredis de l’Avent, sans limite d’âge supérieure.",
   "onboarding.langmode.both_desc": "Côte à côte. Voyez les deux langues ensemble.",
   "onboarding.langmode.latin_desc": "Plongez-vous dans la langue sacrée.",
   "onboarding.langmode.vernacular_desc": "Lisez en français.",
@@ -870,5 +870,8 @@
   "penance.precept.desc": "Assistez à la sainte Messe. La loi de l’abstinence ne s’applique pas aujourd’hui, même un vendredi.",
   "penance.solemnity.title": "Solennité",
   "penance.solemnity.desc": "La loi de l’abstinence ne s’applique pas un jour de solennité, même un vendredi.",
-  "penance.ash_wednesday.title": "Mercredi des Cendres : jeûne et abstinence"
+  "penance.ash_wednesday.title": "Mercredi des Cendres : jeûne et abstinence",
+  "penance.holy_saturday.title": "Samedi saint : jeûne et abstinence",
+  "penance.holy_saturday.desc_1962": "{0} Abstinence de viande. Les deux durent jusqu’à minuit (réforme de la Semaine sainte de 1955).",
+  "penance.holy_saturday.desc_noon": "{0} Abstinence de viande. Les deux finissent à midi (Code de 1917, c. 1252 §4)."
 }

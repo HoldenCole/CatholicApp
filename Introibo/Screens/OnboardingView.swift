@@ -312,8 +312,8 @@ struct OnboardingView: View {
 
                 VStack(spacing: 12) {
                     selectionCard(
-                        title: ContentStore.shared.uiString("onboarding.penance.1962.title", "1962 Code"),
-                        description: ContentStore.shared.uiString("onboarding.penance.1962.desc", "Friday abstinence. Lenten fast (ages 21\u{2013}59). The standard traditional discipline."),
+                        title: ContentStore.shared.uiString("onboarding.penance.1962.title", "1962 Discipline"),
+                        description: ContentStore.shared.uiString("onboarding.penance.1962.desc", "The law in force in 1962: Friday abstinence; the Lenten fast (ages 21\u{2013}59) with abstinence on Ash Wednesday and the Fridays and Saturdays of Lent; Ember-day and vigil fasts."),
                         isSelected: selectedPenance == PenanceDiscipline.discipline1962.rawValue
                     ) {
                         selectedPenance = PenanceDiscipline.discipline1962.rawValue
@@ -321,7 +321,7 @@ struct OnboardingView: View {
 
                     selectionCard(
                         title: ContentStore.shared.uiString("onboarding.penance.1917.title", "1917 Code"),
-                        description: ContentStore.shared.uiString("onboarding.penance.1917.desc", "Stricter. Includes Advent fasting, vigil fasts, and broader abstinence rules."),
+                        description: ContentStore.shared.uiString("onboarding.penance.1917.desc", "The 1917 Code as first promulgated: the same obligations, but the Holy Saturday fast ends at noon."),
                         isSelected: selectedPenance == PenanceDiscipline.discipline1917.rawValue
                     ) {
                         selectedPenance = PenanceDiscipline.discipline1917.rawValue
@@ -329,7 +329,7 @@ struct OnboardingView: View {
 
                     selectionCard(
                         title: ContentStore.shared.uiString("onboarding.penance.strict.title", "Full Traditional"),
-                        description: ContentStore.shared.uiString("onboarding.penance.strict.desc", "The strictest observance. Ember Day fasts, all traditional vigils, Saturday abstinence."),
+                        description: ContentStore.shared.uiString("onboarding.penance.strict.desc", "Older and stricter: adds fasting on the Wednesdays and Fridays of Advent, with no upper age limit."),
                         isSelected: selectedPenance == PenanceDiscipline.strict.rawValue
                     ) {
                         selectedPenance = PenanceDiscipline.strict.rawValue

@@ -25,14 +25,26 @@ class PenanceRulesTest {
         assertEquals("Feria Sexta", p(2027, 1, 8, DISCIPLINE_1962).latin)
     }
 
-    @Test fun solemnitiesLiftAbstinenceOnlyUnderTheLaterRule() {
-        // Sacred Heart 2027: Easter Mar 28 + 68 = Fri Jun 4.
-        assertTrue(p(2027, 6, 4, DISCIPLINE_1962).liftsAbstinence)
-        assertEquals("Feria Sexta", p(2027, 6, 4, DISCIPLINE_1917).latin)
-        // St Joseph, Fri 19 Mar 2027, in Lent: 1917 keeps the Lenten Friday;
-        // the later rule lifts abstinence but keeps the Lenten fast.
-        assertEquals("Feria Sexta in Quadragésima", p(2027, 3, 19, DISCIPLINE_1917).latin)
-        assertEquals("Ieiúnium Quadragesimále", p(2027, 3, 19, DISCIPLINE_1962).latin)
+    @Test fun only1917HolyDaysOfPreceptLiftAbstinence() {
+        // Sacred Heart 2027 (Fri Jun 4) is not a holy day of precept: abstinence binds.
+        for (disc in PenanceDiscipline.entries) assertEquals("Feria Sexta", p(2027, 6, 4, disc).latin)
+        // St Joseph, Fri 19 Mar 2027, in Lent: the Lenten Friday stands (c.1252 §4).
+        for (disc in PenanceDiscipline.entries)
+            assertEquals("Feria Sexta in Quadragésima", p(2027, 3, 19, disc).latin)
+    }
+
+    @Test fun the1962LawKeepsEmberVigilAndLentenSaturdayFasts() {
+        // The law in force in 1962 is the 1917 Code: Ember days, the four
+        // vigils and the Saturdays of Lent are fast-and-abstinence days.
+        assertEquals("Quattuor Témporum", p(2026, 12, 16, DISCIPLINE_1962).latin)
+        assertEquals("Vigília: Ieiúnium", p(2026, 12, 24, DISCIPLINE_1962).latin)
+        assertEquals("Vigília: Ieiúnium", p(2027, 8, 14, DISCIPLINE_1962).latin)
+        assertEquals("Sábbato in Quadragésima", p(2027, 2, 27, DISCIPLINE_1962).latin)
+        // Holy Saturday: until midnight in 1962, until noon under the 1917 Code.
+        val hs62 = p(2027, 3, 27, DISCIPLINE_1962)
+        assertEquals("Sábbato Sancto", hs62.latin)
+        assertTrue(hs62.desc.contains("midnight"))
+        assertTrue(p(2027, 3, 27, DISCIPLINE_1917).desc.contains("noon"))
     }
 
     @Test fun ashWednesdayIsFastAndAbstinenceEverywhere() {

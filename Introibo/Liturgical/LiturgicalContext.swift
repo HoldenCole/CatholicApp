@@ -60,9 +60,9 @@ struct Penance {
     let rubric: String
     let strict: Bool
 
-    /// A holy day of precept or a solemnity, on which the law of abstinence
-    /// ceases even on a Friday ("next obligation" must skip it).
-    var liftsAbstinence: Bool { latin == "Festum de Præcépto" || latin == "Sollémnitas" }
+    /// A holy day of precept, on which the law of abstinence ceases even on a
+    /// Friday ("next obligation" must skip it).
+    var liftsAbstinence: Bool { latin == "Festum de Præcépto" }
 }
 
 struct LiturgicalContext {
@@ -347,16 +347,19 @@ struct LiturgicalContext {
     // MARK: - Discipline-aware penance computation
     //
     // Three supported disciplines:
-    //  .discipline1962 — CIC 1983 / Paenitemini 1966 as applied in traditionalist
-    //     practice: Friday abstinence year-round; Lenten fast on weekdays
-    //     (ages 21–59 fasting, 14+ abstinence).
-    //  .discipline1917 — 1917 Code of Canon Law (canons 1250–1254): adds
-    //     Ember-day fast+abstinence; Saturday abstinence in Lent; vigil fasts
-    //     (Christmas Eve, Pentecost vigil, Assumption vigil, All Saints vigil);
-    //     Advent Fridays+Saturdays are abstinence days.
-    //  .strict — Pre-Pius XII (pre-1953): everything in 1917, plus Advent
-    //     Wednesdays & Fridays are fast+abstinence days; no upper age limit
-    //     on the fast.
+    //  .discipline1962 — the law in force in 1962: the 1917 Code (canons
+    //     1250–1254) with the 1955 Holy Week reform. Friday abstinence (from
+    //     age 7); the Lenten fast on every weekday (ages 21–59), with
+    //     abstinence on Ash Wednesday and the Fridays and Saturdays of Lent;
+    //     fast and abstinence on the Ember days and the vigils of Christmas,
+    //     Pentecost, the Assumption and All Saints. Holy days of precept lift
+    //     both outside Lent (c.1252 §4). The Holy Saturday fast lasts until
+    //     midnight (1955).
+    //  .discipline1917 — the 1917 Code as promulgated: the same, but the
+    //     fast and abstinence of Holy Saturday end at noon (c.1252 §4).
+    //  .strict — the older, stricter custom: the 1917 obligations plus
+    //     Advent Wednesdays and Fridays as fast-and-abstinence days, and no
+    //     upper age limit on the fast.
 
     private static func computePenance(
         discipline: PenanceDiscipline,
@@ -378,27 +381,17 @@ struct LiturgicalContext {
         }
 
         // Holy days of precept (CIC 1917 c.1247 §1): abstinence and fast cease
-        // outside Lent (c.1252 §4). Under the "1962" setting's later rule
-        // (CIC 1983 c.1251) abstinence ceases on any solemnity, Lent included;
-        // a Lenten one keeps the Lenten fast card below.
-        let feast = Self.feastLiftingAbstinence(date: date, easter: easter, discipline: discipline, cal: cal)
-        if let feast, !isLent {
-            return feast == .precept
-                ? Penance(
-                    title: ContentStore.shared.uiString("penance.precept.title", "Holy Day of Obligation"),
-                    latin: "Festum de Præcépto",
-                    desc: ContentStore.shared.uiString("penance.precept.desc", "Attend Holy Mass. The law of abstinence does not bind today, even on a Friday."),
-                    rubric: "℟. Festum de Præcépto", strict: false)
-                : Penance(
-                    title: ContentStore.shared.uiString("penance.solemnity.title", "Solemnity"),
-                    latin: "Sollémnitas",
-                    desc: ContentStore.shared.uiString("penance.solemnity.desc", "The law of abstinence does not bind on a solemnity, even on a Friday."),
-                    rubric: "℟. Sollémnitas", strict: false)
+        // outside Lent (c.1252 §4), in every discipline.
+        if Self.isHolyDayOfPrecept(date: date, easter: easter, cal: cal), !isLent {
+            return Penance(
+                title: ContentStore.shared.uiString("penance.precept.title", "Holy Day of Obligation"),
+                latin: "Festum de Præcépto",
+                desc: ContentStore.shared.uiString("penance.precept.desc", "Attend Holy Mass. The law of abstinence does not bind today, even on a Friday."),
+                rubric: "℟. Festum de Præcépto", strict: false)
         }
 
-        // Ember days: fast + abstinence under 1917/strict (Wed/Fri/Sat of Ember weeks)
-        // Under 1962 they are penitential but not obligatory fast days.
-        if discipline != .discipline1962 {
+        // Ember days: fast + abstinence (Wed/Fri/Sat of the Ember weeks)
+        do {
             if isEmberDate(date: date, easter: easter, pentecost: pentecost,
                            firstAdvent: firstAdvent, cal: cal, dow: dow, rite: rite) {
                 return Penance(
@@ -413,8 +406,8 @@ struct LiturgicalContext {
             }
         }
 
-        // Vigils: fast days under 1917/strict
-        if discipline != .discipline1962 {
+        // Vigils of Christmas, Pentecost, the Assumption and All Saints: fast + abstinence
+        do {
             if isVigilFast(date: date, easter: easter, pentecost: pentecost, cal: cal) {
                 return Penance(
                     title: ContentStore.shared.uiString("penance.vigil.title", "Vigil: Fast & Abstinence"),
@@ -443,7 +436,7 @@ struct LiturgicalContext {
                     strict: true
                 )
             }
-            if isFriday && !(discipline == .discipline1962 && feast != nil) {
+            if isFriday {
                 return Penance(
                     title: ContentStore.shared.uiString("penance.lent_friday.title", "Lenten Friday: Fast & Abstinence"),
                     latin: "Feria Sexta in Quadragésima",
@@ -452,8 +445,21 @@ struct LiturgicalContext {
                     strict: true
                 )
             }
-            // 1917/strict: Saturdays in Lent are days of abstinence (in addition to fast)
-            if isSaturday && discipline != .discipline1962 {
+            // Holy Saturday: until midnight since the 1955 Holy Week reform,
+            // until noon under the 1917 Code as promulgated.
+            if cal.isDate(date, inSameDayAs: easter.addingDays(-1)) {
+                return Penance(
+                    title: ContentStore.shared.uiString("penance.holy_saturday.title", "Holy Saturday: Fast & Abstinence"),
+                    latin: "Sábbato Sancto",
+                    desc: discipline == .discipline1962
+                        ? ContentStore.shared.uiString("penance.holy_saturday.desc_1962", "{0} Abstinence from flesh-meat. Both last until midnight (Holy Week reform of 1955).", fastDesc)
+                        : ContentStore.shared.uiString("penance.holy_saturday.desc_noon", "{0} Abstinence from flesh-meat. Both end at noon (1917 Code, c. 1252 §4).", fastDesc),
+                    rubric: "℟. Sábbato Sancto",
+                    strict: true
+                )
+            }
+            // Saturdays in Lent are days of abstinence as well as fast (c.1252 §2)
+            if isSaturday {
                 return Penance(
                     title: ContentStore.shared.uiString("penance.lent_saturday.title", "Lenten Saturday: Fast & Abstinence"),
                     latin: "Sábbato in Quadragésima",
@@ -525,23 +531,16 @@ struct LiturgicalContext {
         )
     }
 
-    enum AbstinenceFeast { case precept, solemnity }
-
     /// The universal holy days of precept of CIC 1917 c.1247 §1 that can fall
-    /// on a weekday (Christmas, the Circumcision, the Epiphany, St Joseph, the
+    /// on a weekday: Christmas, the Circumcision, the Epiphany, St Joseph, the
     /// Ascension, Corpus Christi, Sts Peter and Paul, the Assumption, All
-    /// Saints, the Immaculate Conception), and, under the "1962" setting's
-    /// CIC 1983 rule, the other solemnities that can fall on a Friday (the
-    /// Annunciation, St John the Baptist, the Sacred Heart).
-    static func feastLiftingAbstinence(date: Date, easter: Date, discipline: PenanceDiscipline, cal: Calendar) -> AbstinenceFeast? {
+    /// Saints, the Immaculate Conception.
+    static func isHolyDayOfPrecept(date: Date, easter: Date, cal: Calendar) -> Bool {
         let m = cal.component(.month, from: date), d = cal.component(.day, from: date)
         let fixed: Set<Int> = [1225, 101, 106, 319, 629, 815, 1101, 1208]
-        if fixed.contains(m * 100 + d)
+        return fixed.contains(m * 100 + d)
             || cal.isDate(date, inSameDayAs: easter.addingDays(39))
-            || cal.isDate(date, inSameDayAs: easter.addingDays(60)) { return .precept }
-        if discipline == .discipline1962,
-           [325, 624].contains(m * 100 + d) || cal.isDate(date, inSameDayAs: easter.addingDays(68)) { return .solemnity }
-        return nil
+            || cal.isDate(date, inSameDayAs: easter.addingDays(60))
     }
 
     /// The September Ember Wednesday: the Wednesday after the third Sunday
