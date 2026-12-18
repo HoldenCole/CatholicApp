@@ -239,8 +239,59 @@ woven into the Venite as DO prints it, Psalms 129/145 after the canticles in
 Divino Afflatu only, the 1955 nocturn of each weekday, DO's own antiphon
 repeats (whole after an intoned incipit), and whole Spanish and French
 columns. `OFFICE_JSON_DEAD=1` adds the office to both apps' dumps for the
-parity diff. All Souls (2 November) is not this office: it stays the
-assembled day (register item 4).
+parity diff. All Souls is not this votive office; it has its own pages
+(below).
+
+## All Souls
+
+The Commemoration of All the Faithful Departed is the Office of the Dead with
+its own Matins lessons (Job; St Augustine, *De cura pro mortuis*; 1
+Corinthians 15) and Libera me, its own little hours and Compline, and DO's own
+rules for its days. For those hours the apps show DO's page, like the
+Monastic Breviary, instead of assembling them:
+
+    python3 scripts/office_qa/do_allsouls_extract.py --do $DO_ROOT --out /tmp/allsouls [--years 2025-2035]
+    python3 scripts/office_qa/build_office_allsouls.py --src /tmp/allsouls [--report FILE]
+    python3 scripts/office_qa/compare_allsouls.py --src /tmp/allsouls      # line by line against DO: 0 differing
+
+The extractor renders every hour of 1, 2 and 3 November of each year in the
+four books, Latin beside English, Spanish and French (DO's red
+"Conclusio specialis" read as a rubric). The builder takes, per book and
+year, every hour of the day whose Matins is of the Dead (the 2nd, or the 3rd
+when the 2nd is a Sunday: 2025, 2031) and any hour of the day before that DO
+prints as of the Dead (its "Conclusio specialis"); that is only Divino
+Afflatu's Compline of the Dead (Psalms 122, 141, 142) on the evening of the
+1st. DO's evening of the 1st is otherwise All Saints' Vespers and Compline
+alone in every book, so those stay assembled. The 2nd's Vespers and Compline
+are DO's too: those of the Dead in 1960 and in the Monastic Breviary (those
+of the Sunday when the 3rd is one, as in 2030), those of the following day in
+1955 and Divino Afflatu. The vernacular is DO's column exactly as DO prints it, its own
+fallbacks included (a line left in Latin, or in English in the French
+column), and "" where DO prints nothing beside a Latin line, so the page is
+DO's page in every language; lessons that open with a title before their
+reference keep that order.
+
+    office_allsouls.json     {"texts", "parts", "hours", "days": {book: {"yyyy-mm-dd": {hour: index}}}}
+    office_allsouls_es.json  the Spanish of every text, index for index
+    office_allsouls_fr.json  the French, likewise
+
+`AllSoulsOffice` (Kotlin, Swift) serves those hours: `hourForDate` (every
+screen and the dumps) takes DO's page first for the Roman books,
+`monasticHourForDate` for the Monastic one (also outside the Monastic table,
+2026 and 2031); every other day and hour is assembled as before. The bundle
+covers 2025–2035. `compare_allsouls.py` expands each hour as
+`MonasticOffice.render` draws it (the reader's language, else English, else
+Latin) and compares it with DO's column; `AllSoulsOfficeTest` pins the days
+and the shape (Réquiem for the Glória Patri, no opening versicles, the
+invitatory woven, no absolution or blessings, the preces before Dómine,
+exáudi, the martyrology notice, the evening's office per book). The golden
+test and `MatinsDoLessonsTest` skip those hours, which are no assembly.
+
+`build_office_monastic.align` keeps the lines a translation adds before its
+first aligned line (the martyrology's date line, a lesson's title) and gives
+lines that follow a rubric to the next line (the Credo after "Credo dicitur
+secreto…"); the Monastic table was rebuilt with it and gained those lines
+(none lost).
 
 ## Hymn doxologies
 

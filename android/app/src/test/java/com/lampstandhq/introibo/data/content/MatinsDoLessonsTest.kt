@@ -34,6 +34,9 @@ class MatinsDoLessonsTest {
             var d = LocalDate.of(2024, 1, 1)
             while (d.year <= 2030) {
                 val row = days[d.toString()] ?: error("no row for $rite $d")
+                // All Souls is DO's own page (AllSoulsOffice), checked line by line by
+                // scripts/office_qa/compare_allsouls.py and pinned by AllSoulsOfficeTest
+                if (ContentStore.allSoulsHourForDate("matutinum", d, rite.rawValue) != null) { checked++; d = d.plusDays(1); continue }
                 val parts = ContentStore.hourForDate("matutinum", d, rite)!!.parts
                 val lessons = parts.filter { Regex("^lectio[1-9]$").matches(it.variationKey ?: "") }
                 if (lessons.size != row.size) problems += "$rite $d: ${lessons.size} lessons, DO ${row.size}"

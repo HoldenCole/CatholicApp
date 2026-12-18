@@ -517,7 +517,7 @@ private fun RubricBlock(p: Hour.Part) {
         p.lat?.let {
             Text(text = it, style = type.captionSm.copy(fontStyle = FontStyle.Italic), color = colors.sanctuaryRed)
         }
-        p.eng?.takeIf { it != p.lat }?.let {
+        p.eng?.takeIf { it.isNotEmpty() && it != p.lat }?.let {   // "": DO prints none beside it
             Text(text = it, style = type.captionSm.copy(fontStyle = FontStyle.Italic), color = colors.secondaryText)
         }
     }

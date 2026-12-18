@@ -97,6 +97,9 @@ object ContentStore {
 
     /** The Office of the Dead in each book, as Divinum Officium prints it (DeadOffice). */
     private val deadOffice by lazy { DeadOffice(::readAsset, json) }
+
+    /** All Souls in each book, as Divinum Officium prints it (AllSoulsOffice). */
+    private val allSoulsOffice by lazy { AllSoulsOffice(::readAsset, json) }
     var examen: List<ExamenEntry> = emptyList()
         private set
     var confessionGuides: List<ConfessionGuide> = emptyList()
@@ -1439,8 +1442,19 @@ object ContentStore {
 
     /** The 1963 Monastic Breviary's hour for [date] in the current vernacular, or null outside its table. */
     internal fun monasticHourForDate(slug: String, date: java.time.LocalDate): Hour? {
+        allSoulsHourForDate(slug, date, "monastic")?.let { return it }
         val template = hour(slug) ?: return null
         return monasticOffice.hour(template, date, appliedVernacular)
+    }
+
+    /**
+     * DO's page for [slug] on [date] in [book] where it is an hour of All Souls
+     * (or the Compline of the Dead on its eve), in the current vernacular; null
+     * on every other day and hour, which are assembled.
+     */
+    internal fun allSoulsHourForDate(slug: String, date: java.time.LocalDate, book: String): Hour? {
+        val template = hour(slug) ?: return null
+        return allSoulsOffice.hour(template, book, date, appliedVernacular)
     }
 
     /** Whether the Monastic Breviary's table covers [date]. */
@@ -1453,6 +1467,8 @@ object ContentStore {
      */
     internal fun hourForDate(slug: String, date: java.time.LocalDate, rite: MissalRite = MissalRite.RITE_1962): Hour? {
         if (slug == DeadOffice.SLUG) return officeOfTheDead(rite, date)
+        // All Souls: DO's own page (AllSoulsOffice)
+        allSoulsHourForDate(slug, date, rite.rawValue)?.let { return it }
         val template = hour(slug) ?: return null
         // Build the context with the caller's rite — ctx.properSlug feeds the
         // Preces Feriales gate in OfficeAssembler (iOS reads the rite here too).

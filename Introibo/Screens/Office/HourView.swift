@@ -304,7 +304,7 @@ struct HourView: View {
             if let lat = p.lat {
                 Text(lat).appFont(.captionSm).italic().foregroundStyle(Color.sanctuaryRed)
             }
-            if let eng = p.eng, eng != p.lat {
+            if let eng = p.eng, !eng.isEmpty, eng != p.lat {   // "": DO prints none beside it
                 Text(eng).appFont(.captionSm).italic().foregroundStyle(Color.secondaryText)
             }
         }

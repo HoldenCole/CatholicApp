@@ -201,6 +201,9 @@ final class ContentStore {
     /// The Office of the Dead in each book, as Divinum Officium prints it (DeadOffice).
     @ObservationIgnored private lazy var deadOffice = DeadOffice()
 
+    /// All Souls in each book, as Divinum Officium prints it (AllSoulsOffice).
+    @ObservationIgnored private lazy var allSoulsOffice = AllSoulsOffice()
+
     /// The vernacular form of a piece of UI chrome; `en` when not covered.
     func uiString(_ key: String, _ en: String) -> String {
         uiStringsES[key] ?? en
@@ -885,8 +888,17 @@ final class ContentStore {
 
     /// The 1963 Monastic Breviary's hour for `date` in the current vernacular, or nil outside its table.
     func monasticHourForDate(slug: String, date: Date) -> Hour? {
+        if let h = allSoulsHourForDate(slug: slug, date: date, book: "monastic") { return h }
         guard let template = hour(slug: slug) else { return nil }
         return monasticOffice.hour(template, date: date, lang: vernacular)
+    }
+
+    /// DO's page for `slug` on `date` in `book` where it is an hour of All Souls
+    /// (or the Compline of the Dead on its eve), in the current vernacular; nil
+    /// on every other day and hour, which are assembled.
+    func allSoulsHourForDate(slug: String, date: Date, book: String) -> Hour? {
+        guard let template = hour(slug: slug) else { return nil }
+        return allSoulsOffice.hour(template, book: book, date: date, lang: vernacular)
     }
 
     /// Whether the Monastic Breviary's table covers `date`.
@@ -896,6 +908,8 @@ final class ContentStore {
     /// commemorations), as Divinum Officium's rubrics resolve it.
     func hourForDate(slug: String, date: Date, rite: MissalRite) -> Hour? {
         if slug == DeadOffice.slug { return officeOfTheDead(rite: rite, date: date) }
+        // All Souls: DO's own page (AllSoulsOffice)
+        if let h = allSoulsHourForDate(slug: slug, date: date, book: rite.rawValue) { return h }
         guard let template = hour(slug: slug) else { return nil }
         let ctx = LiturgicalContext.for(date: date, rite: rite)
         let ordo = ordoForDate(ctx.date, rite: rite)

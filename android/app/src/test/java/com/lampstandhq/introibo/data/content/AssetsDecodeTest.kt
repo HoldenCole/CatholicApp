@@ -173,6 +173,17 @@ class AssetsDecodeTest {
         }
         check("office_dead_es.json", { decode<List<String?>>("office_dead_es.json") }) { it.size == dead.texts.size }
         check("office_dead_fr.json", { decode<List<String?>>("office_dead_fr.json") }) { it.size == dead.texts.size }
+        // All Souls as DO prints it (build_office_allsouls.py): every book has its day each year,
+        // every index inside the tables, the columns index for index with the texts.
+        val souls = decode<AllSoulsOffice.Bundle>("office_allsouls.json")
+        check("office_allsouls.json", { souls }) { a ->
+            a.days.keys == DeadOffice.BOOKS.toSet() &&
+                a.days.values.all { byDate -> byDate.size >= 11 && byDate.values.all { row -> row.isNotEmpty() && row.values.all { it in a.hours.indices } } } &&
+                a.hours.all { h -> h.isNotEmpty() && h.all { it in a.parts.indices } } &&
+                a.parts.all { p -> listOfNotNull(p.l, p.x, p.r, p.ti, p.f).plus(p.v.orEmpty()).all { it in a.texts.indices } }
+        }
+        check("office_allsouls_es.json", { decode<List<String?>>("office_allsouls_es.json") }) { it.size == souls.texts.size }
+        check("office_allsouls_fr.json", { decode<List<String?>>("office_allsouls_fr.json") }) { it.size == souls.texts.size }
         check("ui_strings_fr.json", { decode<Map<String, String>>("ui_strings_fr.json") }) { it.size > 700 }
         check("office_names_fr.json", { decode<Map<String, String>>("office_names_fr.json") }) { it.isNotEmpty() }
         check("ordo_names_fr.json", { decode<Map<String, String>>("ordo_names_fr.json") }) { it.size > 900 }

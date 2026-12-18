@@ -105,23 +105,8 @@ Order of Mass (code both platforms + `scripts/fix_missal_ordinary.py`):
    Souls' fully proper psalter remains with item 4.
 3. **FIXED** in the final QA pass — commune responsories imported with
    sed-reference resolution (see above).
-4. [blocker] **All Souls (11-02)** needs the Office of the Dead structure.
-   The psalms, antiphons, lessons and the Fidelium collect now come through
-   (compare.py flags nothing on 2026-11-02), but the frame is still that of
-   a feast (December 2026 check against DO, all three books): every psalm
-   ends with Glória Patri where DO says Réquiem ætérnam (Matins, Lauds, the
-   little hours, Vespers and Compline of 1960); Matins opens with Dómine,
-   lábia / Deus, in adjutórium / Allelúja, the invitatory is not woven into
-   the Venite, and the absolution, blessings and Tu autem are said around the
-   lessons, none of which DO prints; Lauds and Vespers lack the Pater noster,
-   ℣. A porta ínferi and ℣. Requiéscant in pace before Dómine, exáudi and
-   show a stray doxology part; Prime's martyrology lacks the day's notice
-   ("Hac die Commemorátio ómnium Fidélium Defunctórum…"); the 1955 and
-   pre-1955 Compline lack the short lesson (1 Pet 5:8-9). The votive bundle
-   (office_dead.json) cannot simply stand in: DO's All Souls has its own
-   Matins lessons (St Augustine, 1 Corinthians 15) and Libera me, the little
-   hours and Compline, doubled antiphons in 1955, and in the older books its
-   Vespers on the evening of the 2nd are of the following day.
+4. **FIXED** (December 2026) — All Souls is now DO's own page in every book
+   (see "Fixed — All Souls" below).
 5. [wrong-content] **Second Vespers uses First-Vespers material** where the
    commune distinguishes them (C1/C8 `[Ant Vespera 3]`, `[Versum 3]`,
    `[Hymnus Vespera 3]` e.g. Ave maris stella at Assumption II Vespers).
@@ -253,6 +238,24 @@ missing. Both platforms; `OfficeAuditFixesTest` pins each on a day that showed i
   with its versicle (golden `ae`/`sr`, Kotlin golden test); do_extract keeps the
   lines before a section title; compare_text draws titles, rubrics, references
   and intoned antiphons and reads the dump's responsory fields.
+
+## Fixed — All Souls (December 2026)
+- [blocker] **All Souls** (item 4) was assembled with a feast's frame:
+  Glória Patri for Réquiem ætérnam at every hour, Dómine, lábia / Deus, in
+  adjutórium / Allelúja and an unwoven invitatory at Matins, the absolution,
+  blessings and Tu autem, no Pater noster / A porta ínferi / Requiéscant before
+  Dómine, exáudi at Lauds and Vespers, a stray doxology part, no martyrology
+  notice at Prime, no short lesson at the older books' Compline. Every hour of
+  the day (the 2nd, or the 3rd when the 2nd is a Sunday) is now DO's page in
+  Latin, English, Spanish and French for 1960, 1955, Divino Afflatu and the
+  Monastic Breviary, with DO's own Matins lessons (St Augustine, 1 Corinthians
+  15) and Libera me, doubled antiphons in 1955, DO's evening office per book,
+  and Divino Afflatu's Compline of the Dead on the evening before
+  (`do_allsouls_extract.py` → `build_office_allsouls.py` → `AllSoulsOffice`,
+  2025–2035). `compare_allsouls.py`: 1,452 hour-languages, 0 differing.
+- [wrong-content] Monastic Breviary: the English and Spanish martyrology lost
+  their first line (the date) and some lessons their title, where the
+  translation has a line more than the Latin; restored (align).
 
 ## Fixed — the Office of the Dead (December 2026)
 - [wrong-content] **Office of the Dead** (item 22) was a hand-built template

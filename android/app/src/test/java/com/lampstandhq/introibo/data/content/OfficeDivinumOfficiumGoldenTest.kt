@@ -76,6 +76,9 @@ class OfficeDivinumOfficiumGoldenTest {
             for (slug in hours) {
                 val g = byHour.jsonObject[slug]?.jsonObject ?: continue
                 if ("${rite.rawValue} $dateStr $slug" in KNOWN) continue
+                // All Souls is DO's own page (AllSoulsOffice), not an assembly: compare_allsouls.py
+                // checks it line by line against DO, AllSoulsOfficeTest pins its structure
+                if (ContentStore.allSoulsHourForDate(slug, date, rite.rawValue) != null) continue
                 val hour = ContentStore.hourForDate(slug, date, rite) ?: run { mismatches += "$dateStr $slug: null hour"; null } ?: continue
                 compared++
                 val parts = hour.parts

@@ -85,6 +85,41 @@ def split_preces(parts):
     return out
 
 
+def vernacular_columns(b, fixes, app):
+    """The English, Spanish and French of every text of bundle [b]: a hand fix;
+    else DO's own column (never its fallbacks); else the apps' translation of
+    the same Latin. Returns ({lang: [text or None]}, Counter of sources)."""
+    cols = {k: [] for k in M.VERN}
+    source = Counter()
+    for ti, (lat, en, es, fr) in enumerate(b.texts):
+        for k, do in (("en", en), ("es", es), ("fr", fr)):
+            # a hand fix; else DO's own column (never its fallbacks); else the
+            # apps' translation of the same Latin (the psalter, the Office's texts)
+            if lat in fixes[k]:
+                v, src = fixes[k][lat], "fix"
+            elif do is not None:
+                v, src = do, "do"
+            elif k == "fr" and M.fold(M.split_mark(lat)[2]) == "amen":
+                v, src = lat, "same"      # DO's French says Amen too
+            elif app.unit(k, lat) is not None:
+                v, src = app.unit(k, lat), "app"
+            else:
+                v, src = None, "none"
+            if src == "none" and k != "es" and M.fold(M.split_mark(lat)[2]) in M.SAME_WORD:
+                v, src = lat, "same"
+            if src == "none" and k == "es" and M.fold(M.split_mark(lat)[2]) in M.SAME_WORD:
+                v, src = M.split_mark(lat)[0] + " " + M.SAME_WORD[M.fold(M.split_mark(lat)[2])], "same"
+            if src == "none" and M.REF_ONLY.match(lat):
+                src = "label"
+            if src == "none" and (ti not in b.content or not re.search(r"[a-zæœ]{3}", lat)):
+                src = "label"
+            source[(k, src)] += 1
+            cols[k].append(v)
+            if src == "none":
+                b.missing[k] += 1
+    return cols, source
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--src", required=True)
@@ -116,36 +151,7 @@ def main():
             if week[0] != books[book][1]:
                 sys.exit("%s: Matins of --date is not the first nocturn's (render on a Monday)" % book)
             nocturns[book] = week
-    fixes = load_fixes()
-    app = M.AppIndex(args.assets)
-    cols = {k: [] for k in M.VERN}
-    source = Counter()
-    for ti, (lat, en, es, fr) in enumerate(b.texts):
-        for k, do in (("en", en), ("es", es), ("fr", fr)):
-            # a hand fix; else DO's own column (never its fallbacks); else the
-            # apps' translation of the same Latin (the psalter, the Office's texts)
-            if lat in fixes[k]:
-                v, src = fixes[k][lat], "fix"
-            elif do is not None:
-                v, src = do, "do"
-            elif k == "fr" and M.fold(M.split_mark(lat)[2]) == "amen":
-                v, src = lat, "same"      # DO's French says Amen too
-            elif app.unit(k, lat) is not None:
-                v, src = app.unit(k, lat), "app"
-            else:
-                v, src = None, "none"
-            if src == "none" and k != "es" and M.fold(M.split_mark(lat)[2]) in M.SAME_WORD:
-                v, src = lat, "same"
-            if src == "none" and k == "es" and M.fold(M.split_mark(lat)[2]) in M.SAME_WORD:
-                v, src = M.split_mark(lat)[0] + " " + M.SAME_WORD[M.fold(M.split_mark(lat)[2])], "same"
-            if src == "none" and M.REF_ONLY.match(lat):
-                src = "label"
-            if src == "none" and (ti not in b.content or not re.search(r"[a-zæœ]{3}", lat)):
-                src = "label"
-            source[(k, src)] += 1
-            cols[k].append(v)
-            if src == "none":
-                b.missing[k] += 1
+    cols, source = vernacular_columns(b, load_fixes(), M.AppIndex(args.assets))
     texts = [[lat, en] for lat, en in zip((t[0] for t in b.texts), cols["en"])]
     doc = json.dumps({"texts": texts, "parts": b.parts, "hours": b.hours, "books": books, "nocturns": nocturns},
                      ensure_ascii=False, separators=(",", ":"))
