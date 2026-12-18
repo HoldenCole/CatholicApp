@@ -114,7 +114,6 @@ object OfficeFrame {
     )
 
     fun apply(parts: List<Hour.Part>, c: Ctx): List<Hour.Part> {
-        if (c.hourSlug == "office-of-the-dead") return parts
         val out = ArrayList(parts)
         val o = c.office
         val dayName = o?.dayName ?: ""

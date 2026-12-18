@@ -732,9 +732,9 @@ struct OfficeAssembler {
         // precedes the Collect — it is only said as part of the Preces. This
         // applies to every day-hour with a Preces Pater: Lauds, Vespers, the
         // Little Hours (Prime/Terce/Sext/None) and Compline. Matins is excluded
-        // (its Pater Noster introduces the nocturn lessons and is always said),
-        // as is the Office of the Dead (its own proper structure). The opening
-        // "Pater Noster, Ave María, Credo" is preserved by the "Ave" check.
+        // (its Pater Noster introduces the nocturn lessons and is always said).
+        // The opening "Pater Noster, Ave María, Credo" is preserved by the
+        // "Ave" check.
         let precesHours: Set<String> = [
             "laudes", "vesperae", "prima", "tertia", "sexta", "nona", "completorium",
         ]
@@ -763,8 +763,8 @@ struct OfficeAssembler {
             }
         }
 
-        // Suppress Gloria Patri at the end of psalms during Passiontide
-        // and in the Office of the Dead.
+        // Suppress Gloria Patri at the end of psalms during Passiontide.
+        // (The votive Office of the Dead is DO's own text: DeadOffice.)
         let finalParts: [Hour.Part]
         if shouldOmitGloriaPatri(context: context, hourSlug: template.slug) {
             finalParts = precesApplied.map { stripGloriaPatriFromPsalm($0) }
@@ -997,21 +997,14 @@ struct OfficeAssembler {
         return s.prefix(1).uppercased() + s.dropFirst()
     }
 
-    // MARK: - Gloria Patri suppression (Passiontide & Office of the Dead)
+    // MARK: - Gloria Patri suppression (Passiontide)
     //
     // In the 1962 Breviary the Gloria Patri doxology at the end of psalms
-    // is omitted from Passion Sunday through Holy Saturday and throughout
-    // the Office of the Dead.
+    // is omitted from Passion Sunday through Holy Saturday.
 
     /// Returns true when the Gloria Patri should be stripped from psalm endings.
     private func shouldOmitGloriaPatri(context: LiturgicalContext, hourSlug: String) -> Bool {
-        if context.season == .passion {
-            return true
-        }
-        if hourSlug == "office-of-the-dead" {
-            return true
-        }
-        return false
+        context.season == .passion
     }
 
     /// If the part is a psalm or canticle whose ending contains the Gloria Patri

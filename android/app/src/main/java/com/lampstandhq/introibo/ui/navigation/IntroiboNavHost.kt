@@ -376,16 +376,26 @@ fun IntroiboNavHost(
                 val hourCtx = androidx.compose.ui.platform.LocalContext.current
                 val hourRite by remember { SettingsRepository(hourCtx.applicationContext) }
                     .missalRite.collectAsState(initial = com.lampstandhq.introibo.storage.settings.MissalRite.RITE_1962)
-                val hour = if (pos == null) {
-                    ContentStore.hourForToday(slug, hourRite) ?: ContentStore.hour(slug)
+                val anchorIndex = pos?.removePrefix("part:")?.toIntOrNull()
+                // The Office of the Dead is the same text every day: an anchored
+                // target opens the reader's book too, the anchor (indexed on the
+                // 1962 book) carried across to the same part.
+                val dead = if (slug == com.lampstandhq.introibo.data.content.DeadOffice.SLUG) ContentStore.officeOfTheDead(hourRite) else null
+                val hour = if (pos == null || dead != null) {
+                    dead ?: ContentStore.hourForToday(slug, hourRite) ?: ContentStore.hour(slug)
                 } else {
                     ContentStore.hour(slug)
+                }
+                val scrollIndex = if (dead != null && anchorIndex != null) {
+                    ContentStore.hour(slug)?.let { com.lampstandhq.introibo.data.content.DeadOffice.anchor(anchorIndex, it, dead) } ?: anchorIndex
+                } else {
+                    anchorIndex
                 }
                 hour?.let { h ->
                     HourSheet(
                         hour = h,
                         onDismiss = { navController.popBackStack() },
-                        scrollToPartIndex = pos?.removePrefix("part:")?.toIntOrNull(),
+                        scrollToPartIndex = scrollIndex,
                         onLinkTap = { DeepLinkRouter.open(navController, it) },
                     )
                 }

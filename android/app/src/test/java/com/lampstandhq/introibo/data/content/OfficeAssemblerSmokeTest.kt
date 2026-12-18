@@ -38,7 +38,8 @@ class OfficeAssemblerSmokeTest {
 
     @Test
     fun everyHourAssemblesForEveryDay() {
-        val hours: List<Hour> = load("hours.json")
+        // the canonical hours; the Office of the Dead is DO's own text (DeadOffice), not assembled
+        val hours: List<Hour> = load<List<Hour>>("hours.json").filter { it.slug != DeadOffice.SLUG }
         assertTrue("hours.json must not be empty", hours.isNotEmpty())
 
         val assembler = OfficeAssembler(

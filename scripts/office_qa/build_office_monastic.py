@@ -82,6 +82,10 @@ def align(lat, ver):
                 out[i1 + k] = ver[j1 + k]
             if j2 - j1 > n:
                 out[i1 + n - 1] = " ".join([out[i1 + n - 1]] + ver[j1 + n:j2])
+        elif op == "insert" and i1 > 0 and out[i1 - 1] is not None and all(x != "" for x in ver[j1:j2]):
+            # lines the translation adds (a verse it divides in two, the Credo
+            # in more lines): kept, with the Latin line before them
+            out[i1 - 1] = "\n".join([out[i1 - 1]] + ver[j1:j2])
     return out
 
 
@@ -128,7 +132,7 @@ def cut(section, lines):
         if s.startswith("§"):
             parts.append(("rubric", {"x": [Line(s[1:].strip(), {k: strip_mark(l.v[k], "§") for k in VERN})]}))
             i += 1
-        elif re.match(r"^Nocturnus ", s):
+        elif re.match(r"^(Nocturnus [IV]+|Ad Nocturnum)$", s):
             parts.append(("heading", {"l": [l]}))
             i += 1
         elif s.startswith("Ant."):

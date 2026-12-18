@@ -30,7 +30,9 @@ DO_HOUR = {"matutinum": "Matutinum", "laudes": "Laudes", "prima": "Prima", "tert
            "sexta": "Sexta", "nona": "Nona", "vesperae": "Vesperae", "completorium": "Completorium"}
 LANGS = {"en": "English", "es": "Espanol", "fr": "Francais"}
 SECTION_RE = re.compile(r"<FONT SIZE='\+1' COLOR=\"red\"><B><I>([^<]*)</I></B></FONT>\s*(?:<FONT SIZE='-1' >\{([^}]*)\}</FONT>)?")
-RUBRIC_LINE = re.compile(r"^\s*<FONT SIZE='1' COLOR=\"red\">([^<]*)</FONT>\s*$")
+# a line printed wholly as a red rubric, perhaps with a word in black inside
+# ("secunda <span class='nigra'>Domine, exaudi</span> omittitur")
+RUBRIC_LINE = re.compile(r"^\s*<FONT SIZE='1' COLOR=\"red\">((?:(?!</?FONT).)*)</FONT>\s*$")
 
 
 def run_do(do_root, date, hour, lang2):
@@ -45,7 +47,7 @@ def run_do(do_root, date, hour, lang2):
 def clean_line(s):
     m = RUBRIC_LINE.match(s)
     if m:
-        t = html.unescape(m.group(1)).strip()
+        t = html.unescape(re.sub(r"<[^>]+>", "", m.group(1))).strip()
         return "§ " + re.sub(r"\s+", " ", t) if t else ""
     s = re.sub(r"<span[^>]*>✠</span>", "✠", s)
     s = re.sub(r"<FONT SIZE='\+[12]' COLOR=\"red\"><B><I>(\w)</I></B></FONT>", r"\1", s)  # drop cap
@@ -57,19 +59,30 @@ def clean_line(s):
     return re.sub(r"\s+", " ", s).strip()
 
 
-def cell_sections(cell):
-    cell = re.sub(r"<DIV ALIGN='right'>.*?</DIV>", "", cell, flags=re.S)
-    m = SECTION_RE.search(cell)
-    name = m.group(1).strip() if m else ""
-    rubric = (m.group(2) or "").strip() if m else ""
-    rest = cell[m.end():] if m else cell
+def lines_of(html_part):
     out = []
-    for l in (clean_line(l) for l in re.split(r"<br\s*/?>", rest)):
+    for l in (clean_line(l) for l in re.split(r"<br\s*/?>", html_part)):
         if l or (out and out[-1]):   # a blank line (a hymn's stanza break) kept once
             out.append(l)
     while out and not out[-1]:
         out.pop()
-    return name, rubric, out
+    return out
+
+
+def cell_sections(cell):
+    """The cell's sections: DO prints some lines before a section's title in
+    the same cell (the "Jube, domne" and blessing before each Matins
+    lesson), which make a section of their own, without a name."""
+    cell = re.sub(r"<DIV ALIGN='right'>.*?</DIV>", "", cell, flags=re.S)
+    m = SECTION_RE.search(cell)
+    if not m:
+        return [("", "", lines_of(cell))]
+    out = []
+    pre = lines_of(cell[:m.start()])
+    if pre:
+        out.append(("", "", pre))
+    out.append((m.group(1).strip(), (m.group(2) or "").strip(), lines_of(cell[m.end():])))
+    return out
 
 
 def parse(html_text):
@@ -78,7 +91,13 @@ def parse(html_text):
     for row in re.findall(r"<TR>(.*?)</TR>", html_text, re.S):
         tds = re.findall(r"<TD VALIGN='TOP'[^>]*>(.*?)</TD>", row, re.S)
         if len(tds) == 2:
-            rows.append((cell_sections(tds[0]), cell_sections(tds[1])))
+            a, b = cell_sections(tds[0]), cell_sections(tds[1])
+            if len(a) == len(b):
+                rows.extend(zip(a, b))
+            else:   # one column has a pre-title part the other lacks: pair it with nothing
+                empty = ("", "", [])
+                rows.append((a[0], empty) if len(a) > len(b) else (empty, b[0]))
+                rows.append((a[-1], b[-1]))
     return rows
 
 

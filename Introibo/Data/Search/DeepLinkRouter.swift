@@ -182,6 +182,16 @@ final class DeepLinkRouter {
                 return .hour(assembled, anchor: nil)
             }
             guard let h = store.hour(slug: target.id) else { return nil }
+            // The Office of the Dead is the same text every day: an anchored
+            // target opens the reader's book too, the anchor (indexed on the
+            // 1962 book) carried across to the same part.
+            if target.id == DeadOffice.slug, let dead = store.hourForToday(slug: target.id) {
+                let anchor = target.position.flatMap { p -> String? in
+                    guard p.hasPrefix("part:"), let i = Int(p.dropFirst(5)) else { return p }
+                    return "part:\(DeadOffice.anchor(i, from: h, to: dead))"
+                }
+                return .hour(dead, anchor: anchor)
+            }
             return .hour(h, anchor: target.position)
 
         case .reference, .calendar:

@@ -67,36 +67,44 @@ class MonasticOffice(
         val row = bundle.days[key(date)] ?: return null
         val index = HOURS.indexOf(template.slug)
         if (index < 0 || index >= row.size) return null
-        val col = column(lang)
-        fun lat(i: Int?): String? = i?.let { bundle.texts.getOrNull(it)?.getOrNull(0) }
-        fun ver(i: Int?): String? {
-            if (i == null) return null
-            val t = bundle.texts.getOrNull(i) ?: return null
-            return col?.getOrNull(i) ?: t.getOrNull(1) ?: t.getOrNull(0)
-        }
-        val parts = bundle.hours.getOrNull(row[index])?.mapNotNull { pid ->
-            val p = bundle.parts.getOrNull(pid) ?: return@mapNotNull null
-            when (p.t) {
-                "psalm", "canticle" -> Hour.Part(
-                    type = p.t, label = lat(p.l),
-                    verses = p.v.orEmpty().map { Hour.Part.Verse(lat(it) ?: "", ver(it) ?: "") },
-                )
-                "heading" -> Hour.Part(type = "heading", label = lat(p.l))
-                "hymn" -> Hour.Part(type = "hymn", label = lat(p.l), title = lat(p.ti), lat = lat(p.x), eng = ver(p.x))
-                "vr" -> if (p.x == null && p.r == null) null else Hour.Part(
-                    type = "vr", label = lat(p.l),
-                    lat = lat(p.x) ?: lat(p.r), eng = ver(p.x) ?: ver(p.r),
-                    latR = if (p.x != null) lat(p.r) else null, engR = if (p.x != null) ver(p.r) else null,
-                )
-                "reading", "capitulum" -> Hour.Part(type = "reading", label = lat(p.l), ref = lat(p.f), lat = lat(p.x), eng = ver(p.x))
-                else -> Hour.Part(type = p.t, label = lat(p.l), ref = lat(p.f), lat = lat(p.x), eng = ver(p.x))
-            }
-        }.orEmpty()
+        val parts = bundle.hours.getOrNull(row[index])?.let { render(it, bundle.texts, bundle.parts, column(lang)) }.orEmpty()
         return template.copy(parts = parts)
     }
 
     companion object {
         /** The order of a day's hours in the table. */
         val HOURS = listOf("matutinum", "laudes", "prima", "tertia", "sexta", "nona", "vesperae", "completorium")
+
+        /**
+         * The parts [ids] of a bundle cut from Divinum Officium (this table, or the
+         * Office of the Dead's: DeadOffice) as the Office views draw them; [col] is
+         * the vernacular column (null in English), falling back to the English, then the Latin.
+         */
+        fun render(ids: List<Int>, texts: List<List<String?>>, bparts: List<MPart>, col: List<String?>?): List<Hour.Part> {
+            fun lat(i: Int?): String? = i?.let { texts.getOrNull(it)?.getOrNull(0) }
+            fun ver(i: Int?): String? {
+                if (i == null) return null
+                val t = texts.getOrNull(i) ?: return null
+                return col?.getOrNull(i) ?: t.getOrNull(1) ?: t.getOrNull(0)
+            }
+            return ids.mapNotNull { pid ->
+                val p = bparts.getOrNull(pid) ?: return@mapNotNull null
+                when (p.t) {
+                    "psalm", "canticle" -> Hour.Part(
+                        type = p.t, label = lat(p.l),
+                        verses = p.v.orEmpty().map { Hour.Part.Verse(lat(it) ?: "", ver(it) ?: "") },
+                    )
+                    "heading" -> Hour.Part(type = "heading", label = lat(p.l))
+                    "hymn" -> Hour.Part(type = "hymn", label = lat(p.l), title = lat(p.ti), lat = lat(p.x), eng = ver(p.x))
+                    "vr" -> if (p.x == null && p.r == null) null else Hour.Part(
+                        type = "vr", label = lat(p.l),
+                        lat = lat(p.x) ?: lat(p.r), eng = ver(p.x) ?: ver(p.r),
+                        latR = if (p.x != null) lat(p.r) else null, engR = if (p.x != null) ver(p.r) else null,
+                    )
+                    "reading", "capitulum" -> Hour.Part(type = "reading", label = lat(p.l), ref = lat(p.f), lat = lat(p.x), eng = ver(p.x))
+                    else -> Hour.Part(type = p.t, label = lat(p.l), ref = lat(p.f), lat = lat(p.x), eng = ver(p.x))
+                }
+            }
+        }
     }
 }

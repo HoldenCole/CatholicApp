@@ -77,9 +77,10 @@ object AntiphonPlacement {
                         val continues = next != null && next.type in psalmTypes && next.antiphonLat.isNullOrEmpty()
                         if (!continues) {
                             // DO's own repeat, perhaps after a rubric ("Gloria omittitur"): the Special
-                            // scripts and the Monastic Breviary print it themselves
+                            // scripts, the Monastic Breviary and the Office of the Dead print it themselves
+                            // (whole after an intoned incipit: "Placébo Dómino." … "Placébo Dómino in regióne vivórum.")
                             val after = parts.subList(i + 1, parts.size).firstOrNull { it.type != "rubric" }
-                            val literal = after != null && after.type == "antiphon" && fold(after.lat) == fold(lat)
+                            val literal = after != null && after.type == "antiphon" && repeatsWhole(fold(after.lat), fold(lat))
                             out.add(Run(head, i, lat, eng, literal))
                             head = -1; lat = null
                         }
@@ -121,6 +122,10 @@ object AntiphonPlacement {
             }
         }
     }
+
+    /** [after] is the antiphon [said] (as folded), or the whole of which [said] is the incipit. */
+    private fun repeatsWhole(after: String, said: String): Boolean =
+        said.isNotEmpty() && (after == said || after.startsWith("$said "))
 
     /** The antiphon for comparison: no asterisk, no DO marks (‡ †), no punctuation. */
     private fun fold(s: String?): String =

@@ -187,6 +187,58 @@ lists what is still untranslated, with its context. `MonasticOffice`
 (Kotlin, Swift) turns the table into the day's `Hour`; `MonasticOfficeTest`
 checks every hour of sample days in every language.
 
+DO prints the "Jube, domne" and blessing before each Matins lesson in the
+same cell as the lesson, ahead of its title; the extractor keeps such lines
+as a section of their own (they were dropped before December 2026), and
+reads a red rubric line with a black word inside ("Pater Noster dicitur
+secreto usque ad *Et ne nos*…", "secunda *Domine, exaudi* omittitur") as a
+rubric.
+
+## The Office of the Dead
+
+The Officium Defunctorum opened below the Office dial is Divinum Officium's
+votive office (Commune C9) in the book of the reader's Office form: the
+Monastic Breviary's when that is chosen in Settings, else the Roman book of
+the Missal rite (1960, 1955, Divino Afflatu). Vespers, Matins and Lauds are
+shown on one page, in that order, each line as DO prints it, rubrics
+included; DO's "Incipit {omittitur}" / "Hymnus {omittitur}" markers (what the
+book leaves out) are not drawn.
+
+    python3 scripts/office_qa/do_dead_extract.py --do $DO_ROOT --out /tmp/dead
+    python3 scripts/office_qa/build_office_dead.py --src /tmp/dead [--todo DIR] [--report FILE]
+
+The extractor renders the three hours of each book Latin beside English,
+Spanish and French on a Monday per annum (2027-01-18), and Matins also on the
+Tuesday and Wednesday: where Matins has a single nocturn (1955) DO says the
+1st on Sunday, Monday and Thursday, the 2nd on Tuesday and Friday, the 3rd on
+Wednesday and Saturday. The other books print the same office every day (DO's
+Saturday Divino Afflatu Matins takes its lessons from the day's Scripture, an
+artefact the Monday render avoids). The builder reuses the Monastic cutting
+and writes, byte-identically to both apps:
+
+    office_dead.json     {"texts", "parts", "hours", "books": {"1962"|"1955"|"pre1955"|"monastic": [vesperae, matutinum, laudes]},
+                          "nocturns": {"1955": [Matins with the 1st, 2nd, 3rd nocturn]}}
+    office_dead_es.json  the Spanish of every text, index for index
+    office_dead_fr.json  the French, likewise
+
+The vernacular of a text is a hand fix (`office_dead_fixes_<code>.json`, none
+needed so far), else DO's own column, else the apps' translation of the same
+Latin (one French "℟. Amen."). The versicles DO prints straight after the
+older books' Psalm 129/145 among the preces are cut as versicles, not psalm
+verses. `DeadOffice` (Kotlin, Swift) turns a book into the `Hour`
+(`ContentStore.officeOfTheDead`, `hourForToday`/`hourForDate` for the
+"office-of-the-dead" slug); the hours.json entry keeps only the name, glyph
+and introduction. Search and the link graph index the 1962 book; an anchored
+link opens the reader's book at the same part (`DeadOffice.anchor`).
+`DeadOfficeTest` pins each book's structure: the Lauds psalms (50, 64, 62,
+Ezechias, 150), no "Dómine, lábia" or "Deus, in adjutórium", the invitatory
+woven into the Venite as DO prints it, Psalms 129/145 after the canticles in
+Divino Afflatu only, the 1955 nocturn of each weekday, DO's own antiphon
+repeats (whole after an intoned incipit), and whole Spanish and French
+columns. `OFFICE_JSON_DEAD=1` adds the office to both apps' dumps for the
+parity diff. All Souls (2 November) is not this office: it stays the
+assembled day (register item 4).
+
 ## Hymn doxologies
 
 In the older books (not under the 1960 rubrics) the hymns DO marks with

@@ -94,6 +94,9 @@ object ContentStore {
 
     /** The 1963 Monastic Breviary, as Divinum Officium prints it (MonasticOffice). */
     private val monasticOffice by lazy { MonasticOffice(::readAsset, json) }
+
+    /** The Office of the Dead in each book, as Divinum Officium prints it (DeadOffice). */
+    private val deadOffice by lazy { DeadOffice(::readAsset, json) }
     var examen: List<ExamenEntry> = emptyList()
         private set
     var confessionGuides: List<ConfessionGuide> = emptyList()
@@ -139,7 +142,7 @@ object ContentStore {
         mysterySets      = load("mysteries.json")          ?: emptyList()
         rosaryPrayers    = load("rosary_prayers.json")     ?: emptyList()
         stations         = load("stations.json")           ?: emptyList()
-        hours            = load("hours.json")              ?: emptyList()
+        hours            = withOfficeOfTheDead(load("hours.json") ?: emptyList())
         marianAntiphons  = load("marian_antiphons.json")   ?: emptyList()
         martyrology      = load("martyrology.json")
         examen           = load("confession_examen.json")  ?: emptyList()
@@ -920,6 +923,7 @@ object ContentStore {
             }
         }
 
+        hours = withOfficeOfTheDead(hours)
         rebuildOfficeAssembler()
         synchronized(this) {
             _searchIndex = null
@@ -1397,9 +1401,28 @@ object ContentStore {
     fun hour(slug: String): Hour? =
         hours.firstOrNull { it.slug == slug }
 
+    /**
+     * [list] with the Office of the Dead's template filled with the 1962 book
+     * in the applied vernacular — what search, the link graph and anchored
+     * links index. The reader is shown the book of their Office form
+     * ([officeOfTheDead]); [DeadOffice.anchor] carries an anchor across.
+     */
+    private fun withOfficeOfTheDead(list: List<Hour>): List<Hour> = list.map { h ->
+        if (h.slug != DeadOffice.SLUG) h
+        else deadOffice.hour(h, MissalRite.RITE_1962.rawValue, appliedVernacular, java.time.LocalDate.now()) ?: h
+    }
+
+    /** The Office of the Dead of the book the reader prays (the Monastic Breviary's, else the Roman book of [rite]) on [date]. */
+    fun officeOfTheDead(rite: MissalRite = MissalRite.RITE_1962, date: java.time.LocalDate = java.time.LocalDate.now()): Hour? {
+        val template = hour(DeadOffice.SLUG) ?: return null
+        return deadOffice.hour(template, DeadOffice.book(rite, officeForm), appliedVernacular, date)
+    }
+
     fun hourForToday(slug: String, rite: MissalRite = MissalRite.RITE_1962): Hour? {
         return try {
             val today = java.time.LocalDate.now()
+            // A votive office outside the daily cursus: the same text every day.
+            if (slug == DeadOffice.SLUG) return officeOfTheDead(rite, today)
             // The Monastic Breviary for the dates its table covers; the Roman
             // Office (under the Missal rite) outside them.
             if (officeForm == com.lampstandhq.introibo.storage.settings.OfficeForm.MONASTIC_1963) {
@@ -1429,6 +1452,7 @@ object ContentStore {
      * QA sweep wants the exception.
      */
     internal fun hourForDate(slug: String, date: java.time.LocalDate, rite: MissalRite = MissalRite.RITE_1962): Hour? {
+        if (slug == DeadOffice.SLUG) return officeOfTheDead(rite, date)
         val template = hour(slug) ?: return null
         // Build the context with the caller's rite — ctx.properSlug feeds the
         // Preces Feriales gate in OfficeAssembler (iOS reads the rite here too).

@@ -67,8 +67,15 @@ final class MonasticOffice {
         guard let row = bundle.days[Self.key(date)],
               let index = Self.hourOrder.firstIndex(of: template.slug), index < row.count,
               row[index] < bundle.hours.count else { return nil }
-        let col = column(lang)
-        let texts = bundle.texts
+        var h = template
+        h.parts = Self.render(bundle.hours[row[index]], texts: bundle.texts, parts: bundle.parts, column: column(lang))
+        return h
+    }
+
+    /// The parts `ids` of a bundle cut from Divinum Officium (this table, or the
+    /// Office of the Dead's: DeadOffice) as the Office views draw them; `col` is
+    /// the vernacular column (nil in English), falling back to the English, then the Latin.
+    static func render(_ ids: [Int], texts: [[String?]], parts bparts: [MPart], column col: [String?]?) -> [Hour.Part] {
         func lat(_ i: Int?) -> String? {
             guard let i, i < texts.count, let t = texts[i].first else { return nil }
             return t
@@ -81,8 +88,8 @@ final class MonasticOffice {
             return t.first ?? nil
         }
         var parts: [Hour.Part] = []
-        for pid in bundle.hours[row[index]] where pid < bundle.parts.count {
-            let p = bundle.parts[pid]
+        for pid in ids where pid < bparts.count {
+            let p = bparts[pid]
             var out = Hour.Part(type: p.t)
             out.label = lat(p.l)
             switch p.t {
@@ -104,8 +111,6 @@ final class MonasticOffice {
             }
             parts.append(out)
         }
-        var h = template
-        h.parts = parts
-        return h
+        return parts
     }
 }

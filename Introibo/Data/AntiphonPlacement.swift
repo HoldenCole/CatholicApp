@@ -92,9 +92,10 @@ enum AntiphonPlacement {
                     let continues = next != nil && psalmTypes.contains(next!.type) && (next!.antiphonLat ?? "").isEmpty
                     if !continues {
                         // DO's own repeat, perhaps after a rubric ("Gloria omittitur"): the Special
-                        // scripts and the Monastic Breviary print it themselves
+                        // scripts, the Monastic Breviary and the Office of the Dead print it themselves
+                        // (whole after an intoned incipit: "Placébo Dómino." … "Placébo Dómino in regióne vivórum.")
                         let after = parts[(i + 1)...].first { $0.type != "rubric" }
-                        let literal = after != nil && after!.type == "antiphon" && fold(after!.lat) == fold(l)
+                        let literal = after != nil && after!.type == "antiphon" && repeatsWhole(fold(after!.lat), fold(l))
                         out.append(Run(head: head, last: i, lat: l, eng: eng, literalAfter: literal))
                         head = -1; lat = nil
                     }
@@ -139,6 +140,11 @@ enum AntiphonPlacement {
             if !doubled { out[i].antiphonIntoned = true }
         }
         return out
+    }
+
+    /// `after` is the antiphon `said` (as folded), or the whole of which `said` is the incipit.
+    private static func repeatsWhole(_ after: String, _ said: String) -> Bool {
+        !said.isEmpty && (after == said || after.hasPrefix(said + " "))
     }
 
     /// The antiphon for comparison: no asterisk, no DO marks (‡ †), no punctuation.

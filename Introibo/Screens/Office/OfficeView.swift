@@ -75,10 +75,11 @@ struct OfficeView: View {
 
                 // Office of the Dead — a self-contained votive office, not one
                 // of the eight horæ, so it sits below the dial rather than on
-                // it. Opened from the raw template (no temporal/sanctoral
-                // overlay), reusing the same HourView sheet as the dial hours.
-                if let dead = store.hours.first(where: { $0.slug == "office-of-the-dead" }) {
-                    Button { selectedHour = dead } label: {
+                // it. Divinum Officium's text in the book of the reader's
+                // Office form (DeadOffice), in the same HourView sheet as the
+                // dial hours.
+                if let dead = store.hours.first(where: { $0.slug == DeadOffice.slug }) {
+                    Button { selectedHour = store.hourForToday(slug: DeadOffice.slug) ?? dead } label: {
                         VStack(spacing: 4) {
                             Text("✠")
                                 .appFont(.titleM)

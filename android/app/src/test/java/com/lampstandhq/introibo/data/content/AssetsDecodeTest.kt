@@ -160,6 +160,19 @@ class AssetsDecodeTest {
         check("office_monastic_fr.json", { decode<List<String?>>("office_monastic_fr.json") }) {
             it.size == monastic.texts.size
         }
+        // The Office of the Dead as DO prints it in each book (build_office_dead.py): Vespers,
+        // Matins and Lauds for every book, the 1955 nocturn of each weekday, every index inside
+        // the tables, and the Spanish and French columns index for index with the texts.
+        val dead = decode<DeadOffice.Bundle>("office_dead.json")
+        check("office_dead.json", { dead }) { d ->
+            d.books.keys == DeadOffice.BOOKS.toSet() &&
+                d.books.values.all { row -> row.size == 3 && row.all { it in d.hours.indices } } &&
+                d.nocturns.values.all { row -> row.size == 3 && row.all { it in d.hours.indices } } &&
+                d.hours.all { h -> h.isNotEmpty() && h.all { it in d.parts.indices } } &&
+                d.parts.all { p -> listOfNotNull(p.l, p.x, p.r, p.ti, p.f).plus(p.v.orEmpty()).all { it in d.texts.indices } }
+        }
+        check("office_dead_es.json", { decode<List<String?>>("office_dead_es.json") }) { it.size == dead.texts.size }
+        check("office_dead_fr.json", { decode<List<String?>>("office_dead_fr.json") }) { it.size == dead.texts.size }
         check("ui_strings_fr.json", { decode<Map<String, String>>("ui_strings_fr.json") }) { it.size > 700 }
         check("office_names_fr.json", { decode<Map<String, String>>("office_names_fr.json") }) { it.isNotEmpty() }
         check("ordo_names_fr.json", { decode<Map<String, String>>("ordo_names_fr.json") }) { it.size > 900 }

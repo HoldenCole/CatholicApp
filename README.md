@@ -77,7 +77,7 @@ Built for Catholics who attend the Traditional Latin Mass at FSSP, ICKSP, SSPX, 
 ### Divine Office
 
 - **All 8 canonical hours** of the 1962 Roman Breviary: Matutinum, Laudes, Prima, Tertia, Sexta, Nona, Vesperae, Completorium
-- **Office of the Dead** (Officium Defunctorum) as a self-contained votive office, accessible below the clock dial
+- **Office of the Dead** (Officium Defunctorum): Vespers, Matins and Lauds as Divinum Officium prints them for the Breviary chosen in Settings, below the clock dial
 - **Saturday Office of the Blessed Virgin Mary** with its proper seasonal forms
 - **Canonical clock dial** with hours positioned at their traditional times; current hour glows
 - English translations now cover the great majority of the Office (antiphons, lessons, responsories, hymns, collects), with side-by-side Latin and English for all part types: versicles and responses, psalms with individual verses, capitula, canticles, and Marian antiphons (Alma Redemptoris, Ave Regina, Regina Caeli, Salve Regina by season)
@@ -264,7 +264,8 @@ Introibo/
     ordo_names_en.json            English feast names for the ordo
     missal.json                   46 Ordinary sections (incl. 15 prefaces)
     prayers.json                  67 traditional prayers
-    hours.json                    8 canonical hours + Office of the Dead
+    hours.json                    8 canonical hours + Office of the Dead (its name and introduction)
+    office_dead.json (+ _es, _fr) the Office of the Dead in each book, from Divinum Officium
     psalter.json, psalter_weekly.json, hymns_seasonal.json, canon_variants.json
     commune_office.json, saint_commune.json, saint_office_inherit.json
     mysteries.json, rosary_prayers.json, stations.json, saints.json,

@@ -170,8 +170,8 @@ fun OfficeScreen(
             )
 
             // Office of the Dead — a votive office outside the daily cursus,
-            // so it lives below the dial rather than on it. Opened from the
-            // raw template (no temporal/sanctoral overlay), like iOS.
+            // so it lives below the dial rather than on it. Divinum Officium's
+            // text in the book of the reader's Office form (DeadOffice), like iOS.
             ContentStore.hours.firstOrNull { it.slug == "office-of-the-dead" }?.let { dead ->
                 Spacer(modifier = Modifier.height(44.dp))
                 Column(
@@ -179,7 +179,7 @@ fun OfficeScreen(
                     modifier = Modifier
                         .fillMaxWidth()
                         .border(0.5.dp, colors.goldLeaf.copy(alpha = 0.45f), RoundedCornerShape(10.dp))
-                        .clickable { selectedHour = dead }
+                        .clickable { selectedHour = ContentStore.officeOfTheDead(rite) ?: dead }
                         .padding(vertical = 18.dp),
                 ) {
                     Text(text = "✠", style = type.titleM, color = colors.sanctuaryRed)

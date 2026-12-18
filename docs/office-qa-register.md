@@ -105,10 +105,23 @@ Order of Mass (code both platforms + `scripts/fix_missal_ordinary.py`):
    Souls' fully proper psalter remains with item 4.
 3. **FIXED** in the final QA pass — commune responsories imported with
    sed-reference resolution (see above).
-4. [blocker] **All Souls (11-02)** needs the Office of the Dead structure:
-   no hymn, no Te Deum, proper psalms at every hour, "A porta inferi"
-   versicles, C9 responsories and the Fidelium collect (currently the
-   pent23 Sunday collect).
+4. [blocker] **All Souls (11-02)** needs the Office of the Dead structure.
+   The psalms, antiphons, lessons and the Fidelium collect now come through
+   (compare.py flags nothing on 2026-11-02), but the frame is still that of
+   a feast (December 2026 check against DO, all three books): every psalm
+   ends with Glória Patri where DO says Réquiem ætérnam (Matins, Lauds, the
+   little hours, Vespers and Compline of 1960); Matins opens with Dómine,
+   lábia / Deus, in adjutórium / Allelúja, the invitatory is not woven into
+   the Venite, and the absolution, blessings and Tu autem are said around the
+   lessons, none of which DO prints; Lauds and Vespers lack the Pater noster,
+   ℣. A porta ínferi and ℣. Requiéscant in pace before Dómine, exáudi and
+   show a stray doxology part; Prime's martyrology lacks the day's notice
+   ("Hac die Commemorátio ómnium Fidélium Defunctórum…"); the 1955 and
+   pre-1955 Compline lack the short lesson (1 Pet 5:8-9). The votive bundle
+   (office_dead.json) cannot simply stand in: DO's All Souls has its own
+   Matins lessons (St Augustine, 1 Corinthians 15) and Libera me, the little
+   hours and Compline, doubled antiphons in 1955, and in the older books its
+   Vespers on the evening of the 2nd are of the following day.
 5. [wrong-content] **Second Vespers uses First-Vespers material** where the
    commune distinguishes them (C1/C8 `[Ant Vespera 3]`, `[Versum 3]`,
    `[Hymnus Vespera 3]` e.g. Ave maris stella at Assumption II Vespers).
@@ -241,20 +254,32 @@ missing. Both platforms; `OfficeAuditFixesTest` pins each on a day that showed i
   lines before a section title; compare_text draws titles, rubrics, references
   and intoned antiphons and reads the dump's responsory fields.
 
+## Fixed — the Office of the Dead (December 2026)
+- [wrong-content] **Office of the Dead** (item 22) was a hand-built template
+  opened unassembled for every book (Tridentine Lauds psalms, "Dómine, lábia"
+  and the silent Pater/Ave/Credo, the invitatory not woven, Ps 129/145 and the
+  Kýrie in the 1955/1960 books). It is now Divinum Officium's votive office
+  (C9) in the book of the reader's Office form — 1960, 1955, Divino Afflatu,
+  or the Monastic Breviary — Vespers, Matins and Lauds, every line as DO prints
+  it in Latin, English, Spanish and French (`do_dead_extract.py` →
+  `build_office_dead.py` → `DeadOffice`), the 1955 single nocturn by weekday.
+  Built hours match DO's renders line for line in every book and language;
+  `DeadOfficeTest` pins the structure. The old template, its Spanish and
+  French part overlays and the assembler's special cases for it are gone.
+- [cosmetic] The views no longer repeat an antiphon DO itself prints whole
+  after an intoned incipit (1955 Office of the Dead).
+- [wrong-content] Monastic Breviary Matins: the "Jube, domne" and blessing
+  before each lesson were dropped by the extractor (DO prints them ahead of
+  the lesson's title in the same cell), and rubrics with a black word inside
+  ("Pater Noster dicitur secreto usque ad Et ne nos…") were drawn as text.
+
 ## Open — from the December 2026 audit
-22. [wrong-content] **Office of the Dead** is a hand-built template opened
-    unassembled for every book: Lauds has the Tridentine psalms (62 + 66,
-    148–150; DO for 1911 onward: 62 and 150), "Dómine, lábia" and the silent
-    Pater/Ave/Credo open hours that DO begins at once, the invitatory is not
-    woven, Ps 129/145 and the Kýrie stay in the 1955/1960 books. Needs building
-    from DO's Commune C9 per book (like the Monastic table).
 23. [minor] Spanish has no seasonal line for Vexilla Regis' "O Crux, ave"
     (the app's Spanish keeps "en esta gloria de tu triunfo"); several Spanish
     hymn translations have fewer stanzas than the Latin (Jesu Redemptor
     omnium, Placare Christe, Verbum supernum), whose last Latin stanzas stand alone.
-24. [minor] Saturday-in-Advent Lauds antiphon reads "super nos Dóminus Deus
-    noster" (office_psalterium Day6 Laudes3) where DO's current files read
-    "super nos Deus noster".
+24. **FIXED** — the Saturday-in-Advent Lauds antiphon reads "super nos Deus
+    noster" as DO does (office_psalterium Day6 Laudes3).
 25. [minor] Pre-1955 Holy Saturday Compline: DO already adds the Paschal
     alleluia (Véspere autem sábbati … allelúja); the app's office is not yet
     Paschal there.
@@ -311,4 +336,4 @@ missing. Both platforms; `OfficeAuditFixesTest` pins each on a day that showed i
 ## Deliberately out of scope (design decisions, unchanged)
 - Antiphon doubling display (pre-1960 incipit-only before canticles).
 - Winter/summer Sunday Lauds hymn alternation.
-- Office of the Dead beyond All Souls; votive offices.
+- Votive offices other than the Office of the Dead.

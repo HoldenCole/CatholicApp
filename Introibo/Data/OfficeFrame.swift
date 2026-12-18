@@ -89,7 +89,6 @@ enum OfficeFrame {
     ]
 
     static func apply(_ parts: [Hour.Part], _ c: Ctx) -> [Hour.Part] {
-        if c.hourSlug == "office-of-the-dead" { return parts }
         var out = parts
         let dayName = c.office?.dayName ?? ""
         // the office's DO key ("quad6-5", "pasc0-0"; a saint's "12-08") — dayName is the week only

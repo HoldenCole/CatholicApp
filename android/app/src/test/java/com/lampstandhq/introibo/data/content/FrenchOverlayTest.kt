@@ -102,11 +102,11 @@ class FrenchOverlayTest {
     @Test
     fun theOfficeOfTheDeadAndTheCanticlesAreInFrench() {
         french()
-        // the Office of the Dead opens from its template
-        val dead = ContentStore.hours.first { it.slug == "office-of-the-dead" }
+        // the Office of the Dead: Divinum Officium's own French throughout
+        val dead = ContentStore.officeOfTheDead(MissalRite.RITE_1962)!!
         val english = Regex("\\b(the|and|thy|thou|hath|unto)\\b", RegexOption.IGNORE_CASE)
         val texts = dead.parts.flatMap { p -> listOfNotNull(p.eng, p.engR) + (p.verses?.map { it.eng } ?: emptyList()) }
-        assertTrue("${texts.count { english.containsMatchIn(it) }} English texts", texts.count { english.containsMatchIn(it) } < 15)
+        assertTrue(texts.filter { english.containsMatchIn(it) }.toString(), texts.none { english.containsMatchIn(it) })
         // the Benedictus at Lauds, verse for verse
         val lauds = ContentStore.hourForDate("laudes", adventSunday, MissalRite.RITE_1962)!!
         val benedictus = lauds.parts.first { it.type == "canticle" && it.verses?.firstOrNull()?.lat?.startsWith("Benedíctus") == true }

@@ -387,8 +387,8 @@ class OfficeAssembler(
             }
         }
 
-        // Suppress Gloria Patri at the end of psalms during Passiontide
-        // and in the Office of the Dead.
+        // Suppress Gloria Patri at the end of psalms during Passiontide.
+        // (The votive Office of the Dead is DO's own text: DeadOffice.)
         val finalParts = if (shouldOmitGloriaPatri(context, template.slug)) {
             precesApplied.map { stripGloriaPatriFromPsalm(it) }
         } else {
@@ -589,23 +589,16 @@ class OfficeAssembler(
         return s.replaceFirstChar { it.uppercase() }
     }
 
-    // ---- Gloria Patri suppression (Passiontide & Office of the Dead) ----
+    // ---- Gloria Patri suppression (Passiontide) ----
     //
     // In the 1962 Breviary the Gloria Patri doxology at the end of psalms
-    // is omitted from Passion Sunday through Holy Saturday and throughout
-    // the Office of the Dead.
+    // is omitted from Passion Sunday through Holy Saturday.
 
     /**
      * Returns true when the Gloria Patri should be stripped from psalm endings.
      */
     private fun shouldOmitGloriaPatri(context: LiturgicalContext, hourSlug: String): Boolean {
-        if (context.season == LiturgicalSeason.PASSION) {
-            return true
-        }
-        if (hourSlug == "office-of-the-dead") {
-            return true
-        }
-        return false
+        return context.season == LiturgicalSeason.PASSION
     }
 
     /**

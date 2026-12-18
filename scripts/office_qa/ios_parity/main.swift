@@ -12,7 +12,9 @@ fmt.dateFormat = "yyyy-MM-dd"
 let start = fmt.date(from: env["OFFICE_JSON_START"] ?? "2025-11-30")!
 let end = fmt.date(from: env["OFFICE_JSON_END"] ?? "2026-11-28")!
 let rites = (env["OFFICE_JSON_RITES"] ?? "1962,1955,pre1955").split(separator: ",").map { MissalRite(rawValue: String($0))! }
+// OFFICE_JSON_DEAD=1 adds the Office of the Dead (the rite's book, the weekday's nocturn).
 let hours = ["matutinum", "laudes", "prima", "tertia", "sexta", "nona", "vesperae", "completorium"]
+    + (env["OFFICE_JSON_DEAD"] == "1" ? [DeadOffice.slug] : [])
 // OFFICE_JSON_LANG=es (or fr) dumps the Spanish (French) office. A language
 // the pickers offer is applied at load, from the setting; one this build
 // does not offer yet is applied to the store directly, as the Android dump

@@ -198,6 +198,9 @@ final class ContentStore {
     /// The 1963 Monastic Breviary, as Divinum Officium prints it (MonasticOffice).
     @ObservationIgnored private lazy var monasticOffice = MonasticOffice()
 
+    /// The Office of the Dead in each book, as Divinum Officium prints it (DeadOffice).
+    @ObservationIgnored private lazy var deadOffice = DeadOffice()
+
     /// The vernacular form of a piece of UI chrome; `en` when not covered.
     func uiString(_ key: String, _ en: String) -> String {
         uiStringsES[key] ?? en
@@ -839,6 +842,18 @@ final class ContentStore {
                 }
             }
         }
+        hours = withOfficeOfTheDead(hours)
+    }
+
+    /// `list` with the Office of the Dead's template filled with the 1962 book
+    /// in the applied vernacular — what search, the link graph and anchored
+    /// links index. The reader is shown the book of their Office form
+    /// (`officeOfTheDead()`); `DeadOffice.anchor` carries an anchor across.
+    private func withOfficeOfTheDead(_ list: [Hour]) -> [Hour] {
+        list.map { h in
+            guard h.slug == DeadOffice.slug else { return h }
+            return deadOffice.hour(h, book: MissalRite.rite1962.rawValue, lang: vernacular, date: Date()) ?? h
+        }
     }
 
     func proper(slug: String) -> MassProper? {
@@ -849,9 +864,17 @@ final class ContentStore {
         hours.first { $0.slug == slug }
     }
 
+    /// The Office of the Dead of the book the reader prays (the Monastic Breviary's, else the Roman book of `rite`) on `date`.
+    func officeOfTheDead(rite: MissalRite, date: Date = Date()) -> Hour? {
+        guard let template = hour(slug: DeadOffice.slug) else { return nil }
+        return deadOffice.hour(template, book: DeadOffice.book(rite: rite, form: OfficeForm.current()), lang: vernacular, date: date)
+    }
+
     func hourForToday(slug: String) -> Hour? {
         let riteRaw = UserDefaults.standard.string(forKey: SettingsKey.rite) ?? MissalRite.rite1962.rawValue
         let rite = MissalRite(rawValue: riteRaw) ?? .rite1962
+        // A votive office outside the daily cursus: the same text every day.
+        if slug == DeadOffice.slug { return officeOfTheDead(rite: rite) }
         // The Monastic Breviary for the dates its table covers; the Roman
         // Office (under the Missal rite) outside them.
         if OfficeForm.current() == .monastic1963, let h = monasticHourForDate(slug: slug, date: Date()) {
@@ -872,6 +895,7 @@ final class ContentStore {
     /// The full office pipeline for any date (assembly + proper layers +
     /// commemorations), as Divinum Officium's rubrics resolve it.
     func hourForDate(slug: String, date: Date, rite: MissalRite) -> Hour? {
+        if slug == DeadOffice.slug { return officeOfTheDead(rite: rite, date: date) }
         guard let template = hour(slug: slug) else { return nil }
         let ctx = LiturgicalContext.for(date: date, rite: rite)
         let ordo = ordoForDate(ctx.date, rite: rite)

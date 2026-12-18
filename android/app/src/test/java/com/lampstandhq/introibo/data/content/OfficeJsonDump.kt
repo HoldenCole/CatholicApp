@@ -37,7 +37,9 @@ class OfficeJsonDump {
         val end = LocalDate.parse(System.getenv("OFFICE_JSON_END") ?: "2026-11-28")
         val rites = (System.getenv("OFFICE_JSON_RITES") ?: "1962,1955,pre1955").split(",")
             .map { r -> MissalRite.entries.first { it.rawValue == r } }
-        val hours = listOf("matutinum", "laudes", "prima", "tertia", "sexta", "nona", "vesperae", "completorium")
+        // OFFICE_JSON_DEAD=1 adds the Office of the Dead (the rite's book, the weekday's nocturn).
+        val hours = listOf("matutinum", "laudes", "prima", "tertia", "sexta", "nona", "vesperae", "completorium") +
+            (if (System.getenv("OFFICE_JSON_DEAD") == "1") listOf(DeadOffice.SLUG) else emptyList())
         val full = System.getenv("OFFICE_JSON_FULL") == "1"
 
         ContentStore.initFromDirectory(assets)
