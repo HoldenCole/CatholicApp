@@ -208,6 +208,7 @@ book leaves out) are not drawn.
 
     python3 scripts/office_qa/do_dead_extract.py --do $DO_ROOT --out /tmp/dead
     python3 scripts/office_qa/build_office_dead.py --src /tmp/dead [--todo DIR] [--report FILE]
+    python3 scripts/office_qa/compare_dead.py --src /tmp/dead     # line by line against DO: 0 differing
 
 The extractor renders the three hours of each book Latin beside English,
 Spanish and French on a Monday per annum (2027-01-18), and Matins also on the
