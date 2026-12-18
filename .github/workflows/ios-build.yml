@@ -36,6 +36,10 @@ jobs:
           # Use the newest Xcode 27; fall back to Xcode 26 with a warning until then.
           XCODE_PATH=$(ls -d /Applications/Xcode_27*.app 2>/dev/null | sort -V | tail -1)
           if [ -z "$XCODE_PATH" ]; then
+            if [ "$(date -u +%Y%m%d)" -ge 20270401 ]; then
+              echo "::error::Xcode 27 (iOS 27 SDK) is required for App Store Connect uploads from April 2027, and this runner has none. Move runs-on to an image that has it."
+              exit 1
+            fi
             XCODE_PATH=$(ls -d /Applications/Xcode_26*.app 2>/dev/null | sort -V | tail -1)
             echo "::warning::Xcode 27 not found on this runner; building with $XCODE_PATH. Uploads need the iOS 27 SDK from April 2027."
           fi
