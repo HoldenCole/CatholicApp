@@ -74,8 +74,12 @@ class MonasticOfficeTest {
         val opening = matins.parts.filter { it.type == "vr" }.take(3)
         assertTrue(opening.all { it.lat!!.startsWith("℣. Dómine, lábia") })
         assertTrue(matins.parts.any { it.type == "psalm" && it.label == "Psalmus 3" })
-        // A Sunday has twelve lessons.
+        // A Sunday has twelve lessons, each after its "Jube, domne" and blessing (DO prints them
+        // ahead of the lesson's title), and the secret Pater's rubric is a rubric.
         assertEquals(12, matins.parts.count { it.type == "reading" && it.label?.startsWith("Lectio") == true })
+        assertEquals(12, matins.parts.count { it.type == "vr" && it.lat!!.startsWith("℣. Jube, domne") })
+        assertEquals(12, matins.parts.count { it.type == "text" && it.lat!!.startsWith("Benedictio.") })
+        assertTrue(matins.parts.any { it.type == "rubric" && it.lat!!.startsWith("Pater Noster dicitur secreto") })
         // Lauds: Psalm 66, then Psalm 50 (outside Paschaltide), and the Laudate psalms.
         val lauds = ContentStore.monasticHourForDate("laudes", day)!!
         val psalms = lauds.parts.filter { it.type == "psalm" }.map { it.label }

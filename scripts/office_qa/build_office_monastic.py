@@ -188,6 +188,10 @@ def cut(section, lines):
                              (reading and lines[j].lat == "" and j + 1 < n and plain(lines[j + 1].lat))):
                 j += 1
             run = lines[i:j]
+            if len(run) > 1 and run[0].lat.startswith("Pater noster"):
+                # the Pater, then what follows it in the same run (Compline's Confíteor): two parts
+                parts.append(text_part(name, run[:1]))
+                run = run[1:]
             parts.append(text_part(name, run))
             i = j
     return parts

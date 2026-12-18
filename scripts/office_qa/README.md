@@ -192,7 +192,9 @@ same cell as the lesson, ahead of its title; the extractor keeps such lines
 as a section of their own (they were dropped before December 2026), and
 reads a red rubric line with a black word inside ("Pater Noster dicitur
 secreto usque ad *Et ne nos*…", "secunda *Domine, exaudi* omittitur") as a
-rubric.
+rubric; the builder cuts a Pater noster from the text that follows it in the
+same run (Compline's Confíteor, the older books' Ave María). The table was
+re-rendered and rebuilt with these in December 2026.
 
 ## The Office of the Dead
 

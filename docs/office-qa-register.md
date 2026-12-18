@@ -271,7 +271,9 @@ missing. Both platforms; `OfficeAuditFixesTest` pins each on a day that showed i
 - [wrong-content] Monastic Breviary Matins: the "Jube, domne" and blessing
   before each lesson were dropped by the extractor (DO prints them ahead of
   the lesson's title in the same cell), and rubrics with a black word inside
-  ("Pater Noster dicitur secreto usque ad Et ne nos…") were drawn as text.
+  ("Pater Noster dicitur secreto usque ad Et ne nos…") were drawn as text;
+  Compline's French lacked the Indulgéntiam. Table re-rendered and rebuilt
+  (1,498 dates); `MonasticOfficeTest` pins the blessings.
 
 ## Open — from the December 2026 audit
 23. [minor] Spanish has no seasonal line for Vexilla Regis' "O Crux, ave"
