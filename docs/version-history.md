@@ -25,6 +25,25 @@ The store numbers follow their own trains and do not have to match:
 1.4 was built and tested but never released on its own. Everything in it
 is part of 1.5.
 
+- **Cella, a tab for your own daily prayer.** One plain list of the day's
+  prayers, devotions, practices and readings, by time of day or by kind.
+  Choose a spirituality (Carmelite, Benedictine, Dominican, Franciscan,
+  Ignatian, Salesian) and follow what it recommends; pray a novena or a
+  chaplet step by step; keep notes. Customize decides what is shown.
+- **A library:** the Douay-Rheims Bible with the Clementine Vulgate, the
+  *Imitation of Christ* in Latin and English, and Dom Guéranger's
+  *Liturgical Year*. The Bible also opens from the home page. English and
+  Latin for now: Spanish and French readers have the Latin.
+- **The quote on the home page** is chosen in Settings: a psalm, the day's
+  Gospel, the *Imitation*, the saints, your own words, or none.
+- **The Holy Face devotions:** litany, chaplet and novena. **Four more
+  saints:** John of the Cross, Dominic, Francis of Assisi and Ignatius.
+- **Liber is now in the Schola tab**, at the foot of the page.
+- **Epistle and Gospel references** filled in for 386 Masses.
+- **Advent** began a week late in years when Christmas falls on a Sunday
+  (2033, 2039, 2044, 2050).
+- **On iPhone, ticks and streaks** went by the UTC day, so an evening in
+  the Americas counted as the next day.
 - **Schola, rebuilt.** The Learn Latin tab is a new course: 16 lessons in
   four chapters (pronunciation, the common prayers, the Mass, reading on
   your own), each with short teaching pages, the text line by line, four

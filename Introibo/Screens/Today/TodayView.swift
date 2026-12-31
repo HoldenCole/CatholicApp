@@ -99,18 +99,21 @@ struct TodayView: View {
                         .foregroundStyle(Color.goldLeaf)
                         .appFont(.scaledSystem(16))
                 }
+                .accessibilityLabel(ContentStore.shared.uiString("today.calendar_a11y", "Calendar"))
                 .spotlightAnchor("calendarButton")
                 Button { showSearch = true } label: {
                     Image(systemName: "magnifyingglass")
                         .foregroundStyle(Color.goldLeaf)
                         .appFont(.scaledSystem(16))
                 }
+                .accessibilityLabel(ContentStore.shared.uiString("common.search", "Search"))
                 .spotlightAnchor("searchButton")
                 Button { showSettings = true } label: {
                     Image(systemName: "gearshape")
                         .foregroundStyle(Color.goldLeaf)
                         .appFont(.scaledSystem(16))
                 }
+                .accessibilityLabel(ContentStore.shared.uiString("common.settings", "Settings"))
                 .spotlightAnchor("settingsButton")
             }
             .padding(.top, 12)

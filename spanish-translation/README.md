@@ -53,7 +53,8 @@ so integration cannot silently misalign.
 
 | File | Source | Status |
 |---|---|---|
-| `prayers_es.json` | `prayers.json` (90 prayers, 1304 lines) | complete |
+| `prayers_es.json` | `prayers.json` (93 prayers) | complete |
+| `devotions_es.json`, `spiritualities_es.json` | `devotions.json`, `spiritualities.json` (the Cella tab) | complete; translated for 1.5 and **not yet read by a Spanish speaker**, like the four saints and three prayers added with them |
 | `marian_antiphons_es.json` | `marian_antiphons.json` (4) | complete |
 | `hours_es.json` | `hours.json` metadata (names, times, intros) | complete |
 | `ui_strings_es.json` | curated app UI strings | complete |
@@ -315,7 +316,7 @@ so integration cannot silently misalign.
   keeping each verse's line structure); the Latin titles and verses are
   untouched. The validator enforces full coverage and matching `<br>`
   counts.
-- Saints' devotional programs — **COMPLETE: `saints_es.json`**, all 7
+- Saints' devotional programs — **COMPLETE: `saints_es.json`**, all 11
   saints: names, titles, quotes, all 61 practices, penances, and the
   saints' prayers (English side; the Latin texts are untouched).
   St Teresa's Letrilla ("Nada te turbe") and self-offering ("Vuestra

@@ -30,6 +30,10 @@ language the pickers do not offer yet straight to the store, as the Android
 test does.
 `OFFICE_JSON_RITES` narrows the rites.
 
+`CELLA_JSON_DIR=dir` on both sides (the Android test is `CellaJsonDump`)
+writes each day's Cella rows, reader pages and home quotes to `<lang>.jsonl`;
+`diff_cella.py ANDROID_DIR IOS_DIR` compares them.
+
 Outside the Office and the Mass: with `CONTENT_AUDIT_OUT=file` the harness
 writes every string the store holds (prayers, Rosary, Stations, confession,
 the Ordinary, the saints, reference and course pages, the Martyrology, the

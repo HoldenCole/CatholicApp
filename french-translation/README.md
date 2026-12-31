@@ -46,7 +46,8 @@ DO alone:
 
 | File | Content | Source |
 |---|---|---|
-| `prayers_fr.json` | The prayer library: 90 prayers, 1,281 lines | 774 lines in DO's or the Ordinary's wording; 214 in the received form checked against public-domain prints on archive.org (the 1919 *Manuel des congrégations de la Très Sainte Vierge* for the approved litanies, a 1913 *Nouveau paroissien romain*, the 1865 *Lettres* of St Francis de Sales, *Histoire d'une âme* for St Thérèse's own words); 80 in the received form from memory, not yet checked against a print (Souvenez-vous, Âme du Christ, the Fatima prayer, the litany of the Precious Blood…); 213 translated by hand from the Latin where no received French exists (the litanies of Humility, the Holy Ghost, the Blessed Sacrament and the Faithful Departed, the app's own morning and night prayers, the saints' prayers from other languages) |
+| `prayers_fr.json` | The prayer library: 93 prayers | 774 lines in DO's or the Ordinary's wording; 214 in the received form checked against public-domain prints on archive.org (the 1919 *Manuel des congrégations de la Très Sainte Vierge* for the approved litanies, a 1913 *Nouveau paroissien romain*, the 1865 *Lettres* of St Francis de Sales, *Histoire d'une âme* for St Thérèse's own words); 80 in the received form from memory, not yet checked against a print (Souvenez-vous, Âme du Christ, the Fatima prayer, the litany of the Precious Blood…); 213 translated by hand from the Latin where no received French exists (the litanies of Humility, the Holy Ghost, the Blessed Sacrament and the Faithful Departed, the app's own morning and night prayers, the saints' prayers from other languages) |
+| `devotions_fr.json`, `spiritualities_fr.json` | The Cella tab: the Holy Face novena and chaplet, the six spiritualities | Translated for 1.5 from the English and Latin, with the received French wherever a prayer has one; **not yet read by a French speaker**, like the four saints and three prayers added with them |
 | `rosary_prayers_fr.json` | The prayers of the Rosary | The received traditional forms ("vous"); Credo, Pater and Ave as DO prints them |
 | `mysteries_fr.json` | The fifteen mysteries | Customary names and fruits; the app's own short meditations translated by hand, Gospel quotations in Crampon's wording |
 | `stations_fr.json` | The Stations of the Cross | Customary titles; meditations translated by hand; the Stabat Mater stanzas are DO's |
@@ -54,7 +55,7 @@ DO alone:
 | `daily_psalm_fr.json` | The daily psalm verse | Fillion's psalter (`psalter_fr.json`), verbatim |
 | `hours_fr.json` | Hour names, times and introductions | Customary names; introductions translated by hand |
 
-`ui_strings_fr.json` is the interface: the same 747 keys as the Spanish
+`ui_strings_fr.json` is the interface: the same 980 keys as the Spanish
 file, translated by hand from the English wording at the call sites
 ("vous" to the user, the liturgical vocabulary of the French content
 files). Text the code still hard-codes in English, and plural or
@@ -65,7 +66,7 @@ in the commit that added it.
 learning pages (the Schola course is `schola/schola_fr.json`, a whole
 file checked by `scripts/schola/build_schola.py`), translated by hand from the English: the 42 reference
 articles (Scripture quoted in the Crampon and Fillion wording the app
-already carries), the 7 saints' pages (prayers reused from
+already carries), the 11 saints' pages (prayers reused from
 `prayers_fr.json`), and the 10 Latin lessons, rewritten for a French
 reader as the Spanish ones were for a Spanish one — comparisons with
 French sounds and words, and every pronunciation respelled for French

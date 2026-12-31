@@ -1,0 +1,53 @@
+name: iOS Screenshots
+
+# Pictures of the iPhone app's pages from a simulator (scripts/ios_shots), kept
+# as an artifact. Runs when the walk itself changes, or by hand.
+on:
+  workflow_dispatch:
+  push:
+    branches: ['claude/**']
+    paths: ['scripts/ios_shots/**', '.github/workflows/ios-screenshots.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  shots:
+    runs-on: macos-26
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Project with the walk as a UI test
+        run: |
+          XCODE=$(ls -d /Applications/Xcode_27*.app /Applications/Xcode_26*.app 2>/dev/null | sort -V | tail -1)
+          sudo xcode-select -s "$XCODE/Contents/Developer"; xcodebuild -version
+          brew install xcodegen
+          cat > shots.yml <<'YML'
+          include: [project.yml]
+          targets:
+            Shots:
+              type: bundle.ui-testing
+              platform: iOS
+              sources: [scripts/ios_shots]
+              dependencies: [{target: Introibo}]
+              settings:
+                base: {PRODUCT_BUNDLE_IDENTIFIER: app.introibo.Shots, GENERATE_INFOPLIST_FILE: YES, TEST_TARGET_NAME: Introibo}
+          schemes:
+            Shots:
+              build: {targets: {Introibo: all, Shots: [test]}}
+              test: {targets: [Shots]}
+          YML
+          xcodegen generate --spec shots.yml
+      - name: Walk
+        run: |
+          UDID=$(xcrun simctl list devices available -j | python3 -c 'import json,sys; d=json.load(sys.stdin)["devices"]; print([x["udid"] for k in sorted(d) for x in d[k] if x["name"].startswith("iPhone") and "SE" not in x["name"]][-1])')
+          xcrun simctl boot "$UDID" || true
+          mkdir -p /tmp/shots
+          TEST_RUNNER_SHOT_DIR=/tmp/shots xcodebuild test -project Introibo.xcodeproj -scheme Shots \
+            -destination "id=$UDID" CODE_SIGN_IDENTITY="-" CODE_SIGNING_REQUIRED=NO > /tmp/walk.log 2>&1 || true
+          grep -E "error:|not found:|Test Case .*(passed|failed)|TEST (SUCC|FAIL)|BUILD FAILED" /tmp/walk.log | sort -u | head -60
+          ls /tmp/shots; sips -Z 1400 /tmp/shots/*.png > /dev/null
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ios-shots
+          path: /tmp/shots

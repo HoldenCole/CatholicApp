@@ -160,6 +160,49 @@ def imitation(src):
     print("imitation", write("imitation.json", {"books": out}) // 1000, "kB")
 
 
+# What the cleaning cannot see: chapters that open on a broken line, and words cut
+# in two. Every repair is read off the scan itself (a stray word of the Latin
+# column, a line printed out of its place); where the opening is lost, "[…]" says so.
+REPAIRS = {
+    11: [("Send forth to us, O i Lamb, says Peter of Come,", "Come,")],
+    23: [("(Composed by St Ambrose. It is in the Ambrosian Breviary, for the Sixth Sunday of It is", "It is"), ("the Word Quern of", "the Word of")],
+    26: [("; member thy Saints", "; remember thy Saints"), ("; member thy Spouse", "; remember thy Spouse")],
+    34: [("(Composed by St Ambrose. It is in the Ambrosian Breviary, for the Sixth Sunday of It is", "It is"), ("the Word Quern of", "the Word of")],
+    47: [("(Taken from the ancient Roman-French Missals,) ", "")],
+    50: [("proceedest O from", "proceedest from"), ("from end to a fine end", "from end to end"), ("strength and sweetness come", "strength and sweetness! come")],
+    61: [("Church; a Pontiff", "[…] a Pontiff"), ("martyrdom, Under", "martyrdom, under")],
+    67: [("O ur rival", "Our rival")],
+    72: [("at tempts", "attempts")],
+    77: [("Spirit, to instruct us in the Mystery of the Baptism in the Jordan; but", "[…] but")],
+    99: [("Then axe added", "Then are added")],
+    103: [("That, guided", "[…] that, guided")],
+    122: [("St Mathias is kept on February 25 An", "St. Mathias is kept on February 25. An")],
+    133: [("F. We sue", "We sue")],
+    157: [("hope in fuse thee", "hope in thee")],
+    163: [("candle stick", "candlestick")],
+    186: [("let us be The Hebrew", "let us be glad and rejoice therein. The Hebrew")],
+    214: [("Shep herd", "Shepherd")],
+    217: [("To-DAY", "To-day")],
+    239: [("Comb, O holy", "Come, O holy")],
+    274: [("treasure I”", "treasure!”")],
+    290: [("de bates", "debates")],
+    291: [("24 th", "24th")],
+    321: [("Patriarch: the first", "[…] the first")],
+    323: [("the in comparable", "the incomparable")],
+    342: [("Church during the reign", "Zephyrinus, a Roman by birth, was chosen to govern the Church during the reign")],
+    343: [("over run", "overrun")],
+    407: [("bid! a loving fare well", "bid a loving farewell")],
+    416: [("quali lies", "qualities")],
+}
+
+
+def repaired(i, paras):
+    for seen, meant in REPAIRS.get(i, []):
+        assert any(seen in p for p in paras), (i, seen)
+        paras = [p.replace(seen, meant, 1) for p in paras]
+    return paras
+
+
 def gueranger(g, bible_dir, imit):
     ix = json.load(open(g / "index.json"))["chapters"]
     raw = [(c[0], json.load(open(g / f"{c[0]}.json"))["paras"]) for c in ix]
@@ -172,6 +215,7 @@ def gueranger(g, bible_dir, imit):
             if k != "p": gap = gap or bool(out); continue
             if gap: out.append(""); gap = False                          # something is left out here
             out.append(t.replace("'", "’"))
+        out = repaired(i, out)
         n = sum(map(len, out))
         title = re.sub(r"^[A-Z][a-z]+ \d{1,2}\s*[—–-]+\s*", "", title)
         title = re.sub(r"\s+", " ", title).replace(" Op ", " of ").replace("B. Virgin", "Blessed Virgin").replace("'", "’").strip()

@@ -103,19 +103,27 @@ Built for Catholics who attend the Traditional Latin Mass at FSSP, ICKSP, SSPX, 
 - Mastery tracking per lesson with checkmark seal indicator
 - Overall mastery count displayed on Learn tab and Today screen
 
+### Cella: Your Daily Prayer
+
+- **One plain list for each day**: your prayers, devotions, practices and readings, arranged by time of day or by kind, with a circle to tick
+- **Customize** chooses what is shown: devotions, practices, the daily readings (the Mass's Epistle and Gospel), the saint and the psalm of the day, the Liturgical Year, the *Imitation of Christ*, the homily from Matins, and notes
+- **Spiritualities** to follow, each with its devotions, practices and feasts: Carmelite, Benedictine, Dominican, Franciscan, Ignatian, Salesian
+- **Novenas and chaplets step by step**: the Holy Face novena, chaplet and litany, and the prayers of the library
+- **Library**: the Holy Bible (Douay-Rheims and Clementine Vulgate, 73 books), the *Imitation of Christ* in Latin and English, and Dom Guéranger's *Liturgical Year* in English
+- **On the home page**: a row that opens the Bible where you left it, and a daily quote chosen in Settings (a psalm, the day's Gospel, the *Imitation*, the saints, your own words, or none)
+
 ### Reference Library
 
-- **Knowledge hub** with four sections: References, Propers, History, and Glossary
-- **41 reference articles across 7 categories** covering Catholic doctrine, sacraments, devotional practice, and tradition
+- **Liber**, at the foot of the Schola tab, with four sections: References, Propers, History, and Glossary
+- **42 reference articles across 7 categories** covering Catholic doctrine, sacraments, devotional practice, and tradition
 - **Propers search**: full-text search across the Mass proper formularies by saint name, date, or scripture reference
 - **TLM History timeline**: 20 key events from the Last Supper (33 AD) through present day
 - **Liturgical Glossary**: 25 essential terms with Latin, English, and definitions
-- Quick reference links to key articles (Holy Mass, Baptism, Eucharist, Penance, Rosary)
 - Detail view with dark walnut header, drop cap summary, History Practice Notes sections, and scripture block with Latin and English
 
 ### Saints
 
-- **7 patron saints** with detailed daily practice schedules and 14 saint-specific prayers (2 per saint, Latin and English)
+- **11 patron saints** with detailed daily practice schedules and saint-specific prayers in Latin and English
 - **Interactive daily checklist** with tappable checkboxes for each practice, progress ring showing completion
 - Follow or unfollow a saint with daily streak tracking (resets if a day is skipped)
 - Quote block, charism description, and three practice periods: Morning, Throughout Day, Evening
@@ -132,7 +140,7 @@ Built for Catholics who attend the Traditional Latin Mass at FSSP, ICKSP, SSPX, 
 - **Adjustable text size** via continuous slider (0.8x to 1.4x range, default 1.15x) with live preview
 - **Language mode**: Latin only, English only, or side-by-side bilingual, affecting Missal, Prayers, and Divine Office
 - **Feedback option** in Settings for reporting issues or suggesting features
-- Five-tab navigation: Hodie (Today), Missa (Missal), Oratio (Prayers), Schola (Learn), Liber (Reference)
+- Five-tab navigation: Hodie (Today), Missa (Missal), Oratio (Prayers), Schola (Learn, with the reference library), Cella (your daily prayer)
 
 ---
 
