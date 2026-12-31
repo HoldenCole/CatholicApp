@@ -55,7 +55,7 @@ DO alone:
 | `daily_psalm_fr.json` | The daily psalm verse | Fillion's psalter (`psalter_fr.json`), verbatim |
 | `hours_fr.json` | Hour names, times and introductions | Customary names; introductions translated by hand |
 
-`ui_strings_fr.json` is the interface: the same 980 keys as the Spanish
+`ui_strings_fr.json` is the interface: the same 979 keys as the Spanish
 file, translated by hand from the English wording at the call sites
 ("vous" to the user, the liturgical vocabulary of the French content
 files). Text the code still hard-codes in English, and plural or

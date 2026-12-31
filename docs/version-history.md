@@ -39,6 +39,8 @@ is part of 1.5.
 - **The Holy Face devotions:** litany, chaplet and novena. **Four more
   saints:** John of the Cross, Dominic, Francis of Assisi and Ignatius.
 - **Liber is now in the Schola tab**, at the foot of the page.
+- **The calendar** names the weeks through the year as the 1962 books do,
+  after Epiphany and after Pentecost, no longer "Ordinary Time".
 - **Epistle and Gospel references** filled in for 386 Masses.
 - **Advent** began a week late in years when Christmas falls on a Sunday
   (2033, 2039, 2044, 2050).

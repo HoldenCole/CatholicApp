@@ -65,8 +65,16 @@ struct CalendarDay: Identifiable {
     /// translation when bundled, else just the weekday.
     var englishLine: String { englishName ?? weekdayName }
 
-    /// English season label (for the inline season dividers).
-    var seasonLabel: String? { ordo.flatMap { Self.seasonLabels[$0.season] } }
+    /// Season label for the inline season dividers. The time through the year
+    /// is named as the 1962 books name it: after Epiphany until Septuagesima,
+    /// after Pentecost from then on.
+    var seasonLabel: String? {
+        guard let ordo else { return nil }
+        if ordo.season == "ordinary", Calendar.liturgical.component(.month, from: date) <= 3 {
+            return ContentStore.shared.uiString("calendar.season.time_after_epiphany", "Time after Epiphany")
+        }
+        return Self.seasonLabels[ordo.season]
+    }
     private static var seasonLabels: [String: String] {
         let ui = ContentStore.shared
         return [
@@ -74,7 +82,7 @@ struct CalendarDay: Identifiable {
             "christmas": ui.uiString("calendar.season.christmastide", "Christmastide"),
             "lent": ui.uiString("calendar.season.lent", "Lent"),
             "easter": ui.uiString("calendar.season.eastertide", "Eastertide"),
-            "ordinary": ui.uiString("calendar.season.ordinary_time", "Ordinary Time"),
+            "ordinary": ui.uiString("calendar.season.time_after_pentecost", "Time after Pentecost"),
             "pre-lent": ui.uiString("calendar.season.pre_lent", "Pre-Lent"),
         ]
     }

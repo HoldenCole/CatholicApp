@@ -73,8 +73,16 @@ data class CalendarDay(
      */
     val englishLine: String get() = englishName ?: weekdayName
 
-    /** English season label (for the inline season dividers). */
-    val seasonLabel: String? get() = ordo?.season?.let { seasonLabels[it] }
+    /**
+     * Season label for the inline season dividers. The time through the year
+     * is named as the 1962 books name it: after Epiphany until Septuagesima,
+     * after Pentecost from then on.
+     */
+    val seasonLabel: String?
+        get() = ordo?.season?.let {
+            if (it == "ordinary" && date.monthValue <= 3) ContentStore.uiString("calendar.season.time_after_epiphany", "Time after Epiphany")
+            else seasonLabels[it]
+        }
 
     companion object {
         private val abbrevs: List<String> get() = (0..6).map { LiturgicalNames.weekdayAbbrev(it) }
@@ -85,7 +93,7 @@ data class CalendarDay(
                 "christmas" to ContentStore.uiString("calendar.season.christmastide", "Christmastide"),
                 "lent" to ContentStore.uiString("calendar.season.lent", "Lent"),
                 "easter" to ContentStore.uiString("calendar.season.eastertide", "Eastertide"),
-                "ordinary" to ContentStore.uiString("calendar.season.ordinary_time", "Ordinary Time"),
+                "ordinary" to ContentStore.uiString("calendar.season.time_after_pentecost", "Time after Pentecost"),
                 "pre-lent" to ContentStore.uiString("calendar.season.pre_lent", "Pre-Lent"),
             )
     }

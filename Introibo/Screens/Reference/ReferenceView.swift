@@ -378,7 +378,7 @@ struct GlossaryView: View {
         ("Missa Cantata", "Sung Mass", "A Mass where the celebrant sings the prayers, without deacon and subdeacon."),
         ("Missa Solemnis", "Solemn Mass", "A Mass celebrated with deacon and subdeacon, incense, and full ceremonies."),
         ("Missa Lecta", "Low Mass", "A Mass spoken (not sung) by a single priest, the most common weekday form."),
-        ("Tempus per Annum", "Ordinary Time", "The weeks outside Advent, Christmas, Lent, and Easter."),
+        ("Tempus per Annum", "Time through the Year", "The weeks outside Advent, Christmas, Lent, and Easter."),
         ("Quadragesima", "Lent", "The forty days of penance from Ash Wednesday to Easter."),
         ("Hebdomada Sancta", "Holy Week", "The week from Palm Sunday to Holy Saturday."),
         ("Octava", "Octave", "An eight-day celebration extending a major feast."),
