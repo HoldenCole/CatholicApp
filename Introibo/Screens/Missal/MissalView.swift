@@ -324,6 +324,7 @@ struct MissalView: View {
                     .smallLabel(color: Color.sanctuaryRed)
                     .lineLimit(2)
                     .minimumScaleFactor(0.7)
+                    .layoutPriority(1)
                 Rectangle().fill(Color.sanctuaryRed.opacity(0.5)).frame(height: 1)
             }
             BilingualLine(lat: text.lat, eng: text.eng, sideBySide: true)
@@ -347,6 +348,7 @@ struct MissalView: View {
                     .smallLabel(color: Color.sanctuaryRed)
                     .lineLimit(2)
                     .minimumScaleFactor(0.7)
+                    .layoutPriority(1)
                 Rectangle().fill(Color.sanctuaryRed.opacity(0.5)).frame(height: 1)
             }
             if !reading.ref.isEmpty {

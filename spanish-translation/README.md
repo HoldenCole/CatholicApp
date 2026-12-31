@@ -317,7 +317,7 @@ so integration cannot silently misalign.
   untouched. The validator enforces full coverage and matching `<br>`
   counts.
 - Saints' devotional programs — **COMPLETE: `saints_es.json`**, all 11
-  saints: names, titles, quotes, all 61 practices, penances, and the
+  saints: names, titles, quotes, all 93 practices, penances, and the
   saints' prayers (English side; the Latin texts are untouched).
   St Teresa's Letrilla ("Nada te turbe") and self-offering ("Vuestra
   soy, para Vos nací") and St Josemaría's Camino quote return to their

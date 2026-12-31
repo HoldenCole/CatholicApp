@@ -99,16 +99,16 @@ struct ReferenceListView: View {
 
     private func categoryHeader(_ category: String) -> some View {
         HStack(spacing: 10) {
-            Rectangle().fill(Color.sanctuaryRed.opacity(0.4)).frame(height: 1)
+            Rectangle().fill(Color.sanctuaryRed.opacity(0.4)).frame(minWidth: 12).frame(height: 1)
             Text(category)
                 .appFont(.titleM)
                 .italic()
                 .foregroundStyle(Color.sanctuaryRed)
                 .textCase(.uppercase)
                 .tracking(2)
-                .lineLimit(2)
-                    .minimumScaleFactor(0.7)
-            Rectangle().fill(Color.sanctuaryRed.opacity(0.4)).frame(height: 1)
+                .multilineTextAlignment(.center)
+                .layoutPriority(1)   // the name first, the rules in what is left
+            Rectangle().fill(Color.sanctuaryRed.opacity(0.4)).frame(minWidth: 12).frame(height: 1)
         }
         .padding(.top, 8)
     }

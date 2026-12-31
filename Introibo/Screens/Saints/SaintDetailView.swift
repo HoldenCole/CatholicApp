@@ -274,6 +274,7 @@ struct SaintDetailView: View {
                     .tracking(3)
                     .lineLimit(2)
                     .minimumScaleFactor(0.7)
+                    .layoutPriority(1)
                 Text(".")
                     .foregroundStyle(Color.tertiaryText)
                 Text(ContentStore.shared.uiString("saints.prayers", "Prayers"))
@@ -282,6 +283,7 @@ struct SaintDetailView: View {
                     .foregroundStyle(Color.secondaryText)
                     .lineLimit(2)
                     .minimumScaleFactor(0.7)
+                    .layoutPriority(1)
                 Rectangle().fill(Color.sanctuaryRed.opacity(0.4)).frame(height: 1)
             }
 

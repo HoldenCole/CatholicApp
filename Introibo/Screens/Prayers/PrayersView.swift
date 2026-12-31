@@ -252,6 +252,7 @@ struct PrayersView: View {
                     .tracking(2)
                     .lineLimit(2)
                     .minimumScaleFactor(0.7)
+                    .layoutPriority(1)
                 Rectangle().fill(Color.sanctuaryRed.opacity(0.4)).frame(height: 1)
             }
 

@@ -42,7 +42,7 @@ final class Shots: XCTestCase {
         if e.exists && e.isHittable { e.tap() } else { XCTFail("not found: \(text)", line: line) }
         Thread.sleep(forTimeInterval: 0.6)
     }
-    private func tab(_ name: String) { app.tabBars.buttons[name].tap(); Thread.sleep(forTimeInterval: 0.6) }
+    private func tab(_ name: String) { app.tabBars.buttons[name].firstMatch.tap(); Thread.sleep(forTimeInterval: 0.6) }
     private func back() { app.navigationBars.buttons.element(boundBy: 0).tap(); Thread.sleep(forTimeInterval: 0.6) }
 
     func testHome() {
@@ -65,15 +65,23 @@ final class Shots: XCTestCase {
 
     func testReader() {
         launch()
-        tab("Cella"); tap("Morning"); shot("31-morning"); tap("Begin"); shot("32-reader"); tap("Next"); shot("33-reader-2"); tap("Close", swipes: 0)
-        tap("Evening"); shot("34-evening"); tap("The Imitation of Christ"); shot("35-imitation"); tap("Close", swipes: 0)
-        tap("The Liturgical Year"); shot("36-year")
+        tab("Cella"); tap("Morning"); shot("31-morning"); tap("Begin"); shot("32-reader"); tap("Skip", swipes: 0); shot("33-reader-2"); tap("Close", swipes: 0)
+        tap("Evening"); shot("34-evening"); tap("Begin"); shot("35-imitation"); tap("Close", swipes: 0)
+        tap("The Liturgical Year"); shot("36-year"); tap("Saint", swipes: 0); shot("37-year-today")
     }
 
     func testLiber() {
         launch()
         tab("Schola"); reveal("Glossary"); shot("40-liber"); tap("References"); shot("41-references"); tap("Done", swipes: 0)
         tap("Propers"); shot("42-propers")
+    }
+
+    /// Pages the 1.5 changes touch in passing.
+    func testOthers() {
+        launch()
+        tab("Missa"); shot("60-missa"); reveal("Epístola", 6); shot("61-missa-epistle")
+        tab("Oratio"); reveal("Occasiones"); shot("62-occasiones")
+        tab("Hodie"); tap("Settings", swipes: 0); reveal("Bibliotheca", 25); shot("63-credits")
     }
 
     func testSpanishDark() {
