@@ -31,13 +31,13 @@ object Computus {
     }
 
     /**
-     * First Sunday of Advent of the given [year]. Computed as the Sunday
-     * on or immediately before 27 November -- four Sundays before
-     * Christmas Day, inclusive of Christmas Eve's Sunday if applicable.
+     * First Sunday of Advent of the given [year]: the fourth Sunday before
+     * Christmas Day (27 November to 3 December). Christmas itself never
+     * counts, so when it falls on a Sunday (2033) Advent opens on the 27th.
      */
     fun firstSundayOfAdvent(year: Int): LocalDate {
-        var d = LocalDate.of(year, 12, 25)
-        // Walk back to the nearest Sunday on-or-before Christmas.
+        var d = LocalDate.of(year, 12, 24)
+        // Walk back to the Fourth Sunday of Advent.
         while (d.dayOfWeek != java.time.DayOfWeek.SUNDAY) {
             d = d.minusDays(1)
         }

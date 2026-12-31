@@ -8,6 +8,7 @@ import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.floatPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
+import com.lampstandhq.introibo.data.cella.DailyQuote
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 
@@ -40,6 +41,8 @@ class SettingsRepository(private val context: Context) {
         val TEXT_DARKNESS = floatPreferencesKey(SettingsKey.TEXT_DARKNESS)
         val SHOW_LEONINE_PRAYERS = booleanPreferencesKey(SettingsKey.SHOW_LEONINE_PRAYERS)
         val SHOW_UPCOMING_FEASTS = booleanPreferencesKey(SettingsKey.SHOW_UPCOMING_FEASTS)
+        val HOME_QUOTE = stringPreferencesKey(SettingsKey.HOME_QUOTE)
+        val HOME_QUOTE_OWN = stringPreferencesKey(SettingsKey.HOME_QUOTE_OWN)
         val PRIME_MARTYROLOGY = booleanPreferencesKey(SettingsKey.PRIME_MARTYROLOGY)
         val VERNACULAR_LANG = stringPreferencesKey(SettingsKey.VERNACULAR_LANG)
         val OFFICE_FORM = stringPreferencesKey(SettingsKey.OFFICE_FORM)
@@ -98,6 +101,13 @@ class SettingsRepository(private val context: Context) {
         prefs[PrefsKeys.SHOW_UPCOMING_FEASTS] ?: false
     }
 
+    /** The quote on the Home screen; the psalm of the day by default. */
+    val homeQuote: Flow<DailyQuote.Choice> = context.settingsDataStore.data.map { prefs ->
+        DailyQuote.Choice.fromRaw(prefs[PrefsKeys.HOME_QUOTE])
+    }
+
+    val homeQuoteOwn: Flow<String> = context.settingsDataStore.data.map { it[PrefsKeys.HOME_QUOTE_OWN] ?: "" }
+
     /** Read the Martyrology in the second part of Prime. On by default. */
     val primeMartyrology: Flow<Boolean> = context.settingsDataStore.data.map { prefs ->
         prefs[PrefsKeys.PRIME_MARTYROLOGY] ?: true
@@ -149,6 +159,14 @@ class SettingsRepository(private val context: Context) {
 
     suspend fun setShowUpcomingFeasts(show: Boolean) {
         context.settingsDataStore.edit { it[PrefsKeys.SHOW_UPCOMING_FEASTS] = show }
+    }
+
+    suspend fun setHomeQuote(choice: DailyQuote.Choice) {
+        context.settingsDataStore.edit { it[PrefsKeys.HOME_QUOTE] = choice.rawValue }
+    }
+
+    suspend fun setHomeQuoteOwn(text: String) {
+        context.settingsDataStore.edit { it[PrefsKeys.HOME_QUOTE_OWN] = text }
     }
 
     suspend fun setPrimeMartyrology(on: Boolean) {

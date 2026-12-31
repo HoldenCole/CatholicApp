@@ -3,6 +3,7 @@ package com.lampstandhq.introibo.ui.today
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import com.lampstandhq.introibo.data.cella.DailyQuote
 import com.lampstandhq.introibo.data.content.ContentStore
 import com.lampstandhq.introibo.data.liturgical.LiturgicalContext
 import com.lampstandhq.introibo.data.liturgical.isEmberDay
@@ -52,6 +53,10 @@ class TodayViewModel(application: Application) : AndroidViewModel(application) {
     val showUpcomingFeasts = settingsRepo.showUpcomingFeasts.stateIn(
         viewModelScope, SharingStarted.WhileSubscribed(5_000), false
     )
+
+    val homeQuote = settingsRepo.homeQuote.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), DailyQuote.Choice.NONE)
+    val homeQuoteOwn = settingsRepo.homeQuoteOwn.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), "")
+    val bibleLast = progressRepo.bibleLast.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
     init {
         // Rebuild the context whenever the saved rite or discipline changes —

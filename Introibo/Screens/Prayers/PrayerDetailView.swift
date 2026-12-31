@@ -110,7 +110,9 @@ struct PrayerDetailView: View {
 
     @ViewBuilder
     private func lineBlock(_ line: Prayer.Line, isFirst: Bool) -> some View {
-        if isFirst && LanguageMode.current() == .both {
+        if line.lat.isBlank {
+            BilingualLine(lat: "", eng: line.eng.strippingEm)   // written in the vernacular alone
+        } else if isFirst && LanguageMode.current() == .both {
             HStack(alignment: .firstTextBaseline, spacing: 12) {
                 dropCapText(line.lat.strippingEm)
                     .frame(maxWidth: .infinity, alignment: .leading)

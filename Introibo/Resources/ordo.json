@@ -39805,7 +39805,7 @@
     "rank": 6.9,
     "name": "Dominica I Adventus",
     "color": "violet",
-    "season": "ordinary",
+    "season": "advent",
     "commemoration": null
   },
   "2033-11-28": {
@@ -39816,7 +39816,7 @@
     "rank": 2.1,
     "name": "Feria II infra Hebdomadam I Adventus",
     "color": "violet",
-    "season": "ordinary",
+    "season": "advent",
     "commemoration": null
   },
   "2033-11-29": {
@@ -39827,19 +39827,19 @@
     "rank": 2.1,
     "name": "Feria III infra Hebdomadam I Adventus",
     "color": "violet",
-    "season": "ordinary",
+    "season": "advent",
     "commemoration": "11-29"
   },
   "2033-11-30": {
-    "temporal": "pent25-3",
+    "temporal": "adv1-3",
     "sanctoral": "11-30",
     "winner": "sanctoral",
     "winnerKey": "11-30",
     "rank": 5.0,
     "name": "S. Andreæ Apostoli",
     "color": "red",
-    "season": "ordinary",
-    "commemoration": null
+    "season": "advent",
+    "commemoration": "adv1-3"
   },
   "2033-12-01": {
     "temporal": "adv1-4",
@@ -39849,30 +39849,30 @@
     "rank": 2.1,
     "name": "Feria V infra Hebdomadam I Adventus",
     "color": "violet",
-    "season": "ordinary",
+    "season": "advent",
     "commemoration": null
   },
   "2033-12-02": {
-    "temporal": "pent25-5",
+    "temporal": "adv1-5",
     "sanctoral": "12-02",
     "winner": "sanctoral",
     "winnerKey": "12-02",
     "rank": 2.2,
     "name": "S. Bibianæ Virginis et Martyris",
     "color": "red",
-    "season": "ordinary",
-    "commemoration": null
+    "season": "advent",
+    "commemoration": "adv1-5"
   },
   "2033-12-03": {
-    "temporal": "pent25-6",
+    "temporal": "adv1-6",
     "sanctoral": "12-03",
     "winner": "sanctoral",
     "winnerKey": "12-03",
     "rank": 4.0,
     "name": "S. Francisci Xaverii Confessoris",
     "color": "white",
-    "season": "ordinary",
-    "commemoration": null
+    "season": "advent",
+    "commemoration": "adv1-6"
   },
   "2033-12-04": {
     "temporal": "adv2-0",
@@ -39897,7 +39897,7 @@
     "commemoration": "12-05"
   },
   "2033-12-06": {
-    "temporal": "adv1-2",
+    "temporal": "adv2-2",
     "sanctoral": "12-06",
     "winner": "sanctoral",
     "winnerKey": "12-06",
@@ -39905,10 +39905,10 @@
     "name": "S. Nicolai Episcopi et Confessoris",
     "color": "white",
     "season": "advent",
-    "commemoration": "adv1-2"
+    "commemoration": "adv2-2"
   },
   "2033-12-07": {
-    "temporal": "adv1-3",
+    "temporal": "adv2-3",
     "sanctoral": "12-07",
     "winner": "sanctoral",
     "winnerKey": "12-07",
@@ -39916,10 +39916,10 @@
     "name": "S. Ambrosii Episcopi Confessoris et Ecclesiæ Doctoris",
     "color": "white",
     "season": "advent",
-    "commemoration": "adv1-3"
+    "commemoration": "adv2-3"
   },
   "2033-12-08": {
-    "temporal": "adv1-4",
+    "temporal": "adv2-4",
     "sanctoral": "12-08",
     "winner": "sanctoral",
     "winnerKey": "12-08",
@@ -39927,7 +39927,7 @@
     "name": "In Conceptione Immaculata Beatæ Mariæ Virginis",
     "color": "white",
     "season": "advent",
-    "commemoration": "adv1-4"
+    "commemoration": "adv2-4"
   },
   "2033-12-09": {
     "temporal": "adv2-5",
@@ -39974,7 +39974,7 @@
     "commemoration": null
   },
   "2033-12-13": {
-    "temporal": "adv2-2",
+    "temporal": "adv3-2",
     "sanctoral": "12-13",
     "winner": "sanctoral",
     "winnerKey": "12-13",
@@ -39982,13 +39982,13 @@
     "name": "S. Luciæ Virginis et Martyris",
     "color": "red",
     "season": "advent",
-    "commemoration": "adv2-2"
+    "commemoration": "adv3-2"
   },
   "2033-12-14": {
-    "temporal": "adv2-3",
+    "temporal": "adv3-3",
     "sanctoral": "12-14",
     "winner": "temporal",
-    "winnerKey": "adv2-3",
+    "winnerKey": "adv3-3",
     "rank": 5.0,
     "name": "Feria IV Quattuor Temporum Adventus",
     "color": "violet",
@@ -40007,10 +40007,10 @@
     "commemoration": null
   },
   "2033-12-16": {
-    "temporal": "adv2-5",
+    "temporal": "adv3-5",
     "sanctoral": "12-16",
     "winner": "temporal",
-    "winnerKey": "adv2-5",
+    "winnerKey": "adv3-5",
     "rank": 5.0,
     "name": "Feria VI Quattuor Temporum Adventus",
     "color": "violet",
@@ -40018,10 +40018,10 @@
     "commemoration": "12-16"
   },
   "2033-12-17": {
-    "temporal": "adv2-6",
+    "temporal": "adv3-6",
     "sanctoral": "12-17",
     "winner": "temporal",
-    "winnerKey": "adv2-6",
+    "winnerKey": "adv3-6",
     "rank": 5.0,
     "name": "Sabbato Quattuor Temporum Adventus",
     "color": "violet",
@@ -40062,7 +40062,7 @@
     "commemoration": null
   },
   "2033-12-21": {
-    "temporal": "adv3-3",
+    "temporal": "adv4-3",
     "sanctoral": "12-21",
     "winner": "sanctoral",
     "winnerKey": "12-21",
@@ -40070,7 +40070,7 @@
     "name": "S. Thomæ Apostoli",
     "color": "red",
     "season": "advent",
-    "commemoration": "adv3-3"
+    "commemoration": "adv4-3"
   },
   "2033-12-22": {
     "temporal": "adv4-4",
@@ -40084,18 +40084,18 @@
     "commemoration": null
   },
   "2033-12-23": {
-    "temporal": "adv3-5",
+    "temporal": "adv4-5",
     "sanctoral": "12-23",
     "winner": "temporal",
-    "winnerKey": "adv3-5",
-    "rank": 5.0,
+    "winnerKey": "adv4-5",
+    "rank": 2.1,
     "name": "Feria VI infra Hebdomadam IV Adventus",
     "color": "violet",
     "season": "advent",
     "commemoration": null
   },
   "2033-12-24": {
-    "temporal": "adv3-6",
+    "temporal": "adv4-6",
     "sanctoral": "12-24",
     "winner": "sanctoral",
     "winnerKey": "12-24",
@@ -40103,7 +40103,7 @@
     "name": "In Vigilia Nativitatis Domini",
     "color": "violet",
     "season": "advent",
-    "commemoration": "adv3-6"
+    "commemoration": "adv4-6"
   },
   "2033-12-25": {
     "temporal": "nat00",
@@ -63906,7 +63906,7 @@
     "rank": 6.9,
     "name": "Dominica I Adventus",
     "color": "violet",
-    "season": "ordinary",
+    "season": "advent",
     "commemoration": null
   },
   "2039-11-28": {
@@ -63917,7 +63917,7 @@
     "rank": 2.1,
     "name": "Feria II infra Hebdomadam I Adventus",
     "color": "violet",
-    "season": "ordinary",
+    "season": "advent",
     "commemoration": null
   },
   "2039-11-29": {
@@ -63928,19 +63928,19 @@
     "rank": 2.1,
     "name": "Feria III infra Hebdomadam I Adventus",
     "color": "violet",
-    "season": "ordinary",
+    "season": "advent",
     "commemoration": "11-29"
   },
   "2039-11-30": {
-    "temporal": "pent26-3",
+    "temporal": "adv1-3",
     "sanctoral": "11-30",
     "winner": "sanctoral",
     "winnerKey": "11-30",
     "rank": 5.0,
     "name": "S. Andreæ Apostoli",
     "color": "red",
-    "season": "ordinary",
-    "commemoration": null
+    "season": "advent",
+    "commemoration": "adv1-3"
   },
   "2039-12-01": {
     "temporal": "adv1-4",
@@ -63950,30 +63950,30 @@
     "rank": 2.1,
     "name": "Feria V infra Hebdomadam I Adventus",
     "color": "violet",
-    "season": "ordinary",
+    "season": "advent",
     "commemoration": null
   },
   "2039-12-02": {
-    "temporal": "pent26-5",
+    "temporal": "adv1-5",
     "sanctoral": "12-02",
     "winner": "sanctoral",
     "winnerKey": "12-02",
     "rank": 2.2,
     "name": "S. Bibianæ Virginis et Martyris",
     "color": "red",
-    "season": "ordinary",
-    "commemoration": null
+    "season": "advent",
+    "commemoration": "adv1-5"
   },
   "2039-12-03": {
-    "temporal": "pent26-6",
+    "temporal": "adv1-6",
     "sanctoral": "12-03",
     "winner": "sanctoral",
     "winnerKey": "12-03",
     "rank": 4.0,
     "name": "S. Francisci Xaverii Confessoris",
     "color": "white",
-    "season": "ordinary",
-    "commemoration": null
+    "season": "advent",
+    "commemoration": "adv1-6"
   },
   "2039-12-04": {
     "temporal": "adv2-0",
@@ -63998,7 +63998,7 @@
     "commemoration": "12-05"
   },
   "2039-12-06": {
-    "temporal": "adv1-2",
+    "temporal": "adv2-2",
     "sanctoral": "12-06",
     "winner": "sanctoral",
     "winnerKey": "12-06",
@@ -64006,10 +64006,10 @@
     "name": "S. Nicolai Episcopi et Confessoris",
     "color": "white",
     "season": "advent",
-    "commemoration": "adv1-2"
+    "commemoration": "adv2-2"
   },
   "2039-12-07": {
-    "temporal": "adv1-3",
+    "temporal": "adv2-3",
     "sanctoral": "12-07",
     "winner": "sanctoral",
     "winnerKey": "12-07",
@@ -64017,10 +64017,10 @@
     "name": "S. Ambrosii Episcopi Confessoris et Ecclesiæ Doctoris",
     "color": "white",
     "season": "advent",
-    "commemoration": "adv1-3"
+    "commemoration": "adv2-3"
   },
   "2039-12-08": {
-    "temporal": "adv1-4",
+    "temporal": "adv2-4",
     "sanctoral": "12-08",
     "winner": "sanctoral",
     "winnerKey": "12-08",
@@ -64028,7 +64028,7 @@
     "name": "In Conceptione Immaculata Beatæ Mariæ Virginis",
     "color": "white",
     "season": "advent",
-    "commemoration": "adv1-4"
+    "commemoration": "adv2-4"
   },
   "2039-12-09": {
     "temporal": "adv2-5",
@@ -64075,7 +64075,7 @@
     "commemoration": null
   },
   "2039-12-13": {
-    "temporal": "adv2-2",
+    "temporal": "adv3-2",
     "sanctoral": "12-13",
     "winner": "sanctoral",
     "winnerKey": "12-13",
@@ -64083,13 +64083,13 @@
     "name": "S. Luciæ Virginis et Martyris",
     "color": "red",
     "season": "advent",
-    "commemoration": "adv2-2"
+    "commemoration": "adv3-2"
   },
   "2039-12-14": {
-    "temporal": "adv2-3",
+    "temporal": "adv3-3",
     "sanctoral": "12-14",
     "winner": "temporal",
-    "winnerKey": "adv2-3",
+    "winnerKey": "adv3-3",
     "rank": 5.0,
     "name": "Feria IV Quattuor Temporum Adventus",
     "color": "violet",
@@ -64108,10 +64108,10 @@
     "commemoration": null
   },
   "2039-12-16": {
-    "temporal": "adv2-5",
+    "temporal": "adv3-5",
     "sanctoral": "12-16",
     "winner": "temporal",
-    "winnerKey": "adv2-5",
+    "winnerKey": "adv3-5",
     "rank": 5.0,
     "name": "Feria VI Quattuor Temporum Adventus",
     "color": "violet",
@@ -64119,10 +64119,10 @@
     "commemoration": "12-16"
   },
   "2039-12-17": {
-    "temporal": "adv2-6",
+    "temporal": "adv3-6",
     "sanctoral": "12-17",
     "winner": "temporal",
-    "winnerKey": "adv2-6",
+    "winnerKey": "adv3-6",
     "rank": 5.0,
     "name": "Sabbato Quattuor Temporum Adventus",
     "color": "violet",
@@ -64163,7 +64163,7 @@
     "commemoration": null
   },
   "2039-12-21": {
-    "temporal": "adv3-3",
+    "temporal": "adv4-3",
     "sanctoral": "12-21",
     "winner": "sanctoral",
     "winnerKey": "12-21",
@@ -64171,7 +64171,7 @@
     "name": "S. Thomæ Apostoli",
     "color": "red",
     "season": "advent",
-    "commemoration": "adv3-3"
+    "commemoration": "adv4-3"
   },
   "2039-12-22": {
     "temporal": "adv4-4",
@@ -64185,18 +64185,18 @@
     "commemoration": null
   },
   "2039-12-23": {
-    "temporal": "adv3-5",
+    "temporal": "adv4-5",
     "sanctoral": "12-23",
     "winner": "temporal",
-    "winnerKey": "adv3-5",
-    "rank": 5.0,
+    "winnerKey": "adv4-5",
+    "rank": 2.1,
     "name": "Feria VI infra Hebdomadam IV Adventus",
     "color": "violet",
     "season": "advent",
     "commemoration": null
   },
   "2039-12-24": {
-    "temporal": "adv3-6",
+    "temporal": "adv4-6",
     "sanctoral": "12-24",
     "winner": "sanctoral",
     "winnerKey": "12-24",
@@ -64204,7 +64204,7 @@
     "name": "In Vigilia Nativitatis Domini",
     "color": "violet",
     "season": "advent",
-    "commemoration": "adv3-6"
+    "commemoration": "adv4-6"
   },
   "2039-12-25": {
     "temporal": "nat00",
@@ -84003,7 +84003,7 @@
     "rank": 6.9,
     "name": "Dominica I Adventus",
     "color": "violet",
-    "season": "ordinary",
+    "season": "advent",
     "commemoration": null
   },
   "2044-11-28": {
@@ -84014,7 +84014,7 @@
     "rank": 2.1,
     "name": "Feria II infra Hebdomadam I Adventus",
     "color": "violet",
-    "season": "ordinary",
+    "season": "advent",
     "commemoration": null
   },
   "2044-11-29": {
@@ -84025,19 +84025,19 @@
     "rank": 2.1,
     "name": "Feria III infra Hebdomadam I Adventus",
     "color": "violet",
-    "season": "ordinary",
+    "season": "advent",
     "commemoration": "11-29"
   },
   "2044-11-30": {
-    "temporal": "pent25-3",
+    "temporal": "adv1-3",
     "sanctoral": "11-30",
     "winner": "sanctoral",
     "winnerKey": "11-30",
     "rank": 5.0,
     "name": "S. Andreæ Apostoli",
     "color": "red",
-    "season": "ordinary",
-    "commemoration": null
+    "season": "advent",
+    "commemoration": "adv1-3"
   },
   "2044-12-01": {
     "temporal": "adv1-4",
@@ -84047,30 +84047,30 @@
     "rank": 2.1,
     "name": "Feria V infra Hebdomadam I Adventus",
     "color": "violet",
-    "season": "ordinary",
+    "season": "advent",
     "commemoration": null
   },
   "2044-12-02": {
-    "temporal": "pent25-5",
+    "temporal": "adv1-5",
     "sanctoral": "12-02",
     "winner": "sanctoral",
     "winnerKey": "12-02",
     "rank": 2.2,
     "name": "S. Bibianæ Virginis et Martyris",
     "color": "red",
-    "season": "ordinary",
-    "commemoration": null
+    "season": "advent",
+    "commemoration": "adv1-5"
   },
   "2044-12-03": {
-    "temporal": "pent25-6",
+    "temporal": "adv1-6",
     "sanctoral": "12-03",
     "winner": "sanctoral",
     "winnerKey": "12-03",
     "rank": 4.0,
     "name": "S. Francisci Xaverii Confessoris",
     "color": "white",
-    "season": "ordinary",
-    "commemoration": null
+    "season": "advent",
+    "commemoration": "adv1-6"
   },
   "2044-12-04": {
     "temporal": "adv2-0",
@@ -84095,7 +84095,7 @@
     "commemoration": "12-05"
   },
   "2044-12-06": {
-    "temporal": "adv1-2",
+    "temporal": "adv2-2",
     "sanctoral": "12-06",
     "winner": "sanctoral",
     "winnerKey": "12-06",
@@ -84103,10 +84103,10 @@
     "name": "S. Nicolai Episcopi et Confessoris",
     "color": "white",
     "season": "advent",
-    "commemoration": "adv1-2"
+    "commemoration": "adv2-2"
   },
   "2044-12-07": {
-    "temporal": "adv1-3",
+    "temporal": "adv2-3",
     "sanctoral": "12-07",
     "winner": "sanctoral",
     "winnerKey": "12-07",
@@ -84114,10 +84114,10 @@
     "name": "S. Ambrosii Episcopi Confessoris et Ecclesiæ Doctoris",
     "color": "white",
     "season": "advent",
-    "commemoration": "adv1-3"
+    "commemoration": "adv2-3"
   },
   "2044-12-08": {
-    "temporal": "adv1-4",
+    "temporal": "adv2-4",
     "sanctoral": "12-08",
     "winner": "sanctoral",
     "winnerKey": "12-08",
@@ -84125,7 +84125,7 @@
     "name": "In Conceptione Immaculata Beatæ Mariæ Virginis",
     "color": "white",
     "season": "advent",
-    "commemoration": "adv1-4"
+    "commemoration": "adv2-4"
   },
   "2044-12-09": {
     "temporal": "adv2-5",
@@ -84172,7 +84172,7 @@
     "commemoration": null
   },
   "2044-12-13": {
-    "temporal": "adv2-2",
+    "temporal": "adv3-2",
     "sanctoral": "12-13",
     "winner": "sanctoral",
     "winnerKey": "12-13",
@@ -84180,13 +84180,13 @@
     "name": "S. Luciæ Virginis et Martyris",
     "color": "red",
     "season": "advent",
-    "commemoration": "adv2-2"
+    "commemoration": "adv3-2"
   },
   "2044-12-14": {
-    "temporal": "adv2-3",
+    "temporal": "adv3-3",
     "sanctoral": "12-14",
     "winner": "temporal",
-    "winnerKey": "adv2-3",
+    "winnerKey": "adv3-3",
     "rank": 5.0,
     "name": "Feria IV Quattuor Temporum Adventus",
     "color": "violet",
@@ -84205,10 +84205,10 @@
     "commemoration": null
   },
   "2044-12-16": {
-    "temporal": "adv2-5",
+    "temporal": "adv3-5",
     "sanctoral": "12-16",
     "winner": "temporal",
-    "winnerKey": "adv2-5",
+    "winnerKey": "adv3-5",
     "rank": 5.0,
     "name": "Feria VI Quattuor Temporum Adventus",
     "color": "violet",
@@ -84216,10 +84216,10 @@
     "commemoration": "12-16"
   },
   "2044-12-17": {
-    "temporal": "adv2-6",
+    "temporal": "adv3-6",
     "sanctoral": "12-17",
     "winner": "temporal",
-    "winnerKey": "adv2-6",
+    "winnerKey": "adv3-6",
     "rank": 5.0,
     "name": "Sabbato Quattuor Temporum Adventus",
     "color": "violet",
@@ -84260,7 +84260,7 @@
     "commemoration": null
   },
   "2044-12-21": {
-    "temporal": "adv3-3",
+    "temporal": "adv4-3",
     "sanctoral": "12-21",
     "winner": "sanctoral",
     "winnerKey": "12-21",
@@ -84268,7 +84268,7 @@
     "name": "S. Thomæ Apostoli",
     "color": "red",
     "season": "advent",
-    "commemoration": "adv3-3"
+    "commemoration": "adv4-3"
   },
   "2044-12-22": {
     "temporal": "adv4-4",
@@ -84282,18 +84282,18 @@
     "commemoration": null
   },
   "2044-12-23": {
-    "temporal": "adv3-5",
+    "temporal": "adv4-5",
     "sanctoral": "12-23",
     "winner": "temporal",
-    "winnerKey": "adv3-5",
-    "rank": 5.0,
+    "winnerKey": "adv4-5",
+    "rank": 2.1,
     "name": "Feria VI infra Hebdomadam IV Adventus",
     "color": "violet",
     "season": "advent",
     "commemoration": null
   },
   "2044-12-24": {
-    "temporal": "adv3-6",
+    "temporal": "adv4-6",
     "sanctoral": "12-24",
     "winner": "sanctoral",
     "winnerKey": "12-24",
@@ -84301,7 +84301,7 @@
     "name": "In Vigilia Nativitatis Domini",
     "color": "violet",
     "season": "advent",
-    "commemoration": "adv3-6"
+    "commemoration": "adv4-6"
   },
   "2044-12-25": {
     "temporal": "nat00",
@@ -108104,7 +108104,7 @@
     "rank": 6.9,
     "name": "Dominica I Adventus",
     "color": "violet",
-    "season": "ordinary",
+    "season": "advent",
     "commemoration": null
   },
   "2050-11-28": {
@@ -108115,7 +108115,7 @@
     "rank": 2.1,
     "name": "Feria II infra Hebdomadam I Adventus",
     "color": "violet",
-    "season": "ordinary",
+    "season": "advent",
     "commemoration": null
   },
   "2050-11-29": {
@@ -108126,19 +108126,19 @@
     "rank": 2.1,
     "name": "Feria III infra Hebdomadam I Adventus",
     "color": "violet",
-    "season": "ordinary",
+    "season": "advent",
     "commemoration": "11-29"
   },
   "2050-11-30": {
-    "temporal": "pent26-3",
+    "temporal": "adv1-3",
     "sanctoral": "11-30",
     "winner": "sanctoral",
     "winnerKey": "11-30",
     "rank": 5.0,
     "name": "S. Andreæ Apostoli",
     "color": "red",
-    "season": "ordinary",
-    "commemoration": null
+    "season": "advent",
+    "commemoration": "adv1-3"
   },
   "2050-12-01": {
     "temporal": "adv1-4",
@@ -108148,30 +108148,30 @@
     "rank": 2.1,
     "name": "Feria V infra Hebdomadam I Adventus",
     "color": "violet",
-    "season": "ordinary",
+    "season": "advent",
     "commemoration": null
   },
   "2050-12-02": {
-    "temporal": "pent26-5",
+    "temporal": "adv1-5",
     "sanctoral": "12-02",
     "winner": "sanctoral",
     "winnerKey": "12-02",
     "rank": 2.2,
     "name": "S. Bibianæ Virginis et Martyris",
     "color": "red",
-    "season": "ordinary",
-    "commemoration": null
+    "season": "advent",
+    "commemoration": "adv1-5"
   },
   "2050-12-03": {
-    "temporal": "pent26-6",
+    "temporal": "adv1-6",
     "sanctoral": "12-03",
     "winner": "sanctoral",
     "winnerKey": "12-03",
     "rank": 4.0,
     "name": "S. Francisci Xaverii Confessoris",
     "color": "white",
-    "season": "ordinary",
-    "commemoration": null
+    "season": "advent",
+    "commemoration": "adv1-6"
   },
   "2050-12-04": {
     "temporal": "adv2-0",
@@ -108196,7 +108196,7 @@
     "commemoration": "12-05"
   },
   "2050-12-06": {
-    "temporal": "adv1-2",
+    "temporal": "adv2-2",
     "sanctoral": "12-06",
     "winner": "sanctoral",
     "winnerKey": "12-06",
@@ -108204,10 +108204,10 @@
     "name": "S. Nicolai Episcopi et Confessoris",
     "color": "white",
     "season": "advent",
-    "commemoration": "adv1-2"
+    "commemoration": "adv2-2"
   },
   "2050-12-07": {
-    "temporal": "adv1-3",
+    "temporal": "adv2-3",
     "sanctoral": "12-07",
     "winner": "sanctoral",
     "winnerKey": "12-07",
@@ -108215,10 +108215,10 @@
     "name": "S. Ambrosii Episcopi Confessoris et Ecclesiæ Doctoris",
     "color": "white",
     "season": "advent",
-    "commemoration": "adv1-3"
+    "commemoration": "adv2-3"
   },
   "2050-12-08": {
-    "temporal": "adv1-4",
+    "temporal": "adv2-4",
     "sanctoral": "12-08",
     "winner": "sanctoral",
     "winnerKey": "12-08",
@@ -108226,7 +108226,7 @@
     "name": "In Conceptione Immaculata Beatæ Mariæ Virginis",
     "color": "white",
     "season": "advent",
-    "commemoration": "adv1-4"
+    "commemoration": "adv2-4"
   },
   "2050-12-09": {
     "temporal": "adv2-5",
@@ -108273,7 +108273,7 @@
     "commemoration": null
   },
   "2050-12-13": {
-    "temporal": "adv2-2",
+    "temporal": "adv3-2",
     "sanctoral": "12-13",
     "winner": "sanctoral",
     "winnerKey": "12-13",
@@ -108281,13 +108281,13 @@
     "name": "S. Luciæ Virginis et Martyris",
     "color": "red",
     "season": "advent",
-    "commemoration": "adv2-2"
+    "commemoration": "adv3-2"
   },
   "2050-12-14": {
-    "temporal": "adv2-3",
+    "temporal": "adv3-3",
     "sanctoral": "12-14",
     "winner": "temporal",
-    "winnerKey": "adv2-3",
+    "winnerKey": "adv3-3",
     "rank": 5.0,
     "name": "Feria IV Quattuor Temporum Adventus",
     "color": "violet",
@@ -108306,10 +108306,10 @@
     "commemoration": null
   },
   "2050-12-16": {
-    "temporal": "adv2-5",
+    "temporal": "adv3-5",
     "sanctoral": "12-16",
     "winner": "temporal",
-    "winnerKey": "adv2-5",
+    "winnerKey": "adv3-5",
     "rank": 5.0,
     "name": "Feria VI Quattuor Temporum Adventus",
     "color": "violet",
@@ -108317,10 +108317,10 @@
     "commemoration": "12-16"
   },
   "2050-12-17": {
-    "temporal": "adv2-6",
+    "temporal": "adv3-6",
     "sanctoral": "12-17",
     "winner": "temporal",
-    "winnerKey": "adv2-6",
+    "winnerKey": "adv3-6",
     "rank": 5.0,
     "name": "Sabbato Quattuor Temporum Adventus",
     "color": "violet",
@@ -108361,7 +108361,7 @@
     "commemoration": null
   },
   "2050-12-21": {
-    "temporal": "adv3-3",
+    "temporal": "adv4-3",
     "sanctoral": "12-21",
     "winner": "sanctoral",
     "winnerKey": "12-21",
@@ -108369,7 +108369,7 @@
     "name": "S. Thomæ Apostoli",
     "color": "red",
     "season": "advent",
-    "commemoration": "adv3-3"
+    "commemoration": "adv4-3"
   },
   "2050-12-22": {
     "temporal": "adv4-4",
@@ -108383,18 +108383,18 @@
     "commemoration": null
   },
   "2050-12-23": {
-    "temporal": "adv3-5",
+    "temporal": "adv4-5",
     "sanctoral": "12-23",
     "winner": "temporal",
-    "winnerKey": "adv3-5",
-    "rank": 5.0,
+    "winnerKey": "adv4-5",
+    "rank": 2.1,
     "name": "Feria VI infra Hebdomadam IV Adventus",
     "color": "violet",
     "season": "advent",
     "commemoration": null
   },
   "2050-12-24": {
-    "temporal": "adv3-6",
+    "temporal": "adv4-6",
     "sanctoral": "12-24",
     "winner": "sanctoral",
     "winnerKey": "12-24",
@@ -108402,7 +108402,7 @@
     "name": "In Vigilia Nativitatis Domini",
     "color": "violet",
     "season": "advent",
-    "commemoration": "adv3-6"
+    "commemoration": "adv4-6"
   },
   "2050-12-25": {
     "temporal": "nat00",

@@ -34,6 +34,10 @@ extension String {
         out = out.replacingOccurrences(of: "<br />", with: "\n")
         out = out.replacingOccurrences(of: #"<[^>]+>"#, with: "", options: .regularExpression)
         out = out.replacingOccurrences(of: "&amp;", with: "&")
+        // Divinum Officium writes the sign of the cross as + or ++.
+        if out.contains(" +") {
+            out = out.replacingOccurrences(of: #"(?<= )\+{1,2}(?= )"#, with: "\u{2720}", options: .regularExpression)
+        }
         out = out.replacingOccurrences(of: "&nbsp;", with: " ")
         return out
     }

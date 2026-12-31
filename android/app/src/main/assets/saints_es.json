@@ -304,5 +304,177 @@
     "note_es": "Inspirada en la Introducción a la Vida Devota."
    }
   ]
+ },
+ "johncross": {
+  "name_es": "San Juan de la Cruz",
+  "title_es": "Doctor de la Iglesia · Reformador del Carmelo",
+  "quote_es": "Adonde no hay amor, ponga amor, y sacará amor.",
+  "sections_es": [
+   {
+    "eng_es": "Mañana",
+    "practices_es": [
+     {"t_es": "Comenzar en silencio", "d_es": "Antes que nada, da a Dios unos minutos de silencio. «Una palabra habló el Padre, que fue su Hijo, y esta habla siempre en eterno silencio, y en silencio ha de ser oída del alma»."},
+     {"t_es": "Buscar solo la honra y gloria de Dios", "d_es": "Ofrece el día, y pide no buscar en él tu propio consuelo."},
+     {"t_es": "Leer un versículo del Cantar", "d_es": "Sabía de memoria el Cantar de los Cantares, y pidió oírlo cuando se moría."}
+    ]
+   },
+   {
+    "eng_es": "Durante el día",
+    "practices_es": [
+     {"t_es": "Elegir lo más dificultoso", "d_es": "Cuando dos cosas sean igualmente buenas, inclínate a la que más te cueste, por amor de Nuestro Señor."},
+     {"t_es": "Poner amor donde no lo hay", "d_es": "Haz un favor a alguien que no haya sido bondadoso contigo."},
+     {"t_es": "Vivir escondido", "d_es": "Haz hoy una buena obra que nadie llegue a saber jamás."}
+    ]
+   },
+   {
+    "eng_es": "Noche",
+    "practices_es": [
+     {"t_es": "Oración mental", "d_es": "Quédate un cuarto de hora con Dios en fe, sin pedir sentir nada."},
+     {"t_es": "Examinarte en el amor", "d_es": "«A la tarde te examinarán en el amor». Pregúntate esta noche cómo has amado."}
+    ]
+   }
+  ],
+  "penance_es": "Renuncia hoy a un gusto de los sentidos, y ofréceselo a Dios en silencio.",
+  "prayers_es": [
+   {
+    "title_es": "Oración del alma enamorada",
+    "eng_es": "Míos son los cielos y mía es la tierra; mías son las gentes, los justos son míos y míos los pecadores; los ángeles son míos, y la Madre de Dios, y todas las cosas son mías; y el mismo Dios es mío y para mí, porque Cristo es mío y todo para mí. Pues ¿qué pides y buscas, alma mía? Tuyo es todo esto, y todo es para ti. No te pongas en menos, ni repares en meajas que se caen de la mesa de tu Padre. Sal fuera y gloríate en tu gloria; escóndete en ella y goza, y alcanzarás las peticiones de tu corazón.",
+    "note_es": "De sus Dichos de luz y amor. El texto original es español."
+   },
+   {
+    "title_es": "Colecta de su fiesta",
+    "eng_es": "Oh Dios, que hiciste a tu santo Confesor y Doctor Juan eximio amador de la perfecta abnegación de sí mismo y de la Cruz: concédenos que, siguiendo siempre su imitación, alcancemos la gloria eterna. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo, Dios, por todos los siglos de los siglos. Amén.",
+    "note_es": "24 de noviembre."
+   }
+  ]
+ },
+ "dominic": {
+  "name_es": "Santo Domingo",
+  "title_es": "Fundador de la Orden de Predicadores",
+  "quote_es": "Tened caridad, guardad la humildad y poseed la pobreza voluntaria.",
+  "sections_es": [
+   {
+    "eng_es": "Mañana",
+    "practices_es": [
+     {"t_es": "Inclinarse ante el altar", "d_es": "El primero de sus modos de orar era inclinarse ante el altar, como si Cristo, a quien el altar significa, estuviera allí en persona."},
+     {"t_es": "Asistir a la Santa Misa", "d_es": "Cantaba la Misa casi todos los días, a menudo con lágrimas."},
+     {"t_es": "Llevar contigo el Evangelio", "d_es": "Llevaba siempre consigo el Evangelio de San Mateo y las Epístolas de San Pablo, y los leía tan a menudo que casi los sabía de memoria."}
+    ]
+   },
+   {
+    "eng_es": "Durante el día",
+    "practices_es": [
+     {"t_es": "Hablar con Dios, o de Dios", "d_es": "Decían sus frailes que solo hablaba con Dios o de Dios."},
+     {"t_es": "Estudiar la verdad", "d_es": "Aprende algo de la fe lo bastante bien para explicárselo a otro."},
+     {"t_es": "Ganar un alma", "d_es": "Pedía a Dios una caridad que trabajase por la salvación de los hombres. Ruega, por su nombre, por alguien que esté lejos de la fe."}
+    ]
+   },
+   {
+    "eng_es": "Noche",
+    "practices_es": [
+     {"t_es": "El Rosario", "d_es": "Reza cinco decenas, pensando en los misterios como los predicarías."},
+     {"t_es": "La Salve", "d_es": "Sus frailes la cantan en procesión después de Completas desde los primeros días de la Orden."}
+    ]
+   }
+  ],
+  "penance_es": "Reza esta noche un cuarto de hora más por los pecadores. «Señor, ¿qué será de los pecadores?», solía decir en sus oraciones de la noche.",
+  "prayers_es": [
+   {
+    "title_es": "Oh luz de la Iglesia",
+    "eng_es": "Oh luz de la Iglesia, doctor de la verdad, rosa de paciencia, marfil de castidad, gratuitamente diste a beber el agua de la sabiduría: predicador de la gracia, únenos a los bienaventurados.",
+    "note_es": "La antífona que sus frailes le cantan cada noche."
+   },
+   {
+    "title_es": "Colecta de su fiesta",
+    "eng_es": "Oh Dios, que te dignaste esclarecer a tu Iglesia con los méritos y doctrina del bienaventurado Domingo, Confesor tuyo; concédenos que, por su intercesión, no se vea privada de los auxilios temporales, y que siempre vaya progresando espiritualmente. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo, Dios, por todos los siglos de los siglos. Amén.",
+    "note_es": "4 de agosto."
+   }
+  ]
+ },
+ "francis": {
+  "name_es": "San Francisco de Asís",
+  "title_es": "Fundador de los Frailes Menores · El Pobrecillo de Asís",
+  "quote_es": "El Señor me reveló que dijésemos este saludo: El Señor te dé la paz.",
+  "sections_es": [
+   {
+    "eng_es": "Mañana",
+    "practices_es": [
+     {"t_es": "Adorar a Nuestro Señor en sus iglesias", "d_es": "Cuando pases ante una iglesia, reza como él enseñó a sus hermanos: «Te adoramos, Señor Jesucristo, aquí y en todas tus iglesias que hay en el mundo entero»."},
+     {"t_es": "Alabar a Dios por sus criaturas", "d_es": "Da gracias por el sol, por el agua, por el día."},
+     {"t_es": "Reverencia a los sacerdotes", "d_es": "Honraba a todo sacerdote por causa del Cuerpo y la Sangre de Nuestro Señor, que solo ellos administran. Reza por tus sacerdotes."}
+    ]
+   },
+   {
+    "eng_es": "Durante el día",
+    "practices_es": [
+     {"t_es": "Tener una cosa menos", "d_es": "Da hoy alguna cosa tuya."},
+     {"t_es": "Llevar la paz", "d_es": "Sé el primero en saludar, y el primero en perdonar."},
+     {"t_es": "Servir a quien el mundo evita", "d_es": "El Señor le condujo entre los leprosos, y lo que le había parecido amargo se le convirtió en dulzura."}
+    ]
+   },
+   {
+    "eng_es": "Noche",
+    "practices_es": [
+     {"t_es": "El Vía Crucis", "d_es": "Sigue a Nuestro Señor en su Pasión, aunque sea en una sola Estación."},
+     {"t_es": "Comenzar de nuevo", "d_es": "«Comencemos, hermanos, a servir al Señor nuestro Dios, porque hasta ahora poco o nada hemos hecho», decía hacia el final de su vida."}
+    ]
+   }
+  ],
+  "penance_es": "Guarda ayuno el viernes, como pide su Regla a los hermanos.",
+  "prayers_es": [
+   {
+    "title_es": "Oración para alcanzar el amor divino",
+    "eng_es": "Te suplico, Señor, que la ardiente y dulce fuerza de tu amor absorba mi alma, apartándola de todas las cosas que hay bajo el cielo, para que yo muera por amor de tu amor, como Tú te dignaste morir por amor de mi amor.",
+    "note_es": "Transmitida como suya por San Bernardino de Siena y Ubertino de Casale."
+   },
+   {
+    "title_es": "Colecta de su fiesta",
+    "eng_es": "Oh Dios, que por los méritos de San Francisco, tu Confesor, enriqueciste tu Iglesia con una nueva familia, concédenos que, a imitación suya, despreciemos las cosas terrenas y tengamos la dicha de participar eternamente de los dones celestiales. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo, Dios, por todos los siglos de los siglos. Amén.",
+    "note_es": "4 de octubre."
+   }
+  ]
+ },
+ "ignatius": {
+  "name_es": "San Ignacio de Loyola",
+  "title_es": "Fundador de la Compañía de Jesús",
+  "quote_es": "El hombre es criado para alabar, hacer reverencia y servir a Dios nuestro Señor y, mediante esto, salvar su ánima.",
+  "sections_es": [
+   {
+    "eng_es": "Mañana",
+    "practices_es": [
+     {"t_es": "Ordenar el día a Dios", "d_es": "Pide que todas tus intenciones, acciones y operaciones sean puramente ordenadas en servicio y alabanza de su divina majestad."},
+     {"t_es": "Elegir un defecto", "d_es": "Al levantarte, propón guardarte con diligencia de aquel defecto que más quieres corregir y enmendar."},
+     {"t_es": "Mirar a Cristo", "d_es": "Dedica un cuarto de hora a una escena del Evangelio: las personas, lo que hablan, lo que hacen."}
+    ]
+   },
+   {
+    "eng_es": "Durante el día",
+    "practices_es": [
+     {"t_es": "El examen del mediodía", "d_es": "Repasa la mañana, cuenta tus caídas y propón enmendarte hasta la noche."},
+     {"t_es": "Hallar a Dios en todas las cosas", "d_es": "Búscale en tu trabajo, en la conversación y en las personas con quienes te encuentres."},
+     {"t_es": "Buscar la mayor gloria", "d_es": "Antes de elegir, pregúntate cuál de las dos cosas da a Dios mayor gloria."}
+    ]
+   },
+   {
+    "eng_es": "Noche",
+    "practices_es": [
+     {"t_es": "El examen general", "d_es": "Da gracias; pide luz; recorre el día de hora en hora; pide perdón; propón la enmienda."},
+     {"t_es": "Tomad, Señor, y recibid (Suscipe)", "d_es": "Termina el día entregando a Dios tu libertad, tu memoria, tu entendimiento y tu voluntad."}
+    ]
+   }
+  ],
+  "penance_es": "Toma hoy en la mesa un poco menos de lo que te apetece, y ofrécelo por tus pecados.",
+  "prayers_es": [
+   {
+    "title_es": "Tomad, Señor, y recibid (Suscipe)",
+    "eng_es": "Tomad, Señor, y recibid toda mi libertad, mi memoria, mi entendimiento y toda mi voluntad, todo mi haber y mi poseer; Vos me lo disteis, a Vos, Señor, lo torno; todo es vuestro, disponed a toda vuestra voluntad; dadme vuestro amor y gracia, que esta me basta.",
+    "note_es": "De los Ejercicios Espirituales."
+   },
+   {
+    "title_es": "Colecta de su fiesta",
+    "eng_es": "Oh Dios, que para propagar la mayor gloria de tu nombre fortaleciste la Iglesia militante con un nuevo refuerzo, por medio del bienaventurado Ignacio, concédenos que, combatiendo con su auxilio y a imitación suya en la tierra, merezcamos ser coronados con él en el cielo. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo, Dios, por todos los siglos de los siglos. Amén.",
+    "note_es": "31 de julio."
+   }
+  ]
  }
 }

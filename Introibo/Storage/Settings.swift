@@ -91,6 +91,9 @@ enum SettingsKey {
     /// Read the Martyrology in the second part of Prime (on by default).
     static let primeMartyrology = "settings.primeMartyrology"
     static let vernacularLang = "settings.vernacularLang"
+    /// The quote on the home page (DailyQuote.Choice), and the reader's own words for it.
+    static let homeQuote = "settings.homeQuote"
+    static let homeQuoteOwn = "settings.homeQuoteOwn"
     /// Roman or Monastic Breviary for the Divine Office.
     static let officeForm = "settings.officeForm"
 }

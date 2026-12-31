@@ -11,7 +11,7 @@ sealed class Screen(val route: String) {
     data object Missal    : Screen("missal")
     data object Prayers   : Screen("prayers")
     data object Learn     : Screen("learn")
-    data object Reference : Screen("reference")
+    data object Cella     : Screen("cella")
 
     // ---- Devotion sub-screens ----
     data object Office     : Screen("office")

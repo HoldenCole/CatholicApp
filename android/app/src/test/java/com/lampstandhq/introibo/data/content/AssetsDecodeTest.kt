@@ -1,6 +1,12 @@
 package com.lampstandhq.introibo.data.content
 
+import com.lampstandhq.introibo.data.model.BibleBook
+import com.lampstandhq.introibo.data.model.BibleBookInfo
 import com.lampstandhq.introibo.data.model.ConfessionGuide
+import com.lampstandhq.introibo.data.model.Devotion
+import com.lampstandhq.introibo.data.model.Imitation
+import com.lampstandhq.introibo.data.model.Spirituality
+import com.lampstandhq.introibo.data.model.YearChapter
 import com.lampstandhq.introibo.data.model.MartyrologyData
 import com.lampstandhq.introibo.data.model.ExamenEntry
 import com.lampstandhq.introibo.data.model.Hour
@@ -223,7 +229,7 @@ class AssetsDecodeTest {
         check("missal_propers_es.json", { decode<Map<String, Map<String, String>>>("missal_propers_es.json") }) { it.isNotEmpty() }
         check("missal_readings_es.json", { decode<Map<String, Map<String, String>>>("missal_readings_es.json") }) { it.isNotEmpty() }
         check("stations_es.json", { decode<Map<String, Map<String, String>>>("stations_es.json") }) { it.size == 14 }
-        check("saints_es.json", { decode<Map<String, kotlinx.serialization.json.JsonObject>>("saints_es.json") }) { it.size == 7 }
+        check("saints_es.json", { decode<Map<String, kotlinx.serialization.json.JsonObject>>("saints_es.json") }) { it.size == 11 }
         check("reference_es.json", { decode<Map<String, kotlinx.serialization.json.JsonObject>>("reference_es.json") }) { it.size == 42 }
         check("psalter_es.json", { decode<Map<String, kotlinx.serialization.json.JsonObject>>("psalter_es.json") }) { it.isNotEmpty() }
         check("psalter_weekly_es.json", { decode<Map<String, Map<String, List<String?>>>>("psalter_weekly_es.json") }) { it.isNotEmpty() }
@@ -239,6 +245,28 @@ class AssetsDecodeTest {
         check("daily_psalm_es.json", { decode<Map<String, Map<String, String>>>("daily_psalm_es.json") }) { it.size == 44 && it.values.all { v -> !v["english_es"].isNullOrBlank() } }
         check("confession_examen_es.json", { decode<Map<String, kotlinx.serialization.json.JsonObject>>("confession_examen_es.json") }) { it.size == 10 }
         check("confession_guides_es.json", { decode<Map<String, kotlinx.serialization.json.JsonObject>>("confession_guides_es.json") }) { it.size == 2 }
+
+        // The Cella tab and its library (scripts/library/build_library.py): a novena has nine
+        // days, every school of spirituality links to its own devotions, and every book of
+        // the Bible has the chapters its index gives, verse for verse in both languages.
+        for (l in listOf("", "_es", "_fr")) {
+            check("devotions$l.json", { decode<List<Devotion>>("devotions$l.json") }) { d ->
+                d.isNotEmpty() && d.all { it.days.size == (if (it.isNovena) 9 else 1) && it.days.all { day -> day.steps.isNotEmpty() } }
+            }
+            check("spiritualities$l.json", { decode<List<Spirituality>>("spiritualities$l.json") }) { it.size == 6 && it.all { s -> s.practices.isNotEmpty() } }
+        }
+        val bible = decode<List<BibleBookInfo>>("bible_index.json")
+        check("bible_index.json", { bible }) { it.size == 73 && it.count { b -> b.nt } == 27 }
+        for (b in bible) check("bible_${b.id.lowercase()}.json", { decode<BibleBook>("bible_${b.id.lowercase()}.json") }) {
+            it.lat.size == b.chapters && it.lat.map { c -> c.size } == it.eng.map { c -> c.size } && it.lat.all { c -> c.isNotEmpty() }
+        }
+        check("imitation.json", { decode<Imitation>("imitation.json") }) { it.books.map { b -> b.chapters.size } == listOf(25, 12, 59, 18) }
+        val year = decode<List<YearChapter>>("gueranger_index.json")
+        check("gueranger_index.json", { year }) { it.size == 350 && it.map { c -> c.vol }.toSet().size == 15 }
+        for ((vol, chapters) in year.groupBy { it.vol }) {
+            val name = "gueranger_%02d.json".format(vol)
+            check(name, { decode<Map<String, List<String>>>(name) }) { text -> chapters.all { !text["${it.id}"].isNullOrEmpty() } }
+        }
 
         // Any asset shipped but not covered above would dodge this net —
         // force the list to stay in sync with the assets directory.

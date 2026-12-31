@@ -70,6 +70,11 @@ object ContentStore {
     /** The Schola Latina course in the applied vernacular (schola_<lang>.json, else schola.json). */
     var schola: ScholaCourse = ScholaCourse()
         private set
+    /** The devotions prayed in steps and the schools of spirituality of the Cella tab; whole files per language. */
+    var devotions: List<com.lampstandhq.introibo.data.model.Devotion> = emptyList()
+        private set
+    var spiritualities: List<com.lampstandhq.introibo.data.model.Spirituality> = emptyList()
+        private set
     var missal: List<MissalSection> = emptyList()
         private set
     var mysterySets: List<MysterySetData> = emptyList()
@@ -140,7 +145,9 @@ object ContentStore {
         prayers          = load("prayers.json")            ?: emptyList()
         reference        = load("reference.json")          ?: emptyList()
         saints           = load("saints.json")             ?: emptyList()
-        schola           = loadSchola()
+        schola           = loadWhole("schola") ?: ScholaCourse()
+        devotions        = loadWhole("devotions") ?: emptyList()
+        spiritualities   = loadWhole("spiritualities") ?: emptyList()
         missal           = load("missal.json")             ?: emptyList()
         mysterySets      = load("mysteries.json")          ?: emptyList()
         rosaryPrayers    = load("rosary_prayers.json")     ?: emptyList()
@@ -450,7 +457,9 @@ object ContentStore {
         stations = load("stations.json") ?: emptyList()
         saints = load("saints.json") ?: emptyList()
         reference = load("reference.json") ?: emptyList()
-        schola = loadSchola()
+        schola = loadWhole("schola") ?: ScholaCourse()
+        devotions = loadWhole("devotions") ?: emptyList()
+        spiritualities = loadWhole("spiritualities") ?: emptyList()
         psalterTextData = load("psalter.json") ?: emptyMap()
         psalterWeeklyData = load("psalter_weekly.json") ?: emptyMap()
         communeOffice = load("commune_office.json") ?: emptyMap()
@@ -2184,6 +2193,10 @@ object ContentStore {
     fun saint(slug: String): Saint? =
         saints.firstOrNull { it.slug == slug }
 
+    fun devotion(slug: String) = devotions.firstOrNull { it.slug == slug }
+
+    fun spirituality(id: String?) = spiritualities.firstOrNull { it.id == id }
+
     /** Looks up a reference (or calendar) entry by slug (used by deep-link navigation). */
     fun referenceEntry(slug: String): ReferenceEntry? =
         reference.firstOrNull { it.slug == slug }
@@ -2276,16 +2289,19 @@ object ContentStore {
         }
     }
 
-    /** The course is a whole file per language, not an overlay; English is the fallback. */
-    private fun loadSchola(): ScholaCourse {
+    /** A file kept whole per language (schola_es.json), not as an overlay; English is the fallback. */
+    private inline fun <reified T> loadWhole(base: String): T? {
         val code = appliedVernacular.rawValue
-        if (code != "en") readAsset("schola_$code.json")?.let { text ->
-            try { return json.decodeFromString<ScholaCourse>(text) } catch (e: Exception) {
-                android.util.Log.e("ContentStore", "Failed to load schola_$code.json: ${e.message}")
+        if (code != "en") readAsset("${base}_$code.json")?.let { text ->
+            try { return json.decodeFromString<T>(text) } catch (e: Exception) {
+                android.util.Log.e("ContentStore", "Failed to load ${base}_$code.json: ${e.message}")
             }
         }
-        return load("schola.json") ?: ScholaCourse()
+        return load("$base.json")
     }
+
+    /** The text of an asset, for the books [com.lampstandhq.introibo.data.cella.Library] opens on demand. */
+    internal fun readText(filename: String): String? = readAsset(filename)
 
     private inline fun <reified T> load(filename: String): T? {
         return try {

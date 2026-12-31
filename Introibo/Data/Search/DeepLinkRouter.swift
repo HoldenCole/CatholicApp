@@ -48,7 +48,7 @@ final class DeepLinkRouter {
 
     /// The tab index ContentView should switch to before presenting. Mirrors the
     /// tags in ContentView's TabView (0 Hodie · 1 Missa · 2 Oratio · 3 Schola ·
-    /// 4 Liber). nil = leave the current tab as-is.
+    /// 4 Cella). nil = leave the current tab as-is.
     var requestedTab: Int?
 
     /// The resolved detail to present at the app root. Cleared after consumption.
@@ -150,7 +150,8 @@ final class DeepLinkRouter {
         case .prayer:                       return 2 // Oratio
         case .missal:                       return 1 // Missa
         case .office:                       return 1 // Office is reached from Missa/Today; keep Missa context.
-        case .reference, .calendar, .saint: return 4 // Liber
+        case .reference, .calendar:         return 3 // Liber, in the Schola
+        case .saint:                        return 4 // Cella
         }
     }
 

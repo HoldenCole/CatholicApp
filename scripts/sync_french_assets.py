@@ -12,6 +12,7 @@ Spanish; a file French does not have yet is simply absent, and the apps
 fall back to English for it.
 """
 import json
+import re
 import shutil
 import sys
 from pathlib import Path
@@ -29,6 +30,16 @@ def load(p):
     return json.load(open(p, encoding="utf-8"))
 
 
+def missal_field(src, field):
+    """A field of a formulary; "lesson2_oratio" is inside its second extra lesson (Ember days)."""
+    m = re.match(r"lesson(\d+)_(\w+)$", field)
+    if not m:
+        return src.get(field)
+    lessons = src.get("lessons") or []
+    n = int(m[1]) - 1
+    return lessons[n].get(m[2]) if n < len(lessons) else None
+
+
 def check(name, data):
     """Alignment errors of one overlay against its source asset."""
     errs = []
@@ -43,12 +54,13 @@ def check(name, data):
         src = {**load(ASSETS / "missal_tempora.json"), **load(ASSETS / "missal_sanctoral.json")}
         for k, fields in data.items():
             for f, text in fields.items():
-                lat = ((src.get(k) or {}).get(f) or {}).get("lat")
+                lat = (missal_field(src.get(k) or {}, f) or {}).get("lat")
                 if lat is None:
                     errs.append(f"{k}.{f}: no such field")
-                elif len(text.split("\n")) != len(lat.split("\n")) and f != "sequentia":
-                    # (a Sequence's French may keep DO's stanzas whole)
-                    errs.append(f"{k}.{f}: line count differs from the Latin")
+                elif not text.strip():
+                    errs.append(f"{k}.{f}: empty")
+                # (line counts may differ: a title, an "Alleluia" or DO's own line
+                # breaks are not always in the French; the app shows whole texts)
     elif name == "office_lessons_fr.json":
         n = len(load(ASSETS / "office_lessons.json")["texts"])
         if len(data) != n:
@@ -105,6 +117,14 @@ def check(name, data):
                 errs.append(f"{k}: no such prayer")
             elif len(v["lines_fr"]) != len(src[k]["lines"]):
                 errs.append(f"{k}: {len(v['lines_fr'])} lines for {len(src[k]['lines'])}")
+    elif name in ("devotions_fr.json", "spiritualities_fr.json"):
+        src = load(ASSETS / name.replace("_fr", ""))
+        def same(x):
+            if isinstance(x, dict):
+                return {k: same(v) for k, v in x.items()}
+            return [same(v) for v in x] if isinstance(x, list) else (type(x).__name__, bool(x))
+        if same(data) != same(src):
+            errs.append("shape differs from the English")
     elif name == "martyrology_fr.json":
         src = load(ASSETS / "martyrology.json")
         for k, v in data.get("days", {}).items():

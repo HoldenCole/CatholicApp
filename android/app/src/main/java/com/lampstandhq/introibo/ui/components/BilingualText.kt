@@ -58,6 +58,13 @@ fun BilingualLine(
     // traditional hand missals print Latin where no approved vernacular exists.
     val hasEng = eng.isNotBlank()
 
+    // A prayer that has no Latin (the Golden Arrow, a saint's saying) is read
+    // in the vernacular in every language setting.
+    if (lat.isBlank() && hasEng) {
+        Text(text = cleanEng, style = type.body, color = colors.primaryText, lineHeight = type.body.fontSize * 1.2f)
+        return
+    }
+
     if (sideBySide && languageMode == "both" && hasEng) {
         Row(
             horizontalArrangement = Arrangement.spacedBy(12.dp),

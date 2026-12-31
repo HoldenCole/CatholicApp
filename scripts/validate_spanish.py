@@ -148,6 +148,17 @@ def validate_ordo_names():
     print(f"ordo_names_es.json: {len(es)}/{len(en)} names checked")
 
 
+def missal_field(src, field):
+    """A field of a formulary; "lesson2_oratio" is inside its second extra lesson (Ember days)."""
+    import re
+    m = re.match(r"lesson(\d+)_(\w+)$", field)
+    if not m:
+        return src.get(field)
+    lessons = src.get("lessons") or []
+    n = int(m[1]) - 1
+    return lessons[n].get(m[2]) if n < len(lessons) else None
+
+
 def validate_missal_propers():
     """Tranche-based propers overlay: keys must be real formularies, fields
     must stay inside the imported set (scripture ships separately in
@@ -160,19 +171,19 @@ def validate_missal_propers():
     sanctoral = json.load(open(SRC / "missal_sanctoral.json"))
     allowed = {"introitus", "oratio", "graduale", "gradualeP", "alleluia", "tractus",
                "sequentia", "offertorium", "secreta", "communio",
-               "postcommunio"}
+               "postcommunio", "superpopulum"}
     es = json.load(open(path))
     for key, fields in es.items():
         check(key in tempora or key in sanctoral,
               f"missal_propers[{key}]: no such formulary")
         src = tempora.get(key) or sanctoral.get(key) or {}
         for field, text in fields.items():
-            check(field in allowed,
+            check(field.split("_")[-1] in allowed,
                   f"missal_propers[{key}].{field}: field not importable "
                   "(scripture belongs in missal_readings_es.json)")
             check(isinstance(text, str) and text.strip(),
                   f"missal_propers[{key}].{field}: empty")
-            check(src.get(field) is not None,
+            check(missal_field(src, field) is not None,
                   f"missal_propers[{key}].{field}: English side has no such field")
             for bad in ("@", "&Gloria", "\n$"):
                 check(bad not in text,
@@ -197,17 +208,32 @@ def validate_missal_readings():
               f"missal_readings[{key}]: no such formulary")
         src = tempora.get(key) or sanctoral.get(key) or {}
         for field, text in fields.items():
-            check(field in ("lectio", "evangelium"),
+            check(field.split("_")[-1] in ("lectio", "evangelium"),
                   f"missal_readings[{key}].{field}: not a reading field")
             check(isinstance(text, str) and text.strip(),
                   f"missal_readings[{key}].{field}: empty")
-            check(src.get(field) is not None,
+            check(missal_field(src, field) is not None,
                   f"missal_readings[{key}].{field}: English side has no such field")
             for bad in ("<CM>", "</b>", "<", ">", "  "):
                 check(bad not in text,
                       f"missal_readings[{key}].{field}: markup/artifact in text")
     n = sum(len(v) for v in es.values())
     print(f"missal_readings_es.json: {len(es)} days / {n} fields checked")
+
+
+def validate_cella():
+    """The devotions and the spiritualities: the English files' shape, no text left empty."""
+    def shape(x):
+        if isinstance(x, dict):
+            return {k: shape(v) for k, v in x.items()}
+        return [shape(v) for v in x] if isinstance(x, list) else (type(x).__name__, bool(x))
+    for name in ("devotions", "spiritualities"):
+        path = ES / f"{name}_es.json"
+        if not path.exists():
+            print(f"{name}_es.json: not present (skipped)")
+            continue
+        check(shape(json.load(open(path))) == shape(json.load(open(SRC / f"{name}.json"))), f"{name}: shape differs from the English")
+        print(f"{name}_es.json: checked")
 
 
 def validate_stations():
@@ -454,7 +480,7 @@ def validate_martyrology():
 
 def validate_daily_psalm():
     """The Today screen's rotating psalm verse: every ref the code carries
-    (DailyPsalm.swift, mirrored in TodayScreen.kt) has Torres Amat text."""
+    (DailyPsalm.swift, mirrored in DailyPsalm.kt) has Torres Amat text."""
     import re
     path = ES / "daily_psalm_es.json"
     if not path.exists():
@@ -463,7 +489,7 @@ def validate_daily_psalm():
     es = json.load(open(path))
     swift = Path("Introibo/Data/DailyPsalm.swift").read_text(encoding="utf-8")
     refs = re.findall(r'PsalmVerse\(ref:\s*"([^"]+)"', swift)
-    kt = Path("android/app/src/main/java/com/lampstandhq/introibo/ui/today/TodayScreen.kt").read_text(encoding="utf-8")
+    kt = Path("android/app/src/main/java/com/lampstandhq/introibo/data/cella/DailyPsalm.kt").read_text(encoding="utf-8")
     refs_kt = re.findall(r'PsalmVerse\("([^"]+)"', kt)
     check(refs == refs_kt, f"daily psalm: iOS/Android verse lists differ ({len(refs)} vs {len(refs_kt)})")
     keys = [k for k in es if not k.startswith("_")]
@@ -756,6 +782,8 @@ def validate_office_texts():
     for k, v in es.items():
         check(isinstance(k, str) and k.strip() and k == " ".join(k.split()),
               f"office_texts_es[{k[:40]!r}]: key not normalised")
+        if k == "_":   # DO's empty line
+            continue
         check(isinstance(v, str) and v.strip(), f"office_texts_es[{k[:40]!r}]: empty Spanish")
     print(f"office_texts_es.json: {len(es)} texts checked")
 
@@ -780,6 +808,7 @@ def main():
     validate_martyrology()
     validate_ui_string_keys()
     validate_daily_psalm()
+    validate_cella()
     validate_confession()
     validate_keyed("hours_es.json", "hours.json",
                    ["name_es", "time_es", "intro_es"])

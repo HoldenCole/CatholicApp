@@ -102,6 +102,7 @@ struct ScholaHub: View {
                         WordOfTheDay(course: course).padding(.top, 22)
                     }
                     VocabularyLink(known: progress.knownWords(course).count, onTap: onVocabulary).padding(.top, 22)
+                    LiberSection()
                 }
                 .padding(.horizontal, 20)
                 .padding(.bottom, 40)

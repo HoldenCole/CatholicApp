@@ -111,6 +111,9 @@ final class TutorialManager {
             targetTabIndex = 0
             targetSubScreen = "confession"
         case .reference:
+            targetTabIndex = 3
+            targetSubScreen = nil
+        case .cella:
             targetTabIndex = 4
             targetSubScreen = nil
         }

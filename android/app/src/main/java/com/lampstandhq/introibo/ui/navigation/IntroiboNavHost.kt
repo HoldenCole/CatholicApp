@@ -6,7 +6,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AutoStories
 import androidx.compose.material.icons.filled.Book
-import androidx.compose.material.icons.filled.MenuBook
+import androidx.compose.material.icons.filled.LocalFireDepartment
 import androidx.compose.material.icons.filled.School
 import androidx.compose.material.icons.filled.WbSunny
 import androidx.compose.material3.Icon
@@ -47,7 +47,8 @@ import com.lampstandhq.introibo.ui.prayers.PrayerDetailSheet
 import com.lampstandhq.introibo.ui.prayers.PrayersScreen
 import com.lampstandhq.introibo.ui.calendar.CalendarScreen
 import com.lampstandhq.introibo.ui.reference.ReferenceDetailScreen
-import com.lampstandhq.introibo.ui.reference.ReferenceScreen
+import com.lampstandhq.introibo.ui.cella.cellaGraph
+import com.lampstandhq.introibo.ui.cella.openLink
 import com.lampstandhq.introibo.ui.rosary.RosaryScreen
 import com.lampstandhq.introibo.ui.saints.SaintDetailScreen
 import com.lampstandhq.introibo.ui.saints.SaintsScreen
@@ -74,7 +75,7 @@ private val tabs = listOf(
     TabItem("Missa",  Icons.Filled.Book,        Screen.Missal),
     TabItem("Oratio", Icons.Filled.AutoStories, Screen.Prayers),
     TabItem("Schola", Icons.Filled.School,      Screen.Learn),
-    TabItem("Liber",  Icons.Filled.MenuBook,    Screen.Reference),
+    TabItem("Cella",  Icons.Filled.LocalFireDepartment, Screen.Cella),
 )
 
 // ---------------------------------------------------------------------------
@@ -233,6 +234,7 @@ fun IntroiboNavHost(
                     onNavigateSaints = { navController.navigate(Screen.Saints.route) },
                     onNavigateSearch = { navController.navigate(Screen.Search.route) },
                     onNavigateCalendar = { navController.navigate(Screen.Calendar.route) },
+                    onOpenLink = { navController.openLink(it) },
                 )
             }
             composable(Screen.Settings.route) {
@@ -280,9 +282,7 @@ fun IntroiboNavHost(
             composable(Screen.Learn.route) {
                 LearnScreen()
             }
-            composable(Screen.Reference.route) {
-                ReferenceScreen()
-            }
+            cellaGraph(navController)
 
             // ---- Deep-link detail destinations ----
             // Each resolves its slug (+ optional `pos` anchor) against

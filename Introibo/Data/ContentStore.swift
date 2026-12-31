@@ -15,6 +15,9 @@ final class ContentStore {
     private(set) var saints:         [Saint]           = []
     /// The Schola Latina course in the applied vernacular (schola_<lang>.json, else schola.json).
     private(set) var schola:         ScholaCourse      = ScholaCourse()
+    /// The devotions prayed in steps and the schools of spirituality of the Cella tab; whole files per language.
+    private(set) var devotions:      [Devotion]        = []
+    private(set) var spiritualities: [Spirituality]    = []
     private(set) var missal:         [MissalSection]   = []
     private(set) var mysterySets:    [MysterySetData]  = []
     private(set) var rosaryPrayers:  [RosaryPrayer]    = []
@@ -98,7 +101,9 @@ final class ContentStore {
         prayers           = load("prayers",            as: [Prayer].self)              ?? []
         reference         = load("reference",          as: [ReferenceEntry].self)      ?? []
         saints            = load("saints",             as: [Saint].self)               ?? []
-        schola            = loadSchola()
+        schola            = loadWhole("schola", as: ScholaCourse.self) ?? ScholaCourse()
+        devotions         = loadWhole("devotions", as: [Devotion].self) ?? []
+        spiritualities    = loadWhole("spiritualities", as: [Spirituality].self) ?? []
         missal            = load("missal",             as: [MissalSection].self)       ?? []
         mysterySets       = load("mysteries",          as: [MysterySetData].self)      ?? []
         rosaryPrayers     = load("rosary_prayers",     as: [RosaryPrayer].self)        ?? []
@@ -367,7 +372,9 @@ final class ContentStore {
 
     private func applyVernacularOverlay(_ lang: VernacularLanguage, reloadSources: Bool) {
         vernacular = lang
-        schola = loadSchola()
+        schola = loadWhole("schola", as: ScholaCourse.self) ?? ScholaCourse()
+        devotions = loadWhole("devotions", as: [Devotion].self) ?? []
+        spiritualities = loadWhole("spiritualities", as: [Spirituality].self) ?? []
         dailyPsalmES = [:]
         if reloadSources {
             prayers         = load("prayers",          as: [Prayer].self)             ?? []
@@ -2182,14 +2189,14 @@ final class ContentStore {
         }
     }
 
-    /// The course is a whole file per language, not an overlay; English is the fallback.
-    private func loadSchola() -> ScholaCourse {
+    /// A file kept whole per language (schola_es.json), not as an overlay; English is the fallback.
+    private func loadWhole<T: Decodable>(_ base: String, as type: T.Type) -> T? {
         let code = vernacular.rawValue
-        if code != "en", let url = Bundle.main.url(forResource: "schola_\(code)", withExtension: "json") {
-            do { return try JSONDecoder().decode(ScholaCourse.self, from: Data(contentsOf: url)) }
-            catch { assertionFailure("Failed to decode schola_\(code).json: \(error)") }
+        if code != "en", let url = Bundle.main.url(forResource: "\(base)_\(code)", withExtension: "json") {
+            do { return try JSONDecoder().decode(T.self, from: Data(contentsOf: url)) }
+            catch { assertionFailure("Failed to decode \(base)_\(code).json: \(error)") }
         }
-        return load("schola", as: ScholaCourse.self) ?? ScholaCourse()
+        return load(base, as: type)
     }
 
     private func load<T: Decodable>(_ name: String, as type: T.Type) -> T? {
@@ -2220,6 +2227,10 @@ final class ContentStore {
     func saint(slug: String) -> Saint? {
         saints.first { $0.slug == slug }
     }
+
+    func devotion(_ slug: String) -> Devotion? { devotions.first { $0.slug == slug } }
+
+    func spirituality(_ id: String?) -> Spirituality? { spiritualities.first { $0.id == id } }
 
     /// Looks up a reference (or calendar) entry by slug (used by deep-link navigation).
     func referenceEntry(slug: String) -> ReferenceEntry? {

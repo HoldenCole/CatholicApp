@@ -24,6 +24,7 @@ struct SettingsView: View {
                 leonineSection
                 primeSection
                 homeSection
+                quoteSection
                 penanceSection
                 languageSection
                 vernacularSection
@@ -174,6 +175,40 @@ struct SettingsView: View {
             Text("Hodie · " + ContentStore.shared.uiString("settings.header.home", "Home Screen"))
         } footer: {
             Text(ContentStore.shared.uiString("settings.home.footer", "The full list always remains available on the Calendar."))
+        }
+    }
+
+    // MARK: - The quote on the home page
+
+    @AppStorage(SettingsKey.homeQuote) private var homeQuoteRaw = DailyQuote.Choice.psalm.rawValue
+    @AppStorage(SettingsKey.homeQuoteOwn) private var homeQuoteOwn = ""
+
+    private var quoteSection: some View {
+        Section {
+            ForEach(DailyQuote.Choice.allCases) { q in
+                HStack {
+                    Text(q.label)
+                        .foregroundStyle(Color.primaryText)
+                    Spacer()
+                    if homeQuoteRaw == q.rawValue {
+                        Image(systemName: "checkmark")
+                            .foregroundStyle(Color.sanctuaryRed)
+                    }
+                }
+                .contentShape(Rectangle())
+                .onTapGesture { homeQuoteRaw = q.rawValue }
+                .accessibilityElement(children: .combine)
+                .accessibilityAddTraits(homeQuoteRaw == q.rawValue ? [.isButton, .isSelected] : .isButton)
+                .listRowBackground(Color.pageBackground)
+            }
+            if homeQuoteRaw == DailyQuote.Choice.own.rawValue {
+                TextField(ContentStore.shared.uiString("settings.quote.own_hint", "Write or paste the words here"), text: $homeQuoteOwn, axis: .vertical)
+                    .lineLimit(2...)
+                    .foregroundStyle(Color.primaryText)
+                    .listRowBackground(Color.pageBackground)
+            }
+        } header: {
+            Text(ContentStore.shared.uiString("settings.header.quote", "The Quote on the Home Screen"))
         }
     }
 
@@ -472,6 +507,16 @@ struct SettingsView: View {
                     .appFont(.caption)
                     .italic()
                     .foregroundStyle(Color.tertiaryText)
+            }
+            .listRowBackground(Color.pageBackground)
+            VStack(alignment: .leading, spacing: 10) {
+                Text("Bibliotheca")
+                    .appFont(.subheadline)
+                    .fontWeight(.semibold)
+                    .foregroundStyle(Color.primaryText)
+                Text(ContentStore.shared.uiString("settings.license.library", "The Holy Bible: the Douay-Rheims version as revised by Bishop Challoner, and the Clementine Vulgate. The Imitation of Christ: the translation of Aloysius Croft and Harold Bolton (Milwaukee, 1940), and the Latin. The Liturgical Year: Dom Prosper Guéranger, completed by Dom Lucien Fromage, in the English of Dom Laurence Shepherd and the Benedictines of Stanbrook. The novena of the Holy Face: Manual of the Archconfraternity of the Holy Face, Tours, 1887. The chaplet of the Holy Face: with ecclesiastical approval, Diocese of Wichita, 2025."))
+                    .appFont(.caption)
+                    .foregroundStyle(Color.secondaryText)
             }
             .listRowBackground(Color.pageBackground)
         } header: {

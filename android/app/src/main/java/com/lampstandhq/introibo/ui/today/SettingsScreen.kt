@@ -29,12 +29,15 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Icon
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
@@ -60,10 +63,12 @@ import com.lampstandhq.introibo.storage.settings.OfficeForm
 import com.lampstandhq.introibo.storage.settings.PenanceDiscipline
 import com.lampstandhq.introibo.storage.settings.SettingsRepository
 import com.lampstandhq.introibo.storage.settings.VernacularLanguage
+import com.lampstandhq.introibo.data.cella.DailyQuote
 import com.lampstandhq.introibo.data.content.ContentStore
 import com.lampstandhq.introibo.ui.components.SmallLabel
 import com.lampstandhq.introibo.ui.theme.IntroiboTheme
 import com.lampstandhq.introibo.ui.theme.IntroiboType
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 
 /**
@@ -95,6 +100,7 @@ fun SettingsScreen(
     val showLeonine by settingsRepo.showLeoninePrayers.collectAsState(initial = true)
     val primeMartyrology by settingsRepo.primeMartyrology.collectAsState(initial = true)
     val showUpcoming by settingsRepo.showUpcomingFeasts.collectAsState(initial = false)
+    val homeQuote by settingsRepo.homeQuote.collectAsState(initial = null)
     val vernacular by settingsRepo.vernacularLanguage.collectAsState(initial = VernacularLanguage.ENGLISH)
 
     var showResetConfirm by remember { mutableStateOf(false) }
@@ -290,6 +296,29 @@ fun SettingsScreen(
                 SettingsSectionFooter(
                     text = ContentStore.uiString("settings.home.footer", "The full list always remains available on the Calendar."),
                 )
+            }
+
+            item {
+                SettingsSectionHeader(title = ContentStore.uiString("settings.header.quote", "The Quote on the Home Screen"))
+            }
+            item {
+                DailyQuote.Choice.entries.forEach { q ->
+                    SettingsRadioRow(label = q.label, isSelected = homeQuote == q, onClick = { scope.launch { settingsRepo.setHomeQuote(q) } })
+                }
+                if (homeQuote == DailyQuote.Choice.OWN) {
+                    var own by remember { mutableStateOf<String?>(null) }
+                    LaunchedEffect(Unit) { own = settingsRepo.homeQuoteOwn.first() }
+                    OutlinedTextField(
+                        value = own ?: "",
+                        onValueChange = { v -> if (own != null) { own = v; scope.launch { settingsRepo.setHomeQuoteOwn(v) } } },
+                        placeholder = { Text(ContentStore.uiString("settings.quote.own_hint", "Write or paste the words here"), style = type.bodyIt, color = colors.tertiaryText) },
+                        textStyle = type.body.copy(color = colors.primaryText),
+                        colors = OutlinedTextFieldDefaults.colors(
+                            focusedBorderColor = colors.sanctuaryRed, unfocusedBorderColor = colors.frameLine, cursorColor = colors.sanctuaryRed,
+                        ),
+                        modifier = Modifier.fillMaxWidth().padding(top = 6.dp),
+                    )
+                }
             }
 
             // ---- Penance Section ----
@@ -677,6 +706,21 @@ fun SettingsScreen(
                         text = ContentStore.uiString("settings.license.fr_sources", "Other French texts, through Divinum Officium: the Scripture of Fillion and Crampon, the Bréviaire romain latin-français (Labergerie, 1956), introibo.fr and sanctamissa.org; the Rule of St Benedict in the translation of 1689."),
                         style = type.captionSm.copy(fontStyle = FontStyle.Italic),
                         color = colors.tertiaryText,
+                    )
+                }
+            }
+            item {
+                Column(modifier = Modifier.padding(vertical = 8.dp)) {
+                    Text(
+                        text = "Bibliotheca",
+                        style = type.bodySm.copy(fontFamily = FontFamily.Serif),
+                        color = colors.primaryText,
+                    )
+                    Spacer(Modifier.height(4.dp))
+                    Text(
+                        text = ContentStore.uiString("settings.license.library", "The Holy Bible: the Douay-Rheims version as revised by Bishop Challoner, and the Clementine Vulgate. The Imitation of Christ: the translation of Aloysius Croft and Harold Bolton (Milwaukee, 1940), and the Latin. The Liturgical Year: Dom Prosper Guéranger, completed by Dom Lucien Fromage, in the English of Dom Laurence Shepherd and the Benedictines of Stanbrook. The novena of the Holy Face: Manual of the Archconfraternity of the Holy Face, Tours, 1887. The chaplet of the Holy Face: with ecclesiastical approval, Diocese of Wichita, 2025."),
+                        style = type.captionSm,
+                        color = colors.secondaryText,
                     )
                 }
             }

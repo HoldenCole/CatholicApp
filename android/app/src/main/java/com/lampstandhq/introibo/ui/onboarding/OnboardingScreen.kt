@@ -380,7 +380,7 @@ private fun TraditionPage() {
                 "The Roman Breviary" to "All eight canonical hours as they were prayed before the reforms. Not the Liturgy of the Hours.",
                 "Latin Always" to "Every prayer in Ecclesiastical Latin with faithful English translation. Latin is never hidden or secondary.",
                 "Traditional Penance" to "Friday abstinence, Lenten fast, Ember Days. Choose 1962, 1917, or stricter pre-Pius XII discipline.",
-                "Follow a Patron Saint" to "Daily practice checklists, streak tracking, and prayers for 7 patron saints of the traditional life.",
+                "Follow a Patron Saint" to "Daily practice checklists, streak tracking, and prayers for 11 patron saints of the traditional life.",
             ).forEachIndexed { i, (title, desc) ->
                 TraditionRow(
                     ContentStore.uiString("onboarding.tradition.$i.title", title),
@@ -411,15 +411,15 @@ private fun FeaturesPage() {
 
     // English literals are the defaults; Spanish by index (onboarding.feature.N).
     val features = listOf(
-        "Liturgical Today" to "Daily psalm, penance, season, feast days, and today's Mass propers.",
-        "1962 Missal" to "Complete Ordinary and 574 daily Propers interleaved in correct Mass order.",
-        "67 Prayers" to "Every essential prayer in Latin and English with a personal prayer rule.",
+        "Liturgical Today" to "A daily quote, penance, season, feast days, and today's Mass propers.",
+        "1962 Missal" to "Complete Ordinary and the Propers of every day, interleaved in correct Mass order.",
+        "Prayers" to "Every essential prayer in Latin and English with a personal prayer rule.",
         "Rosary & Stations" to "Interactive bead-by-bead Rosary. 14 Stations with meditations.",
         "Divine Office" to "All 8 canonical hours of the 1962 Breviary.",
         "Confession Guide" to "Examination of conscience and two guided confession paths.",
-        "Follow a Saint" to "7 patron saints with daily practices and streak tracking.",
-        "Learn Latin" to "10 lessons with 97 flashcards and quizzes.",
-        "Reference Library" to "41 articles, 574 searchable propers, TLM history, and glossary.",
+        "Follow a Saint" to "11 patron saints with daily practices and streak tracking.",
+        "Learn Latin" to "16 lessons with exercises and a word review.",
+        "Reference Library" to "Articles, searchable propers, TLM history, and glossary.",
     ).mapIndexed { i, (title, desc) ->
         ContentStore.uiString("onboarding.feature.$i.title", title) to ContentStore.uiString("onboarding.feature.$i.desc", desc)
     }

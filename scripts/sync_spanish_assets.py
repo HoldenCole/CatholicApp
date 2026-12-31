@@ -30,6 +30,8 @@ FILES = [
     "missal_readings_es.json",
     "stations_es.json",
     "saints_es.json",
+    "devotions_es.json",
+    "spiritualities_es.json",
     "reference_es.json",
     "psalter_es.json",
     "psalter_weekly_es.json",

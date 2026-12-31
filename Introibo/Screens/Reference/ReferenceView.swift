@@ -1,141 +1,67 @@
 import SwiftUI
 
-struct ReferenceView: View {
-    @State private var store = ContentStore.shared
-    @State private var selection: ReferenceEntry?
-    @State private var searchText = ""
-    @AppStorage(SettingsKey.theme) private var themeRaw = AppTheme.parchment.rawValue
-    @AppStorage(SettingsKey.language) private var languageRaw = LanguageMode.both.rawValue
-    private var langMode: LanguageMode { LanguageMode(rawValue: languageRaw) ?? .both }
+/// Liber, at the foot of the Schola page: references, propers, history and
+/// glossary, each a plain row that opens its page over the Schola.
+/// Android mirror: LiberSection in ui/reference/ReferenceScreen.kt.
+struct LiberSection: View {
+    @State private var part: Part?
+
+    private enum Part: String, CaseIterable, Identifiable {
+        case references, propers, history, glossary
+        var id: String { rawValue }
+
+        var title: String {
+            switch self {
+            case .references: return ContentStore.shared.uiString("reference.references", "References")
+            case .propers: return ContentStore.shared.uiString("reference.propers", "Propers")
+            case .history: return ContentStore.shared.uiString("reference.history_title", "History")
+            case .glossary: return ContentStore.shared.uiString("reference.glossary", "Glossary")
+            }
+        }
+
+        var sub: String {
+            let store = ContentStore.shared
+            switch self {
+            case .references:
+                return store.uiPlural("reference.articles", store.reference.count, one: "{0} article", other: "{0} articles")
+                    .replacingOccurrences(of: "{0}", with: "\(store.reference.count)")
+            case .propers:
+                return store.uiPlural("reference.formularies", store.allPropers.count, one: "{0} formulary", other: "{0} formularies")
+                    .replacingOccurrences(of: "{0}", with: "\(store.allPropers.count)")
+            case .history: return store.uiString("reference.timeline", "Timeline")
+            case .glossary: return store.uiString("reference.terms", "Liturgical terms")
+            }
+        }
+    }
 
     var body: some View {
-        NavigationStack {
-            ScrollView {
-                VStack(spacing: 28) {
-                    sectionsGrid
-                    quickLinks
-                }
-                .padding(.horizontal, 20)
-                .padding(.top, 24)
-                .padding(.bottom, 40)
-            }
-            .background(Color.pageBackground.ignoresSafeArea())
-            .navigationTitle("Liber")
-            .navigationBarTitleDisplayMode(.inline)
+        VStack(alignment: .leading, spacing: 0) {
+            CellaHead("Liber")
+            ForEach(Part.allCases) { p in CellaRow(title: p.title, sub: p.sub) { part = p } }
         }
-    }
-
-    // MARK: - Sections Grid
-
-    private var sectionsGrid: some View {
-        VStack(spacing: 12) {
-            HStack(spacing: 12) {
-                sectionCard(
-                    icon: "text.book.closed",
-                    title: ContentStore.shared.uiString("reference.references", "References"),
-                    latin: "Encyclopaedia",
-                    count: ContentStore.shared.uiPlural("reference.articles", store.reference.count, one: "{0} article", other: "{0} articles").replacingOccurrences(of: "{0}", with: String(store.reference.count)),
-                    destination: AnyView(ReferenceListView())
-                )
-                sectionCard(
-                    icon: "book.closed",
-                    title: ContentStore.shared.uiString("reference.propers", "Propers"),
-                    latin: "Propria Missae",
-                    count: ContentStore.shared.uiPlural("reference.formularies", store.allPropers.count, one: "{0} formulary", other: "{0} formularies").replacingOccurrences(of: "{0}", with: String(store.allPropers.count)),
-                    destination: AnyView(PropersSearchView())
-                )
-            }
-            HStack(spacing: 12) {
-                sectionCard(
-                    icon: "scroll",
-                    title: ContentStore.shared.uiString("reference.history_title", "History"),
-                    latin: "Historia Missae",
-                    count: ContentStore.shared.uiString("reference.timeline", "Timeline"),
-                    destination: AnyView(TLMHistoryView())
-                )
-                sectionCard(
-                    icon: "character.book.closed",
-                    title: ContentStore.shared.uiString("reference.glossary", "Glossary"),
-                    latin: "Glossarium",
-                    count: ContentStore.shared.uiString("reference.terms", "Liturgical terms"),
-                    destination: AnyView(GlossaryView())
-                )
-            }
-        }
-    }
-
-    private func sectionCard(icon: String, title: String, latin: String, count: String, destination: AnyView) -> some View {
-        NavigationLink(destination: destination) {
-            VStack(spacing: 8) {
-                Image(systemName: icon)
-                    .appFont(.scaledSystem(24))
-                    .foregroundStyle(Color.sanctuaryRed)
-                Text(title)
-                    .appFont(.titleM)
-                    .italic()
-                    .foregroundStyle(Color.primaryText)
-                if langMode != .vernacular {
-                    Text(latin)
-                        .appFont(.captionSm)
-                        .italic()
-                        .foregroundStyle(Color.secondaryText)
-                }
-                Text(count)
-                    .appFont(.captionSm)
-                    .foregroundStyle(Color.tertiaryText)
-            }
-            .frame(maxWidth: .infinity)
-            .padding(.vertical, 20)
-            .overlay(Rectangle().stroke(Color.frameLine, lineWidth: 0.5))
-            .contentShape(Rectangle())
-        }
-        .buttonStyle(.plain)
-    }
-
-    // MARK: - Quick Links
-
-    private var quickLinks: some View {
-        VStack(alignment: .leading, spacing: 14) {
-            HStack(spacing: 10) {
-                Rectangle().fill(Color.goldLeaf.opacity(0.4)).frame(height: 0.5)
-                Text(ContentStore.shared.uiString("reference.quick", "Quick Reference"))
-                    .appFont(.captionSm)
-                    .italic()
-                    .foregroundStyle(Color.secondaryText)
-                    .lineLimit(2)
-                    .minimumScaleFactor(0.7)
-                Rectangle().fill(Color.goldLeaf.opacity(0.4)).frame(height: 0.5)
-            }
-
-            // Keyed by slug so the links survive the vernacular overlay of titles.
-            ForEach(["mass-mass", "mass-baptism", "mass-eucharist", "mass-penance", "pray-rosary"], id: \.self) { slug in
-                if let entry = store.reference.first(where: { $0.slug == slug }) {
-                    Button { selection = entry } label: {
-                        HStack {
-                            Text(entry.title)
-                                .appFont(.titleM)
-                                .italic()
-                                .foregroundStyle(Color.primaryText)
-                            Spacer()
-                            Image(systemName: "chevron.right")
-                                .appFont(.scaledSystem(10))
-                                .foregroundStyle(Color.tertiaryText)
-                        }
-                        .padding(.vertical, 4)
-                        .contentShape(Rectangle())
+        .yieldsToDeepLinks($part)
+        .fullScreenCover(item: $part) { p in
+            NavigationStack {
+                Group {
+                    switch p {
+                    case .references: ReferenceListView()
+                    case .propers: PropersSearchView()
+                    case .history: TLMHistoryView()
+                    case .glossary: GlossaryView()
                     }
-                    .buttonStyle(.plain)
+                }
+                .toolbar {
+                    ToolbarItem(placement: .navigationBarLeading) {
+                        Button(ContentStore.shared.uiString("common.done", "Done")) { part = nil }
+                            .foregroundStyle(Color.sanctuaryRed)
+                    }
                 }
             }
-        }
-        .yieldsToDeepLinks($selection)
-        .sheet(item: $selection) { entry in
-            ReferenceDetailView(entry: entry)
         }
     }
 }
 
-// MARK: - Reference List (old Liber content)
+// MARK: - Reference List
 
 struct ReferenceListView: View {
     @State private var store = ContentStore.shared
@@ -493,4 +419,4 @@ struct GlossaryView: View {
     }
 }
 
-#Preview { ReferenceView() }
+#Preview { NavigationStack { ReferenceListView() } }

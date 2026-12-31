@@ -6273,5 +6273,313 @@
         "eng": "May the almighty and merciful Lord, the Father, the Son, ✠ and the Holy Ghost, bless and keep us. ℟. Amen."
       }
     ]
+  },
+  {
+    "slug": "golden-arrow",
+    "title": "Sagítta Áurea",
+    "eng": "The Golden Arrow",
+    "category": "Devotiónes",
+    "note": "An act of praise in reparation for blasphemies against the Holy Name of God, received by Sister Marie de Saint-Pierre of the Carmel of Tours in 1843. It is said three times, in honor of the three Persons of the Holy Trinity.",
+    "lines": [
+      {
+        "lat": "",
+        "eng": "May the most holy, most sacred, most adorable, most incomprehensible and ineffable Name of God be forever praised, blessed, loved, adored and glorified, in heaven, on earth and in hell, by all the creatures of God, and by the Sacred Heart of our Lord Jesus Christ in the most Holy Sacrament of the Altar. Amen."
+      }
+    ],
+    "occasions": [
+      "Morning"
+    ]
+  },
+  {
+    "slug": "litaniaeSanctaeFaciei",
+    "title": "Litaníæ Sanctæ Fáciei",
+    "eng": "Litany of the Holy Face",
+    "category": "Devotiónes",
+    "note": "Composed by Sister Marie de Saint-Pierre, Carmelite of Tours, in reparation for blasphemies and for the conversion of blasphemers. Approved by the Archbishop of Tours in 1847; Pius IX attached an indulgence to it in 1853.",
+    "lines": [
+      {
+        "lat": "Kýrie, eléison.",
+        "eng": "Lord, have mercy on us."
+      },
+      {
+        "lat": "Christe, eléison.",
+        "eng": "Christ, have mercy on us."
+      },
+      {
+        "lat": "Kýrie, eléison.",
+        "eng": "Lord, have mercy on us."
+      },
+      {
+        "lat": "Christe, audi nos.",
+        "eng": "Christ, hear us."
+      },
+      {
+        "lat": "Christe, exáudi nos.",
+        "eng": "Christ, graciously hear us."
+      },
+      {
+        "lat": "Sancta Virgo María, ora pro nobis.",
+        "eng": "Holy Virgin Mary, pray for us."
+      },
+      {
+        "lat": "",
+        "eng": "O adorable Face, which was adored with profound respect by Mary and Joseph when they saw Thee for the first time, have mercy on us."
+      },
+      {
+        "lat": "",
+        "eng": "O adorable Face, which in the Stable of Bethlehem didst ravish with joy the angels, the shepherds and the Magi, have mercy on us."
+      },
+      {
+        "lat": "",
+        "eng": "O adorable Face, which in the Temple didst transpierce with a dart of love the saintly old man Simeon and the prophetess Anna, have mercy on us."
+      },
+      {
+        "lat": "",
+        "eng": "O adorable Face, which was bathed in tears in Thy holy infancy, have mercy on us."
+      },
+      {
+        "lat": "",
+        "eng": "O adorable Face, which, when Thou didst appear in the Temple at twelve years of age, didst fill with admiration the Doctors of the law, have mercy on us."
+      },
+      {
+        "lat": "",
+        "eng": "O adorable Face, white with purity and ruddy with charity, have mercy on us."
+      },
+      {
+        "lat": "",
+        "eng": "O adorable Face, more beautiful than the sun, more lovely than the moon, more brilliant than the stars, have mercy on us."
+      },
+      {
+        "lat": "",
+        "eng": "O adorable Face, fresher than the roses of spring, have mercy on us."
+      },
+      {
+        "lat": "",
+        "eng": "O adorable Face, more precious than gold, silver, and diamonds, have mercy on us."
+      },
+      {
+        "lat": "",
+        "eng": "O adorable Face, whose charms are so ravishing, and whose grace is so attractive, have mercy on us."
+      },
+      {
+        "lat": "",
+        "eng": "O adorable Face, whose every feature is characterized by nobility, have mercy on us."
+      },
+      {
+        "lat": "",
+        "eng": "O adorable Face, contemplated by angels, have mercy on us."
+      },
+      {
+        "lat": "",
+        "eng": "O adorable Face, sweet delectation of the Saints, have mercy on us."
+      },
+      {
+        "lat": "",
+        "eng": "O adorable Face, masterpiece of the Holy Ghost, in which the Eternal Father is well pleased, have mercy on us."
+      },
+      {
+        "lat": "",
+        "eng": "O adorable Face, delight of Mary and of Joseph, have mercy on us."
+      },
+      {
+        "lat": "",
+        "eng": "O adorable Face, ineffable mirror of the Divine perfections, have mercy on us."
+      },
+      {
+        "lat": "",
+        "eng": "O adorable Face, whose beauty is always ancient and always new, have mercy on us."
+      },
+      {
+        "lat": "",
+        "eng": "O adorable Face, which appeasest the wrath of God, have mercy on us."
+      },
+      {
+        "lat": "",
+        "eng": "O adorable Face, which makest the devils tremble, have mercy on us."
+      },
+      {
+        "lat": "",
+        "eng": "O adorable Face, treasure of graces and of blessings, have mercy on us."
+      },
+      {
+        "lat": "",
+        "eng": "O adorable Face, exposed in the desert to the inclemencies of the weather, have mercy on us."
+      },
+      {
+        "lat": "",
+        "eng": "O adorable Face, scorched with the heat of the sun and bathed with sweat in Thy journeys, have mercy on us."
+      },
+      {
+        "lat": "",
+        "eng": "O adorable Face, whose expression is all divine, have mercy on us."
+      },
+      {
+        "lat": "",
+        "eng": "O adorable Face, whose modesty and sweetness attracted both the just and sinners, have mercy on us."
+      },
+      {
+        "lat": "",
+        "eng": "O adorable Face, which gavest a holy kiss to the little children, after having blessed them, have mercy on us."
+      },
+      {
+        "lat": "",
+        "eng": "O adorable Face, troubled and weeping at the tomb of Lazarus, have mercy on us."
+      },
+      {
+        "lat": "",
+        "eng": "O adorable Face, brilliant as the sun, and radiant with glory on Mount Tabor, have mercy on us."
+      },
+      {
+        "lat": "",
+        "eng": "O adorable Face, sorrowful at the sight of Jerusalem, and shedding tears on that ungrateful city, have mercy on us."
+      },
+      {
+        "lat": "",
+        "eng": "O adorable Face, bowed to the earth, in the Garden of Olives, and covered with confusion for our sins, have mercy on us."
+      },
+      {
+        "lat": "",
+        "eng": "O adorable Face, bathed in a bloody sweat, have mercy on us."
+      },
+      {
+        "lat": "",
+        "eng": "O adorable Face, kissed by the traitor Judas, have mercy on us."
+      },
+      {
+        "lat": "",
+        "eng": "O adorable Face, whose sanctity and majesty smote the soldiers with fear and cast them to the ground, have mercy on us."
+      },
+      {
+        "lat": "",
+        "eng": "O adorable Face, struck by a vile servant, shamefully blindfolded, and profaned by the sacrilegious hands of Thine enemies, have mercy on us."
+      },
+      {
+        "lat": "",
+        "eng": "O adorable Face, defiled with spittle and bruised by innumerable buffets and blows, have mercy on us."
+      },
+      {
+        "lat": "",
+        "eng": "O adorable Face, whose Divine look wounded the heart of Peter, with a dart of sorrow and love, have mercy on us."
+      },
+      {
+        "lat": "",
+        "eng": "O adorable Face, humbled for us at the tribunals of Jerusalem, have mercy on us."
+      },
+      {
+        "lat": "",
+        "eng": "O adorable Face, which didst preserve Thy serenity when Pilate pronounced the fatal sentence, have mercy on us."
+      },
+      {
+        "lat": "",
+        "eng": "O adorable Face, covered with sweat and blood, and falling in the mire under the heavy weight of the Cross, have mercy on us."
+      },
+      {
+        "lat": "",
+        "eng": "O adorable Face, worthy of all our respect, veneration and worship, have mercy on us."
+      },
+      {
+        "lat": "",
+        "eng": "O adorable Face, wiped with a veil by a pious woman, on the road to Calvary, have mercy on us."
+      },
+      {
+        "lat": "",
+        "eng": "O adorable Face, raised on the instrument of most shameful punishment, have mercy on us."
+      },
+      {
+        "lat": "",
+        "eng": "O adorable Face, whose brow was crowned with thorns, have mercy on us."
+      },
+      {
+        "lat": "",
+        "eng": "O adorable Face, whose eyes were filled with tears of blood, have mercy on us."
+      },
+      {
+        "lat": "",
+        "eng": "O adorable Face, into whose mouth was poured gall and vinegar, have mercy on us."
+      },
+      {
+        "lat": "",
+        "eng": "O adorable Face, whose hair and beard were plucked out by the executioners, have mercy on us."
+      },
+      {
+        "lat": "",
+        "eng": "O adorable Face, which was made like to that of a leper, have mercy on us."
+      },
+      {
+        "lat": "",
+        "eng": "O adorable Face, whose incomparable beauty was obscured under the dreadful cloud of the sins of the world, have mercy on us."
+      },
+      {
+        "lat": "",
+        "eng": "O adorable Face, covered with the sad shades of death, have mercy on us."
+      },
+      {
+        "lat": "",
+        "eng": "O adorable Face, washed and anointed by Mary and the holy women and wrapped in a shroud, have mercy on us."
+      },
+      {
+        "lat": "",
+        "eng": "O adorable Face, inclosed in the sepulchre, have mercy on us."
+      },
+      {
+        "lat": "",
+        "eng": "O adorable Face, all resplendent with glory and beauty on the day of the Resurrection, have mercy on us."
+      },
+      {
+        "lat": "",
+        "eng": "O adorable Face, all dazzling with light at the moment of Thy Ascension, have mercy on us."
+      },
+      {
+        "lat": "",
+        "eng": "O adorable Face, hidden in the Eucharist, have mercy on us."
+      },
+      {
+        "lat": "",
+        "eng": "O adorable Face, which wilt appear at the end of time in the clouds with great power and majesty, have mercy on us."
+      },
+      {
+        "lat": "",
+        "eng": "O adorable Face, which wilt cause sinners to tremble, have mercy on us."
+      },
+      {
+        "lat": "",
+        "eng": "O adorable Face, which wilt fill the just with joy for all eternity, have mercy on us."
+      },
+      {
+        "lat": "Agnus Dei, qui tollis peccáta mundi, parce nobis, Dómine.",
+        "eng": "Lamb of God, who takest away the sins of the world, spare us, O Lord."
+      },
+      {
+        "lat": "Agnus Dei, qui tollis peccáta mundi, exáudi nos, Dómine.",
+        "eng": "Lamb of God, who takest away the sins of the world, graciously hear us, O Lord."
+      },
+      {
+        "lat": "Agnus Dei, qui tollis peccáta mundi, miserére nobis.",
+        "eng": "Lamb of God, who takest away the sins of the world, have mercy on us."
+      }
+    ],
+    "occasions": [
+      "Litanies"
+    ]
+  },
+  {
+    "slug": "adoramus-te",
+    "title": "Adorámus Te",
+    "eng": "We Adore Thee, Lord Jesus Christ",
+    "category": "Devotiónes",
+    "note": "St. Francis prayed this in every church, and left it to his brothers in his Testament.",
+    "lines": [
+      {
+        "lat": "Adorámus te, Dómine Jesu Christe, hic et ad omnes ecclésias tuas, quæ sunt in toto mundo,",
+        "eng": "We adore Thee, Lord Jesus Christ, here and in all Thy churches which are in the whole world,"
+      },
+      {
+        "lat": "et benedícimus tibi, quia per sanctam crucem tuam redemísti mundum.",
+        "eng": "and we bless Thee because by Thy holy cross Thou hast redeemed the world."
+      }
+    ],
+    "occasions": [
+      "Eucharistic"
+    ]
   }
 ]

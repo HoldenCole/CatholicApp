@@ -89,6 +89,16 @@ private val tutorialStepsEN = listOf(
         ),
     ),
     TutorialStep(
+        title = "Cella",
+        items = listOf(
+            "Your prayers, devotions, practices and readings for each day, in one list",
+            "Choose a spirituality, such as the Carmelite or the Benedictine, and follow what it recommends",
+            "Pray a novena or a chaplet step by step",
+            "Read the Douay-Rheims Bible, the Imitation of Christ and Dom Guéranger’s Liturgical Year",
+            "Tap Customize to choose what is shown",
+        ),
+    ),
+    TutorialStep(
         title = "Settings",
         items = listOf(
             "Choose your Missal rite: 1962, 1955, or pre-1955 rubrics",
@@ -104,7 +114,7 @@ private val tutorialStepsEN = listOf(
             "Interactive bead-by-bead Rosary with three traditional mystery sets",
             "14 Stations of the Cross with meditations and Stabat Mater",
             "Every hour of the Divine Office, from Matins to Compline",
-            "Learn Latin with 10 lessons, flashcards, and quizzes",
+            "Learn the Latin of the Mass in the Schola, lesson by lesson",
             "Confession guide with examination of conscience",
         ),
     ),

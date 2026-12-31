@@ -108,7 +108,7 @@ enum UserProgress {
 
     // MARK: - Prayer Rule
 
-    struct PrayerRule: Codable {
+    struct PrayerRule: Codable, Equatable {
         var morning: [String]
         var midday: [String]
         var evening: [String]
@@ -116,6 +116,7 @@ enum UserProgress {
         var allSlugs: [String] { morning + midday + evening }
         var totalCount: Int { allSlugs.count }
         var isEmpty: Bool { morning.isEmpty && midday.isEmpty && evening.isEmpty }
+        var byTime: [(at: String, slugs: [String])] { [("morning", morning), ("midday", midday), ("evening", evening)] }
     }
 
     static func prayerRule() -> PrayerRule {
@@ -129,6 +130,7 @@ enum UserProgress {
     static func savePrayerRule(_ rule: PrayerRule) {
         if let data = try? JSONEncoder().encode(rule) {
             defaults.set(data, forKey: ProgressKey.prayerRule)
+            CellaChanges.note()
         }
     }
 
@@ -173,6 +175,7 @@ enum UserProgress {
         }
         if let data = try? JSONEncoder().encode(Array(current).sorted()) {
             defaults.set(data, forKey: prayerChecklistKey(for: date))
+            CellaChanges.note()
         }
     }
 
@@ -220,7 +223,7 @@ enum UserProgress {
     static func resetAll() {
         PrayerNotificationManager.cancelAll()
         for key in defaults.dictionaryRepresentation().keys {
-            if key.hasPrefix("saints.") || key.hasPrefix("rosary.") || key.hasPrefix("learn.") || key.hasPrefix("schola.") || key.hasPrefix("prayers.") || key.hasPrefix("notifications.") {
+            if key.hasPrefix("saints.") || key.hasPrefix("rosary.") || key.hasPrefix("learn.") || key.hasPrefix("schola.") || key.hasPrefix("cella.") || key.hasPrefix("prayers.") || key.hasPrefix("notifications.") {
                 defaults.removeObject(forKey: key)
             }
         }
@@ -228,11 +231,14 @@ enum UserProgress {
 }
 
 // Day-granularity ISO formatter used across the module. Pulled out so
-// callers don't create a new instance on every call.
+// callers don't create a new instance on every call. It works in the reader's
+// own time zone: in UTC, its default, a day in the Americas would end in the
+// evening and be read back as the day before.
 extension ISO8601DateFormatter {
     static let dayOnly: ISO8601DateFormatter = {
         let f = ISO8601DateFormatter()
         f.formatOptions = [.withFullDate]
+        f.timeZone = .autoupdatingCurrent
         return f
     }()
 }

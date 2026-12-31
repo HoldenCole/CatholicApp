@@ -14,6 +14,10 @@ enum DailyPrayer {
         "teresa":  ["suscipe", "anima", "morning", "memorare", "ave", "pater", "actusContr"],
         "escriva": ["morning", "suscipe", "anima", "adoroTe", "pater", "ave", "actusContr"],
         "desales": ["morning", "salve", "memorare", "ave", "pater", "actusContr", "gloriaPatri"],
+        "johncross": ["anima", "morning", "actusContr", "salve", "adoroTe", "pater", "ave"],
+        "dominic": ["ave", "salve", "gloriaPatri", "pater", "memorare", "morning", "actusContr"],
+        "francis": ["adoramus-te", "pater", "crucifix", "morning", "gloriaPatri", "ave", "actusContr"],
+        "ignatius": ["suscipe", "anima", "morning", "pater", "ave", "actusContr", "memorare"],
     ]
 
     static func slug(for ctx: LiturgicalContext) -> String {

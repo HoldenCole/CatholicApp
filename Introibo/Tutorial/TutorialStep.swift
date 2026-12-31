@@ -29,6 +29,7 @@ enum FeatureTutorial: String, CaseIterable, Identifiable {
     case learn          = "learn"
     case confession     = "confession"
     case reference      = "reference"
+    case cella          = "cella"
 
     var id: String { rawValue }
 
@@ -44,6 +45,7 @@ enum FeatureTutorial: String, CaseIterable, Identifiable {
         case .learn:          return ContentStore.shared.uiString("tutorial.feature.learn", "Latin Learning")
         case .confession:     return ContentStore.shared.uiString("tutorial.feature.confession", "Confession Guide")
         case .reference:      return ContentStore.shared.uiString("tutorial.feature.reference", "Reference Library")
+        case .cella:          return ContentStore.shared.uiString("tutorial.feature.cella", "Your Daily Prayer")
         }
     }
 
@@ -58,7 +60,8 @@ enum FeatureTutorial: String, CaseIterable, Identifiable {
         case .saints:         return "Sancti Patroni"
         case .learn:          return "Schola"
         case .confession:     return "Confessio"
-        case .reference:      return "Encyclopaedia"
+        case .reference:      return "Liber"
+        case .cella:          return "Cella"
         }
     }
 
@@ -74,6 +77,7 @@ enum FeatureTutorial: String, CaseIterable, Identifiable {
         case .learn:          return "graduationcap"
         case .confession:     return "heart"
         case .reference:      return "text.book.closed"
+        case .cella:          return "flame"
         }
     }
 
@@ -84,11 +88,11 @@ enum FeatureTutorial: String, CaseIterable, Identifiable {
             return [
                 TutorialStep(id: "home.1", text: ContentStore.shared.uiString("tutorial.step.home.1", "This is your daily home screen. It updates automatically based on today\u{2019}s liturgical calendar."), spotlightElementID: nil, pillPosition: .top),
                 TutorialStep(id: "home.2", text: ContentStore.shared.uiString("tutorial.step.home.2", "The header shows today\u{2019}s feast, liturgical season, colour, and any special observances."), spotlightElementID: nil, pillPosition: .top),
-                TutorialStep(id: "home.3", text: ContentStore.shared.uiString("tutorial.step.home.3", "The daily psalm rotates through 44 verses. A new one appears each day."), spotlightElementID: nil, pillPosition: .top),
+                TutorialStep(id: "home.3", text: ContentStore.shared.uiString("tutorial.step.home.3", "The quote changes every day. In Settings, choose a psalm, the day\u{2019}s Gospel, the Imitation of Christ, the saints, your own words, or none."), spotlightElementID: nil, pillPosition: .top),
                 TutorialStep(id: "home.4", text: ContentStore.shared.uiString("tutorial.step.home.4", "Tap the Propers card to read today\u{2019}s Mass texts: Introit, Collect, Epistle, Gospel, and more."), spotlightElementID: "propersCard", pillPosition: .bottom),
                 TutorialStep(id: "home.5", text: ContentStore.shared.uiString("tutorial.step.home.5", "Your penance obligations are shown here, based on the discipline you chose in Settings."), spotlightElementID: nil, pillPosition: .center),
                 TutorialStep(id: "home.6", text: ContentStore.shared.uiString("tutorial.step.home.6", "The Divine Office, Rosary, Stations, and Confession live in the devotions section."), spotlightElementID: "devotionsSection", pillPosition: .bottom),
-                TutorialStep(id: "home.7", text: ContentStore.shared.uiString("tutorial.step.home.7", "The five tabs at the bottom are: Today, Missal, Prayers, Latin Lessons, and Reference."), spotlightElementID: nil, pillPosition: .bottom),
+                TutorialStep(id: "home.7", text: ContentStore.shared.uiString("tutorial.step.home.7", "The five tabs at the bottom are: Today, Missal, Prayers, Latin Lessons, and Cella, your own daily prayers."), spotlightElementID: nil, pillPosition: .bottom),
                 TutorialStep(id: "home.8", text: ContentStore.shared.uiString("tutorial.step.home.8", "Tap the gear icon to change your rite, language, penance discipline, theme, and notifications."), spotlightElementID: "settingsButton", pillPosition: .bottom),
             ]
 
@@ -149,7 +153,7 @@ enum FeatureTutorial: String, CaseIterable, Identifiable {
         case .saints:
             return [
                 TutorialStep(id: "saints.1", text: ContentStore.shared.uiString("tutorial.step.saints.1", "Follow a patron saint to build daily spiritual practices and track your progress."), spotlightElementID: nil, pillPosition: .top),
-                TutorialStep(id: "saints.2", text: ContentStore.shared.uiString("tutorial.step.saints.2", "Seven patron saints are available, each with their own practices and prayers."), spotlightElementID: nil, pillPosition: .top),
+                TutorialStep(id: "saints.2", text: ContentStore.shared.uiString("tutorial.step.saints.2", "Eleven patron saints are available, each with their own practices and prayers."), spotlightElementID: nil, pillPosition: .top),
                 TutorialStep(id: "saints.3", text: ContentStore.shared.uiString("tutorial.step.saints.3", "Each saint has three sections of daily practices. Check them off as you complete them."), spotlightElementID: nil, pillPosition: .center),
                 TutorialStep(id: "saints.4", text: ContentStore.shared.uiString("tutorial.step.saints.4", "Build a streak by completing practices on consecutive days."), spotlightElementID: nil, pillPosition: .center),
                 TutorialStep(id: "saints.5", text: ContentStore.shared.uiString("tutorial.step.saints.5", "Your saint\u{2019}s progress appears on the Today screen with a progress ring."), spotlightElementID: nil, pillPosition: .center),
@@ -175,12 +179,19 @@ enum FeatureTutorial: String, CaseIterable, Identifiable {
 
         case .reference:
             return [
-                TutorialStep(id: "ref.1", text: ContentStore.shared.uiString("tutorial.step.ref.1", "The reference library contains articles on the sacraments, the Mass, prayer, penance, and more."), spotlightElementID: nil, pillPosition: .top),
+                TutorialStep(id: "ref.1", text: ContentStore.shared.uiString("tutorial.step.ref.1", "Liber, the reference library, is at the foot of the Schola: articles on the sacraments, the Mass, prayer, penance, and more."), spotlightElementID: nil, pillPosition: .top),
                 TutorialStep(id: "ref.2", text: ContentStore.shared.uiString("tutorial.step.ref.2", "Browse by category: References, Propers, History, or Latin glossary."), spotlightElementID: nil, pillPosition: .top),
-                TutorialStep(id: "ref.3", text: ContentStore.shared.uiString("tutorial.step.ref.3", "The Propers section lets you search all 425 daily Mass formularies by name or scripture."), spotlightElementID: nil, pillPosition: .center),
+                TutorialStep(id: "ref.3", text: ContentStore.shared.uiString("tutorial.step.ref.3", "The Propers section lets you search every Mass formulary by name or scripture."), spotlightElementID: nil, pillPosition: .center),
                 TutorialStep(id: "ref.4", text: ContentStore.shared.uiString("tutorial.step.ref.4", "The History section is a timeline of the Mass from 33 AD to the present day."), spotlightElementID: nil, pillPosition: .center),
                 TutorialStep(id: "ref.5", text: ContentStore.shared.uiString("tutorial.step.ref.5", "The Glossary explains 25 essential liturgical Latin terms."), spotlightElementID: nil, pillPosition: .center),
-                TutorialStep(id: "ref.6", text: ContentStore.shared.uiString("tutorial.step.ref.6", "Quick reference links at the bottom take you to the most important articles."), spotlightElementID: nil, pillPosition: .bottom),
+            ]
+
+        case .cella:
+            return [
+                TutorialStep(id: "cella.1", text: ContentStore.shared.uiString("tutorial.step.cella.1", "Cella holds your own prayers, devotions, practices and readings for each day, in one list."), spotlightElementID: nil, pillPosition: .top),
+                TutorialStep(id: "cella.2", text: ContentStore.shared.uiString("tutorial.step.cella.2", "Tap a line to pray or read it. The circle beside it marks it done."), spotlightElementID: nil, pillPosition: .center),
+                TutorialStep(id: "cella.3", text: ContentStore.shared.uiString("tutorial.step.cella.3", "Under Customize, choose what is shown, add devotions and novenas, or follow a spirituality such as the Carmelite or the Benedictine."), spotlightElementID: nil, pillPosition: .center),
+                TutorialStep(id: "cella.4", text: ContentStore.shared.uiString("tutorial.step.cella.4", "The Library at the foot of the page holds the Bible, the Imitation of Christ and the Liturgical Year."), spotlightElementID: nil, pillPosition: .center),
             ]
         }
     }

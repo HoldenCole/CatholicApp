@@ -62,6 +62,62 @@ if let out = env["CONTENT_AUDIT_OUT"] {
     exit(0)
 }
 
+// CELLA_JSON_DIR=dir: instead of the Office, the Cella tab for every day (the
+// rows, the pages they open and the quotes of the home page) as
+// <dir>/<language>.jsonl, for diff_cella.py against the Android CellaJsonDump.
+if let cellaDir = env["CELLA_JSON_DIR"] {
+    func long(_ t: [String]) -> String {
+        let s = t.joined(separator: "¶")
+        return "\(s.utf16.count) " + String(decoding: Array(s.utf16.prefix(60)), as: UTF16.self)
+    }
+    var plan = CellaPlan()
+    for s in [CellaPlan.psalm, CellaPlan.homily, CellaPlan.notes] { plan = plan.switched(s, on: true) }
+    for s in store.spiritualities { plan = plan.following(s); for d in s.devotions { plan = plan.added(d.id, at: d.at) } }
+    for d in store.devotions { plan = plan.added("devotion:\(d.slug)", at: d.at) }
+    let rule = [(at: "morning", slugs: ["morning", "office-prima"]), (at: "midday", slugs: ["angelus"]), (at: "evening", slugs: ["litaniaeSanctaeFaciei"])]
+    var rows: [String] = []
+    var day = start
+    while day <= end {
+        for rite in rites {
+            let latin = Calendar.liturgical.component(.day, from: day) % 7 == 0
+            let items = CellaDay.items(day, plan: plan, rule: rule, followedSaint: "teresa", rite: rite, latinOnly: latin)
+            let pages = CellaPages.of(items, date: day, plan: plan, rite: rite, latinOnly: latin).map { p -> String in
+                let blocks = p.blocks.map { b -> String in
+                    switch b {
+                    case .heading(let t): return "h|" + t
+                    case .line(let lat, let eng): return "l|" + lat + "|" + eng
+                    case .text(let eng, let lat): return "t|" + long(eng) + "|" + long(lat)
+                    case .note(let t): return "n|" + t
+                    case .open(let link, let label): return "o|" + link + "|" + label
+                    }
+                }
+                return ([p.item.id, "\(p.index)/\(p.count)", p.title, p.sub, p.numeral, "\(p.beads)"] + blocks).joined(separator: "\n")
+            }
+            let row: [String: [String]] = [
+                "day": [fmt.string(from: day) + " " + rite.rawValue],
+                "items": items.map { [$0.id, $0.at, "\($0.kind)", $0.title, $0.sub].joined(separator: "|") },
+                "pages": pages,
+                "quotes": DailyQuote.Choice.allCases.map { c -> String in
+                    guard let q = DailyQuote.of(c, own: " Own words. ", date: day, rite: rite) else { return "-" }
+                    return [q.label, q.ref, q.lat, q.eng, q.link ?? ""].joined(separator: "|")
+                },
+            ]
+            rows.append(String(decoding: try! JSONEncoder().encode(row), as: UTF8.self))
+        }
+        // A novena goes forward every other day.
+        if Calendar.liturgical.component(.day, from: day) % 2 == 0 {
+            for d in store.devotions where d.isNovena { plan = plan.prayedNovena(d.slug, date: day, done: true) }
+        }
+        if Calendar.liturgical.component(.day, from: day) == 1 {
+            for d in store.devotions where d.isNovena { plan = plan.removed("devotion:\(d.slug)").added("devotion:\(d.slug)", at: d.at) }
+        }
+        day = day.addingDays(1)
+    }
+    try! (rows.joined(separator: "\n") + "\n").write(toFile: cellaDir + "/" + langCode + ".jsonl", atomically: true, encoding: .utf8)
+    print("cella:", rows.count, "days")
+    exit(0)
+}
+
 // MASS_JSON_DIR=dir: instead of the Office, the assembled Mass (MassPlan)
 // of every day, as <dir>/<rite>/<date>.json — for
 // scripts/mass_qa/diff_parity.py against the Android MassAuditDump.

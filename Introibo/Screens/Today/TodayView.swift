@@ -18,6 +18,11 @@ struct TodayView: View {
     @State private var showCalendar = false
     @State private var offeringTapped = false
     @State private var showProper = false
+    @AppStorage(SettingsKey.homeQuote) private var homeQuoteRaw = DailyQuote.Choice.psalm.rawValue
+    @AppStorage(SettingsKey.homeQuoteOwn) private var homeQuoteOwn = ""
+    /// The page of the library, or the saint, the quote or the Bible row opens.
+    @State private var library: CellaRoute?
+    @State private var quoteSource: DeepLinkResolved?
     @State private var tutorialNavTarget: String? = nil
     private var tutorial: TutorialManager { TutorialManager.shared }
 
@@ -61,6 +66,10 @@ struct TodayView: View {
             .fullScreenCover(isPresented: $showCalendar) {
                 CalendarView()
             }
+            .yieldsToDeepLinks($library)
+            .fullScreenCover(item: $library) { LibraryCover(route: $0) }
+            .yieldsToDeepLinks($quoteSource)
+            .sheet(item: $quoteSource) { DeepLinkDestination(resolved: $0) }
             .yieldsToDeepLinks($offeringTapped)
             .sheet(isPresented: $offeringTapped) {
                 if let prayer = ContentStore.shared.prayer(slug: offeringSlug()) {
@@ -208,7 +217,8 @@ struct TodayView: View {
     private var mainContent: some View {
         VStack(spacing: 24) {
             upcomingFeastsCard
-            dailyPsalmCard
+            quoteCard
+            bibleRow
             propersCard
             penanceCard
             saintCard
@@ -321,24 +331,58 @@ struct TodayView: View {
         }
     }
 
-    // MARK: - Daily Psalm
+    // MARK: - The quote of the day
 
-    private var dailyPsalmCard: some View {
-        let verse = DailyPsalm.verse()
-        return VStack(alignment: .leading, spacing: 8) {
-            LanguageAwareText(latin: "Psalmus Hodiérnus", english: ContentStore.shared.uiString("today.daily_psalm", "Daily Psalm"))
-                .smallLabel(color: Color.sanctuaryRed)
-            Text(verse.ref)
-                .appFont(.captionSm)
-                .foregroundStyle(Color.goldLeaf)
-            BilingualLine(lat: verse.latin, eng: verse.english)
-                .lineSpacing(3)
+    /// The quote chosen in Settings. A tap opens the place it comes from.
+    @ViewBuilder
+    private var quoteCard: some View {
+        if let quote = TodayCache.quote(DailyQuote.Choice(rawValue: homeQuoteRaw) ?? .psalm, own: homeQuoteOwn, date: ctx.date, rite: rite) {
+            let card = VStack(alignment: .leading, spacing: 8) {
+                if !quote.label.isEmpty {
+                    Text(quote.label).smallLabel(color: Color.sanctuaryRed)
+                    Text(quote.ref).appFont(.captionSm).foregroundStyle(Color.goldLeaf)
+                }
+                BilingualLine(lat: quote.lat, eng: quote.eng).lineSpacing(3)
+            }
+            .multilineTextAlignment(.leading)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(16)
+            .overlay(Rectangle().stroke(Color.frameLine, lineWidth: 0.5))
+            .contentShape(Rectangle())
+            if let link = quote.link {
+                Button { open(link) } label: { card }.buttonStyle(.plain)
+            } else {
+                card
+            }
         }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(16)
-        .overlay(
-            Rectangle().stroke(Color.frameLine, lineWidth: 0.5)
-        )
+    }
+
+    private func open(_ link: String) {
+        if let route = CellaRoute.of(link) { library = route } else { quoteSource = CellaRoute.sheet(link) }
+    }
+
+    // MARK: - The Holy Bible
+
+    /// Opened where the reader left it.
+    private var bibleRow: some View {
+        let _ = CellaChanges.shared.count
+        let last = UserProgress.bibleLast()
+        return Button { open("bible:" + (last ?? "")) } label: {
+            VStack(spacing: 12) {
+                HStack {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(ContentStore.shared.uiString("cella.bible", "The Holy Bible"))
+                            .appFont(.titleM).italic().foregroundStyle(Color.primaryText)
+                        Text(Library.place(last)).appFont(.captionSm).foregroundStyle(Color.secondaryText)
+                    }
+                    Spacer()
+                    CellaChevron()
+                }
+                Rectangle().fill(Color.frameLine).frame(height: 0.5)
+            }
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
     }
 
     // MARK: - Propers of the Day
@@ -752,6 +796,8 @@ struct TodayView: View {
 enum TodayCache {
     private static var contextKey = ""
     private static var contextValue: LiturgicalContext?
+    private static var quoteKey = ""
+    private static var quoteValue: DailyQuote??
     private static var obligationKey = ""
     private static var obligationValue: String??
 
@@ -766,6 +812,16 @@ enum TodayCache {
         let v = LiturgicalContext.for(date: Date(), rite: rite, discipline: discipline)
         contextKey = k
         contextValue = v
+        return v
+    }
+
+    /// Looking up the day's Gospel reads a book of the Bible; once a day is enough.
+    static func quote(_ choice: DailyQuote.Choice, own: String, date: Date, rite: MissalRite) -> DailyQuote? {
+        let k = "\(date.dayKey)|\(choice.rawValue)|\(rite.rawValue)|\(ContentStore.shared.vernacular.rawValue)|\(own)"
+        if k == quoteKey, let v = quoteValue { return v }
+        let v = DailyQuote.of(choice, own: own, date: date, rite: rite)
+        quoteKey = k
+        quoteValue = .some(v)
         return v
     }
 

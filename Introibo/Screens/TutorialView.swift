@@ -37,6 +37,13 @@ struct TutorialView: View {
             ("square.grid.2x2", "Browse the occasion categories: Before Mass, During Mass, Marian, Litanies, and more"),
             ("arrow.up.arrow.down", "Sort your library by custom order or A-Z"),
         ]),
+        ("flame", "Cella", [
+            ("list.bullet", "Your prayers, devotions, practices and readings for each day, in one list"),
+            ("leaf", "Choose a spirituality, such as the Carmelite or the Benedictine, and follow what it recommends"),
+            ("calendar", "Pray a novena or a chaplet step by step"),
+            ("book", "Read the Douay-Rheims Bible, the Imitation of Christ and Dom Guéranger\u{2019}s Liturgical Year"),
+            ("slider.horizontal.3", "Tap Customize to choose what is shown"),
+        ]),
         ("gearshape", "Settings", [
             ("book.closed", "Choose your Missal rite: 1962, 1955, or pre-1955 rubrics"),
             ("cross.fill", "Select penance discipline: 1962, 1917, or stricter pre-Pius XII"),
@@ -48,7 +55,7 @@ struct TutorialView: View {
             ("rosette", "Interactive bead-by-bead Rosary with three traditional mystery sets"),
             ("cross", "14 Stations of the Cross with meditations and Stabat Mater"),
             ("clock", "Every hour of the Divine Office, from Matins to Compline"),
-            ("graduationcap", "Learn Latin with 10 lessons, flashcards, and quizzes"),
+            ("graduationcap", "Learn the Latin of the Mass in the Schola, lesson by lesson"),
             ("heart", "Confession guide with examination of conscience"),
         ]),
     ]

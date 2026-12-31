@@ -25,7 +25,13 @@ struct BilingualLine: View {
     private var hasEng: Bool { !eng.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
 
     var body: some View {
-        if sideBySide && mode == .both && fontScale <= 1.4 && hasEng {
+        if lat.isBlank && hasEng {
+            // Written in the vernacular alone (the novena of the Holy Face).
+            Text(attributedEng)
+                .appFont(.body)
+                .foregroundStyle(Color.primaryText)
+                .lineSpacing(3)
+        } else if sideBySide && mode == .both && fontScale <= 1.4 && hasEng {
             HStack(alignment: .top, spacing: 12) {
                 Text(attributedLat)
                     .appFont(.body)

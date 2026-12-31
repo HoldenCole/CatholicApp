@@ -13,6 +13,7 @@ import kotlinx.coroutines.flow.map
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
+import com.lampstandhq.introibo.data.cella.CellaPlan
 import com.lampstandhq.introibo.data.schola.ScholaProgress
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
@@ -51,6 +52,12 @@ private object ProgressKey {
     // Schola (1.5): JSON-encoded ScholaProgress. The 1.3 "learn.mastered"
     // list belonged to the old course and is no longer read.
     const val SCHOLA = "schola.progress"
+
+    // Cella (1.5): JSON-encoded CellaPlan, and by day the rows ticked and the notes.
+    const val CELLA_PLAN = "cella.plan"
+    const val CELLA_DONE = "cella.done"                // prefix: cella.done.<date>
+    const val CELLA_NOTE = "cella.note"                // prefix: cella.note.<date>
+    const val BIBLE_LAST = "cella.bible"               // "MAT:5"
 }
 
 // ---------------------------------------------------------------------------
@@ -177,6 +184,52 @@ class UserProgressRepository(private val context: Context) {
                 ?: ScholaProgress()
             prefs[scholaKey] = json.encodeToString(change(current))
         }
+    }
+
+    // -----------------------------------------------------------------------
+    // Cella — the plan, the rows ticked each day, the notes, the place in the Bible
+    // -----------------------------------------------------------------------
+
+    private val cellaPlanKey = stringPreferencesKey(ProgressKey.CELLA_PLAN)
+    private val bibleLastKey = stringPreferencesKey(ProgressKey.BIBLE_LAST)
+
+    private fun decodePlan(raw: String?): CellaPlan =
+        raw?.let { runCatching { json.decodeFromString<CellaPlan>(it) }.getOrNull() } ?: CellaPlan()
+
+    val cellaPlan: Flow<CellaPlan> = context.progressDataStore.data.map { decodePlan(it[cellaPlanKey]) }
+
+    suspend fun updateCella(change: (CellaPlan) -> CellaPlan) {
+        context.progressDataStore.edit { it[cellaPlanKey] = json.encodeToString(change(decodePlan(it[cellaPlanKey]))) }
+    }
+
+    fun cellaDone(date: LocalDate): Flow<Set<String>> {
+        val key = stringPreferencesKey("${ProgressKey.CELLA_DONE}.${date.format(dayFormatter)}")
+        return context.progressDataStore.data.map { it[key]?.split("\n")?.filter(String::isNotEmpty)?.toSet() ?: emptySet() }
+    }
+
+    suspend fun setCellaDone(id: String, date: LocalDate, done: Boolean) {
+        val key = stringPreferencesKey("${ProgressKey.CELLA_DONE}.${date.format(dayFormatter)}")
+        context.progressDataStore.edit { prefs ->
+            val now = prefs[key]?.split("\n")?.filter(String::isNotEmpty)?.toSet() ?: emptySet()
+            prefs[key] = (if (done) now + id else now - id).sorted().joinToString("\n")
+        }
+    }
+
+    fun cellaNote(date: LocalDate): Flow<String> {
+        val key = stringPreferencesKey("${ProgressKey.CELLA_NOTE}.${date.format(dayFormatter)}")
+        return context.progressDataStore.data.map { it[key] ?: "" }
+    }
+
+    suspend fun setCellaNote(text: String, date: LocalDate) {
+        val key = stringPreferencesKey("${ProgressKey.CELLA_NOTE}.${date.format(dayFormatter)}")
+        context.progressDataStore.edit { if (text.isBlank()) it.remove(key) else it[key] = text }
+    }
+
+    /** Where the Bible was last read ("MAT:5"), or null. */
+    val bibleLast: Flow<String?> = context.progressDataStore.data.map { it[bibleLastKey] }
+
+    suspend fun setBibleLast(book: String, chapter: Int) {
+        context.progressDataStore.edit { it[bibleLastKey] = "$book:$chapter" }
     }
 
     // -----------------------------------------------------------------------
@@ -307,6 +360,7 @@ class UserProgressRepository(private val context: Context) {
                     name.startsWith("rosary.") ||
                     name.startsWith("learn.") ||
                     name.startsWith("schola.") ||
+                    name.startsWith("cella.") ||
                     name.startsWith("prayers.")
             }
             keysToRemove.forEach { prefs.remove(it) }

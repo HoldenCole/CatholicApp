@@ -149,7 +149,7 @@ fun PrayerDetailSheet(
                         // setting as iOS does: beside the English in Both, alone
                         // in Latin-only; a plain line in vernacular-only.
                         val mode = com.lampstandhq.introibo.ui.components.currentLanguageMode()
-                        if (index == 0 && mode != com.lampstandhq.introibo.storage.settings.LanguageMode.VERNACULAR) {
+                        if (index == 0 && line.lat.isNotBlank() && mode != com.lampstandhq.introibo.storage.settings.LanguageMode.VERNACULAR) {
                             DropCapLine(
                                 lat = line.lat.strippingEm,
                                 eng = if (mode == com.lampstandhq.introibo.storage.settings.LanguageMode.LATIN_ONLY) "" else line.eng.strippingEm,

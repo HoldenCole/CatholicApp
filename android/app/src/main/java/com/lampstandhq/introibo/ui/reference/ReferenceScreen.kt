@@ -60,6 +60,9 @@ import com.lampstandhq.introibo.data.content.ContentStore
 import com.lampstandhq.introibo.data.model.MassProper
 import com.lampstandhq.introibo.data.model.ReferenceEntry
 import com.lampstandhq.introibo.storage.settings.LanguageMode
+import com.lampstandhq.introibo.ui.cella.Chevron
+import com.lampstandhq.introibo.ui.cella.ListRow
+import com.lampstandhq.introibo.ui.cella.SectionHead
 import com.lampstandhq.introibo.ui.components.SmallLabel
 import com.lampstandhq.introibo.ui.components.currentLanguageMode
 import com.lampstandhq.introibo.ui.missal.ProperScreen
@@ -68,66 +71,26 @@ import com.lampstandhq.introibo.ui.theme.IntroiboType
 import com.lampstandhq.introibo.ui.theme.scaledSp
 import kotlinx.coroutines.launch
 
-// Keyed by slug so the links survive the vernacular overlay of titles.
-private val quickLinkSlugs = listOf(
-    "mass-mass",
-    "mass-baptism",
-    "mass-eucharist",
-    "mass-penance",
-    "pray-rosary",
-)
-
 /**
- * Reference (Liber) tab screen. Shows section cards grid and
- * quick reference links. Ported from iOS ReferenceView.swift.
+ * The Liber: the reference articles, the propers of the year, the history of
+ * the Mass and the glossary, as a section of the Schola tab. Each row opens
+ * its sheet. iOS mirror: LiberSection in Introibo/Screens/ReferenceView.swift.
  */
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun ReferenceScreen() {
-    val colors = IntroiboTheme.colors
-    val type = IntroiboType.current
-
+fun LiberSection() {
     var selectedEntry by remember { mutableStateOf<ReferenceEntry?>(null) }
     var selectedSection by remember { mutableStateOf<String?>(null) }
 
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(colors.pageBackground),
-    ) {
-        TopAppBar(
-            title = {
-                Text(
-                    text = "Liber",
-                    style = type.titleM.copy(fontStyle = FontStyle.Italic),
-                    color = colors.primaryText,
-                )
-            },
-            colors = TopAppBarDefaults.topAppBarColors(
-                containerColor = colors.pageBackground,
-            ),
-        )
-
-        LazyColumn(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(horizontal = 20.dp),
-            verticalArrangement = Arrangement.spacedBy(28.dp),
-        ) {
-            item { Spacer(Modifier.height(4.dp)) }
-
-            // ---- Sections Grid ----
-            item {
-                SectionsGrid(onSectionClick = { section -> selectedSection = section })
-            }
-
-            // ---- Quick Links ----
-            item {
-                QuickLinksSection(onEntryClick = { entry -> selectedEntry = entry })
-            }
-
-            item { Spacer(Modifier.height(40.dp)) }
-        }
+    Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
+        SectionHead("Liber")
+        for ((id, title, sub) in listOf(
+            Triple("References", ContentStore.uiString("reference.references", "References"),
+                ContentStore.uiPlural("reference.articles", ContentStore.reference.size, "{0} article", "{0} articles").replace("{0}", "${ContentStore.reference.size}")),
+            Triple("Propers", ContentStore.uiString("reference.propers", "Propers"),
+                ContentStore.uiPlural("reference.formularies", ContentStore.allPropers.size, "{0} formulary", "{0} formularies").replace("{0}", "${ContentStore.allPropers.size}")),
+            Triple("History", ContentStore.uiString("reference.history_title", "History"), ContentStore.uiString("reference.timeline", "Timeline")),
+            Triple("Glossary", ContentStore.uiString("reference.glossary", "Glossary"), ContentStore.uiString("reference.terms", "Liturgical terms")),
+        )) ListRow(title, sub, trailing = { Chevron() }) { selectedSection = id }
     }
 
     var selectedProper by remember { mutableStateOf<MassProper?>(null) }
@@ -782,174 +745,6 @@ private fun GlossarySheet(
                 }
 
                 item { Spacer(Modifier.height(12.dp)) }
-            }
-        }
-    }
-}
-
-// ---------------------------------------------------------------------------
-// Sections Grid
-// ---------------------------------------------------------------------------
-
-@Composable
-private fun SectionsGrid(onSectionClick: (String) -> Unit = {}) {
-    val colors = IntroiboTheme.colors
-
-    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(12.dp),
-        ) {
-            SectionCard(
-                icon = Icons.Filled.MenuBook,
-                title = ContentStore.uiString("reference.references", "References"),
-                latin = "Encyclopaedia",
-                count = ContentStore.uiPlural("reference.articles", ContentStore.reference.size, "{0} article", "{0} articles").replace("{0}", "${ContentStore.reference.size}"),
-                onClick = { onSectionClick("References") },
-                modifier = Modifier.weight(1f),
-            )
-            SectionCard(
-                icon = Icons.Filled.Book,
-                title = ContentStore.uiString("reference.propers", "Propers"),
-                latin = "Propria Missae",
-                count = ContentStore.uiPlural("reference.formularies", ContentStore.allPropers.size, "{0} formulary", "{0} formularies").replace("{0}", "${ContentStore.allPropers.size}"),
-                onClick = { onSectionClick("Propers") },
-                modifier = Modifier.weight(1f),
-            )
-        }
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(12.dp),
-        ) {
-            SectionCard(
-                icon = Icons.Filled.History,
-                title = ContentStore.uiString("reference.history_title", "History"),
-                latin = "Historia Missae",
-                count = ContentStore.uiString("reference.timeline", "Timeline"),
-                onClick = { onSectionClick("History") },
-                modifier = Modifier.weight(1f),
-            )
-            SectionCard(
-                icon = Icons.Filled.LibraryBooks,
-                title = ContentStore.uiString("reference.glossary", "Glossary"),
-                latin = "Glossarium",
-                count = ContentStore.uiString("reference.terms", "Liturgical terms"),
-                onClick = { onSectionClick("Glossary") },
-                modifier = Modifier.weight(1f),
-            )
-        }
-    }
-}
-
-@Composable
-private fun SectionCard(
-    icon: ImageVector,
-    title: String,
-    latin: String,
-    count: String,
-    onClick: () -> Unit = {},
-    modifier: Modifier = Modifier,
-) {
-    val colors = IntroiboTheme.colors
-    val type = IntroiboType.current
-
-    Column(
-        horizontalAlignment = Alignment.CenterHorizontally,
-        modifier = modifier
-            .border(0.5.dp, colors.frameLine)
-            .clickable { onClick() }
-            .padding(vertical = 20.dp),
-    ) {
-        Icon(
-            imageVector = icon,
-            contentDescription = title,
-            tint = colors.sanctuaryRed,
-            modifier = Modifier.size(24.dp),
-        )
-        Text(
-            text = title,
-            style = type.titleM.copy(fontStyle = FontStyle.Italic),
-            color = colors.primaryText,
-            modifier = Modifier.padding(top = 8.dp),
-        )
-        if (currentLanguageMode() != LanguageMode.VERNACULAR) {
-            Text(
-                text = latin,
-                style = type.captionSm.copy(fontStyle = FontStyle.Italic),
-                color = colors.secondaryText,
-                modifier = Modifier.padding(top = 2.dp),
-            )
-        }
-        Text(
-            text = count,
-            style = type.captionSm,
-            color = colors.tertiaryText,
-            modifier = Modifier.padding(top = 2.dp),
-        )
-    }
-}
-
-// ---------------------------------------------------------------------------
-// Quick Links
-// ---------------------------------------------------------------------------
-
-@Composable
-private fun QuickLinksSection(onEntryClick: (ReferenceEntry) -> Unit = {}) {
-    val colors = IntroiboTheme.colors
-    val type = IntroiboType.current
-
-    Column {
-        // Header
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            modifier = Modifier.fillMaxWidth(),
-        ) {
-            Box(
-                modifier = Modifier
-                    .weight(1f)
-                    .height(0.5.dp)
-                    .background(colors.goldLeaf.copy(alpha = 0.4f)),
-            )
-            Text(
-                text = ContentStore.uiString("reference.quick", "Quick Reference"),
-                style = type.captionSm.copy(fontStyle = FontStyle.Italic),
-                color = colors.secondaryText,
-                modifier = Modifier.padding(horizontal = 10.dp),
-            )
-            Box(
-                modifier = Modifier
-                    .weight(1f)
-                    .height(0.5.dp)
-                    .background(colors.goldLeaf.copy(alpha = 0.4f)),
-            )
-        }
-
-        Spacer(Modifier.height(14.dp))
-
-        quickLinkSlugs.forEach { slug ->
-            val entry = ContentStore.reference.firstOrNull { it.slug == slug }
-            if (entry != null) {
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .defaultMinSize(minHeight = 48.dp)
-                        .clickable { onEntryClick(entry) }
-                        .padding(vertical = 4.dp),
-                ) {
-                    Text(
-                        text = entry.title,
-                        style = type.titleM.copy(fontStyle = FontStyle.Italic),
-                        color = colors.primaryText,
-                        modifier = Modifier.weight(1f),
-                    )
-                    Icon(
-                        imageVector = Icons.Filled.ChevronRight,
-                        contentDescription = null,
-                        tint = colors.tertiaryText,
-                        modifier = Modifier.size(10.dp),
-                    )
-                }
             }
         }
     }

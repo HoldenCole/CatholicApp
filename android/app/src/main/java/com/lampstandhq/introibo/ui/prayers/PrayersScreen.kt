@@ -869,7 +869,7 @@ private fun OccasionPrayerSheet(
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun PrayerRuleEditorSheet(
+internal fun PrayerRuleEditorSheet(
     progressRepo: UserProgressRepository,
     onDismiss: () -> Unit,
 ) {

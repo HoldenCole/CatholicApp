@@ -30,17 +30,17 @@ enum Computus {
         return Calendar.liturgical.date(from: components)!
     }
 
-    /// First Sunday of Advent of the given year. Computed as the Sunday
-    /// on or immediately before 27 November — four Sundays before
-    /// Christmas Day, inclusive of Christmas Eve's Sunday if applicable.
+    /// First Sunday of Advent of the given year: the fourth Sunday before
+    /// Christmas Day (27 November to 3 December). Christmas itself never
+    /// counts, so when it falls on a Sunday (2033) Advent opens on the 27th.
     static func firstSundayOfAdvent(year: Int) -> Date {
         var comps = DateComponents()
         comps.year = year
         comps.month = 12
-        comps.day = 25
+        comps.day = 24
         let cal = Calendar.liturgical
         var d = cal.date(from: comps)!
-        // Walk back to the nearest Sunday on-or-before Christmas.
+        // Walk back to the Fourth Sunday of Advent.
         while cal.component(.weekday, from: d) != 1 {
             d = cal.date(byAdding: .day, value: -1, to: d)!
         }

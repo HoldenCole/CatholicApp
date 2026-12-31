@@ -536,5 +536,322 @@
         "note": "Inspired by the Introduction to the Devout Life."
       }
     ]
+  },
+  {
+    "slug": "johncross",
+    "name": "St. John of the Cross",
+    "title": "Doctor of the Church · Reformer of Carmel",
+    "quote": "Where there is no love, put love, and you shall have love.",
+    "sections": [
+      {
+        "lat": "Mane",
+        "eng": "Morning",
+        "practices": [
+          {
+            "t": "Begin in silence",
+            "d": "Before anything else, give God a few minutes of silence. “The Father uttered one Word; that Word is His Son: and He utters Him for ever in everlasting silence, and the soul to hear it must be silent.”"
+          },
+          {
+            "t": "Seek only God’s honor and glory",
+            "d": "Offer the day, and ask not to look in it for your own comfort."
+          },
+          {
+            "t": "Read a verse of the Canticle",
+            "d": "He knew the Canticle of Canticles by heart, and asked to hear it when he was dying."
+          }
+        ]
+      },
+      {
+        "lat": "Per Diem",
+        "eng": "Throughout the Day",
+        "practices": [
+          {
+            "t": "Choose the harder thing",
+            "d": "When two things are equally good, incline to the one that costs you more, for love of our Lord."
+          },
+          {
+            "t": "Put love where there is none",
+            "d": "Do a kindness to someone who has not been kind to you."
+          },
+          {
+            "t": "Be hidden",
+            "d": "Do one good work today that nobody will ever know of."
+          }
+        ]
+      },
+      {
+        "lat": "Vésperæ",
+        "eng": "Evening",
+        "practices": [
+          {
+            "t": "Mental prayer",
+            "d": "Stay a quarter of an hour with God in faith, without asking to feel anything."
+          },
+          {
+            "t": "Examine yourself on love",
+            "d": "In the evening of life we shall be examined in love. Ask tonight how you have loved."
+          }
+        ]
+      }
+    ],
+    "penance": "Give up one satisfaction of the senses today, and give it to God in silence.",
+    "penanceLatin": "Nada, nada, nada",
+    "prayers": [
+      {
+        "title": "Prayer of the Enamoured Soul",
+        "eng": "The heavens are mine, the earth is mine, and the nations are mine: mine are the just, and the sinners are mine: mine are the Angels, the Mother of God, and all things are mine: God Himself is mine and for me, because Christ is mine, and all for me. What dost thou then ask for, what dost thou seek for, O my soul? All is thine, all is for thee; do not take less, nor rest with the crumbs which fall from the table of thy Father. Go forth and exult in thy glory, hide thyself in it, and rejoice, and thou shalt obtain all the desires of thy heart.",
+        "note": "From his Spiritual Maxims. Translated by David Lewis, 1864."
+      },
+      {
+        "title": "Collect of his feast",
+        "latin": "Deus, qui sanctum Joánnem Confessórem tuum atque Doctórem perféctæ sui abnegatiónis et Crucis amatórem exímium effecísti: concéde; ut, ejus imitatióni júgiter inhæréntes, glóriam assequámur ætérnam. Per Dóminum nostrum Jesum Christum, Fílium tuum: qui tecum vivit et regnat in unitáte Spíritus Sancti, Deus, per ómnia sǽcula sæculórum. Amen.",
+        "eng": "O God, who didst give to blessed John, thy Confessor and Doctor, grace to shew forth a singular love of perfect self-denial and of bearing thy Cross: grant, we beseech thee; that we, cleaving steadfastly to his pattern, may attain to everlasting glory. Through our Lord Jesus Christ, Thy Son, Who liveth and reigneth with Thee in the unity of the Holy Ghost, God, world without end. Amen.",
+        "note": "24 November."
+      }
+    ],
+    "related": [
+      {
+        "label": "Mental prayer",
+        "target": "reference:pray-mental"
+      },
+      {
+        "label": "Contemplation",
+        "target": "reference:pray-contemplation"
+      }
+    ]
+  },
+  {
+    "slug": "dominic",
+    "name": "St. Dominic",
+    "title": "Founder of the Order of Preachers",
+    "quote": "Have charity, keep humility, and possess voluntary poverty.",
+    "sections": [
+      {
+        "lat": "Mane",
+        "eng": "Morning",
+        "practices": [
+          {
+            "t": "Bow before the altar",
+            "d": "The first of his ways of prayer was to bow down before the altar, as if Christ, whom it signifies, were there in person."
+          },
+          {
+            "t": "Assist at Holy Mass",
+            "d": "He sang Mass almost every day, often with tears."
+          },
+          {
+            "t": "Take the Gospel with you",
+            "d": "He always carried the Gospel of St. Matthew and the Epistles of St. Paul, and read them so often that he knew them nearly by heart."
+          }
+        ]
+      },
+      {
+        "lat": "Per Diem",
+        "eng": "Throughout the Day",
+        "practices": [
+          {
+            "t": "Speak with God, or of God",
+            "d": "His brethren said that he spoke only with God or about God."
+          },
+          {
+            "t": "Study the truth",
+            "d": "Learn something of the faith well enough to explain it to someone else."
+          },
+          {
+            "t": "Win one soul",
+            "d": "He asked God for a charity that would labor for the salvation of men. Pray by name for someone who is far from the faith."
+          }
+        ]
+      },
+      {
+        "lat": "Vésperæ",
+        "eng": "Evening",
+        "practices": [
+          {
+            "t": "The Rosary",
+            "d": "Pray five decades, thinking of the mysteries as you would preach them."
+          },
+          {
+            "t": "Salve Regina",
+            "d": "His friars have sung it in procession after Compline since the first days of the Order."
+          }
+        ]
+      }
+    ],
+    "penance": "Pray a quarter of an hour longer tonight for sinners. “Lord, what will become of sinners?” he used to say in his night prayers.",
+    "penanceLatin": "Pro Peccatóribus",
+    "prayers": [
+      {
+        "title": "O Light of the Church",
+        "latin": "O lumen Ecclésiæ, doctor veritátis, rosa patiéntiæ, ebur castitátis, aquam sapiéntiæ propinásti gratis: prædicátor grátiæ, nos junge beátis.",
+        "eng": "O light of the Church, teacher of truth, rose of patience, ivory of chastity, freely didst thou pour out the water of wisdom: preacher of grace, unite us to the blessed.",
+        "note": "The antiphon his friars sing to him every night."
+      },
+      {
+        "title": "Collect of his feast",
+        "latin": "Deus, qui Ecclésiam tuam beáti Domínici Confessóris tui illumináre dignátus es méritis et doctrínis: concéde; ut ejus intercessióne temporálibus non destituátur auxíliis, et spirituálibus semper profíciat increméntis. Per Dóminum nostrum Jesum Christum, Fílium tuum: qui tecum vivit et regnat in unitáte Spíritus Sancti, Deus, per ómnia sǽcula sæculórum. Amen.",
+        "eng": "O God, Who hast been pleased to shed throughout thy Church the light of the worthy deeds and healthful teaching of thy blessed Confessor Dominic, grant unto the same, with the help of his prayers, that she may never be either helpless in things temporal, or barren in things spiritual. Through our Lord Jesus Christ, Thy Son, Who liveth and reigneth with Thee in the unity of the Holy Ghost, God, world without end. Amen.",
+        "note": "4 August."
+      }
+    ],
+    "related": [
+      {
+        "label": "The Rosary",
+        "target": "reference:pray-rosary"
+      }
+    ]
+  },
+  {
+    "slug": "francis",
+    "name": "St. Francis of Assisi",
+    "title": "Founder of the Friars Minor · The Poor Man of Assisi",
+    "quote": "The Lord revealed to me this greeting, that we should say: The Lord give thee peace.",
+    "sections": [
+      {
+        "lat": "Mane",
+        "eng": "Morning",
+        "practices": [
+          {
+            "t": "Adore our Lord in His churches",
+            "d": "When you pass a church, pray as he taught his brothers: “We adore Thee, Lord Jesus Christ, here and in all Thy churches which are in the whole world.”"
+          },
+          {
+            "t": "Praise God for His creatures",
+            "d": "Give thanks for the sun, for water, for the day."
+          },
+          {
+            "t": "Reverence for priests",
+            "d": "He honored every priest for the sake of the Body and Blood of our Lord, which they alone administer. Pray for yours."
+          }
+        ]
+      },
+      {
+        "lat": "Per Diem",
+        "eng": "Throughout the Day",
+        "practices": [
+          {
+            "t": "Own one thing less",
+            "d": "Give something away today."
+          },
+          {
+            "t": "Bring peace",
+            "d": "Be the first to greet, and the first to forgive."
+          },
+          {
+            "t": "Serve someone the world avoids",
+            "d": "The Lord led him among the lepers, and what had seemed bitter was changed for him into sweetness."
+          }
+        ]
+      },
+      {
+        "lat": "Vésperæ",
+        "eng": "Evening",
+        "practices": [
+          {
+            "t": "The Way of the Cross",
+            "d": "Follow our Lord in His Passion, even if it is only one Station."
+          },
+          {
+            "t": "Begin again",
+            "d": "“Let us begin, brothers, to serve the Lord our God, for up to now we have done little or nothing,” he said near the end of his life."
+          }
+        ]
+      }
+    ],
+    "penance": "Keep a fast on Friday, as his Rule asks of the brothers.",
+    "penanceLatin": "Domina Paupértas",
+    "prayers": [
+      {
+        "title": "Prayer to Obtain Divine Love",
+        "latin": "Absórbeat, quæso, Dómine, mentem meam ígnita et mellíflua vis amóris tui ab ómnibus quæ sub cælo sunt, ut amóre amóris tui móriar, qui amóre amóris mei dignátus es mori.",
+        "eng": "I beseech Thee, O Lord, that the fiery and sweet strength of Thy love may absorb my soul from all things that are under heaven, that I may die for love of Thy love as Thou didst deign to die for love of my love.",
+        "note": "Handed down as his by St. Bernardine of Siena and Ubertino da Casale. Translated by Paschal Robinson, O.F.M., 1906."
+      },
+      {
+        "title": "Collect of his feast",
+        "latin": "Deus, qui Ecclésiam tuam beáti Francísci méritis fœtu novæ prolis amplíficas: tríbue nobis; ex ejus imitatióne, terréna despícere, et cæléstium donórum semper participatióne gaudére. Per Dóminum nostrum Jesum Christum, Fílium tuum: qui tecum vivit et regnat in unitáte Spíritus Sancti, Deus, per ómnia sǽcula sæculórum. Amen.",
+        "eng": "O God, Who didst use the worthy deeds of thy blessed servant Francis as a mean whereby to make thy Church again the mother of children, grant that we like him may set little price by earthly things, and attain unto a portion of those good things which Thou givest in heaven. Through our Lord Jesus Christ, Thy Son, Who liveth and reigneth with Thee in the unity of the Holy Ghost, God, world without end. Amen.",
+        "note": "4 October."
+      }
+    ]
+  },
+  {
+    "slug": "ignatius",
+    "name": "St. Ignatius of Loyola",
+    "title": "Founder of the Society of Jesus",
+    "quote": "Man is created to praise, reverence, and serve God our Lord, and by this means to save his soul.",
+    "sections": [
+      {
+        "lat": "Mane",
+        "eng": "Morning",
+        "practices": [
+          {
+            "t": "Direct the day to God",
+            "d": "Ask that all your intentions, actions and works be directed purely to the service and praise of His Divine Majesty."
+          },
+          {
+            "t": "Choose one fault",
+            "d": "On rising, resolve to guard against the one fault you most want to amend."
+          },
+          {
+            "t": "Look at Christ",
+            "d": "Spend a quarter of an hour with one scene from the Gospel: the persons, their words, what they do."
+          }
+        ]
+      },
+      {
+        "lat": "Per Diem",
+        "eng": "Throughout the Day",
+        "practices": [
+          {
+            "t": "The noon examen",
+            "d": "Go back over the morning, count your falls, and resolve to do better before night."
+          },
+          {
+            "t": "Find God in all things",
+            "d": "Look for Him in your work, in conversation, and in the people you meet."
+          },
+          {
+            "t": "Seek the greater glory",
+            "d": "Before a choice, ask which of the two gives God the greater glory."
+          }
+        ]
+      },
+      {
+        "lat": "Vésperæ",
+        "eng": "Evening",
+        "practices": [
+          {
+            "t": "The general examen",
+            "d": "Give thanks; ask light; go through the day hour by hour; ask pardon; resolve to amend."
+          },
+          {
+            "t": "Suscipe",
+            "d": "End the day by giving God your liberty, your memory, your understanding and your will."
+          }
+        ]
+      }
+    ],
+    "penance": "Take a little less than you want at table today, and offer it for your sins.",
+    "penanceLatin": "Ágere Contra",
+    "prayers": [
+      {
+        "title": "Suscipe",
+        "latin": "Súscipe, Dómine, univérsam meam libertátem. Áccipe memóriam, intelléctum atque voluntátem omnem. Quidquid hábeo vel possídeo, mihi largítus es; id tibi totum restítuo, ac tuæ prorsus voluntáti trado gubernándum. Amórem tui solum cum grátia tua mihi dones, et dives sum satis, nec áliud quidquam ultra posco.",
+        "eng": "Take, Lord, and receive all my liberty, my memory, my understanding, and my entire will, all that I have and possess. Thou hast given it all to me; to Thee, O Lord, I return it. All is Thine; dispose of it wholly according to Thy will. Give me only Thy love and Thy grace; that is enough for me, and I ask for nothing more.",
+        "note": "From the Spiritual Exercises."
+      },
+      {
+        "title": "Collect of his feast",
+        "latin": "Deus, qui ad majórem tui nóminis glóriam propagándam, novo per beátum Ignátium subsídio militántem Ecclésiam roborásti: concéde; ut, ejus auxílio et imitatióne certántes in terris, coronári cum ipso mereámur in cælis. Per Dóminum nostrum Jesum Christum, Fílium tuum: qui tecum vivit et regnat in unitáte Spíritus Sancti, Deus, per ómnia sǽcula sæculórum. Amen.",
+        "eng": "O God, Who, to spread abroad the greater glory of Thy name through St. Ignatius, strengthened the Church militant with new power; grant that we, who are struggling on earth, may, by his help and after his example, be found worthy to be crowned with him in heaven. Through our Lord Jesus Christ, Thy Son, Who liveth and reigneth with Thee in the unity of the Holy Ghost, God, world without end. Amen.",
+        "note": "31 July."
+      }
+    ],
+    "related": [
+      {
+        "label": "Mental prayer",
+        "target": "reference:pray-mental"
+      }
+    ]
   }
 ]

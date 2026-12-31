@@ -752,5 +752,9 @@ struct OnboardingView: View {
         SaintOption(slug: "teresa", name: "St. Teresa of \u{00C1}vila", motto: "Nada te turbe"),
         SaintOption(slug: "escriva", name: "St. Josemar\u{00ED}a Escriv\u{00E1}", motto: "Sanctify ordinary work"),
         SaintOption(slug: "desales", name: "St. Francis de Sales", motto: "Doctor of charity"),
+        SaintOption(slug: "johncross", name: "St. John of the Cross", motto: "Where there is no love, put love."),
+        SaintOption(slug: "dominic", name: "St. Dominic", motto: "Have charity, keep humility."),
+        SaintOption(slug: "francis", name: "St. Francis of Assisi", motto: "The Lord give thee peace."),
+        SaintOption(slug: "ignatius", name: "St. Ignatius of Loyola", motto: "Ad maj\u{00F3}rem Dei gl\u{00F3}riam"),
     ]
 }

@@ -50,6 +50,7 @@ import com.lampstandhq.introibo.data.model.ScholaChapter
 import com.lampstandhq.introibo.data.model.ScholaCourse
 import com.lampstandhq.introibo.data.model.ScholaLesson
 import com.lampstandhq.introibo.data.schola.ScholaProgress
+import com.lampstandhq.introibo.ui.reference.LiberSection
 import com.lampstandhq.introibo.ui.theme.IntroiboTheme
 import com.lampstandhq.introibo.ui.theme.IntroiboType
 import com.lampstandhq.introibo.ui.theme.scaledSp
@@ -133,6 +134,7 @@ internal fun ScholaHub(
                 item { Spacer(Modifier.height(22.dp)) }
             }
             item { Pad { VocabularyLink(progress.knownWords(course).size, onVocabulary) } }
+            item { LiberSection() }
             item { Spacer(Modifier.height(40.dp)) }
         }
     }

@@ -29,8 +29,8 @@ struct ContentView: View {
                     .tabItem { Label("Schola", systemImage: "graduationcap") }
                     .tag(3)
 
-                ReferenceView()
-                    .tabItem { Label("Liber", systemImage: "text.book.closed") }
+                CellaView()
+                    .tabItem { Label("Cella", systemImage: "flame") }
                     .tag(4)
             }
             .tint(Color.sanctuaryRed)
@@ -67,30 +67,11 @@ struct ContentView: View {
             get: { router.resolved },
             set: { if $0 == nil { router.consume() } }
         )) { resolved in
-            deepLinkDestination(resolved)
+            DeepLinkDestination(resolved: resolved)
         }
         // URL entry (contextual links + widget taps) is attached at the App
         // root (IntroiboApp) so cold launches during the splash are not lost;
         // the router stages the navigation and this view presents it above.
-    }
-
-    /// Maps a resolved deep link to its detail view, threading the scroll anchor.
-    @ViewBuilder
-    private func deepLinkDestination(_ resolved: DeepLinkResolved) -> some View {
-        switch resolved {
-        case .prayer(let p, let anchor):
-            PrayerDetailView(prayer: p, initialAnchor: anchor)
-        case .proper(let mp, let anchor):
-            ProperView(proper: mp, initialAnchor: anchor)
-        case .missalSection(let mp, let anchor):
-            ProperView(proper: mp, initialAnchor: anchor)
-        case .hour(let h, let anchor):
-            HourView(hour: h, initialAnchor: anchor)
-        case .reference(let e, let anchor):
-            ReferenceDetailView(entry: e, initialAnchor: anchor)
-        case .saint(let s, let anchor):
-            SaintDetailView(saint: s, initialAnchor: anchor)
-        }
     }
 
     private func updateTabBar() {
@@ -106,6 +87,28 @@ struct ContentView: View {
         }
         UITabBar.appearance().standardAppearance = appearance
         UITabBar.appearance().scrollEdgeAppearance = appearance
+    }
+}
+
+/// The detail view of a resolved deep link, threading the scroll anchor.
+struct DeepLinkDestination: View {
+    let resolved: DeepLinkResolved
+
+    var body: some View {
+        switch resolved {
+        case .prayer(let p, let anchor):
+            PrayerDetailView(prayer: p, initialAnchor: anchor)
+        case .proper(let mp, let anchor):
+            ProperView(proper: mp, initialAnchor: anchor)
+        case .missalSection(let mp, let anchor):
+            ProperView(proper: mp, initialAnchor: anchor)
+        case .hour(let h, let anchor):
+            HourView(hour: h, initialAnchor: anchor)
+        case .reference(let e, let anchor):
+            ReferenceDetailView(entry: e, initialAnchor: anchor)
+        case .saint(let s, let anchor):
+            SaintDetailView(saint: s, initialAnchor: anchor)
+        }
     }
 }
 
