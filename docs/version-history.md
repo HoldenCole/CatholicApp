@@ -35,6 +35,9 @@ is part of 1.5.
   first two with the Latin beside them. The Bible is the Douay-Rheims in
   English, Torres Amat in Spanish and Fillion in French, verse for verse
   with the Clementine Vulgate, and also opens from the home page.
+  The Spanish and French texts were proofread: cut words, wrong endings
+  and missing accents corrected in the Bible, the *Imitation*, the
+  devotions and the Latin course.
 - **The quote on the home page** is chosen in Settings: a psalm, the day's
   Gospel, the *Imitation*, the saints, your own words, or none.
 - **The Holy Face devotions:** litany, chaplet and novena. **Four more

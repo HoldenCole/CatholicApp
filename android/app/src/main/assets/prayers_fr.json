@@ -15,7 +15,7 @@
    "Que votre règne arrive. Que votre volonté soit faite sur la terre comme au ciel.",
    "Donnez-nous aujourd’hui notre pain de chaque jour,",
    "et pardonnez-nous nos offenses, comme nous pardonnons à ceux qui nous ont offensés.",
-   "Et ne nous laissez pas succomber à la tentation ; mais délivrez-nous du mal.",
+   "Et ne nous laissez pas succomber à la tentation ; mais délivrez-nous du mal.",
    "℟. Ainsi soit-il."
   ]
  },
@@ -52,8 +52,8 @@
   "title_fr": "Salve Regina (Salut, ô Reine)",
   "note_fr": "Se dit à la fin du Rosaire, et comme antienne mariale des Complies depuis le dimanche de la Trinité jusqu’à l’Avent.",
   "lines_fr": [
-   "Salut, ô Reine, Mère de Miséricorde !",
-   "Notre vie, notre douceur, notre espoir, salut !",
+   "Salut, ô Reine, Mère de Miséricorde !",
+   "Notre vie, notre douceur, notre espoir, salut !",
    "Vers vous, nous crions dans notre exil, fils d’Ève.",
    "Vers vous nous soupirons, gémissant et pleurant, dans cette vallée de larmes.",
    "Ô vous donc, notre avocate, tournez vers nous vos yeux compatissants.",
@@ -69,11 +69,11 @@
   "note_fr": "Se dit au début du Rosaire, en tenant le crucifix.",
   "lines_fr": [
    "Je crois en Dieu, le Père tout-puissant, Créateur du ciel et de la terre.",
-   "Et en Jésus-Christ, son Fils unique, notre Seigneur :",
+   "Et en Jésus-Christ, son Fils unique, notre Seigneur :",
    "qui a été conçu du Saint-Esprit, est né de la Vierge Marie,",
-   "a souffert sous Ponce Pilate, a été crucifié, est mort, a été enseveli :",
-   "est descendu aux enfers ; le troisième jour est ressuscité des morts ;",
-   "est monté aux cieux ; est assis à la droite de Dieu le Père tout-puissant :",
+   "a souffert sous Ponce Pilate, a été crucifié, est mort, a été enseveli :",
+   "est descendu aux enfers ; le troisième jour est ressuscité des morts ;",
+   "est monté aux cieux ; est assis à la droite de Dieu le Père tout-puissant :",
    "d’où il viendra juger les vivants et les morts.",
    "Je crois au Saint-Esprit, à la sainte Église catholique,",
    "à la communion des Saints, à la rémission des péchés,",
@@ -82,10 +82,10 @@
  },
  "precesPostRosarium": {
   "title_fr": "Prières après le Rosaire",
-  "note_fr": "La conclusion habituelle du Rosaire : le Salve Regína avec son verset et l’oraison du Rosaire, la prière à saint Michel, et les invocations au Sacré-Cœur, au Cœur immaculé de Marie et à saint Joseph.",
+  "note_fr": "La conclusion habituelle du Rosaire : le Salve Regína avec son verset et l’oraison du Rosaire, la prière à saint Michel, et les invocations au Sacré-Cœur, au Cœur immaculé de Marie et à saint Joseph.",
   "lines_fr": [
-   "Salut, ô Reine, Mère de Miséricorde !",
-   "Notre vie, notre douceur, notre espoir, salut !",
+   "Salut, ô Reine, Mère de Miséricorde !",
+   "Notre vie, notre douceur, notre espoir, salut !",
    "Vers vous, nous crions dans notre exil, fils d’Ève.",
    "Vers vous nous soupirons, gémissant et pleurant, dans cette vallée de larmes.",
    "Ô vous donc, notre avocate, tournez vers nous vos yeux compatissants.",
@@ -93,9 +93,9 @@
    "Ô clémente, ô bonne, ô douce Vierge Marie. Ainsi soit-il.",
    "℣. Priez pour nous, sainte Mère de Dieu.",
    "℟. Afin que nous soyons rendus dignes des promesses du Christ.",
-   "Prions. Ô Dieu, dont le Fils unique nous a obtenu le prix du salut éternel par sa vie, sa mort et sa résurrection ; faites, nous vous en prions, qu’honorant ces mystères au moyen du très saint Rosaire de la bienheureuse Vierge Marie, nous imitions ce qu’ils contiennent et obtenions ce qu’ils promettent. Par le même Christ notre Seigneur. Ainsi soit-il.",
+   "Prions. Ô Dieu, dont le Fils unique nous a obtenu le prix du salut éternel par sa vie, sa mort et sa résurrection ; faites, nous vous en prions, qu’honorant ces mystères au moyen du très saint Rosaire de la bienheureuse Vierge Marie, nous imitions ce qu’ils contiennent et obtenions ce qu’ils promettent. Par le même Christ notre Seigneur. Ainsi soit-il.",
    "",
-   "Saint Michel Archange, défendez-nous dans le combat ;",
+   "Saint Michel Archange, défendez-nous dans le combat ;",
    "soyez notre secours contre la malice et les embûches du démon.",
    "Que Dieu lui fasse sentir son empire, nous vous en supplions.",
    "Et vous, Prince de la milice céleste,",
@@ -111,11 +111,11 @@
  },
  "confiteor": {
   "title_fr": "Je confesse à Dieu (Confiteor)",
-  "note_fr": "Le Confiteor de la Messe, dit au bas de l’autel. Les formules conventuelles (et tibi, pater / et vobis, fratres : « et à vous, mon Père » / « et à vous, mes frères ») y figurent ; on les omet dans la prière privée.",
+  "note_fr": "Le Confiteor de la Messe, dit au bas de l’autel. Les formules conventuelles (et tibi, pater / et vobis, fratres : « et à vous, mon Père » / « et à vous, mes frères ») y figurent ; on les omet dans la prière privée.",
   "lines_fr": [
    "Je confesse à Dieu tout-puissant, à la bienheureuse Marie toujours vierge,",
    "à saint Michel Archange, à saint Jean-Baptiste,",
-   "aux saints apôtres Pierre et Paul, à tous les saints, et à vous, mon Père (et à vous, mes frères) :",
+   "aux saints apôtres Pierre et Paul, à tous les saints, et à vous, mon Père (et à vous, mes frères) :",
    "que j’ai beaucoup péché, en pensée, en parole et par action.",
    "C’est ma faute, c’est ma faute, c’est ma très grande faute.",
    "C’est pourquoi je supplie la bienheureuse Marie toujours vierge, saint Michel Archange,",
@@ -169,16 +169,16 @@
   "title_fr": "Agneau de Dieu",
   "note_fr": "Se dit avant la Communion.",
   "lines_fr": [
-   "Agneau de Dieu, qui enlevez les péchés du monde : ayez pitié de nous.",
-   "Agneau de Dieu, qui enlevez les péchés du monde : ayez pitié de nous.",
-   "Agneau de Dieu, qui enlevez les péchés du monde : donnez-nous la paix."
+   "Agneau de Dieu, qui enlevez les péchés du monde : ayez pitié de nous.",
+   "Agneau de Dieu, qui enlevez les péchés du monde : ayez pitié de nous.",
+   "Agneau de Dieu, qui enlevez les péchés du monde : donnez-nous la paix."
   ]
  },
  "domineNSD": {
   "title_fr": "Seigneur, je ne suis pas digne",
   "note_fr": "Se dit trois fois avant de recevoir la sainte Communion, en se frappant la poitrine à chaque répétition.",
   "lines_fr": [
-   "Seigneur, je ne suis pas digne que vous entriez sous mon toit :",
+   "Seigneur, je ne suis pas digne que vous entriez sous mon toit :",
    "mais dites seulement une parole et mon âme sera guérie.",
    "(On le dit trois fois.)"
   ]
@@ -190,8 +190,8 @@
    "Je crois en un seul Dieu. Le Père tout-puissant, Créateur du ciel et de la terre, de l’univers visible et invisible.",
    "Et en un seul Seigneur Jésus-Christ, le Fils unique de Dieu, né du Père avant tous les siècles. Dieu de Dieu, Lumière de Lumière, vrai Dieu de vrai Dieu. Engendré, non pas créé, consubstantiel au Père, et par qui tout a été fait.",
    "Pour nous, les hommes, et pour notre salut, il est descendu des cieux. Il a pris chair de la Vierge Marie par l’Esprit Saint, et s’est fait homme.",
-   "Crucifié aussi pour nous, il a souffert sous Ponce Pilate et a été enseveli. Il est ressuscité le troisième jour, conformément aux Écritures. Et il est monté au ciel : il siège à la droite du Père. Il reviendra dans la gloire pour juger les vivants et les morts ; et son règne n’aura pas de fin.",
-   "Je crois en l’Esprit Saint, qui est Seigneur et qui donne la vie ; il procède du Père et du Fils. Avec le Père et le Fils, il reçoit même adoration et même gloire ; il a parlé par les prophètes.",
+   "Crucifié aussi pour nous, il a souffert sous Ponce Pilate et a été enseveli. Il est ressuscité le troisième jour, conformément aux Écritures. Et il est monté au ciel : il siège à la droite du Père. Il reviendra dans la gloire pour juger les vivants et les morts ; et son règne n’aura pas de fin.",
+   "Je crois en l’Esprit Saint, qui est Seigneur et qui donne la vie ; il procède du Père et du Fils. Avec le Père et le Fils, il reçoit même adoration et même gloire ; il a parlé par les prophètes.",
    "Je crois l’Église, qui est une, sainte, catholique et apostolique. Je reconnais un seul baptême pour la rémission des péchés. Et j’attends la résurrection des morts. Et la vie du monde à venir. Ainsi soit-il."
   ]
  },
@@ -202,11 +202,11 @@
    "Au nom du Père, ✠ et du Fils, et du Saint-Esprit. Ainsi soit-il.",
    "℣. J’entrerai à l’autel de Dieu.",
    "℟. Au Dieu qui réjouit ma jeunesse.",
-   "℣. Jugez-moi, ô Dieu, et séparez ma cause de celle d’une nation qui n’est pas sainte ; délivrez-moi de l’homme méchant et trompeur.",
-   "℟. Car Vous êtes ma force, ô Dieu ; pourquoi m’avez-vous repoussé, et pourquoi dois-je marcher attristé, pendant que l’ennemi m’afflige ?",
-   "℣. Envoyez Votre lumière et Votre vérité : elles me conduiront et m’amèneront à Votre montagne sainte et à Vos tabernacles.",
+   "℣. Jugez-moi, ô Dieu, et séparez ma cause de celle d’une nation qui n’est pas sainte ; délivrez-moi de l’homme méchant et trompeur.",
+   "℟. Car Vous êtes ma force, ô Dieu ; pourquoi m’avez-vous repoussé, et pourquoi dois-je marcher attristé, pendant que l’ennemi m’afflige ?",
+   "℣. Envoyez Votre lumière et Votre vérité : elles me conduiront et m’amèneront à Votre montagne sainte et à Vos tabernacles.",
    "℟. Et j’entrerai à l’autel de Dieu, au Dieu qui réjouit ma jeunesse.",
-   "℣. Je Vous louerai sur la harpe, ô Dieu, mon Dieu. Pourquoi es-tu triste, mon âme ? et pourquoi me troubles-tu ?",
+   "℣. Je Vous louerai sur la harpe, ô Dieu, mon Dieu. Pourquoi es-tu triste, mon âme ? et pourquoi me troubles-tu ?",
    "℟. Espère en Dieu, car je Le louerai encore, Lui, le salut de mon visage et mon Dieu.",
    "℣. Gloire au Père et au Fils, et au Saint-Esprit.",
    "℟. Comme il était au commencement, maintenant et toujours, et dans les siècles des siècles. Ainsi soit-il.",
@@ -240,9 +240,9 @@
   "title_fr": "Purifiez mon cœur (prière avant l’Évangile)",
   "note_fr": "Dite par le prêtre, incliné au milieu de l’autel, avant de lire l’Évangile. Une prière qui convient aux fidèles avant d’entendre ou de lire la parole de Dieu.",
   "lines_fr": [
-   "Purifiez mon cœur et mes lèvres, Dieu tout-puissant, qui avez purifié les lèvres du prophète Isaïe avec un charbon ardent ; daignez aussi me purifier par votre miséricordieuse bonté, afin que je puisse proclamer dignement votre saint Évangile. Par le Christ notre Seigneur. Ainsi soit-il.",
+   "Purifiez mon cœur et mes lèvres, Dieu tout-puissant, qui avez purifié les lèvres du prophète Isaïe avec un charbon ardent ; daignez aussi me purifier par votre miséricordieuse bonté, afin que je puisse proclamer dignement votre saint Évangile. Par le Christ notre Seigneur. Ainsi soit-il.",
    "Seigneur, veuillez me bénir. Que le Seigneur soit dans mon cœur et sur mes lèvres, afin que j’annonce dignement et convenablement son Évangile. Ainsi soit-il.",
-   "℣. Le Seigneur soit avec vous. ℟. Et avec votre esprit. ℣. Suite du saint Évangile selon saint N. ℟. Gloire à Vous, Seigneur !",
+   "℣. Le Seigneur soit avec vous. ℟. Et avec votre esprit. ℣. Suite du saint Évangile selon saint N. ℟. Gloire à Vous, Seigneur !",
    "℟. Louange à vous, ô Christ. — Que par les paroles de l’Évangile nos péchés soient effacés."
   ]
  },
@@ -251,12 +251,12 @@
   "note_fr": "Les prières du prêtre à l’offrande de l’hostie et du calice, le Lavabo (psaume 25), le Súscipe sancta Trínitas, et l’Oráte fratres avec la réponse du peuple.",
   "lines_fr": [
    "Recevez, Père saint, Dieu éternel et tout-puissant, cette hostie sans tache, que moi, votre indigne serviteur, je vous offre à vous, mon Dieu vivant et vrai, pour mes innombrables péchés, offenses et négligences, pour tous ceux qui m’entourent, ainsi que pour tous les fidèles chrétiens vivants et morts, afin qu’elle serve à mon salut et au leur pour la vie éternelle. Ainsi soit-il.",
-   "Dieu, ✠ qui avez admirablement fondé la dignité de la nature humaine et l’avez restaurée plus admirablement encore : donnez-nous, par le mystère de cette eau et de ce vin, d’avoir part à la divinité de celui qui a daigné partager notre humanité, Jésus-Christ, votre Fils, notre Seigneur, qui, étant Dieu, vit et règne avec vous dans l’unité du Saint-Esprit, dans tous les siècles des siècles. Ainsi soit-il.",
-   "Nous vous offrons, Seigneur, le calice du salut, implorant votre clémence : qu’il s’élève en odeur de suavité devant votre divine majesté, pour notre salut et celui du monde entier. Ainsi soit-il.",
-   "En esprit d’humilité et le cœur contrit, puissions-nous être accueillis par vous, Seigneur : et que notre sacrifice ait lieu aujourd’hui devant vous de telle manière qu’il vous soit agréable, Seigneur Dieu.",
+   "Dieu, ✠ qui avez admirablement fondé la dignité de la nature humaine et l’avez restaurée plus admirablement encore : donnez-nous, par le mystère de cette eau et de ce vin, d’avoir part à la divinité de celui qui a daigné partager notre humanité, Jésus-Christ, votre Fils, notre Seigneur, qui, étant Dieu, vit et règne avec vous dans l’unité du Saint-Esprit, dans tous les siècles des siècles. Ainsi soit-il.",
+   "Nous vous offrons, Seigneur, le calice du salut, implorant votre clémence : qu’il s’élève en odeur de suavité devant votre divine majesté, pour notre salut et celui du monde entier. Ainsi soit-il.",
+   "En esprit d’humilité et le cœur contrit, puissions-nous être accueillis par vous, Seigneur : et que notre sacrifice ait lieu aujourd’hui devant vous de telle manière qu’il vous soit agréable, Seigneur Dieu.",
    "Venez, Sanctificateur, Dieu éternel et tout-puissant, et bénissez ✠ ce sacrifice préparé pour la gloire de votre saint Nom.",
-   "Je laverai mes mains parmi les innocents, et je me tiendrai autour de Votre autel, Seigneur. Pour entendre la voix de Vos louanges, et pour raconter toutes Vos merveilles. Seigneur, j’ai aimé la beauté de Votre maison, et le lieu où habite Votre gloire. Ne perdez pas, ô Dieu, mon âme avec les impies, ni ma vie avec les hommes de sang qui ont l’iniquité dans les mains, et dont la droite est remplie de présents. Pour moi j’ai marché dans mon innocence : délivrez-moi et ayez pitié de moi. Mon pied s’est tenu dans le droit chemin : je Vous bénirai, Seigneur, dans les assemblées. Gloire au Père et au Fils, et au Saint-Esprit. Comme il était au commencement, maintenant et toujours, et dans les siècles des siècles. Ainsi soit-il.",
-   "Recevez, Trinité Sainte, cette offrande que nous vous présentons en mémoire de la Passion, de la Résurrection et de l’Ascension de Jésus-Christ notre Seigneur ; et en l’honneur de la bienheureuse Marie toujours vierge, de saint Jean-Baptiste, des saints apôtres Pierre et Paul, de ceux-ci et de tous vos saints : qu’elle serve à leur honneur et à notre salut ; et qu’ils daignent intercéder au ciel pour nous qui faisons mémoire d’eux sur la terre. Par le même Christ notre Seigneur. Ainsi soit-il.",
+   "Je laverai mes mains parmi les innocents, et je me tiendrai autour de Votre autel, Seigneur. Pour entendre la voix de Vos louanges, et pour raconter toutes Vos merveilles. Seigneur, j’ai aimé la beauté de Votre maison, et le lieu où habite Votre gloire. Ne perdez pas, ô Dieu, mon âme avec les impies, ni ma vie avec les hommes de sang qui ont l’iniquité dans les mains, et dont la droite est remplie de présents. Pour moi j’ai marché dans mon innocence : délivrez-moi et ayez pitié de moi. Mon pied s’est tenu dans le droit chemin : je Vous bénirai, Seigneur, dans les assemblées. Gloire au Père et au Fils, et au Saint-Esprit. Comme il était au commencement, maintenant et toujours, et dans les siècles des siècles. Ainsi soit-il.",
+   "Recevez, Trinité Sainte, cette offrande que nous vous présentons en mémoire de la Passion, de la Résurrection et de l’Ascension de Jésus-Christ notre Seigneur ; et en l’honneur de la bienheureuse Marie toujours vierge, de saint Jean-Baptiste, des saints apôtres Pierre et Paul, de ceux-ci et de tous vos saints : qu’elle serve à leur honneur et à notre salut ; et qu’ils daignent intercéder au ciel pour nous qui faisons mémoire d’eux sur la terre. Par le même Christ notre Seigneur. Ainsi soit-il.",
    "℣. Priez, mes frères, afin que mon sacrifice, qui est aussi le vôtre, soit agréé par Dieu le Père tout-puissant.\n℟. Que le Seigneur reçoive de vos mains le sacrifice, à la louange et à la gloire de son nom, et aussi pour notre bien et celui de toute sa sainte Église."
   ]
  },
@@ -264,7 +264,7 @@
   "title_fr": "Délivrez-nous (après le Notre Père)",
   "note_fr": "L’embolisme qui suit le Notre Père, la fraction de l’Hostie, le Pax Dómini et la commixtion.",
   "lines_fr": [
-   "Délivrez-nous, Seigneur, nous vous en prions, de tous les maux passés, présents et à venir ; et par l’intercession de la bienheureuse et glorieuse Marie toujours vierge, Mère de Dieu, avec vos bienheureux apôtres Pierre et Paul, André, et tous les saints, soyez-nous favorable et donnez la paix à notre temps, afin qu’aidés par votre abondante miséricorde, nous soyons à jamais libérés du péché et préservés de toutes sortes de troubles.",
+   "Délivrez-nous, Seigneur, nous vous en prions, de tous les maux passés, présents et à venir ; et par l’intercession de la bienheureuse et glorieuse Marie toujours vierge, Mère de Dieu, avec vos bienheureux apôtres Pierre et Paul, André, et tous les saints, soyez-nous favorable et donnez la paix à notre temps, afin qu’aidés par votre abondante miséricorde, nous soyons à jamais libérés du péché et préservés de toutes sortes de troubles.",
    "Par le même Jésus-Christ, votre Fils, notre Seigneur, qui, étant Dieu, vit et règne avec vous dans l’unité du Saint-Esprit, dans tous les siècles des siècles. ℟. Ainsi soit-il.",
    "℣. Que la paix ✠ du Seigneur soit ✠ toujours avec ✠ vous.",
    "℟. Et avec votre esprit.",
@@ -275,13 +275,13 @@
   "title_fr": "Prières avant la Communion",
   "note_fr": "Les trois prières du prêtre avant la Communion, le Panem cæléstem, le triple Dómine non sum dignus, et les paroles de sa Communion. Les fidèles peuvent les faire leurs avant de communier.",
   "lines_fr": [
-   "Seigneur Jésus-Christ, qui avez dit à vos apôtres : Je vous laisse la paix, Je vous donne ma paix, ne regardez pas mes péchés, mais la foi de votre Église ; et daignez, conformément à votre volonté, lui donner la paix et l’unité. Vous qui, étant Dieu, vivez et régnez dans tous les siècles des siècles. Ainsi soit-il.",
-   "Seigneur Jésus-Christ, Fils du Dieu vivant, qui, selon la volonté du Père et avec la coopération de l’Esprit Saint, avez donné la vie au monde par votre mort ; libérez-moi par votre corps et votre sang sacrés de tous mes péchés et de tous les maux : faites que je m’attache toujours à vos commandements, et ne permettez pas que je sois jamais séparé de vous. Vous qui, étant Dieu, vivez et régnez avec le même Dieu le Père et le Saint-Esprit, dans les siècles des siècles. Ainsi soit-il.",
-   "Que la réception de votre corps, que j’ose prendre, tout indigne que je suis, Seigneur Jésus-Christ, n’entraîne pour moi ni jugement ni condamnation ; mais que, par votre bonté, elle serve de soutien et de remède à mon âme et à mon corps. Vous qui, étant Dieu, vivez et régnez avec Dieu le Père dans l’unité du Saint-Esprit, dans tous les siècles des siècles. Ainsi soit-il.",
+   "Seigneur Jésus-Christ, qui avez dit à vos apôtres : Je vous laisse la paix, Je vous donne ma paix, ne regardez pas mes péchés, mais la foi de votre Église ; et daignez, conformément à votre volonté, lui donner la paix et l’unité. Vous qui, étant Dieu, vivez et régnez dans tous les siècles des siècles. Ainsi soit-il.",
+   "Seigneur Jésus-Christ, Fils du Dieu vivant, qui, selon la volonté du Père et avec la coopération de l’Esprit Saint, avez donné la vie au monde par votre mort ; libérez-moi par votre corps et votre sang sacrés de tous mes péchés et de tous les maux : faites que je m’attache toujours à vos commandements, et ne permettez pas que je sois jamais séparé de vous. Vous qui, étant Dieu, vivez et régnez avec le même Dieu le Père et le Saint-Esprit, dans les siècles des siècles. Ainsi soit-il.",
+   "Que la réception de votre corps, que j’ose prendre, tout indigne que je suis, Seigneur Jésus-Christ, n’entraîne pour moi ni jugement ni condamnation ; mais que, par votre bonté, elle serve de soutien et de remède à mon âme et à mon corps. Vous qui, étant Dieu, vivez et régnez avec Dieu le Père dans l’unité du Saint-Esprit, dans tous les siècles des siècles. Ainsi soit-il.",
    "Je prendrai le Pain du ciel, et j’invoquerai le Nom du Seigneur.",
    "Seigneur, je ne suis pas digne que vous entriez sous mon toit, mais dites seulement une parole et mon âme sera guérie. (×3)",
    "Que le corps de notre Seigneur Jésus-Christ garde mon âme pour la vie éternelle. Ainsi soit-il.",
-   "Que rendrai-je au Seigneur pour tous ses bienfaits à mon égard ? Je prendrai le calice du salut et j’invoquerai le Nom du Seigneur. J’invoquerai le Nom du Seigneur en le louant, et je serai sauvé de mes ennemis.",
+   "Que rendrai-je au Seigneur pour tous ses bienfaits à mon égard ? Je prendrai le calice du salut et j’invoquerai le Nom du Seigneur. J’invoquerai le Nom du Seigneur en le louant, et je serai sauvé de mes ennemis.",
    "Que le sang de notre Seigneur Jésus-Christ garde mon âme pour la vie éternelle. Ainsi soit-il."
   ]
  },
@@ -290,39 +290,39 @@
   "note_fr": "Dites par le prêtre tandis qu’il purifie le calice après la Communion. Deux courtes actions de grâces dont les fidèles peuvent aussi se servir.",
   "lines_fr": [
    "Ce que nous avons reçu par la bouche, Seigneur, que nous l’embrassions d’une âme pure, et que de ce don temporel nous vienne un remède éternel.",
-   "Que votre corps que j’ai pris et votre sang que j’ai bu, Seigneur, adhèrent à mes entrailles ; et faites que le péché ne laisse aucune tache en moi, que de purs et saints mystères ont restauré. Vous qui vivez et régnez dans les siècles des siècles. Ainsi soit-il."
+   "Que votre corps que j’ai pris et votre sang que j’ai bu, Seigneur, adhèrent à mes entrailles ; et faites que le péché ne laisse aucune tache en moi, que de purs et saints mystères ont restauré. Vous qui vivez et régnez dans les siècles des siècles. Ainsi soit-il."
   ]
  },
  "placeatTibi": {
   "title_fr": "Agréez, Trinité Sainte",
   "note_fr": "La prière du prêtre, incliné devant l’autel, après l’Ite, missa est et avant la bénédiction.",
   "lines_fr": [
-   "Agréez, Trinité Sainte, l’hommage de mon ministère : et faites que le sacrifice que, malgré mon indignité, j’ai présenté aux regards de votre Majesté, vous soit agréable, et que, par votre miséricorde, il puisse attirer votre faveur sur moi et sur tous ceux pour lesquels je vous l’ai offert. Par le Christ notre Seigneur. Ainsi soit-il."
+   "Agréez, Trinité Sainte, l’hommage de mon ministère : et faites que le sacrifice que, malgré mon indignité, j’ai présenté aux regards de votre Majesté, vous soit agréable, et que, par votre miséricorde, il puisse attirer votre faveur sur moi et sur tous ceux pour lesquels je vous l’ai offert. Par le Christ notre Seigneur. Ainsi soit-il."
   ]
  },
  "ultimumEvangelium": {
   "title_fr": "Le dernier Évangile",
   "note_fr": "Le Prologue de saint Jean (1, 1-14), lu du côté de l’Évangile à la fin de la Messe. Tous fléchissent le genou à Et Verbum caro factum est.",
   "lines_fr": [
-   "℣. Le Seigneur soit avec vous. ℟. Et avec votre esprit. Commencement du saint Évangile selon saint Jean. ℟. Gloire à Vous, Seigneur !",
+   "℣. Le Seigneur soit avec vous. ℟. Et avec votre esprit. Commencement du saint Évangile selon saint Jean. ℟. Gloire à Vous, Seigneur !",
    "Au commencement était le Verbe, et le Verbe était auprès de Dieu et le Verbe était Dieu. Il était au commencement auprès de Dieu.",
-   "Toutes choses ont été faites par lui, et rien de ce qui a été fait n’a été fait sans lui. En lui était la vie, et la vie était la lumière des hommes ; et la lumière luit dans les ténèbres, et les ténèbres ne l’ont point comprise.",
+   "Toutes choses ont été faites par lui, et rien de ce qui a été fait n’a été fait sans lui. En lui était la vie, et la vie était la lumière des hommes ; et la lumière luit dans les ténèbres, et les ténèbres ne l’ont point comprise.",
    "Il y eut un homme, envoyé de Dieu, appelé Jean. Il vint en témoin pour rendre témoignage à la lumière, afin que tous crussent par lui. Il n’était pas lui-même la lumière, mais il vint pour rendre témoignage à la lumière.",
    "Celui-là était la vraie lumière qui éclaire tout homme venant en ce monde. Il était dans le monde, et le monde a été fait par lui, et le monde ne l’a pas reconnu.",
-   "Il est venu chez lui, et les siens ne l’ont pas reçu. Mais à tous ceux qui l’ont reçu, il a donné le pouvoir de devenir enfants de Dieu, à ceux qui croient en son nom : qui ne sont point nés du sang, ni de la volonté de la chair, ni de la volonté de l’homme, mais de Dieu.",
+   "Il est venu chez lui, et les siens ne l’ont pas reçu. Mais à tous ceux qui l’ont reçu, il a donné le pouvoir de devenir enfants de Dieu, à ceux qui croient en son nom : qui ne sont point nés du sang, ni de la volonté de la chair, ni de la volonté de l’homme, mais de Dieu.",
    "Et le Verbe s’est fait chair, et il a habité parmi nous, et nous avons vu sa gloire, qui est la gloire du Fils unique du Père, plein de grâce et de vérité.",
    "℟. Nous rendons grâces à Dieu."
   ]
  },
  "precesLeoninae": {
   "title_fr": "Prières léonines après la Messe basse",
-  "note_fr": "Prescrites par Léon XIII en 1884 et dites à genoux après la Messe basse : trois Je vous salue Marie, le Salve Regína avec son verset et son oraison, la prière à saint Michel, et la triple invocation au Sacré-Cœur ajoutée par saint Pie X.",
+  "note_fr": "Prescrites par Léon XIII en 1884 et dites à genoux après la Messe basse : trois Je vous salue Marie, le Salve Regína avec son verset et son oraison, la prière à saint Michel, et la triple invocation au Sacré-Cœur ajoutée par saint Pie X.",
   "lines_fr": [
-   "Je vous salue Marie, pleine de grâce, le Seigneur est avec vous ; vous êtes bénie entre toutes les femmes, et Jésus, le fruit de vos entrailles, est béni. Sainte Marie, Mère de Dieu, priez pour nous, pauvres pécheurs, maintenant et à l’heure de notre mort. Ainsi soit-il. (×3)",
-   "Salut, Reine, Mère de miséricorde : notre vie, notre douceur et notre espérance, salut ! Enfants d’Ève exilés, nous crions vers vous. Vers vous nous soupirons, gémissant et pleurant dans cette vallée de larmes. Ô vous, notre avocate, tournez donc vers nous vos regards miséricordieux. Et après cet exil, montrez-nous Jésus, le fruit béni de vos entrailles. Ô clémente, ô miséricordieuse, ô douce Vierge Marie.",
+   "Je vous salue Marie, pleine de grâce, le Seigneur est avec vous ; vous êtes bénie entre toutes les femmes, et Jésus, le fruit de vos entrailles, est béni. Sainte Marie, Mère de Dieu, priez pour nous, pauvres pécheurs, maintenant et à l’heure de notre mort. Ainsi soit-il. (×3)",
+   "Salut, Reine, Mère de miséricorde : notre vie, notre douceur et notre espérance, salut ! Enfants d’Ève exilés, nous crions vers vous. Vers vous nous soupirons, gémissant et pleurant dans cette vallée de larmes. Ô vous, notre avocate, tournez donc vers nous vos regards miséricordieux. Et après cet exil, montrez-nous Jésus, le fruit béni de vos entrailles. Ô clémente, ô miséricordieuse, ô douce Vierge Marie.",
    "℣. Priez pour nous, sainte Mère de Dieu.\n℟. Afin que nous soyons rendus dignes des promesses du Christ.",
-   "Prions. Ô Dieu, notre refuge et notre force : jetez un regard favorable sur le peuple qui crie vers vous ; et, par l’intercession de la glorieuse et immaculée Vierge Marie, Mère de Dieu, de Saint Joseph son Époux, de vos bienheureux apôtres Pierre et Paul, et de tous les Saints, écoutez avec miséricorde et bienveillance, les prières que nous vous adressons pour la conversion des pécheurs, pour la liberté et le triomphe de notre Sainte Mère l’Église. Par le même Christ notre Seigneur. Ainsi soit-il.",
-   "Saint Michel Archange, défendez-nous dans le combat : soyez notre secours contre la malice et les embûches du démon. Que Dieu lui fasse sentir son empire, nous vous en supplions. Et vous, Prince de la milice céleste, repoussez en enfer, par la force divine, Satan et les autres esprits mauvais qui rôdent dans le monde en vue de perdre les âmes. Ainsi soit-il.",
+   "Prions. Ô Dieu, notre refuge et notre force : jetez un regard favorable sur le peuple qui crie vers vous ; et, par l’intercession de la glorieuse et immaculée Vierge Marie, Mère de Dieu, de Saint Joseph son Époux, de vos bienheureux apôtres Pierre et Paul, et de tous les Saints, écoutez avec miséricorde et bienveillance, les prières que nous vous adressons pour la conversion des pécheurs, pour la liberté et le triomphe de notre Sainte Mère l’Église. Par le même Christ notre Seigneur. Ainsi soit-il.",
+   "Saint Michel Archange, défendez-nous dans le combat : soyez notre secours contre la malice et les embûches du démon. Que Dieu lui fasse sentir son empire, nous vous en supplions. Et vous, Prince de la milice céleste, repoussez en enfer, par la force divine, Satan et les autres esprits mauvais qui rôdent dans le monde en vue de perdre les âmes. Ainsi soit-il.",
    "Cœur Sacré de Jésus, ayez pitié de nous. (×3)"
   ]
  },
@@ -332,7 +332,7 @@
   "lines_fr": [
    "℣. Le Seigneur soit avec vous. ℟. Et avec votre esprit.",
    "(Après l’Épître) ℟. Nous rendons grâces à Dieu.",
-   "℣. Suite du saint Évangile selon saint N. ℟. Gloire à Vous, Seigneur !",
+   "℣. Suite du saint Évangile selon saint N. ℟. Gloire à Vous, Seigneur !",
    "(Après l’Évangile) ℟. Louange à vous, ô Christ.",
    "℣. Priez, mes frères, afin que mon sacrifice, qui est aussi le vôtre, soit agréé par Dieu le Père tout-puissant.\n℟. Que le Seigneur reçoive de vos mains le sacrifice, à la louange et à la gloire de son nom, et aussi pour notre bien et celui de toute sa sainte Église.",
    "℣. Élevons nos cœurs. ℟. Ils sont tournés vers le Seigneur.",
@@ -348,28 +348,28 @@
   "title_fr": "Asperges me",
   "note_fr": "Chanté avant la Messe principale du dimanche, tandis que le prêtre asperge d’eau bénite l’autel, le clergé et le peuple. De Pâques à la Pentecôte, on chante à sa place le Vidi aquam.",
   "lines_fr": [
-   "Vous m’aspergerez, Seigneur, avec l’hysope et je serai purifié ; vous me laverez et je deviendrai plus blanc que la neige.",
+   "Vous m’aspergerez, Seigneur, avec l’hysope et je serai purifié ; vous me laverez et je deviendrai plus blanc que la neige.",
    "Ps. Ayez pitié de moi, ô Dieu, selon votre grande miséricorde.",
    "Gloire au Père et au Fils, et au Saint-Esprit. Comme il était au commencement, maintenant et toujours, et dans les siècles des siècles. Ainsi soit-il.",
-   "Vous m’aspergerez, Seigneur, avec l’hysope et je serai purifié ; vous me laverez et je deviendrai plus blanc que la neige.",
+   "Vous m’aspergerez, Seigneur, avec l’hysope et je serai purifié ; vous me laverez et je deviendrai plus blanc que la neige.",
    "℣. Montrez-nous, Seigneur, votre miséricorde. ℟. Et accordez-nous votre salut.",
    "℣. Seigneur, exaucez ma prière. ℟. Et que mon cri parvienne jusqu’à vous.",
    "℣. Le Seigneur soit avec vous. ℟. Et avec votre esprit.",
-   "Prions. Exaucez-nous, Seigneur, Père saint, Dieu éternel et tout-puissant ; et daignez envoyer du ciel votre saint Ange, afin qu’il garde et soutienne, qu’il protège, visite et défende tous ceux qui se trouvent en ce lieu. Par le Christ notre Seigneur. ℟. Ainsi soit-il."
+   "Prions. Exaucez-nous, Seigneur, Père saint, Dieu éternel et tout-puissant ; et daignez envoyer du ciel votre saint Ange, afin qu’il garde et soutienne, qu’il protège, visite et défende tous ceux qui se trouvent en ce lieu. Par le Christ notre Seigneur. ℟. Ainsi soit-il."
   ]
  },
  "vidiAquam": {
   "title_fr": "Vidi aquam",
   "note_fr": "Remplace l’Aspérges me à l’aspersion dominicale, du dimanche de Pâques à la Pentecôte incluse.",
   "lines_fr": [
-   "Je vis une eau jaillir du côté droit du temple, alléluia ! Et tous ceux que cette eau atteignit furent sauvés, et ils diront : alléluia, alléluia !",
-   "Ps. Louez le Seigneur car il est bon ; car sa miséricorde est éternelle.",
+   "Je vis une eau jaillir du côté droit du temple, alléluia ! Et tous ceux que cette eau atteignit furent sauvés, et ils diront : alléluia, alléluia !",
+   "Ps. Louez le Seigneur car il est bon ; car sa miséricorde est éternelle.",
    "Gloire au Père et au Fils, et au Saint-Esprit. Comme il était au commencement, maintenant et toujours, et dans les siècles des siècles. Ainsi soit-il.",
-   "Je vis une eau jaillir du côté droit du temple, alléluia ! Et tous ceux que cette eau atteignit furent sauvés, et ils diront : alléluia, alléluia !",
+   "Je vis une eau jaillir du côté droit du temple, alléluia ! Et tous ceux que cette eau atteignit furent sauvés, et ils diront : alléluia, alléluia !",
    "℣. Montrez-nous, Seigneur, votre miséricorde, alléluia. ℟. Et accordez-nous votre salut, alléluia.",
    "℣. Seigneur, exaucez ma prière. ℟. Et que mon cri parvienne jusqu’à vous.",
    "℣. Le Seigneur soit avec vous. ℟. Et avec votre esprit.",
-   "Prions. Exaucez-nous, Seigneur, Père saint, Dieu éternel et tout-puissant ; et daignez envoyer du ciel votre saint Ange, afin qu’il garde et soutienne, qu’il protège, visite et défende tous ceux qui se trouvent en ce lieu. Par le Christ notre Seigneur. ℟. Ainsi soit-il."
+   "Prions. Exaucez-nous, Seigneur, Père saint, Dieu éternel et tout-puissant ; et daignez envoyer du ciel votre saint Ange, afin qu’il garde et soutienne, qu’il protège, visite et défende tous ceux qui se trouvent en ce lieu. Par le Christ notre Seigneur. ℟. Ainsi soit-il."
   ]
  },
  "morning": {
@@ -400,7 +400,7 @@
  },
  "actusContr": {
   "title_fr": "Acte de contrition",
-  "note_fr": "L’acte de contrition latin traditionnel, distinct de la formule française usuelle (« Mon Dieu, j’ai un très grand regret de vous avoir offensé… »), mais tout aussi valable. Se dit chaque jour et au sacrement de Pénitence.",
+  "note_fr": "L’acte de contrition latin traditionnel, distinct de la formule française usuelle (« Mon Dieu, j’ai un très grand regret de vous avoir offensé… »), mais tout aussi valable. Se dit chaque jour et au sacrement de Pénitence.",
   "lines_fr": [
    "Mon Dieu, je me repens de tout mon cœur de tous mes péchés,",
    "et je les déteste, parce qu’en péchant,",
@@ -433,14 +433,14 @@
   "title_fr": "Prière devant le crucifix (Ô bon et très doux Jésus)",
   "note_fr": "À dire après la Communion, à genoux devant un crucifix. On peut gagner une indulgence plénière chaque vendredi de Carême.",
   "lines_fr": [
-   "Me voici, ô bon et très doux Jésus : je me prosterne à genoux en votre présence,",
+   "Me voici, ô bon et très doux Jésus : je me prosterne à genoux en votre présence,",
    "et je vous prie et vous conjure avec toute la ferveur de mon âme",
    "de daigner graver dans mon cœur de vifs sentiments de foi, d’espérance et de charité,",
    "un vrai repentir de mes égarements",
-   "et une volonté très ferme de m’en corriger ;",
+   "et une volonté très ferme de m’en corriger ;",
    "pendant que je considère en moi-même et que je contemple en esprit vos cinq plaies, avec une grande affection et une grande douleur,",
-   "ayant devant les yeux ce que déjà le prophète David vous faisait dire de vous-même, ô bon Jésus :",
-   "« Ils ont percé mes mains et mes pieds, et ils ont compté tous mes os. » (Ps 21, 17-18)",
+   "ayant devant les yeux ce que déjà le prophète David vous faisait dire de vous-même, ô bon Jésus :",
+   "« Ils ont percé mes mains et mes pieds, et ils ont compté tous mes os. » (Ps 21, 17-18)",
    "℟. Ainsi soit-il."
   ]
  },
@@ -448,11 +448,11 @@
   "title_fr": "Tantum ergo",
   "note_fr": "Les deux dernières strophes du Pange lingua de saint Thomas d’Aquin. Chanté au Salut du Saint-Sacrement.",
   "lines_fr": [
-   "Un si grand Sacrement adorons donc, prosternés :",
-   "que l’ancienne alliance cède la place à ce rite nouveau :",
+   "Un si grand Sacrement adorons donc, prosternés :",
+   "que l’ancienne alliance cède la place à ce rite nouveau :",
    "et que la foi supplée à la défaillance des sens.",
    "Au Père et au Fils louange et acclamation,",
-   "salut et honneur et puissance en même temps que bénédiction :",
+   "salut et honneur et puissance en même temps que bénédiction :",
    "à Celui qui procède des deux soit un hommage égal. Ainsi soit-il.",
    "℣. Vous leur avez donné le pain du ciel.",
    "℟. Ayant en lui toutes délices."
@@ -462,7 +462,7 @@
   "title_fr": "Prière à saint Michel Archange",
   "note_fr": "Composée par le pape Léon XIII en 1886, après une vision du combat spirituel que l’Église aurait à affronter. Dite après la Messe basse jusqu’en 1965, et largement remise en usage aujourd’hui.",
   "lines_fr": [
-   "Saint Michel Archange, défendez-nous dans le combat ;",
+   "Saint Michel Archange, défendez-nous dans le combat ;",
    "soyez notre secours contre la malice et les embûches du démon.",
    "Que Dieu lui fasse sentir son empire, nous vous en supplions.",
    "Et vous, Prince de la milice céleste,",
@@ -476,19 +476,19 @@
   "note_fr": "Hymne eucharistique de saint Thomas d’Aquin, dite en action de grâces après la Communion.",
   "lines_fr": [
    "Je vous adore pieusement, ô Dieu caché,",
-   "qui sous ces espèces vous dérobez à nos regards :",
+   "qui sous ces espèces vous dérobez à nos regards :",
    "mon cœur tout entier se soumet à vous,",
    "et, dans la contemplation de votre présence, mon être tout entier s’anéantit.",
    "La vue, le toucher, le goût sont ici en défaut,",
-   "et l’ouïe seule assure ma foi ;",
-   "je crois tout ce qu’a dit le Fils de Dieu :",
+   "et l’ouïe seule assure ma foi ;",
+   "je crois tout ce qu’a dit le Fils de Dieu :",
    "rien de plus vrai que la parole de la vérité même.",
-   "Sur la croix, la divinité seule était cachée ;",
-   "ici c’est l’humanité même qui se rend invisible :",
+   "Sur la croix, la divinité seule était cachée ;",
+   "ici c’est l’humanité même qui se rend invisible :",
    "je crois et je confesse l’une et l’autre,",
    "et je demande ce que demandait le larron pénitent.",
-   "Je ne vois pas vos plaies comme les vit Thomas ;",
-   "néanmoins je confesse que vous êtes mon Dieu :",
+   "Je ne vois pas vos plaies comme les vit Thomas ;",
+   "néanmoins je confesse que vous êtes mon Dieu :",
    "faites que ma foi en vous aille toujours croissant,",
    "qu’en vous j’espère, que toujours je vous aime.",
    "Ô mémorial de la mort du Seigneur,",
@@ -500,7 +500,7 @@
    "dont une seule goutte",
    "peut effacer les péchés du monde entier.",
    "Jésus, que maintenant je ne vois qu’à travers un voile,",
-   "daignez étancher l’ardente soif de mon âme ;",
+   "daignez étancher l’ardente soif de mon âme ;",
    "faites qu’un jour contemplant à découvert votre visage,",
    "je jouisse éternellement de la vue de votre gloire. Ainsi soit-il."
   ]
@@ -511,7 +511,7 @@
   "lines_fr": [
    "Prenez, Seigneur, et recevez toute ma liberté.",
    "Recevez ma mémoire, mon intelligence et toute ma volonté.",
-   "Tout ce que j’ai et tout ce que je possède, c’est vous qui me l’avez donné ;",
+   "Tout ce que j’ai et tout ce que je possède, c’est vous qui me l’avez donné ;",
    "je vous le rends tout entier, et je le livre sans réserve au gouvernement de votre volonté.",
    "Donnez-moi seulement votre amour avec votre grâce,",
    "et je suis assez riche, et je ne demande rien de plus."
@@ -523,7 +523,7 @@
   "lines_fr": [
    "℣. L’Ange du Seigneur annonça à Marie.",
    "℟. Et elle conçut du Saint-Esprit.",
-   "Je vous salue, Marie, pleine de grâce, le Seigneur est avec vous ; vous êtes bénie entre toutes les femmes, et Jésus, le fruit de vos entrailles, est béni. Sainte Marie, Mère de Dieu, priez pour nous, pauvres pécheurs, maintenant et à l’heure de notre mort. Ainsi soit-il.",
+   "Je vous salue, Marie, pleine de grâce, le Seigneur est avec vous ; vous êtes bénie entre toutes les femmes, et Jésus, le fruit de vos entrailles, est béni. Sainte Marie, Mère de Dieu, priez pour nous, pauvres pécheurs, maintenant et à l’heure de notre mort. Ainsi soit-il.",
    "℣. Voici la servante du Seigneur.",
    "℟. Qu’il me soit fait selon votre parole.",
    "Je vous salue, Marie…",
@@ -539,21 +539,21 @@
   "title_fr": "Regina cæli (Reine du ciel)",
   "note_fr": "Remplace l’Angélus pendant le temps pascal (du dimanche de Pâques au samedi après la Pentecôte). Se dit debout, en l’honneur de la Résurrection.",
   "lines_fr": [
-   "Reine du Ciel, réjouissez-vous, alléluia ;",
-   "Car celui que vous avez mérité de porter, alléluia ;",
-   "Est ressuscité comme il l’avait dit, alléluia ;",
+   "Reine du Ciel, réjouissez-vous, alléluia ;",
+   "Car celui que vous avez mérité de porter, alléluia ;",
+   "Est ressuscité comme il l’avait dit, alléluia ;",
    "Priez Dieu pour nous, alléluia.",
    "℣. Réjouissez-vous et soyez dans l’allégresse, Vierge Marie, alléluia.",
    "℟. Parce que le Seigneur est vraiment ressuscité, alléluia.",
-   "Prions. Ô Dieu, qui avez daigné réjouir le monde par la résurrection de Jésus-Christ, votre Fils ; faites, nous vous en supplions, qu’aidés par sa Mère, la Vierge Marie, nous arrivions à la possession des joies de la vie éternelle. Par le même Christ notre Seigneur. Ainsi soit-il."
+   "Prions. Ô Dieu, qui avez daigné réjouir le monde par la résurrection de Jésus-Christ, votre Fils ; faites, nous vous en supplions, qu’aidés par sa Mère, la Vierge Marie, nous arrivions à la possession des joies de la vie éternelle. Par le même Christ notre Seigneur. Ainsi soit-il."
   ]
  },
  "subTuum": {
   "title_fr": "Sub tuum (Sous votre protection)",
   "note_fr": "La plus ancienne prière mariale connue, remontant au moins au IIIe siècle. Retrouvée sur un fragment de papyrus provenant d’Égypte.",
   "lines_fr": [
-   "Nous nous réfugions sous votre protection, sainte Mère de Dieu ;",
-   "ne rejetez pas nos prières dans nos besoins ;",
+   "Nous nous réfugions sous votre protection, sainte Mère de Dieu ;",
+   "ne rejetez pas nos prières dans nos besoins ;",
    "mais délivrez-nous sans cesse de tous les dangers,",
    "Vierge glorieuse et bénie. Ainsi soit-il."
   ]
@@ -562,13 +562,13 @@
   "title_fr": "De profundis (Psaume 129)",
   "note_fr": "L’un des sept psaumes de la pénitence. Récité surtout pour les fidèles défunts et pendant le Carême.",
   "lines_fr": [
-   "Du fond des abîmes je crie vers Vous, Seigneur ;",
+   "Du fond des abîmes je crie vers Vous, Seigneur ;",
    "Seigneur, exaucez ma voix.",
    "Que Vos oreilles soient attentives à la voix de ma supplication.",
-   "Si Vous examinez nos iniquités, Seigneur, Seigneur, qui subsistera devant Vous ?",
+   "Si Vous examinez nos iniquités, Seigneur, Seigneur, qui subsistera devant Vous ?",
    "Mais auprès de Vous est la miséricorde, et à cause de Votre loi j’ai espéré en Vous.",
-   "Mon âme s’est soutenue par Sa parole ; mon âme a espéré dans le Seigneur.",
-   "Depuis la veille du matin jusqu’à la nuit, qu’Israël espère dans le Seigneur ;",
+   "Mon âme s’est soutenue par Sa parole ; mon âme a espéré dans le Seigneur.",
+   "Depuis la veille du matin jusqu’à la nuit, qu’Israël espère dans le Seigneur ;",
    "car auprès du Seigneur est la miséricorde, et on trouve en Lui une rédemption abondante.",
    "Il rachètera lui-même Israël de toutes ses iniquités.",
    "℣. Donnez-leur, Seigneur, le repos éternel. ℟. Et que la lumière perpétuelle brille sur eux."
@@ -608,7 +608,7 @@
   "note_fr": "Prière traditionnelle pour demander la protection et la conduite de son Ange gardien. Souvent l’une des premières prières enseignées aux enfants.",
   "lines_fr": [
    "Ange de Dieu, qui êtes mon gardien,",
-   "la divine charité m’a confié à vous :",
+   "la divine charité m’a confié à vous :",
    "aujourd’hui éclairez-moi, gardez-moi, guidez-moi et gouvernez-moi.",
    "Ainsi soit-il."
   ]
@@ -635,7 +635,7 @@
   "title_fr": "Miserere (Psaume 50)",
   "note_fr": "Versets choisis du grand psaume de la pénitence (psaume 50), récité avant la confession et tout au long du Carême. Le psaume du roi David après son péché.",
   "lines_fr": [
-   "Ayez pitié de moi, ô Dieu, selon Votre grande miséricorde ;",
+   "Ayez pitié de moi, ô Dieu, selon Votre grande miséricorde ;",
    "et selon la multitude de Vos bontés, effacez mon iniquité.",
    "Lavez-moi de plus en plus de mon iniquité, et purifiez-moi de mon péché.",
    "Car je connais mon iniquité, et mon péché est toujours devant moi.",
@@ -682,7 +682,7 @@
    "On Vous appelle Paraclet, Don du Dieu très-haut, Source vive, feu, amour, et onction spirituelle.",
    "C’est Vous l’Esprit aux sept dons, le doigt de la droite paternelle, c’est Vous la promesse du Père, qui enrichissez nos langues en leur donnant la parole.",
    "Allumez la lumière en nos esprits, répandez l’amour dans nos cœurs, Vous qui affermissez d’une vertu indéfectible les faiblesses dues à notre corps.",
-   "Repoussez l’ennemi au loin, et donnez la paix sans tarder : ainsi, guidés et précédés par Vous, nous éviterons tout mal.",
+   "Repoussez l’ennemi au loin, et donnez la paix sans tarder : ainsi, guidés et précédés par Vous, nous éviterons tout mal.",
    "Accordez-nous, par Vous, de connaître le Père, et de connaître aussi le Fils, et qu’en Vous, Esprit de l’Un et de l’Autre, nous croyions en tout temps.",
    "À Dieu le Père soit la gloire, et au Fils qui ressuscita des morts, et au Paraclet, dans les siècles des siècles. Ainsi soit-il."
   ]
@@ -693,7 +693,7 @@
   "lines_fr": [
    "Mon âme, bénis le Seigneur, et que tout ce qui est au dedans de moi bénisse Son saint Nom.",
    "Mon âme, bénis le Seigneur, et n’oublie jamais tous Ses bienfaits.",
-   "C’est Lui qui remplit tes désirs en te comblant de biens ; ta jeunesse sera renouvelée comme celle de l’aigle.",
+   "C’est Lui qui remplit tes désirs en te comblant de biens ; ta jeunesse sera renouvelée comme celle de l’aigle.",
    "Gloire au Père, au Fils, et au Saint-Esprit. Ainsi soit-il."
   ]
  },
@@ -704,9 +704,9 @@
    "C’est à vous, ô bienheureux Joseph, que nous recourons dans notre tribulation, et, après avoir imploré le secours de votre très sainte Épouse, nous sollicitons aussi avec confiance votre patronage.",
    "Par l’affection qui vous a uni à la Vierge immaculée, Mère de Dieu, par l’amour paternel dont vous avez entouré l’Enfant Jésus, nous vous supplions instamment",
    "de regarder avec bienveillance l’héritage que Jésus-Christ a acquis au prix de son Sang, et de nous assister de votre puissance et de votre secours dans nos besoins.",
-   "Protégez, ô très sage Gardien de la divine Famille, la race élue de Jésus-Christ ; préservez-nous, ô Père très aimant, de toute souillure d’erreur et de corruption ;",
-   "soyez-nous propice et assistez-nous du haut du ciel, ô notre très puissant libérateur, dans le combat que nous livrons à la puissance des ténèbres ;",
-   "et, de même que vous avez arraché autrefois l’Enfant Jésus au péril de la mort, défendez aujourd’hui la sainte Église de Dieu contre les embûches de l’ennemi et contre toute adversité ;",
+   "Protégez, ô très sage Gardien de la divine Famille, la race élue de Jésus-Christ ; préservez-nous, ô Père très aimant, de toute souillure d’erreur et de corruption ;",
+   "soyez-nous propice et assistez-nous du haut du ciel, ô notre très puissant libérateur, dans le combat que nous livrons à la puissance des ténèbres ;",
+   "et, de même que vous avez arraché autrefois l’Enfant Jésus au péril de la mort, défendez aujourd’hui la sainte Église de Dieu contre les embûches de l’ennemi et contre toute adversité ;",
    "et gardez à jamais chacun de nous sous votre patronage, afin que, soutenus par votre exemple et par votre secours, nous puissions vivre saintement, mourir pieusement et obtenir la béatitude éternelle du ciel. Ainsi soit-il."
   ]
  },
@@ -716,53 +716,53 @@
   "lines_fr": [
    "Mon Jésus, je crois que vous êtes présent dans le très saint Sacrement. Je vous aime par-dessus toutes choses, et je désire vous recevoir dans mon âme.",
    "Puisque je ne puis maintenant vous recevoir sacramentellement, venez au moins spirituellement dans mon cœur.",
-   "Je vous embrasse comme si vous y étiez déjà venu, et je m’unis tout entier à vous ; ne permettez pas que je me sépare jamais de vous. Ainsi soit-il."
+   "Je vous embrasse comme si vous y étiez déjà venu, et je m’unis tout entier à vous ; ne permettez pas que je me sépare jamais de vous. Ainsi soit-il."
   ]
  },
  "athanasian-creed": {
   "title_fr": "Symbole de saint Athanase",
-  "note_fr": "Appelé aussi Quicúmque vult. Dans le Bréviaire de 1962, il se dit à Prime le seul dimanche de la Trinité ; dans le Bréviaire d’avant 1955, il se disait à Prime les dimanches hors des octaves de Noël, de Pâques et de la Pentecôte. L’astérisque (*) marque la division du verset entre les deux chœurs.",
+  "note_fr": "Appelé aussi Quicúmque vult. Dans le Bréviaire de 1962, il se dit à Prime le seul dimanche de la Trinité ; dans le Bréviaire d’avant 1955, il se disait à Prime les dimanches hors des octaves de Noël, de Pâques et de la Pentecôte. L’astérisque (*) marque la division du verset entre les deux chœurs.",
   "lines_fr": [
-   "Quiconque veut être sauvé * doit, avant tout, tenir la foi catholique :",
+   "Quiconque veut être sauvé * doit, avant tout, tenir la foi catholique :",
    "S’il ne la garde pas entière et pure, * il périra sans aucun doute pour l’éternité.",
-   "Voici la foi catholique : * nous vénérons un Dieu dans la Trinité et la Trinité dans l’Unité,",
-   "Sans confondre les Personnes * ni diviser la substance :",
-   "Autre est en effet la Personne du Père, autre celle du Fils, * autre celle du Saint-Esprit ;",
+   "Voici la foi catholique : * nous vénérons un Dieu dans la Trinité et la Trinité dans l’Unité,",
+   "Sans confondre les Personnes * ni diviser la substance :",
+   "Autre est en effet la Personne du Père, autre celle du Fils, * autre celle du Saint-Esprit ;",
    "Mais une est la divinité du Père, du Fils et du Saint-Esprit, * égale la gloire, coéternelle la majesté.",
-   "Comme est le Père, tel est le Fils, * tel est aussi le Saint-Esprit :",
-   "Incréé est le Père, incréé le Fils, * incréé le Saint-Esprit ;",
-   "Infini est le Père, infini le Fils, * infini le Saint-Esprit ;",
-   "Éternel est le Père, éternel le Fils, * éternel le Saint-Esprit ;",
-   "Et cependant, ils ne sont pas trois éternels, * mais un éternel ;",
+   "Comme est le Père, tel est le Fils, * tel est aussi le Saint-Esprit :",
+   "Incréé est le Père, incréé le Fils, * incréé le Saint-Esprit ;",
+   "Infini est le Père, infini le Fils, * infini le Saint-Esprit ;",
+   "Éternel est le Père, éternel le Fils, * éternel le Saint-Esprit ;",
+   "Et cependant, ils ne sont pas trois éternels, * mais un éternel ;",
    "tout comme ils ne sont pas trois incréés, ni trois infinis, * mais un incréé et un infini.",
-   "De même, tout-puissant est le Père, tout-puissant le Fils, * tout-puissant le Saint-Esprit ;",
+   "De même, tout-puissant est le Père, tout-puissant le Fils, * tout-puissant le Saint-Esprit ;",
    "Et cependant ils ne sont pas trois tout-puissants, * mais un tout-puissant.",
-   "Ainsi le Père est Dieu, le Fils est Dieu, * le Saint-Esprit est Dieu ;",
+   "Ainsi le Père est Dieu, le Fils est Dieu, * le Saint-Esprit est Dieu ;",
    "Et cependant ils ne sont pas trois Dieux, * mais un Dieu.",
-   "Ainsi le Père est Seigneur, le Fils est Seigneur, * le Saint-Esprit est Seigneur ;",
-   "Et cependant ils ne sont pas trois Seigneurs, * mais un Seigneur ;",
+   "Ainsi le Père est Seigneur, le Fils est Seigneur, * le Saint-Esprit est Seigneur ;",
+   "Et cependant ils ne sont pas trois Seigneurs, * mais un Seigneur ;",
    "Car, de même que la vérité chrétienne nous oblige à confesser que chacune des personnes en particulier est Dieu et Seigneur, * de même la religion catholique nous interdit de dire qu’il y a trois Dieux ou trois Seigneurs.",
-   "Le Père n’a été fait par personne * et Il n’est ni créé ni engendré ;",
-   "Le Fils n’est issu que du Père, * Il n’est ni fait, ni créé, mais engendré ;",
+   "Le Père n’a été fait par personne * et Il n’est ni créé ni engendré ;",
+   "Le Fils n’est issu que du Père, * Il n’est ni fait, ni créé, mais engendré ;",
    "Le Saint-Esprit vient du Père et du Fils, * Il n’est ni fait, ni créé, ni engendré, mais Il procède.",
-   "Il n’y a donc qu’un Père, non pas trois Pères ; un Fils, non pas trois Fils ; * un Saint-Esprit, non pas trois Saint-Esprit.",
+   "Il n’y a donc qu’un Père, non pas trois Pères ; un Fils, non pas trois Fils ; * un Saint-Esprit, non pas trois Saint-Esprit.",
    "Et dans cette Trinité il n’est rien qui soit avant ou après, rien qui soit plus grand ou plus petit, * mais les Personnes sont toutes trois également éternelles et semblablement égales.",
    "Si bien qu’en tout, comme on l’a déjà dit plus haut, * on doit vénérer, et l’Unité dans la Trinité, et la Trinité dans l’Unité.",
    "Qui donc veut être sauvé, * qu’il croie cela de la Trinité.",
    "Mais il est nécessaire au salut éternel * de croire fidèlement aussi en l’incarnation de notre Seigneur Jésus-Christ.",
    "C’est donc la foi droite que de croire et de confesser * que notre Seigneur Jésus-Christ, Fils de Dieu, est Dieu et homme.",
-   "Il est Dieu, de la substance du Père, engendré avant les siècles, * et Il est homme, de la substance de Sa mère, né dans le temps ;",
+   "Il est Dieu, de la substance du Père, engendré avant les siècles, * et Il est homme, de la substance de Sa mère, né dans le temps ;",
    "Dieu parfait, homme parfait * composé d’une âme raisonnable et de chair humaine,",
    "Égal au Père selon la divinité, * inférieur au Père selon l’humanité.",
-   "Bien qu’il soit Dieu et homme, * il n’y a pas cependant deux Christ, mais un Christ ;",
-   "Un, non parce que la divinité a été transformée en la chair, * mais parce que l’humanité a été assumée en Dieu ;",
+   "Bien qu’il soit Dieu et homme, * il n’y a pas cependant deux Christ, mais un Christ ;",
+   "Un, non parce que la divinité a été transformée en la chair, * mais parce que l’humanité a été assumée en Dieu ;",
    "Un absolument, non par un mélange de substance, * mais par l’unité de la personne.",
    "Car, de même que l’âme raisonnable et le corps font un homme, * de même Dieu et l’homme font un Christ.",
    "Il a souffert pour notre salut, Il est descendu aux enfers, * le troisième jour Il est ressuscité des morts,",
    "Il est monté aux cieux, Il siège à la droite du Père, * d’où Il viendra juger les vivants et les morts.",
-   "À sa venue, tous les hommes ressusciteront avec leurs corps * et rendront compte de leurs propres actes :",
+   "À sa venue, tous les hommes ressusciteront avec leurs corps * et rendront compte de leurs propres actes :",
    "Ceux qui ont bien agi iront dans la vie éternelle, * ceux qui ont mal agi, au feu éternel.",
-   "Telle est la foi catholique : * si quelqu’un n’y croit pas fidèlement et fermement, il ne pourra être sauvé."
+   "Telle est la foi catholique : * si quelqu’un n’y croit pas fidèlement et fermement, il ne pourra être sauvé."
   ]
  },
  "litaniaeSacriCordis": {
@@ -820,7 +820,7 @@
  },
  "litaniaeSanctorum": {
   "title_fr": "Litanies des Saints",
-  "note_fr": "L’antique supplication qui invoque les Saints. Prescrite par le Rituel romain pour la Vigile pascale, la Vigile de la Pentecôte, les Litanies majeures de la Saint-Marc (25 avril), les Litanies mineures des Rogations avant l’Ascension, et les temps de calamité publique ou de pénitence. Source : Breviarium Romanum.",
+  "note_fr": "L’antique supplication qui invoque les Saints. Prescrite par le Rituel romain pour la Vigile pascale, la Vigile de la Pentecôte, les Litanies majeures de la Saint-Marc (25 avril), les Litanies mineures des Rogations avant l’Ascension, et les temps de calamité publique ou de pénitence. Source : Breviarium Romanum.",
   "lines_fr": [
    "V. Seigneur, ayez pitié.",
    "R. Christ, ayez pitié.",
@@ -969,12 +969,12 @@
    "R. Mais délivrez-nous du mal.",
    "",
    "Psaume 69",
-   "Ô Dieu, venez à mon aide ; * Seigneur, hâtez-Vous de me secourir.",
+   "Ô Dieu, venez à mon aide ; * Seigneur, hâtez-Vous de me secourir.",
    "Qu’ils soient confondus et couverts de honte, * ceux qui cherchent à m’ôter la vie.",
    "Qu’ils reculent en arrière et soient dans la confusion, * ceux qui me veulent du mal.",
-   "Qu’ils reculent aussitôt, rougissant de honte, * ceux qui me disent : Va ! va !",
-   "Mais que tous ceux qui Vous cherchent tressaillent d’allégresse et de joie ; * et que ceux qui aiment Votre salut disent sans cesse : Que le Seigneur soit glorifié !",
-   "Pour moi, je suis pauvre et indigent ; * ô Dieu, aidez-moi.",
+   "Qu’ils reculent aussitôt, rougissant de honte, * ceux qui me disent : Va ! va !",
+   "Mais que tous ceux qui Vous cherchent tressaillent d’allégresse et de joie ; * et que ceux qui aiment Votre salut disent sans cesse : Que le Seigneur soit glorifié !",
+   "Pour moi, je suis pauvre et indigent ; * ô Dieu, aidez-moi.",
    "Vous êtes mon aide et mon libérateur. * Seigneur, ne tardez pas.",
    "Gloire au Père, au Fils, * et au Saint-Esprit.",
    "Comme il était au commencement, maintenant et toujours, * et dans les siècles des siècles. Ainsi soit-il.",
@@ -1005,15 +1005,15 @@
    "R. Et avec votre esprit.",
    "",
    "Prions.",
-   "Ô Dieu, dont le propre est d’avoir toujours pitié et de pardonner, accueillez notre prière ; et que, par un effet de votre clémence et de votre bonté miséricordieuse, nous soyons délivrés des liens de nos péchés, nous et tous vos serviteurs.",
-   "Nous vous demandons, Seigneur, d’exaucer nos suppliantes prières et de nous remettre nos péchés, dont nous vous faisons l’aveu ; en sorte que votre bonté nous accorde en même temps l’indulgence et la paix.",
-   "Seigneur, faites paraître sur nous, en toute clémence, votre ineffable miséricorde ; et, nous délivrant de tous nos péchés, délivrez-nous aussi des peines qu’ils nous ont méritées.",
-   "Ô Dieu, que les péchés offensent, et que la pénitence apaise : recevez en pitié les humbles prières de votre peuple suppliant, et détournez de nous les fléaux de votre colère, que nous méritons à cause de nos péchés.",
+   "Ô Dieu, dont le propre est d’avoir toujours pitié et de pardonner, accueillez notre prière ; et que, par un effet de votre clémence et de votre bonté miséricordieuse, nous soyons délivrés des liens de nos péchés, nous et tous vos serviteurs.",
+   "Nous vous demandons, Seigneur, d’exaucer nos suppliantes prières et de nous remettre nos péchés, dont nous vous faisons l’aveu ; en sorte que votre bonté nous accorde en même temps l’indulgence et la paix.",
+   "Seigneur, faites paraître sur nous, en toute clémence, votre ineffable miséricorde ; et, nous délivrant de tous nos péchés, délivrez-nous aussi des peines qu’ils nous ont méritées.",
+   "Ô Dieu, que les péchés offensent, et que la pénitence apaise : recevez en pitié les humbles prières de votre peuple suppliant, et détournez de nous les fléaux de votre colère, que nous méritons à cause de nos péchés.",
    "Dieu tout-puissant et éternel, ayez pitié de votre serviteur, notre Pontife N., et conduisez-le par votre bonté dans la voie du salut éternel, en lui faisant vouloir, par un don de votre grâce, tout ce qui vous est agréable, et le lui faisant accomplir de toutes ses forces.",
    "Ô Dieu, qui êtes la source des saints désirs, des bons desseins, et des actions justes, accordez à vos serviteurs cette paix que le monde ne peut donner, afin que nos cœurs s’attachent à vos commandements, et que, délivrés de la crainte des ennemis, nous ayons des jours tranquilles sous votre protection.",
    "Seigneur, brûlez nos reins et nos cœurs du feu de l’Esprit Saint, pour que nous vous servions dans un corps chaste et que nous vous soyons agréables par la pureté de nos âmes.",
-   "Seigneur, qui êtes le Créateur et le Rédempteur de tous les fidèles, accordez aux âmes de vos serviteurs et servantes la rémission de tous leurs péchés ; afin qu’elles obtiennent, par nos pieuses supplications, le pardon qu’elles ont toujours désiré.",
-   "Nous vous prions, Seigneur, de prévenir toutes nos actions par votre inspiration, et de les conduire par votre grâce ; afin que toutes nos prières et toutes nos œuvres aient en vous leur commencement et leur fin.",
+   "Seigneur, qui êtes le Créateur et le Rédempteur de tous les fidèles, accordez aux âmes de vos serviteurs et servantes la rémission de tous leurs péchés ; afin qu’elles obtiennent, par nos pieuses supplications, le pardon qu’elles ont toujours désiré.",
+   "Nous vous prions, Seigneur, de prévenir toutes nos actions par votre inspiration, et de les conduire par votre grâce ; afin que toutes nos prières et toutes nos œuvres aient en vous leur commencement et leur fin.",
    "Dieu tout-puissant et éternel, souverain Seigneur des vivants et des morts, qui faites miséricorde à tous ceux que vous connaissez devoir être du nombre de vos élus par leur foi et leurs bonnes œuvres, nous vous demandons en toute humilité que ceux pour qui nous vous adressons des prières, qu’ils soient encore retenus en ce monde par les liens de la chair, ou, que, déjà dépouillés de leurs corps, ils soient passés dans l’autre monde, obtiennent de votre clémence et de votre bonté, par l’intercession de tous vos Saints, la rémission de tous leurs péchés. Par notre Seigneur Jésus-Christ, votre Fils, qui, étant Dieu, vit et règne avec vous, en l’unité du Saint-Esprit, dans tous les siècles des siècles. Ainsi soit-il.",
    "",
    "V. Le Seigneur soit avec vous.",
@@ -1035,35 +1035,35 @@
   "title_fr": "Prière aux cinq plaies",
   "note_fr": "Padre Pio porta les stigmates pendant cinquante ans.",
   "lines_fr": [
-   "Ô Seigneur Jésus-Christ, qui avez voulu que vos mains et vos pieds très sacrés fussent percés de clous : accordez-moi de vous aimer de toutes mes forces, et de trouver dans vos plaies mon refuge et ma paix. Ainsi soit-il."
+   "Ô Seigneur Jésus-Christ, qui avez voulu que vos mains et vos pieds très sacrés fussent percés de clous : accordez-moi de vous aimer de toutes mes forces, et de trouver dans vos plaies mon refuge et ma paix. Ainsi soit-il."
   ]
  },
  "therese-act-of-oblation-to-merciful-love": {
   "title_fr": "Acte d’offrande à l’Amour miséricordieux",
   "note_fr": "Sainte Thérèse fit cette offrande le 9 juin 1895, en la fête de la Très Sainte Trinité.",
   "lines_fr": [
-   "Ô mon Dieu, Trinité bienheureuse, je désire vous aimer et vous faire aimer, travailler à la glorification de la sainte Église, en sauvant les âmes qui sont sur la terre et en délivrant celles qui souffrent dans le Purgatoire. […] Puisque vous m’avez aimée jusqu’à me donner votre Fils unique pour être mon Sauveur et mon Époux, les trésors infinis de ses mérites sont à moi ; je vous les offre avec bonheur […]. Je vous offre encore tous les mérites des Saints qui sont au ciel et sur la terre, leurs actes d’amour et ceux des saints Anges. Ainsi soit-il."
+   "Ô mon Dieu, Trinité bienheureuse, je désire vous aimer et vous faire aimer, travailler à la glorification de la sainte Église, en sauvant les âmes qui sont sur la terre et en délivrant celles qui souffrent dans le Purgatoire. […] Puisque vous m’avez aimée jusqu’à me donner votre Fils unique pour être mon Sauveur et mon Époux, les trésors infinis de ses mérites sont à moi ; je vous les offre avec bonheur […]. Je vous offre encore tous les mérites des Saints qui sont au ciel et sur la terre, leurs actes d’amour et ceux des saints Anges. Ainsi soit-il."
   ]
  },
  "therese-prayer-of-confidence": {
   "title_fr": "Prière de confiance",
   "note_fr": "Tirée des derniers écrits de sainte Thérèse.",
   "lines_fr": [
-   "Je vous remercie, ô mon Dieu, de toutes les grâces que vous m’avez accordées : en particulier de m’avoir fait passer par le creuset de la souffrance. C’est avec joie que je vous contemplerai au dernier jour, portant le sceptre de la croix ; puisque vous avez daigné me donner en partage cette croix si précieuse, j’espère au ciel vous ressembler, et voir briller sur mon corps glorifié les sacrés stigmates de votre passion. Ainsi soit-il."
+   "Je vous remercie, ô mon Dieu, de toutes les grâces que vous m’avez accordées : en particulier de m’avoir fait passer par le creuset de la souffrance. C’est avec joie que je vous contemplerai au dernier jour, portant le sceptre de la croix ; puisque vous avez daigné me donner en partage cette croix si précieuse, j’espère au ciel vous ressembler, et voir briller sur mon corps glorifié les sacrés stigmates de votre passion. Ainsi soit-il."
   ]
  },
  "aquinas-prayer-before-study": {
   "title_fr": "Prière avant l’étude",
   "note_fr": "Saint Thomas la récitait avant chaque séance d’étude.",
   "lines_fr": [
-   "Créateur ineffable, qui, des trésors de votre sagesse, avez établi trois hiérarchies d’Anges et les avez placées dans un ordre admirable au-dessus du ciel empyrée : accordez-moi l’intelligence. Ainsi soit-il."
+   "Créateur ineffable, qui, des trésors de votre sagesse, avez établi trois hiérarchies d’Anges et les avez placées dans un ordre admirable au-dessus du ciel empyrée : accordez-moi l’intelligence. Ainsi soit-il."
   ]
  },
  "benedict-prayer-for-a-happy-death": {
   "title_fr": "Prière pour une bonne mort",
   "note_fr": "Saint Benoît mourut debout, soutenu par ses moines, les bras levés en prière.",
   "lines_fr": [
-   "Ô Seigneur mon Dieu, ne me livrez pas aux mains de l’ennemi : mais rendez-moi victorieux à l’heure de ma mort."
+   "Ô Seigneur mon Dieu, ne me livrez pas aux mains de l’ennemi : mais rendez-moi victorieux à l’heure de ma mort."
   ]
  },
  "benedict-the-medal-prayer": {
@@ -1084,7 +1084,7 @@
   "title_fr": "Prière d’offrande de soi",
   "note_fr": "Tirée des écrits de sainte Thérèse d’Avila.",
   "lines_fr": [
-   "Je suis vôtre, Seigneur. Pour vous je suis née. Que voulez-vous faire de moi ? Riche ou pauvre, dans la joie ou dans la peine, consolée ou désolée : puisque vous êtes mon Roi, que voulez-vous faire de moi ? Parlez, Seigneur, car votre servante écoute. Ainsi soit-il."
+   "Je suis vôtre, Seigneur. Pour vous je suis née. Que voulez-vous faire de moi ? Riche ou pauvre, dans la joie ou dans la peine, consolée ou désolée : puisque vous êtes mon Roi, que voulez-vous faire de moi ? Parlez, Seigneur, car votre servante écoute. Ainsi soit-il."
   ]
  },
  "escriva-prayer-for-sanctifying-work": {
@@ -1098,14 +1098,14 @@
   "title_fr": "Prière aux Anges gardiens",
   "note_fr": "Saint Josémaria avait une grande dévotion aux Anges gardiens.",
   "lines_fr": [
-   "Saints Anges gardiens de ceux qui sont confiés à mes soins : aidez-moi à garder toujours présent à l’esprit que Dieu veille, et à le servir en eux avec fidélité et amour. Défendez-moi du Malin, et conduisez-moi par les chemins de la paix. Ainsi soit-il."
+   "Saints Anges gardiens de ceux qui sont confiés à mes soins : aidez-moi à garder toujours présent à l’esprit que Dieu veille, et à le servir en eux avec fidélité et amour. Défendez-moi du Malin, et conduisez-moi par les chemins de la paix. Ainsi soit-il."
   ]
  },
  "desales-prayer-of-gentle-trust": {
   "title_fr": "Prière de douce confiance",
   "note_fr": "Adaptée des lettres de saint François de Sales.",
   "lines_fr": [
-   "Ne prévenez point les accidents de cette vie par appréhension, ains prévenez-les par une parfaite espérance, qu’à mesure qu’ils arriveront, Dieu, à qui vous êtes, vous délivrera. Il vous a gardée jusqu’à présent ; tenez-vous seulement bien à la main de sa providence, et il vous assistera en toutes occasions. Ainsi soit-il."
+   "Ne prévenez point les accidents de cette vie par appréhension, ains prévenez-les par une parfaite espérance, qu’à mesure qu’ils arriveront, Dieu, à qui vous êtes, vous délivrera. Il vous a gardée jusqu’à présent ; tenez-vous seulement bien à la main de sa providence, et il vous assistera en toutes occasions. Ainsi soit-il."
   ]
  },
  "desales-prayer-for-a-devout-life": {
@@ -1119,20 +1119,20 @@
   "title_fr": "Te Deum",
   "note_fr": "Antique hymne d’action de grâces, chantée à Matines les jours de fête.",
   "lines_fr": [
-   "Nous Vous louons, ô Dieu : nous Vous reconnaissons pour le Seigneur.",
+   "Nous Vous louons, ô Dieu : nous Vous reconnaissons pour le Seigneur.",
    "Ô Père éternel, toute la terre vous révère.",
    "Tous les Anges, les Cieux, et toutes les Puissances,",
-   "Les Chérubins et les Séraphins Vous proclament sans cesse :",
+   "Les Chérubins et les Séraphins Vous proclament sans cesse :",
    "Saint, Saint, Saint, le Seigneur, Dieu des Forces célestes.",
    "Les Cieux et la terre sont remplis de la majesté de Votre gloire.",
    "Le chœur glorieux des Apôtres,",
    "La phalange vénérable des Prophètes,",
-   "L’armée des Martyrs éclatante de blancheur célèbrent Vos louanges ;",
+   "L’armée des Martyrs éclatante de blancheur célèbrent Vos louanges ;",
    "La sainte Église confesse Votre nom par toute la terre,",
-   "Ô Père d’infinie majesté !",
+   "Ô Père d’infinie majesté !",
    "Et elle vénère Votre Fils véritable et unique.",
    "Ainsi que le Saint-Esprit consolateur.",
-   "Vous êtes le Roi de gloire, ô Christ !",
+   "Vous êtes le Roi de gloire, ô Christ !",
    "Vous êtes du Père le Fils éternel.",
    "Pour délivrer l’homme, Vous n’avez pas eu horreur du sein d’une Vierge.",
    "Vous avez brisé l’aiguillon de la mort et ouvert aux fidèles le royaume des cieux.",
@@ -1143,11 +1143,11 @@
    "Sauvez Votre peuple, Seigneur, et bénissez Votre héritage.",
    "Conduisez Vos serviteurs et élevez-les jusque dans l’éternité.",
    "Chaque jour nous Vous bénissons.",
-   "Et nous louons Votre nom dans les siècles ; et dans les siècles des siècles.",
+   "Et nous louons Votre nom dans les siècles ; et dans les siècles des siècles.",
    "Daignez, Seigneur, en ce jour nous préserver de tout péché.",
    "Ayez pitié de nous, Seigneur, ayez pitié de nous.",
    "Que Votre miséricorde, Seigneur, se répande sur nous, selon que nous avons espéré en Vous.",
-   "J’ai espéré en Vous, Seigneur ; que je ne sois pas confondu à jamais."
+   "J’ai espéré en Vous, Seigneur ; que je ne sois pas confondu à jamais."
   ]
  },
  "magnificat": {
@@ -1157,12 +1157,12 @@
    "Mon âme glorifie le Seigneur.",
    "Et mon esprit a tressailli d’allégresse en Dieu, mon Sauveur,",
    "Parce qu’Il a jeté les yeux sur la bassesse de Sa servante. Car voici que, désormais, toutes les générations me diront bienheureuse,",
-   "Parce que Celui qui est puissant a fait en moi de grandes choses, Et Son nom est saint ;",
+   "Parce que Celui qui est puissant a fait en moi de grandes choses, Et Son nom est saint ;",
    "Et sa miséricorde se répand d’âge en âge sur ceux qui le craignent.",
    "Il a déployé la force de Son bras, Il a dispersé ceux qui s’enorgueillissaient dans les pensées de leur cœur.",
    "Il a renversé les puissants de leur trône, et il a élevé les humbles.",
    "Il a rempli de biens les affamés, et il a renvoyé les riches les mains vides.",
-   "Il a relevé Israël, Son serviteur, se souvenant de Sa miséricorde :",
+   "Il a relevé Israël, Son serviteur, se souvenant de Sa miséricorde :",
    "selon ce qu’Il avait dit à nos pères, à Abraham et sa race pour toujours.",
    "Gloire au Père, au Fils, et au Saint-Esprit.",
    "Comme il était au commencement, maintenant et toujours, et dans les siècles des siècles. Ainsi soit-il."
@@ -1180,7 +1180,7 @@
    "selon le serment qu’Il a juré à Abraham, notre père, de nous accorder cette grâce,",
    "qu’étant délivrés de la main de nos ennemis, nous Le servions sans crainte,",
    "marchant devant Lui dans la sainteté et la justice, tous les jours de notre vie.",
-   "Et toi, petit enfant, tu seras appelé le prophète du Très-Haut : car tu marcheras devant la face du Seigneur, pour préparer Ses voies,",
+   "Et toi, petit enfant, tu seras appelé le prophète du Très-Haut : car tu marcheras devant la face du Seigneur, pour préparer Ses voies,",
    "afin de donner à Son peuple la connaissance du salut, pour la rémission de leurs péchés,",
    "par les entrailles de la miséricorde de notre Dieu, grâce auxquelles le Soleil levant nous a visités d’en haut,",
    "pour éclairer ceux qui sont assis dans les ténèbres et à l’ombre de la mort, pour diriger nos pas dans la voie de la paix.",
@@ -1194,7 +1194,7 @@
   "lines_fr": [
    "Maintenant, Seigneur, vous laisserez Votre serviteur s’en aller en paix, selon Votre parole,",
    "puisque mes yeux ont vu le salut qui vient de Vous,",
-   "Que vous avez préparé à la face de tous les peuples :",
+   "Que vous avez préparé à la face de tous les peuples :",
    "Lumière pour éclairer les nations et pour la gloire d’Israël, votre peuple.",
    "Gloire au Père, au Fils, et au Saint-Esprit.",
    "Comme il était au commencement, maintenant et toujours, et dans les siècles des siècles. Ainsi soit-il."
@@ -1210,29 +1210,29 @@
    "au grand étonnement de la nature, donné naissance à votre très saint Créateur,",
    "Vierge avant et après l’enfantement, accueillez cet Ave qui sortit de la bouche de Gabriel,",
    "et daignez prendre pitié des pécheurs.",
-   "Pendant l’Avent : ℣. L’Ange du Seigneur annonça à Marie.",
+   "Pendant l’Avent : ℣. L’Ange du Seigneur annonça à Marie.",
    "℟. Et elle conçut du Saint-Esprit.",
    "Prions. Répandez, nous vous en prions, Seigneur, votre grâce dans nos âmes, afin que nous, qui avons connu, par le ministère de l’Ange, l’Incarnation du Christ votre Fils, nous soyons conduits par sa passion et sa croix, à la gloire de la résurrection. Par le même Christ notre Seigneur. Ainsi soit-il.",
-   "À partir de Noël : ℣. Vous êtes demeurée sans tache après l’enfantement, ô Vierge.",
+   "À partir de Noël : ℣. Vous êtes demeurée sans tache après l’enfantement, ô Vierge.",
    "℟. Mère de Dieu, intercédez pour nous.",
-   "Prions. Ô Dieu, qui par la virginité féconde de la bienheureuse Marie, avez procuré au genre humain les avantages du salut éternel ; accordez-nous, s’il vous plaît, de ressentir les effets de l’intercession de celle par qui nous avons eu la grâce de recevoir l’auteur de la vie, notre Seigneur Jésus-Christ, votre Fils. Ainsi soit-il."
+   "Prions. Ô Dieu, qui par la virginité féconde de la bienheureuse Marie, avez procuré au genre humain les avantages du salut éternel ; accordez-nous, s’il vous plaît, de ressentir les effets de l’intercession de celle par qui nous avons eu la grâce de recevoir l’auteur de la vie, notre Seigneur Jésus-Christ, votre Fils. Ainsi soit-il."
   ]
  },
  "ave-regina-caelorum": {
   "title_fr": "Salut, Reine des cieux (Ave Regina cælorum)",
   "note_fr": "Antienne mariale de la Purification jusqu’à la Semaine sainte.",
   "lines_fr": [
-   "Salut, Reine des Cieux !",
-   "Salut, Souveraine des Anges !",
-   "Salut, tige féconde ! Salut, porte",
+   "Salut, Reine des Cieux !",
+   "Salut, Souveraine des Anges !",
+   "Salut, tige féconde ! Salut, porte",
    "Par laquelle la lumière s’est levée sur le monde",
    "Réjouissez-vous, Vierge glorieuse,",
-   "Qui l’emportez sur toutes en beauté !",
+   "Qui l’emportez sur toutes en beauté !",
    "Triomphez, ô toute belle,",
    "Et implorez le Christ en notre faveur.",
    "℣. Rendez-moi digne de vous louer, ô Vierge sainte.",
    "℟. Donnez-moi de la force contre vos ennemis.",
-   "Prions. Accordez, ô Dieu de miséricorde, votre secours à notre fragilité ; afin que nous, qui célébrons la mémoire de la sainte Mère de Dieu, nous puissions, à l’aide de son intercession, nous relever de nos iniquités. Par le même Christ notre Seigneur. Ainsi soit-il."
+   "Prions. Accordez, ô Dieu de miséricorde, votre secours à notre fragilité ; afin que nous, qui célébrons la mémoire de la sainte Mère de Dieu, nous puissions, à l’aide de son intercession, nous relever de nos iniquités. Par le même Christ notre Seigneur. Ainsi soit-il."
   ]
  },
  "o-salutaris-hostia": {
@@ -1241,10 +1241,10 @@
   "lines_fr": [
    "Ô victime salutaire,",
    "Qui ouvrez la porte du ciel,",
-   "L’ennemi nous presse par ses attaques ;",
+   "L’ennemi nous presse par ses attaques ;",
    "Donnez la force, apportez le secours.",
    "Au Seigneur unique et trine",
-   "Soit une gloire éternelle :",
+   "Soit une gloire éternelle :",
    "Qu’il nous donne en la patrie",
    "La vie qui n’aura pas de fin. Ainsi soit-il."
   ]
@@ -1254,22 +1254,22 @@
   "note_fr": "Hymne eucharistique en l’honneur du Saint-Sacrement.",
   "lines_fr": [
    "Je vous salue, vrai Corps, né",
-   "de la Vierge Marie :",
+   "de la Vierge Marie :",
    "qui avez vraiment souffert et avez été immolé",
-   "sur la croix pour l’homme :",
+   "sur la croix pour l’homme :",
    "vous dont le côté transpercé",
-   "a laissé couler l’eau et le sang :",
+   "a laissé couler l’eau et le sang :",
    "soyez pour nous un avant-goût du ciel",
    "dans l’épreuve de la mort.",
-   "Ô doux Jésus ! Ô bon Jésus !",
-   "Ô Jésus, fils de Marie ! Ayez pitié de moi. Ainsi soit-il."
+   "Ô doux Jésus ! Ô bon Jésus !",
+   "Ô Jésus, fils de Marie ! Ayez pitié de moi. Ainsi soit-il."
   ]
  },
  "o-sacrum-convivium": {
   "title_fr": "Ô banquet sacré (O sacrum convivium)",
   "note_fr": "Antienne eucharistique de la Fête-Dieu (saint Thomas d’Aquin).",
   "lines_fr": [
-   "Ô banquet sacré, où est reçu le Christ, et renouvelée la mémoire de sa passion ; où l’âme est remplie de grâce, et le gage de la gloire future nous est donné, alléluia."
+   "Ô banquet sacré, où est reçu le Christ, et renouvelée la mémoire de sa passion ; où l’âme est remplie de grâce, et le gage de la gloire future nous est donné, alléluia."
   ]
  },
  "veni-sancte-spiritus": {
@@ -1375,7 +1375,7 @@
    "Agneau de Dieu, qui ôtez les péchés du monde, ayez pitié de nous.",
    "V. Priez pour nous, sainte Mère de Dieu.",
    "R. Afin que nous soyons rendus dignes des promesses du Christ.",
-   "Prions. Seigneur notre Dieu, accordez, s’il vous plaît, à nous vos serviteurs, de jouir d’une perpétuelle santé de l’âme et du corps : et grâce à la glorieuse intercession de la bienheureuse Marie toujours Vierge, d’être délivrés des tristesses du temps présent, puis de goûter les joies éternelles. Par le Christ notre Seigneur. Ainsi soit-il."
+   "Prions. Seigneur notre Dieu, accordez, s’il vous plaît, à nous vos serviteurs, de jouir d’une perpétuelle santé de l’âme et du corps : et grâce à la glorieuse intercession de la bienheureuse Marie toujours Vierge, d’être délivrés des tristesses du temps présent, puis de goûter les joies éternelles. Par le Christ notre Seigneur. Ainsi soit-il."
   ]
  },
  "litaniae-nominis-jesu": {
@@ -1457,7 +1457,7 @@
    "Agneau de Dieu, qui ôtez les péchés du monde, ayez pitié de nous, Jésus.",
    "Jésus, écoutez-nous.",
    "Jésus, exaucez-nous.",
-   "Prions. Seigneur Jésus-Christ, qui avez dit : Demandez, et vous recevrez ; cherchez, et vous trouverez ; frappez, et on vous ouvrira ; daignez nous accorder votre divin amour, afin que nous vous aimions de tout cœur, de parole et d’action, et ne cessions jamais de vous louer.",
+   "Prions. Seigneur Jésus-Christ, qui avez dit : Demandez, et vous recevrez ; cherchez, et vous trouverez ; frappez, et on vous ouvrira ; daignez nous accorder votre divin amour, afin que nous vous aimions de tout cœur, de parole et d’action, et ne cessions jamais de vous louer.",
    "Faites, Seigneur, que nous ayons toujours la crainte et en même temps l’amour de Votre saint Nom parce que jamais Vous ne cessez de diriger ceux que Vous établissez dans la solidité de Votre amour. Vous qui vivez et régnez dans les siècles des siècles. Ainsi soit-il."
   ]
  },
@@ -1503,12 +1503,12 @@
    "Agneau de Dieu, qui ôtez les péchés du monde, ayez pitié de nous.",
    "V. Vous nous avez rachetés, Seigneur, dans votre Sang.",
    "R. Et Vous avez fait de nous un royaume pour notre Dieu.",
-   "Prions. Dieu tout-puissant et éternel, Vous avez établi Votre Fils unique rédempteur du monde et Vous avez voulu que Votre justice soit apaisée par Son sang : faites-nous la grâce, nous Vous en prions, de vénérer ce prix de notre salut et d’être ici-bas préservés par Sa vertu des maux de la vie présente de manière à jouir éternellement de Ses fruits dans les cieux. Par le même Christ notre Seigneur. Ainsi soit-il."
+   "Prions. Dieu tout-puissant et éternel, Vous avez établi Votre Fils unique rédempteur du monde et Vous avez voulu que Votre justice soit apaisée par Son sang : faites-nous la grâce, nous Vous en prions, de vénérer ce prix de notre salut et d’être ici-bas préservés par Sa vertu des maux de la vie présente de manière à jouir éternellement de Ses fruits dans les cieux. Par le même Christ notre Seigneur. Ainsi soit-il."
   ]
  },
  "litaniae-sancti-joseph": {
   "title_fr": "Litanies de saint Joseph",
-  "note_fr": "Approuvées pour l’usage public par saint Pie X en 1909. Conviennent au mois de mars, mois de saint Joseph ; à sa fête (19 mars) ; à la Solennité de saint Joseph (le mercredi après le deuxième dimanche après Pâques dans l’ancien calendrier) et à saint Joseph Artisan (1er mai) ; et aux mercredis, jour qui lui est traditionnellement consacré.",
+  "note_fr": "Approuvées pour l’usage public par saint Pie X en 1909. Conviennent au mois de mars, mois de saint Joseph ; à sa fête (19 mars) ; à la Solennité de saint Joseph (le mercredi après le deuxième dimanche après Pâques dans l’ancien calendrier) et à saint Joseph Artisan (1er mai) ; et aux mercredis, jour qui lui est traditionnellement consacré.",
   "lines_fr": [
    "Seigneur, ayez pitié.",
    "Christ, ayez pitié.",
@@ -1555,7 +1555,7 @@
  },
  "litaniae-humilitatis": {
   "title_fr": "Litanies de l’humilité",
-  "note_fr": "Composées par le cardinal Rafael Merry del Val (1865-1930), secrétaire d’État de saint Pie X, qui les récitait chaque jour après la Messe. Pour la dévotion privée. Elles n’ont pas de texte latin officiel ; le latin donné ici rend la forme usuelle.",
+  "note_fr": "Composées par le cardinal Rafael Merry del Val (1865-1930), secrétaire d’État de saint Pie X, qui les récitait chaque jour après la Messe. Pour la dévotion privée. Elles n’ont pas de texte latin officiel ; le latin donné ici rend la forme usuelle.",
   "lines_fr": [
    "Ô Jésus, doux et humble de cœur, exaucez-moi.",
    "Du désir d’être estimé, délivrez-moi, Jésus.",
@@ -1585,7 +1585,7 @@
  },
  "litaniae-sancti-spiritus": {
   "title_fr": "Litanies du Saint-Esprit",
-  "note_fr": "Pour la dévotion privée (elles ne figurent pas parmi les six litanies approuvées pour la récitation publique). Conviennent à la neuvaine entre l’Ascension et la Pentecôte, au temps de la Pentecôte, et avant toute entreprise qui a besoin de la lumière du Saint-Esprit. Elles n’ont pas de texte latin officiel ; le latin donné ici rend la forme usuelle des livres de prières.",
+  "note_fr": "Pour la dévotion privée (elles ne figurent pas parmi les six litanies approuvées pour la récitation publique). Conviennent à la neuvaine entre l’Ascension et la Pentecôte, au temps de la Pentecôte, et avant toute entreprise qui a besoin de la lumière du Saint-Esprit. Elles n’ont pas de texte latin officiel ; le latin donné ici rend la forme usuelle des livres de prières.",
   "lines_fr": [
    "Seigneur, ayez pitié.",
    "Christ, ayez pitié.",
@@ -1718,12 +1718,12 @@
    "Agneau de Dieu, qui ôtez les péchés du monde, ayez pitié de nous.",
    "V. Vous leur avez donné le pain du ciel.",
    "R. Ayant en lui toutes délices.",
-   "Prions. Dieu, vous nous avez laissé sous un Sacrement admirable le mémorial de votre passion : accordez-nous, nous vous en prions, de vénérer les mystères sacrés de votre Corps et de votre Sang de manière à ressentir toujours en nous le fruit de votre rédemption. Vous qui vivez et régnez dans les siècles des siècles. Ainsi soit-il."
+   "Prions. Dieu, vous nous avez laissé sous un Sacrement admirable le mémorial de votre passion : accordez-nous, nous vous en prions, de vénérer les mystères sacrés de votre Corps et de votre Sang de manière à ressentir toujours en nous le fruit de votre rédemption. Vous qui vivez et régnez dans les siècles des siècles. Ainsi soit-il."
   ]
  },
  "litaniae-pro-fidelibus-defunctis": {
   "title_fr": "Litanies pour les fidèles défunts",
-  "note_fr": "Pour la dévotion privée. Traditionnellement récitées tout au long de novembre, mois des âmes du Purgatoire, le jour de la Commémoraison des fidèles défunts (2 novembre), lors d’un décès ou à son anniversaire, et après la visite d’un cimetière. Elles n’ont pas de texte officiel ; cette forme suit le modèle des Litanies des Saints.",
+  "note_fr": "Pour la dévotion privée. Traditionnellement récitées tout au long de novembre, mois des âmes du Purgatoire, le jour de la Commémoraison des fidèles défunts (2 novembre), lors d’un décès ou à son anniversaire, et après la visite d’un cimetière. Elles n’ont pas de texte officiel ; cette forme suit le modèle des Litanies des Saints.",
   "lines_fr": [
    "Seigneur, ayez pitié.",
    "Christ, ayez pitié.",
@@ -1788,21 +1788,21 @@
    "Daignez leur accorder le repos éternel, nous vous en supplions, écoutez-nous.",
    "Daignez les recevoir dans la société de vos Saints, nous vous en supplions, écoutez-nous.",
    "Fils de Dieu, nous vous en supplions, écoutez-nous.",
-   "Agneau de Dieu, qui enlevez les péchés du monde : donnez-leur le repos.",
-   "Agneau de Dieu, qui enlevez les péchés du monde : donnez-leur le repos.",
-   "Agneau de Dieu, qui enlevez les péchés du monde : donnez-leur le repos éternel.",
+   "Agneau de Dieu, qui enlevez les péchés du monde : donnez-leur le repos.",
+   "Agneau de Dieu, qui enlevez les péchés du monde : donnez-leur le repos.",
+   "Agneau de Dieu, qui enlevez les péchés du monde : donnez-leur le repos éternel.",
    "V. Donnez-leur, Seigneur, le repos éternel.",
    "R. Et que la lumière perpétuelle brille sur eux.",
    "V. Des portes de l’enfer.",
    "R. Arrachez, Seigneur, leurs âmes.",
    "V. Qu’ils reposent en paix.",
    "R. Ainsi soit-il.",
-   "Prions. Seigneur, qui êtes le Créateur et le Rédempteur de tous les fidèles, accordez aux âmes de vos serviteurs et servantes la rémission de tous leurs péchés ; afin qu’elles obtiennent, par nos pieuses supplications, le pardon qu’elles ont toujours désiré. Vous qui vivez et régnez dans les siècles des siècles. Ainsi soit-il."
+   "Prions. Seigneur, qui êtes le Créateur et le Rédempteur de tous les fidèles, accordez aux âmes de vos serviteurs et servantes la rémission de tous leurs péchés ; afin qu’elles obtiennent, par nos pieuses supplications, le pardon qu’elles ont toujours désiré. Vous qui vivez et régnez dans les siècles des siècles. Ainsi soit-il."
   ]
  },
  "precesNocturnae": {
   "title_fr": "Prières du soir",
-  "note_fr": "Prières avant le sommeil, à dire après le Rosaire du soir : adoration et action de grâces pour la journée, un bref examen de conscience avec le Confiteor et l’acte de contrition, l’In manus tuas et le Nunc dimíttis des Complies, leur oraison Vísita quǽsumus, l’Ange gardien, Notre-Dame, une prière pour une sainte mort, et les fidèles défunts.",
+  "note_fr": "Prières avant le sommeil, à dire après le Rosaire du soir : adoration et action de grâces pour la journée, un bref examen de conscience avec le Confiteor et l’acte de contrition, l’In manus tuas et le Nunc dimíttis des Complies, leur oraison Vísita quǽsumus, l’Ange gardien, Notre-Dame, une prière pour une sainte mort, et les fidèles défunts.",
   "lines_fr": [
    "Au nom du Père, ✠ et du Fils, et du Saint-Esprit. Ainsi soit-il.",
    "℣. Ô Dieu, venez à mon aide. ℟. Seigneur, hâtez-vous de me secourir.",
@@ -1811,7 +1811,7 @@
    "",
    "Je confesse à Dieu tout-puissant, à la bienheureuse Marie toujours vierge,",
    "à saint Michel Archange, à saint Jean-Baptiste,",
-   "aux saints apôtres Pierre et Paul, à tous les saints, et à vous, mon Père (et à vous, mes frères) :",
+   "aux saints apôtres Pierre et Paul, à tous les saints, et à vous, mon Père (et à vous, mes frères) :",
    "que j’ai beaucoup péché, en pensée, en parole et par action.",
    "C’est ma faute, c’est ma faute, c’est ma très grande faute.",
    "C’est pourquoi je supplie la bienheureuse Marie toujours vierge, saint Michel Archange,",
@@ -1826,18 +1826,18 @@
    "de ne plus pécher à l’avenir et de fuir les occasions prochaines de péché. Ainsi soit-il.",
    "",
    "℣. Entre vos mains, Seigneur, je remets mon esprit. ℟. C’est vous qui nous avez rachetés, Seigneur, Dieu de vérité.",
-   "Ant. Sauvez-nous, Seigneur, durant la veille, gardez-nous durant le sommeil ; afin que nous puissions veiller avec Jésus-Christ, et que nous reposions dans la paix.",
+   "Ant. Sauvez-nous, Seigneur, durant la veille, gardez-nous durant le sommeil ; afin que nous puissions veiller avec Jésus-Christ, et que nous reposions dans la paix.",
    "Maintenant, Seigneur, vous laisserez Votre serviteur s’en aller en paix, selon Votre parole,",
    "puisque mes yeux ont vu le salut qui vient de Vous,",
-   "Que vous avez préparé à la face de tous les peuples :",
+   "Que vous avez préparé à la face de tous les peuples :",
    "Lumière pour éclairer les nations et pour la gloire d’Israël, votre peuple.",
    "Gloire au Père, au Fils, et au Saint-Esprit.",
    "Comme il était au commencement, maintenant et toujours, et dans les siècles des siècles. Ainsi soit-il.",
-   "Ant. Sauvez-nous, Seigneur, durant la veille, gardez-nous durant le sommeil ; afin que nous puissions veiller avec Jésus-Christ, et que nous reposions dans la paix.",
-   "Prions. Visitez, s’il vous plaît, Seigneur, cette maison et éloignez-en toutes les embûches de l’ennemi ; que vos saints Anges y habitent, qu’ils nous gardent dans la paix et que votre bénédiction demeure toujours sur nous. Par notre Seigneur Jésus-Christ, votre Fils, qui, étant Dieu, vit et règne avec vous, en l’unité du Saint-Esprit, dans tous les siècles des siècles. Ainsi soit-il.",
+   "Ant. Sauvez-nous, Seigneur, durant la veille, gardez-nous durant le sommeil ; afin que nous puissions veiller avec Jésus-Christ, et que nous reposions dans la paix.",
+   "Prions. Visitez, s’il vous plaît, Seigneur, cette maison et éloignez-en toutes les embûches de l’ennemi ; que vos saints Anges y habitent, qu’ils nous gardent dans la paix et que votre bénédiction demeure toujours sur nous. Par notre Seigneur Jésus-Christ, votre Fils, qui, étant Dieu, vit et règne avec vous, en l’unité du Saint-Esprit, dans tous les siècles des siècles. Ainsi soit-il.",
    "",
-   "Ange de Dieu, qui êtes mon gardien, la divine charité m’a confié à vous : cette nuit éclairez-moi, gardez-moi, guidez-moi et gouvernez-moi. Ainsi soit-il.",
-   "Ô ma Souveraine, ô ma Mère, je m’offre tout à vous ; et, en signe de ma donation, je vous consacre aujourd’hui mes yeux, mes oreilles, ma bouche, mon cœur, tout moi-même. Puis donc que je suis à vous, ô bonne Mère, gardez-moi, défendez-moi comme votre bien et votre propriété. Ainsi soit-il.",
+   "Ange de Dieu, qui êtes mon gardien, la divine charité m’a confié à vous : cette nuit éclairez-moi, gardez-moi, guidez-moi et gouvernez-moi. Ainsi soit-il.",
+   "Ô ma Souveraine, ô ma Mère, je m’offre tout à vous ; et, en signe de ma donation, je vous consacre aujourd’hui mes yeux, mes oreilles, ma bouche, mon cœur, tout moi-même. Puis donc que je suis à vous, ô bonne Mère, gardez-moi, défendez-moi comme votre bien et votre propriété. Ainsi soit-il.",
    "Jésus, Marie, Joseph, je vous donne mon cœur, mon esprit et ma vie. Jésus, Marie, Joseph, assistez-moi dans ma dernière agonie. Jésus, Marie, Joseph, faites que je meure en paix dans votre compagnie.",
    "℣. Donnez-leur, Seigneur, le repos éternel. ℟. Et que la lumière perpétuelle brille sur eux. ℣. Qu’ils reposent en paix. ℟. Ainsi soit-il.",
    "Que le Seigneur tout-puissant nous accorde une nuit tranquille et une fin parfaite. ℟. Ainsi soit-il.",
@@ -1848,12 +1848,12 @@
   "title_fr": "La Flèche d’or",
   "note_fr": "Acte de louange en réparation des blasphèmes contre le saint Nom de Dieu, reçu par sœur Marie de Saint-Pierre, du Carmel de Tours, en 1843. On le dit trois fois, en l’honneur des trois personnes de la sainte Trinité.",
   "lines_fr": [
-   "Qu’à jamais soit loué, béni, aimé, adoré, glorifié le très saint, très sacré, très adorable, très inconnu, très inexprimable Nom de Dieu, au ciel, sur la terre et dans les enfers, par toutes les créatures sorties des mains de Dieu et par le sacré Cœur de Notre-Seigneur Jésus-Christ au très saint Sacrement de l’autel ! Ainsi soit-il."
+   "Qu’à jamais soit loué, béni, aimé, adoré, glorifié le très saint, très sacré, très adorable, très inconnu, très inexprimable Nom de Dieu, au ciel, sur la terre et dans les enfers, par toutes les créatures sorties des mains de Dieu et par le sacré Cœur de Notre-Seigneur Jésus-Christ au très saint Sacrement de l’autel ! Ainsi soit-il."
   ]
  },
  "litaniaeSanctaeFaciei": {
   "title_fr": "Litanies de la sainte Face",
-  "note_fr": "Composées par sœur Marie de Saint-Pierre, carmélite de Tours, en réparation des blasphèmes et pour la conversion des blasphémateurs. Approuvées par l’archevêque de Tours en 1847 ; Pie IX y attacha une indulgence en 1853.",
+  "note_fr": "Composées par sœur Marie de Saint-Pierre, carmélite de Tours, en réparation des blasphèmes et pour la conversion des blasphémateurs. Approuvées par l’archevêque de Tours en 1847 ; Pie IX y attacha une indulgence en 1853.",
   "lines_fr": [
    "Seigneur, ayez pitié de nous.",
    "Christ, ayez pitié de nous.",

@@ -450,7 +450,7 @@
     {
      "type": "teach",
      "title": "Las demás letras",
-     "body": "La **h** es muda, como en español: *hódie* (Ó-di-e). En *mihi* y *nihil* se pronuncia **k**: MI-ki, NI-kil.\n\n*Ch* es *k*, *th* es *t*, *ph* es *f*. *Qu* es *ku*, como en *cuando*; *x* es *ks*; *j* es *y*. Las demás consonantes suenan casi como en español, y la *r* también.",
+     "body": "La **h** es muda, como en español: *hódie* (Ó-di-e). En *mihi* y *nihil* se pronuncia **k**: MI-ki, NI-kil.\n\n*Ch* es *k*, *th* es *t*, *ph* es *f*. *Qu* es *ku*, como en *cuando*; *x* es *ks*; *j* es *y*. Las demás consonantes suenan casi como en español, y la *r* también; pero la *v* no es una *b*: se dice con los dientes de arriba sobre el labio inferior, y la *ll* son dos eles seguidas (*tollis*, TOL-lis), nunca la *ll* de *calle*.",
      "table": {
       "caption": "Ejemplos de la Misa",
       "head": [
@@ -847,7 +847,7 @@
      "options": [
       "se-cu-LÓ-rum",
       "SÉ-cu-lo-rum",
-      "se-CU-lo-rum"
+      "se-CÚ-lo-rum"
      ],
      "answer": 0,
      "explain": "La tilde está en la *ó*, así que esa sílaba es la tónica. En *sǽcula* estaba en la primera; con la terminación más larga se ha desplazado."
@@ -1219,7 +1219,7 @@
       "Patris",
       "Fílii"
      ],
-     "explain": "La gloria se da *a* ellos, así que va el dativo: *Patri*, *Fílio*. *Patris* y *Fílii* significarían «del».",
+     "explain": "La gloria se les da *a* ellos, así que va el dativo: *Patri*, *Fílio*. *Patris* y *Fílii* significarían «del».",
      "tiles": [
       "Glória",
       "Patri,",
@@ -1800,7 +1800,7 @@
     {
      "type": "teach",
      "title": "Pater noster, qui es in cælis",
-     "body": "La oración empieza hablando a Dios: *Pater* va en vocativo, aquí igual a la forma simple. *Noster*, nuestro, va detrás del sustantivo, como en «Padre nuestro».\n\n*Qui es*: que eres. Ojo: el latín *es* equivale a «eres» (tú), no a «es»; viene de *esse*, ser, y el español reza aquí «estás». *In cælis* es *in* con ablativo, como en *in muliéribus*: en los cielos.",
+     "body": "La oración empieza hablando a Dios: *Pater* va en vocativo, aquí igual a la forma simple. *Noster*, nuestro, va detrás del sustantivo, como suelen ir los posesivos en latín y como en «Padre nuestro».\n\n*Qui es*: que eres. Ojo: el latín *es* equivale a «eres» (tú), no a «es»; viene de *esse*, ser, y el español reza aquí «estás». *In cælis* es *in* con ablativo, como en *in muliéribus*: en los cielos.",
      "example": {
       "lat": "Pater noster, qui es in cælis,",
       "eng": "Padre nuestro, que estás en los cielos,",
@@ -2284,12 +2284,12 @@
       "noster"
      ],
      "answer": 0,
-     "explain": "El pan se da *a* nosotros: el dativo, *nobis*. *Nos* es la forma de objeto («líbra*nos*»); *noster* significa «nuestro»."
+     "explain": "El pan se nos da *a* nosotros: el dativo, *nobis*. *Nos* es la forma de objeto («líbra*nos*»); *noster* significa «nuestro»."
     },
     {
      "type": "teach",
      "title": "Así como nosotros perdonamos",
-     "body": "*Dimíttimus*: perdonamos. En presente, la terminación *-mus* significa «nosotros», como la *-mos* española: *laudámus*, alabamos, en la Misa.\n\n*Debitóribus nostris* es dativo plural, «a nuestros deudores»: perdonamos *a* ellos, como pedimos a Dios que nos perdone *a* nosotros. El texto español lo dice tal cual, con deudas y deudores. *Sicut et nos*: así como también nosotros.",
+     "body": "*Dimíttimus*: perdonamos. En presente, la terminación *-mus* significa «nosotros», como la *-mos* española: *laudámus*, alabamos, en la Misa.\n\n*Debitóribus nostris* es dativo plural, «a nuestros deudores»: les perdonamos *a* ellos, como pedimos a Dios que nos perdone *a* nosotros. El texto español lo dice tal cual, con deudas y deudores. *Sicut et nos*: así como también nosotros.",
      "example": {
       "lat": "sicut et nos dimíttimus debitóribus nostris.",
       "eng": "así como nosotros perdonamos a nuestros deudores.",
@@ -2491,7 +2491,7 @@
       "panis",
       "nos"
      ],
-     "explain": "El pan es el objeto, así que *panem*; se da *a* nosotros, así que *nobis*. *Panis* es la forma simple; *nos* sería el objeto, «nos».",
+     "explain": "El pan es el objeto, así que *panem*; se nos da *a* nosotros, así que *nobis*. *Panis* es la forma simple; *nos* sería el objeto, «nos».",
      "tiles": [
       "Panem",
       "nostrum",
@@ -2800,7 +2800,7 @@
     {
      "type": "teach",
      "title": "La estructura de una letanía",
-     "body": "Una letanía es una cadena de breves súplicas, cada una seguida de la misma respuesta. Aprende las respuestas y podrás rezar cualquier letanía del libro.\n\n*Audi nos* es «óyenos»; *exáudi nos* pide más: «escúchanos», óyenos y concédelo. Fíjate en *miserére nobis* pero *líbera nos*: algunos verbos rigen dativo, como en español «ten piedad *de* nosotros» frente a «líbra*nos*»; apréndelos como frases enteras.",
+     "body": "Una letanía es una cadena de breves súplicas, cada una seguida de la misma respuesta. Aprende las respuestas y podrás rezar cualquier letanía del libro.\n\n*Audi nos* es «óyenos»; *exáudi nos* pide más: «escúchanos», óyenos y concédelo. Fíjate en *miserére nobis* pero *líbera nos*: algunos verbos rigen dativo; apréndelos como frases enteras. También el español construye de modo distinto «ten piedad *de* nosotros» y «líbra*nos*».",
      "table": {
       "caption": "Las respuestas",
       "rows": [
@@ -2867,7 +2867,7 @@
       {
        "lat": "R. Christe, exáudi nos.",
        "eng": "R. Cristo, escúchanos.",
-       "phon": "CRIS-te, ex-ÁU-di nos."
+       "phon": "CRIS-te, ek-SÁU-di nos."
       },
       {
        "lat": "Pater de cælis, Deus,",
@@ -3565,7 +3565,7 @@
       "magna",
       "te"
      ],
-     "explain": "*Propter* rige acusativo, así que *magnam glóriam tuam*; las gracias se dan **a** ti, así que *tibi*."
+     "explain": "*Propter* rige acusativo, así que *magnam glóriam tuam*; las gracias se te dan **a** ti, así que *tibi*."
     },
     {
      "type": "reading",
@@ -3866,7 +3866,7 @@
     {
      "type": "teach",
      "title": "Por mi culpa",
-     "body": "Golpeándose el pecho tres veces: *mea culpa, mea culpa, mea máxima culpa*. *Culpa* va aquí en ablativo, «por mi culpa»: de nuevo el ablativo solo, ahora indicando la **causa**. *Mea* concuerda con ella, femenino ablativo. En esta declinación el ablativo se parece al nominativo; el sentido muestra el caso.\n\n*Máxima* es el superlativo de *magnus*: grande, grandísimo. El español usa otro superlativo: «grandísima».",
+     "body": "Golpeándose el pecho tres veces: *mea culpa, mea culpa, mea máxima culpa*. *Culpa* va aquí en ablativo, «por mi culpa»: de nuevo el ablativo solo, ahora indicando la **causa**. *Mea* concuerda con ella, femenino ablativo. En esta declinación el ablativo se parece al nominativo; el sentido muestra el caso.\n\n*Máxima* es el superlativo de *magnus*: grande, máximo. El texto español usa otro superlativo: «grandísima».",
      "example": {
       "lat": "mea máxima culpa",
       "eng": "por mi grandísima culpa",
@@ -3905,7 +3905,7 @@
     {
      "type": "teach",
      "title": "Por tanto, ruego",
-     "body": "La segunda mitad pasa de confesar a pedir: *Ideo precor*, «por tanto, ruego». Los mismos santos son ahora aquellos a quienes rogamos, el objeto de *precor*, así que pasan al acusativo: *beátam Maríam semper Vírginem*, *omnes Sanctos*, *et te, pater*. En español ambos llevan «a»; en latín cambia la terminación.\n\nLo que les pedimos es *oráre*, el infinitivo: *oráre pro me*, «orar por mí» (el español dice «que ruegues por mí»).",
+     "body": "La segunda mitad pasa de confesar a pedir: *Ideo precor*, «por tanto, ruego». Los mismos santos son ahora aquellos a quienes rogamos, el objeto de *precor*, así que pasan al acusativo: *beátam Maríam semper Vírginem*, *omnes Sanctos*, *et te, pater*. En español ambos llevan «a»; en latín cambia la terminación.\n\nLo que les pedimos es *oráre*, el infinitivo: *oráre pro me*, «orar por mí» (el español dice «que roguéis por mí»).",
      "table": {
       "caption": "Confesarse a, rogar a",
       "rows": [
@@ -4003,7 +4003,7 @@
       },
       {
        "lat": "oráre pro me ad Dóminum Deum nostrum.",
-       "eng": "que ruegues por mí a Dios nuestro Señor.",
+       "eng": "que roguéis por mí a Dios nuestro Señor.",
        "phon": "o-RÁ-re pro me ad DÓ-mi-num DE-um NOS-trum"
       }
      ]
@@ -4202,10 +4202,10 @@
      "options": [
       "venit",
       "venis",
-      "vénimus"
+      "venímus"
      ],
      "answer": 0,
-     "explain": "«El que viene»: la terminación *-t* es «él». *Venis* es «vienes», *vénimus* «venimos»."
+     "explain": "«El que viene»: la terminación *-t* es «él». *Venis* es «vienes», *venímus* «venimos»."
     },
     {
      "type": "teach",
@@ -4848,8 +4848,8 @@
    "pages": [
     {
      "type": "teach",
-     "title": "Cada verso lo dice dos veces",
-     "body": "La poesía hebrea no rima sonidos; rima pensamientos. Cada verso de un salmo tiene dos mitades, y la segunda repite la primera con otras palabras, o le responde.\n\nLos libros imprimen un asterisco en el punto de giro. Cuando el salmo se canta en el coro, los cantores hacen allí una breve pausa antes de la segunda mitad.",
+     "title": "Cada versículo lo dice dos veces",
+     "body": "La poesía hebrea no rima sonidos; rima pensamientos. Cada versículo de un salmo tiene dos mitades, y la segunda repite la primera con otras palabras, o le responde.\n\nLos libros imprimen un asterisco en el punto de giro. Cuando el salmo se canta en el coro, los cantores hacen allí una breve pausa antes de la segunda mitad.",
      "example": {
       "lat": "Laudáte Dóminum, omnes gentes: * laudáte eum, omnes pópuli:",
       "eng": "Alabad al Señor, todas las gentes: alabadle, todos los pueblos.",
@@ -5696,7 +5696,7 @@
     {
      "type": "teach",
      "title": "Tres partes, siempre",
-     "body": "Tras *Orémus*, el sacerdote dice o canta la colecta, la oración propia del día, que reúne en una las oraciones de todos. Casi todas las colectas están construidas igual.\n\nPrimero nombra a Dios y recuerda lo que ha hecho. Luego pide, con *quǽsumus*, «te rogamos», y *ut*, «que». Por último viene la conclusión, por Cristo. Unos dos puntos suelen marcar el paso de la alabanza a la petición.",
+     "body": "Tras *Orémus*, el sacerdote dice o canta la colecta, la oración propia del día, que reúne en una las oraciones de todos. Casi todas las colectas están construidas igual.\n\nPrimero nombra a Dios y recuerda lo que ha hecho. Luego pide, con *quǽsumus*, «te rogamos», y *ut*, «que». Por último viene la conclusión, por Cristo. Los dos puntos suelen marcar el paso de la alabanza a la petición.",
      "table": {
       "caption": "El mapa de una colecta",
       "head": [
@@ -5754,7 +5754,7 @@
        }
       ]
      },
-     "note": "El verbo suele esperar al final de la oración. Mantén la frase abierta hasta que llegue."
+     "note": "El verbo suele esperar al final de la oración de relativo. Mantén la frase abierta hasta que llegue."
     },
     {
      "kind": "choose",

@@ -2449,7 +2449,7 @@
       {
        "lat": "Et ne nos indúcas in tentatiónem: sed líbera nos a malo.",
        "eng": "Et ne nous laissez pas succomber à la tentation ; mais délivrez-nous du mal.",
-       "phon": "èt né nos inn-DOU-cas inn tèn-ta-tsi-O-nèm: sèd LI-bé-ra nos a MA-lo."
+       "phon": "èt né nos inn-DOU-kas inn tèn-ta-tsi-O-nèm: sèd LI-bé-ra nos a MA-lo."
       },
       {
        "lat": "℟. Amen.",
@@ -2738,7 +2738,7 @@
     {
      "type": "teach",
      "title": "À un seul, à plusieurs : ora, oráte",
-     "body": "Une demande adressée à une personne diffère d’une demande adressée à plusieurs. À un saint, *ora*, prie. À tout un groupe, *oráte* : le pluriel ajoute *-te*, comme le français passe de « prie » à « priez ».\n\nAinsi la Litanie des saints dit *Sancte Petre, ora pro nobis*, mais *Omnes sancti Apóstoli et Evangelístæ, oráte pro nobis*. À la Messe, le prêtre se tourne vers les fidèles : *Oráte, fratres*, priez, mes frères.",
+     "body": "Une demande adressée à une personne diffère d’une demande adressée à plusieurs. À un saint, *ora*, prie. À tout un groupe, *oráte* : le pluriel ajoute *-te*, comme le français passe de « prie » à « priez ».\n\nAinsi les Litanies des Saints disent *Sancte Petre, ora pro nobis*, mais *Omnes sancti Apóstoli et Evangelístæ, oráte pro nobis*. À la Messe, le prêtre se tourne vers les fidèles : *Oráte, fratres*, priez, mes frères.",
      "example": {
       "lat": "Omnes sancti Mártyres, oráte pro nobis.",
       "eng": "Tous les saints Martyrs, priez pour nous.",
@@ -2852,7 +2852,7 @@
     },
     {
      "type": "reading",
-     "title": "Extrait de la Litanie des saints",
+     "title": "Extrait des Litanies des Saints",
      "lines": [
       {
        "lat": "V. Kýrie, eléison.",
@@ -2867,7 +2867,7 @@
       {
        "lat": "R. Christe, exáudi nos.",
        "eng": "R. Christ, exaucez-nous.",
-       "phon": "KRIS-té, èg-ZAOU-di nos."
+       "phon": "KRIS-té, èk-SAOU-di nos."
       },
       {
        "lat": "Pater de cælis, Deus,",
@@ -3242,7 +3242,7 @@
       {
        "lat": "Et cum spíritu tuo.",
        "eng": "Et avec votre esprit.",
-       "phon": "èt koum SPI-ri-tou TOU-o"
+       "phon": "èt coum SPI-ri-tou TOU-o"
       },
       {
        "lat": "Sursum corda.",
@@ -4202,10 +4202,10 @@
      "options": [
       "venit",
       "venis",
-      "vénimus"
+      "venímus"
      ],
      "answer": 0,
-     "explain": "« Celui qui vient » : la terminaison *-t* veut dire « il ». *Venis* veut dire « tu viens », *vénimus* « nous venons »."
+     "explain": "« Celui qui vient » : la terminaison *-t* veut dire « il ». *Venis* veut dire « tu viens », *venímus* « nous venons »."
     },
     {
      "type": "teach",
@@ -4710,7 +4710,7 @@
       {
        "lat": "Et incarnátus est de Spíritu Sancto ex María Vírgine: et homo factus est.",
        "eng": "Il a pris chair de la Vierge Marie par l’Esprit Saint : et s’est fait homme.",
-       "phon": "èt inn-car-NA-tous èst dé SPI-ri-tou SANNK-to èks ma-RI-a VIR-dji-né: èt O-mo FAK-tous èst"
+       "phon": "èt inn-kar-NA-tous èst dé SPI-ri-tou SANNK-to èks ma-RI-a VIR-dji-né: èt O-mo FAK-tous èst"
       },
       {
        "lat": "Crucifíxus étiam pro nobis: sub Póntio Piláto passus, et sepúltus est.",
@@ -5254,7 +5254,7 @@
     {
      "type": "teach",
      "title": "Erat : était, et continuait d’être",
-     "body": "La Vulgate est la Bible latine de saint Jérôme, la Bible de l’Église pendant seize siècles. Sa page la plus connue termine presque toutes les Messes traditionnelles : le dernier Évangile, Jean 1, 1-14.\n\nElle s’ouvre sur *erat*, « était ». C’est l’**imparfait**, comme en français : non pas un moment du passé, mais un état qui durait. Avant que rien ne fût fait, le Verbe était déjà.",
+     "body": "La Vulgate est la Bible latine de saint Jérôme, la Bible de l’Église depuis seize siècles. Sa page la plus connue termine presque toutes les Messes traditionnelles : le dernier Évangile, Jean 1, 1-14.\n\nElle s’ouvre sur *erat*, « était ». C’est l’**imparfait**, comme en français : non pas un moment du passé, mais un état qui durait. Avant que rien ne fût fait, le Verbe était déjà.",
      "example": {
       "lat": "In princípio erat Verbum, et Verbum erat apud Deum, et Deus erat Verbum.",
       "eng": "Au commencement était le Verbe, et le Verbe était auprès de Dieu, et le Verbe était Dieu.",
@@ -5554,7 +5554,7 @@
       {
        "lat": "Et Verbum caro factum est,",
        "eng": "Et le Verbe s’est fait chair,",
-       "phon": "èt VÈR-boum CA-ro FAK-toum èst"
+       "phon": "èt VÈR-boum KA-ro FAK-toum èst"
       },
       {
        "lat": "et habitávit in nobis:",
@@ -5905,7 +5905,7 @@
       {
        "lat": "Deus, qui beátum Nicoláum Pontíficem innúmeris decorásti miráculis:",
        "eng": "Ô Dieu, qui avez rendu illustre par d’innombrables miracles le bienheureux Pontife Nicolas,",
-       "phon": "DÉ-ous, koui bé-A-toum ni-ko-LA-oum ponn-TI-fi-tchèm inn-NOU-mé-ris dé-ko-RAS-ti mi-RA-cou-lis"
+       "phon": "DÉ-ous, koui bé-A-toum ni-co-LA-oum ponn-TI-fi-tchèm inn-NOU-mé-ris dé-co-RAS-ti mi-RA-cou-lis"
       },
       {
        "lat": "tríbue, quǽsumus;",

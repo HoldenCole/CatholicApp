@@ -7,9 +7,9 @@
    {
     "eng_fr": "Matin",
     "practices_fr": [
-     {"t_fr": "Offrande de la journée", "d_fr": "Dès le réveil, offrez aussitôt votre journée à Dieu. « Seigneur, je vous offre toutes mes prières, mes œuvres, mes joies et mes souffrances de ce jour. »"},
-     {"t_fr": "Assister à la sainte Messe", "d_fr": "La Messe de Padre Pio était le centre de sa vie ; elle durait souvent deux heures. Assistez à la Messe chaque jour si vous le pouvez."},
-     {"t_fr": "Oraison mentale (30 min)", "d_fr": "Consacrez trente minutes à l’oraison mentale, en silence, devant le Saint-Sacrement. Padre Pio passait des heures en contemplation ; trente minutes suffisent déjà pour suivre son esprit."}
+     {"t_fr": "Offrande de la journée", "d_fr": "Dès le réveil, offrez aussitôt votre journée à Dieu. « Seigneur, je vous offre toutes mes prières, mes œuvres, mes joies et mes souffrances de ce jour. »"},
+     {"t_fr": "Assister à la sainte Messe", "d_fr": "La Messe de Padre Pio était le centre de sa vie ; elle durait souvent deux heures. Assistez à la Messe chaque jour si vous le pouvez."},
+     {"t_fr": "Oraison mentale (30 min)", "d_fr": "Consacrez trente minutes à l’oraison mentale, en silence, devant le Saint-Sacrement. Padre Pio passait des heures en contemplation ; trente minutes suffisent déjà pour suivre son esprit."}
     ]
    },
    {
@@ -34,11 +34,11 @@
    {
     "title_fr": "Prière après la sainte Communion",
     "eng_fr": "Restez avec nous, Seigneur, car le soir tombe. Restez avec nous, et soyez notre consolation. Restez avec nous, ô Soleil qui ne connaissez pas de couchant.",
-    "note_fr": "Adaptée de la prière de saint Pio de Pietrelcina après la sainte Communion ; à dire après avoir reçu la sainte Communion."
+    "note_fr": "Adaptée de la prière de saint Pio de Pietrelcina après la sainte Communion ; à dire après avoir reçu la sainte Communion."
    },
    {
     "title_fr": "Prière aux cinq plaies",
-    "eng_fr": "Ô Seigneur Jésus-Christ, qui avez voulu que vos mains et vos pieds très sacrés fussent percés de clous : accordez-moi de vous aimer de toutes mes forces, et de trouver dans vos plaies mon refuge et ma paix. Ainsi soit-il.",
+    "eng_fr": "Ô Seigneur Jésus-Christ, qui avez voulu que vos mains et vos pieds très sacrés fussent percés de clous : accordez-moi de vous aimer de toutes mes forces, et de trouver dans vos plaies mon refuge et ma paix. Ainsi soit-il.",
     "note_fr": "Padre Pio porta les stigmates pendant 50 ans."
    }
   ]
@@ -46,20 +46,20 @@
  "therese": {
   "name_fr": "Sainte Thérèse de Lisieux",
   "title_fr": "Docteur de l’Église · La Petite Fleur",
-  "quote_fr": "Je n’ai pas d’autre moyen pour vous prouver mon amour que de jeter des fleurs : c’est-à-dire de ne laisser échapper aucun petit sacrifice, aucun regard, aucune parole, de profiter des moindres actions et de les faire par amour.",
+  "quote_fr": "Je n’ai pas d’autre moyen pour vous prouver mon amour que de jeter des fleurs : c’est-à-dire de ne laisser échapper aucun petit sacrifice, aucun regard, aucune parole, de profiter des moindres actions et de les faire par amour.",
   "sections_fr": [
    {
     "eng_fr": "Matin",
     "practices_fr": [
-     {"t_fr": "Offrande de la journée à l’Amour", "d_fr": "Offrez votre journée à Jésus comme un « petit sacrifice d’amour ». Aspirez à lui plaire dans chaque petite chose."},
+     {"t_fr": "Offrande de la journée à l’Amour", "d_fr": "Offrez votre journée à Jésus comme un « petit sacrifice d’amour ». Aspirez à lui plaire dans chaque petite chose."},
      {"t_fr": "Assister à la Messe", "d_fr": "Recevez la sainte Communion avec un abandon total et une confiance d’enfant."},
-     {"t_fr": "Réciter l’Angélus", "d_fr": "Rappelez-vous le mystère de l’Incarnation trois fois par jour : le matin, à midi et le soir."}
+     {"t_fr": "Réciter l’Angélus", "d_fr": "Rappelez-vous le mystère de l’Incarnation trois fois par jour : le matin, à midi et le soir."}
     ]
    },
    {
     "eng_fr": "Au long du jour",
     "practices_fr": [
-     {"t_fr": "Faire de petites choses avec un grand amour", "d_fr": "Recherchez de tout petits actes de bonté : un regard souriant, une parole aimable, un désagrément supporté de bon cœur."},
+     {"t_fr": "Faire de petites choses avec un grand amour", "d_fr": "Recherchez de tout petits actes de bonté : un regard souriant, une parole aimable, un désagrément supporté de bon cœur."},
      {"t_fr": "Accepter chaque croix", "d_fr": "Recevez chaque petite contrariété comme un don de Dieu. Ne vous plaignez jamais."},
      {"t_fr": "Sacrifice intérieur silencieux", "d_fr": "Faites des sacrifices cachés, connus de Dieu seul. Ne cherchez pas à être remarqué."}
     ]
@@ -77,12 +77,12 @@
   "prayers_fr": [
    {
     "title_fr": "Acte d’offrande à l’Amour miséricordieux",
-    "eng_fr": "Ô mon Dieu, Trinité bienheureuse, je désire vous aimer et vous faire aimer, travailler à la glorification de la sainte Église, en sauvant les âmes qui sont sur la terre et en délivrant celles qui souffrent dans le Purgatoire. […] Puisque vous m’avez aimée jusqu’à me donner votre Fils unique pour être mon Sauveur et mon Époux, les trésors infinis de ses mérites sont à moi ; je vous les offre avec bonheur […]. Je vous offre encore tous les mérites des Saints qui sont au ciel et sur la terre, leurs actes d’amour et ceux des saints Anges. Ainsi soit-il.",
+    "eng_fr": "Ô mon Dieu, Trinité bienheureuse, je désire vous aimer et vous faire aimer, travailler à la glorification de la sainte Église, en sauvant les âmes qui sont sur la terre et en délivrant celles qui souffrent dans le Purgatoire. […] Puisque vous m’avez aimée jusqu’à me donner votre Fils unique pour être mon Sauveur et mon Époux, les trésors infinis de ses mérites sont à moi ; je vous les offre avec bonheur […]. Je vous offre encore tous les mérites des Saints qui sont au ciel et sur la terre, leurs actes d’amour et ceux des saints Anges. Ainsi soit-il.",
     "note_fr": "Sainte Thérèse fit cette offrande le 9 juin 1895, en la fête de la Très Sainte Trinité."
    },
    {
     "title_fr": "Prière de confiance",
-    "eng_fr": "Je vous remercie, ô mon Dieu, de toutes les grâces que vous m’avez accordées : en particulier de m’avoir fait passer par le creuset de la souffrance. C’est avec joie que je vous contemplerai au dernier jour, portant le sceptre de la croix ; puisque vous avez daigné me donner en partage cette croix si précieuse, j’espère au ciel vous ressembler, et voir briller sur mon corps glorifié les sacrés stigmates de votre passion. Ainsi soit-il.",
+    "eng_fr": "Je vous remercie, ô mon Dieu, de toutes les grâces que vous m’avez accordées : en particulier de m’avoir fait passer par le creuset de la souffrance. C’est avec joie que je vous contemplerai au dernier jour, portant le sceptre de la croix ; puisque vous avez daigné me donner en partage cette croix si précieuse, j’espère au ciel vous ressembler, et voir briller sur mon corps glorifié les sacrés stigmates de votre passion. Ainsi soit-il.",
     "note_fr": "Tirée des derniers écrits de sainte Thérèse."
    }
   ]
@@ -90,13 +90,13 @@
  "aquinas": {
   "name_fr": "Saint Thomas d’Aquin",
   "title_fr": "Docteur de l’Église · Docteur angélique",
-  "quote_fr": "Quantum potes, tantum aude: quia major omni laude — Ose autant que tu peux : car il est au-dessus de toute louange. (Lauda Sion, composé par saint Thomas)",
+  "quote_fr": "Quantum potes, tantum aude: quia major omni laude — Ose autant que tu peux : car il est au-dessus de toute louange. (Lauda Sion, composé par saint Thomas)",
   "sections_fr": [
    {
     "eng_fr": "Matin",
     "practices_fr": [
-     {"t_fr": "Prière avant l’étude", "d_fr": "Dites : « Créateur de toutes choses, vraie source de la lumière et de la sagesse, daignez répandre sur les ténèbres de mon intelligence la clarté de votre lumière. »"},
-     {"t_fr": "Assister à la Messe", "d_fr": "Thomas célébrait chaque jour la Messe avec une profonde révérence ; il pleurait à la Consécration."},
+     {"t_fr": "Prière avant l’étude", "d_fr": "Dites : « Créateur de toutes choses, vraie source de la lumière et de la sagesse, daignez répandre sur les ténèbres de mon intelligence la clarté de votre lumière. »"},
+     {"t_fr": "Assister à la Messe", "d_fr": "Thomas célébrait chaque jour la Messe avec une profonde révérence ; il pleurait à la Consécration."},
      {"t_fr": "Oraison mentale (30 min)", "d_fr": "Méditation silencieuse sur une seule vérité de la foi. La simplicité est plus haute que la complexité."}
     ]
    },
@@ -104,15 +104,15 @@
     "eng_fr": "Au long du jour",
     "practices_fr": [
      {"t_fr": "Étudier la théologie (1 heure)", "d_fr": "Lisez lentement la Somme, l’Écriture ou les Pères de l’Église. L’étude est une forme de prière."},
-     {"t_fr": "Réciter le Rosaire", "d_fr": "Cinq dizaines chaque jour : une méditation sur les mystères de l’Incarnation."},
-     {"t_fr": "Visite au Saint-Sacrement", "d_fr": "Faites une visite au Saint-Sacrement pour adorer le Christ réellement présent. Saint Thomas a composé le Tantum ergo et l’Adoro te devote ; que sa dévotion eucharistique inspire la vôtre."}
+     {"t_fr": "Réciter le Rosaire", "d_fr": "Cinq dizaines chaque jour : une méditation sur les mystères de l’Incarnation."},
+     {"t_fr": "Visite au Saint-Sacrement", "d_fr": "Faites une visite au Saint-Sacrement pour adorer le Christ réellement présent. Saint Thomas a composé le Tantum ergo et l’Adoro te devote ; que sa dévotion eucharistique inspire la vôtre."}
     ]
    },
    {
     "eng_fr": "Soir",
     "practices_fr": [
      {"t_fr": "Complies et silence", "d_fr": "Récitez la dernière heure de l’Office divin et retirez-vous dans un silence contemplatif."},
-     {"t_fr": "Examiner les pensées du jour", "d_fr": "Demandez-vous : « Ai-je pensé à Dieu ? Mon étude m’a-t-elle porté à l’aimer davantage ? »"}
+     {"t_fr": "Examiner les pensées du jour", "d_fr": "Demandez-vous : « Ai-je pensé à Dieu ? Mon étude m’a-t-elle porté à l’aimer davantage ? »"}
     ]
    }
   ],
@@ -120,20 +120,20 @@
   "prayers_fr": [
    {
     "title_fr": "Prière avant l’étude",
-    "eng_fr": "Créateur ineffable, qui, des trésors de votre sagesse, avez établi trois hiérarchies d’Anges et les avez placées dans un ordre admirable au-dessus du ciel empyrée : accordez-moi l’intelligence. Ainsi soit-il.",
+    "eng_fr": "Créateur ineffable, qui, des trésors de votre sagesse, avez établi trois hiérarchies d’Anges et les avez placées dans un ordre admirable au-dessus du ciel empyrée : accordez-moi l’intelligence. Ainsi soit-il.",
     "note_fr": "Saint Thomas la récitait avant chaque séance d’étude."
    },
    {
     "title_fr": "Adoro te devote",
-    "eng_fr": "Je vous adore pieusement, ô Dieu caché,\nqui sous ces espèces vous dérobez à nos regards :\nmon cœur tout entier se soumet à vous,\net, dans la contemplation de votre présence, mon être tout entier s’anéantit.\n\nLa vue, le toucher, le goût sont ici en défaut,\net l’ouïe seule assure ma foi ;\nje crois tout ce qu’a dit le Fils de Dieu :\nrien de plus vrai que la parole de la vérité même.\n\nSur la croix, la divinité seule était cachée ;\nici c’est l’humanité même qui se rend invisible :\nje crois et je confesse l’une et l’autre,\net je demande ce que demandait le larron pénitent.\n\nJe ne vois pas vos plaies comme les vit Thomas ;\nnéanmoins je confesse que vous êtes mon Dieu :\nfaites que ma foi en vous aille toujours croissant,\nqu’en vous j’espère, que toujours je vous aime.\n\nÔ mémorial de la mort du Seigneur,\npain vivant qui donne la vie à l’homme,\ndonnez à mon âme de vivre de vous,\net de goûter toujours votre ineffable douceur.\n\nSeigneur Jésus, pélican rempli de tendresse,\npurifiez mes souillures par votre sang\ndont une seule goutte\npeut effacer les péchés du monde entier.\n\nJésus, que maintenant je ne vois qu’à travers un voile,\ndaignez étancher l’ardente soif de mon âme ;\nfaites qu’un jour contemplant à découvert votre visage,\nje jouisse éternellement de la vue de votre gloire.\nAinsi soit-il.",
-    "note_fr": "Attribué à saint Thomas d’Aquin ; écrit pour la dévotion privée devant le Saint-Sacrement. Traduction française en prose."
+    "eng_fr": "Je vous adore pieusement, ô Dieu caché,\nqui sous ces espèces vous dérobez à nos regards :\nmon cœur tout entier se soumet à vous,\net, dans la contemplation de votre présence, mon être tout entier s’anéantit.\n\nLa vue, le toucher, le goût sont ici en défaut,\net l’ouïe seule assure ma foi ;\nje crois tout ce qu’a dit le Fils de Dieu :\nrien de plus vrai que la parole de la vérité même.\n\nSur la croix, la divinité seule était cachée ;\nici c’est l’humanité même qui se rend invisible :\nje crois et je confesse l’une et l’autre,\net je demande ce que demandait le larron pénitent.\n\nJe ne vois pas vos plaies comme les vit Thomas ;\nnéanmoins je confesse que vous êtes mon Dieu :\nfaites que ma foi en vous aille toujours croissant,\nqu’en vous j’espère, que toujours je vous aime.\n\nÔ mémorial de la mort du Seigneur,\npain vivant qui donne la vie à l’homme,\ndonnez à mon âme de vivre de vous,\net de goûter toujours votre ineffable douceur.\n\nSeigneur Jésus, pélican rempli de tendresse,\npurifiez mes souillures par votre sang\ndont une seule goutte\npeut effacer les péchés du monde entier.\n\nJésus, que maintenant je ne vois qu’à travers un voile,\ndaignez étancher l’ardente soif de mon âme ;\nfaites qu’un jour contemplant à découvert votre visage,\nje jouisse éternellement de la vue de votre gloire.\nAinsi soit-il.",
+    "note_fr": "Attribué à saint Thomas d’Aquin ; écrit pour la dévotion privée devant le Saint-Sacrement. Traduction française en prose."
    }
   ]
  },
  "benedict": {
   "name_fr": "Saint Benoît de Nursie",
   "title_fr": "Père du monachisme occidental",
-  "quote_fr": "Ora et labora ; prie et travaille. Que rien ne soit préféré à l’Œuvre de Dieu.",
+  "quote_fr": "Ora et labora ; prie et travaille. Que rien ne soit préféré à l’Œuvre de Dieu.",
   "sections_fr": [
    {
     "eng_fr": "Matin (Vigiles et Laudes)",
@@ -147,8 +147,8 @@
     "eng_fr": "Le travail du jour",
     "practices_fr": [
      {"t_fr": "Travailler en priant", "d_fr": "Travaillez de vos mains ou de votre esprit, mais gardez le cœur fixé en Dieu. Offrez chaque tâche comme une prière."},
-     {"t_fr": "Réciter les Petites Heures", "d_fr": "Prime, Tierce, Sexte, None : de brèves interruptions pour se souvenir de Dieu tout au long du jour."},
-     {"t_fr": "Hospitalité", "d_fr": "Recevez chaque personne comme le Christ lui-même. « J’étais étranger, et vous m’avez recueilli. »"}
+     {"t_fr": "Réciter les Petites Heures", "d_fr": "Prime, Tierce, Sexte, None : de brèves interruptions pour se souvenir de Dieu tout au long du jour."},
+     {"t_fr": "Hospitalité", "d_fr": "Recevez chaque personne comme le Christ lui-même. « J’étais étranger, et vous m’avez recueilli. »"}
     ]
    },
    {
@@ -160,11 +160,11 @@
     ]
    }
   ],
-  "penance_fr": "Mangez simplement aujourd’hui : un repas complet et deux petites collations, dans l’esprit de la Règle.",
+  "penance_fr": "Mangez simplement aujourd’hui : un repas complet et deux petites collations, dans l’esprit de la Règle.",
   "prayers_fr": [
    {
     "title_fr": "Prière pour une bonne mort",
-    "eng_fr": "Ô Seigneur mon Dieu, ne me livrez pas aux mains de l’ennemi : mais rendez-moi victorieux à l’heure de ma mort.",
+    "eng_fr": "Ô Seigneur mon Dieu, ne me livrez pas aux mains de l’ennemi : mais rendez-moi victorieux à l’heure de ma mort.",
     "note_fr": "Saint Benoît mourut debout, soutenu par ses moines, les bras levés en prière."
    },
    {
@@ -177,13 +177,13 @@
  "teresa": {
   "name_fr": "Sainte Thérèse d’Avila",
   "title_fr": "Docteur de l’Église · Mystique, réformatrice",
-  "quote_fr": "Que rien ne te trouble, que rien ne t’épouvante ; tout passe ; Dieu ne change pas ; la patience obtient tout ; celui qui possède Dieu ne manque de rien ; Dieu seul suffit.",
+  "quote_fr": "Que rien ne te trouble, que rien ne t’épouvante ; tout passe ; Dieu ne change pas ; la patience obtient tout ; celui qui possède Dieu ne manque de rien ; Dieu seul suffit.",
   "sections_fr": [
    {
     "eng_fr": "Matin",
     "practices_fr": [
-     {"t_fr": "Oraison mentale du matin (1 heure)", "d_fr": "Entrez dans le « château intérieur » : tournez-vous au-dedans, vers le centre de l’âme, où demeure le Christ."},
-     {"t_fr": "Assister à la Messe", "d_fr": "Assistez à la sainte Messe dans le recueillement intérieur. Comme l’enseignait sainte Thérèse, la Messe est la plus grande des prières ; soyez pleinement présent aux saints Mystères."},
+     {"t_fr": "Oraison mentale du matin (1 heure)", "d_fr": "Entrez dans le « château intérieur » : tournez-vous au-dedans, vers le centre de l’âme, où demeure le Christ."},
+     {"t_fr": "Assister à la Messe", "d_fr": "Assistez à la sainte Messe dans le recueillement intérieur. Comme l’enseignait sainte Thérèse, la Messe est la plus grande des prières ; soyez pleinement présent aux saints Mystères."},
      {"t_fr": "Lecture spirituelle", "d_fr": "Lisez le Château intérieur ou le Chemin de la perfection de sainte Thérèse, ou bien l’Écriture."}
     ]
    },
@@ -192,7 +192,7 @@
     "practices_fr": [
      {"t_fr": "Réciter le Rosaire", "d_fr": "Méditez les mystères. Thérèse se servait du Rosaire pour affermir son âme."},
      {"t_fr": "Pratiquer le recueillement", "d_fr": "Au long de la journée, retirez-vous un instant dans le château intérieur de votre âme. Même au milieu du travail et de la conversation, gardez conscience de la présence de Dieu en vous."},
-     {"t_fr": "Offrir de petits sacrifices", "d_fr": "Acceptez chaque désagrément avec une patiente endurance : « la patience obtient tout »."}
+     {"t_fr": "Offrir de petits sacrifices", "d_fr": "Acceptez chaque désagrément avec une patiente endurance : « la patience obtient tout »."}
     ]
    },
    {
@@ -212,7 +212,7 @@
    },
    {
     "title_fr": "Prière d’offrande de soi",
-    "eng_fr": "Je suis vôtre, Seigneur. Pour vous je suis née. Que voulez-vous faire de moi ? Riche ou pauvre, dans la joie ou dans la peine, consolée ou désolée : puisque vous êtes mon Roi, que voulez-vous faire de moi ? Parlez, Seigneur, car votre servante écoute. Ainsi soit-il.",
+    "eng_fr": "Je suis vôtre, Seigneur. Pour vous je suis née. Que voulez-vous faire de moi ? Riche ou pauvre, dans la joie ou dans la peine, consolée ou désolée : puisque vous êtes mon Roi, que voulez-vous faire de moi ? Parlez, Seigneur, car votre servante écoute. Ainsi soit-il.",
     "note_fr": "Tirée des écrits de sainte Thérèse d’Avila."
    }
   ]
@@ -220,13 +220,13 @@
  "escriva": {
   "name_fr": "Saint Josémaria Escriva",
   "title_fr": "Fondateur de l’Opus Dei",
-  "quote_fr": "Accomplissez toute chose par Amour. Dès lors, rien n’est petit : tout devient grand. Persévérer par Amour dans les petites choses, voilà l’héroïsme.",
+  "quote_fr": "Accomplissez toute chose par Amour. Dès lors, rien n’est petit : tout devient grand. Persévérer par Amour dans les petites choses, voilà l’héroïsme.",
   "sections_fr": [
    {
     "eng_fr": "Matin",
     "practices_fr": [
      {"t_fr": "La minute héroïque", "d_fr": "Dès que le réveil sonne, sautez du lit sans attendre. Consacrez à Notre-Seigneur la première minute de la journée."},
-     {"t_fr": "Offrande de la journée", "d_fr": "« Serviam » : je servirai. Offrez à Dieu toute la journée par Marie."},
+     {"t_fr": "Offrande de la journée", "d_fr": "« Serviam » : je servirai. Offrez à Dieu toute la journée par Marie."},
      {"t_fr": "Assister à la sainte Messe", "d_fr": "La Messe est le centre et la racine de la vie intérieure. Communiez chaque jour."},
      {"t_fr": "Oraison mentale (30 min)", "d_fr": "Consacrez trente minutes à l’oraison mentale, en silence, en présence du Saint-Sacrement ou devant un crucifix. Parlez à Dieu comme un ami parle à son ami."}
     ]
@@ -234,7 +234,7 @@
    {
     "eng_fr": "Le travail comme prière",
     "practices_fr": [
-     {"t_fr": "Sanctifier son travail", "d_fr": "Travaillez bien, pour l’amour de Dieu. Faites de chaque tâche une prière. C’est cela, l’Opus Dei : « l’Œuvre de Dieu »."},
+     {"t_fr": "Sanctifier son travail", "d_fr": "Travaillez bien, pour l’amour de Dieu. Faites de chaque tâche une prière. C’est cela, l’Opus Dei : « l’Œuvre de Dieu »."},
      {"t_fr": "Réciter l’Angélus", "d_fr": "À midi, interrompez ce que vous faites et récitez l’Angélus. Cette brève interruption sanctifie le milieu de la journée de travail et honore l’Incarnation."},
      {"t_fr": "Réciter le Rosaire", "d_fr": "Cinq dizaines chaque jour."},
      {"t_fr": "Visite au Saint-Sacrement", "d_fr": "Une brève visite au milieu du travail du jour, ne serait-ce qu’une minute."}
@@ -257,7 +257,7 @@
    },
    {
     "title_fr": "Prière aux Anges gardiens",
-    "eng_fr": "Saints Anges gardiens de ceux qui sont confiés à mes soins : aidez-moi à garder toujours présent à l’esprit que Dieu veille, et à le servir en eux avec fidélité et amour. Défendez-moi du Malin, et conduisez-moi par les chemins de la paix. Ainsi soit-il.",
+    "eng_fr": "Saints Anges gardiens de ceux qui sont confiés à mes soins : aidez-moi à garder toujours présent à l’esprit que Dieu veille, et à le servir en eux avec fidélité et amour. Défendez-moi du Malin, et conduisez-moi par les chemins de la paix. Ainsi soit-il.",
     "note_fr": "Saint Josémaria avait une grande dévotion aux Anges gardiens."
    }
   ]
@@ -278,8 +278,8 @@
    {
     "eng_fr": "Au long du jour",
     "practices_fr": [
-     {"t_fr": "Bouquets spirituels", "d_fr": "Cueillez au long de la journée de « petits bouquets » de pensées dévotes. Revenez-y souvent."},
-     {"t_fr": "Pratiquer la douceur", "d_fr": "Par-dessus tout, soyez doux : avec les autres, avec vous-même, avec les circonstances."},
+     {"t_fr": "Bouquets spirituels", "d_fr": "Cueillez au long de la journée de « petits bouquets » de pensées dévotes. Revenez-y souvent."},
+     {"t_fr": "Pratiquer la douceur", "d_fr": "Par-dessus tout, soyez doux : avec les autres, avec vous-même, avec les circonstances."},
      {"t_fr": "Réciter le Rosaire", "d_fr": "Récitez-le lentement, avec affection, en méditant."}
     ]
    },
@@ -295,7 +295,7 @@
   "prayers_fr": [
    {
     "title_fr": "Prière de douce confiance",
-    "eng_fr": "Ne prévenez point les accidents de cette vie par appréhension, ains prévenez-les par une parfaite espérance, qu’à mesure qu’ils arriveront, Dieu, à qui vous êtes, vous délivrera. Il vous a gardée jusqu’à présent ; tenez-vous seulement bien à la main de sa providence, et il vous assistera en toutes occasions. Ainsi soit-il.",
+    "eng_fr": "Ne prévenez point les accidents de cette vie par appréhension, ains prévenez-les par une parfaite espérance, qu’à mesure qu’ils arriveront, Dieu, à qui vous êtes, vous délivrera. Il vous a gardée jusqu’à présent ; tenez-vous seulement bien à la main de sa providence, et il vous assistera en toutes occasions. Ainsi soit-il.",
     "note_fr": "Adaptée des lettres de saint François de Sales."
    },
    {
@@ -313,8 +313,8 @@
    {
     "eng_fr": "Matin",
     "practices_fr": [
-     {"t_fr": "Commencer en silence", "d_fr": "Avant toute autre chose, donnez à Dieu quelques minutes de silence. « Le Père n’a dit qu’une Parole ; cette Parole est son Fils, et il la dit toujours dans un éternel silence ; l’âme, pour l’entendre, doit faire silence. »"},
-     {"t_fr": "Ne chercher que l’honneur et la gloire de Dieu", "d_fr": "Offrez la journée, et demandez de n’y point chercher votre propre consolation."},
+     {"t_fr": "Commencer en silence", "d_fr": "Avant toute autre chose, donnez à Dieu quelques minutes de silence. « Le Père n’a dit qu’une Parole ; cette Parole est son Fils, et il la dit toujours dans un éternel silence ; l’âme, pour l’entendre, doit faire silence. »"},
+     {"t_fr": "Ne chercher que l’honneur et la gloire de Dieu", "d_fr": "Offrez la journée, et demandez à n’y point chercher votre propre consolation."},
      {"t_fr": "Lire un verset du Cantique", "d_fr": "Il savait par cœur le Cantique des cantiques, et il demanda à l’entendre au moment de mourir."}
     ]
    },
@@ -323,7 +323,7 @@
     "practices_fr": [
      {"t_fr": "Choisir le plus difficile", "d_fr": "Quand deux choses sont également bonnes, penchez vers celle qui vous coûte le plus, pour l’amour de Notre-Seigneur."},
      {"t_fr": "Mettre de l’amour où il n’y en a pas", "d_fr": "Rendez un service à quelqu’un qui n’a pas été bon pour vous."},
-     {"t_fr": "Demeurer caché", "d_fr": "Faites aujourd’hui une bonne œuvre que personne ne saura jamais."}
+     {"t_fr": "Demeurer caché", "d_fr": "Faites aujourd’hui une bonne œuvre dont personne ne saura jamais rien."}
     ]
    },
    {
@@ -338,12 +338,12 @@
   "prayers_fr": [
    {
     "title_fr": "Prière de l’âme embrasée d’amour",
-    "eng_fr": "Les cieux sont à moi, la terre est à moi, et les nations sont à moi ; à moi sont les justes, et les pécheurs sont à moi ; à moi sont les Anges, la Mère de Dieu, et toutes choses sont à moi ; Dieu même est à moi et pour moi, parce que le Christ est à moi et tout entier pour moi. Que demandes-tu donc, et que cherches-tu, ô mon âme ? Tout est à toi, tout est pour toi ; ne te contente pas de moins, et ne t’arrête pas aux miettes qui tombent de la table de ton Père. Sors et glorifie-toi de ta gloire, cache-toi en elle et réjouis-toi, et tu obtiendras tout ce que ton cœur désire.",
+    "eng_fr": "Les cieux sont à moi, la terre est à moi, et les nations sont à moi ; à moi sont les justes, et les pécheurs sont à moi ; à moi sont les Anges, la Mère de Dieu, et toutes choses sont à moi ; Dieu même est à moi et pour moi, parce que le Christ est à moi et tout entier pour moi. Que demandes-tu donc, et que cherches-tu, ô mon âme ? Tout est à toi, tout est pour toi ; ne te contente pas de moins, et ne t’arrête pas aux miettes qui tombent de la table de ton Père. Sors et glorifie-toi de ta gloire, cache-toi en elle et réjouis-toi, et tu obtiendras tout ce que ton cœur désire.",
     "note_fr": "Tirée de ses Maximes spirituelles."
    },
    {
     "title_fr": "Collecte de sa fête",
-    "eng_fr": "Dieu, vous avez inspiré à saint Jean, votre Confesseur et Docteur, un amour sublime de la parfaite abnégation de soi et de la Croix : faites que, nous attachant toujours à l’imiter, nous obtenions la gloire éternelle. Par notre Seigneur Jésus-Christ, votre Fils, qui, étant Dieu, vit et règne avec vous, en l’unité du Saint-Esprit, dans tous les siècles des siècles. Ainsi soit-il.",
+    "eng_fr": "Dieu, vous avez inspiré à saint Jean, votre Confesseur et Docteur, un amour sublime de la parfaite abnégation de soi et de la Croix : faites que, nous attachant toujours à l’imiter, nous obtenions la gloire éternelle. Par notre Seigneur Jésus-Christ, votre Fils, qui, étant Dieu, vit et règne avec vous, en l’unité du Saint-Esprit, dans tous les siècles des siècles. Ainsi soit-il.",
     "note_fr": "24 novembre."
    }
   ]
@@ -377,16 +377,16 @@
     ]
    }
   ],
-  "penance_fr": "Priez ce soir un quart d’heure de plus pour les pécheurs. « Seigneur, que deviendront les pécheurs ? » disait-il dans ses prières de la nuit.",
+  "penance_fr": "Priez ce soir un quart d’heure de plus pour les pécheurs. « Seigneur, que deviendront les pécheurs ? » disait-il dans ses prières de la nuit.",
   "prayers_fr": [
    {
     "title_fr": "Ô lumière de l’Église",
-    "eng_fr": "Ô lumière de l’Église, docteur de la vérité, rose de patience, ivoire de chasteté, vous avez versé gratuitement l’eau de la sagesse ; prédicateur de la grâce, unissez-nous aux bienheureux.",
+    "eng_fr": "Ô lumière de l’Église, docteur de la vérité, rose de patience, ivoire de chasteté, vous avez versé gratuitement l’eau de la sagesse ; prédicateur de la grâce, unissez-nous aux bienheureux.",
     "note_fr": "L’antienne que ses frères lui chantent chaque soir."
    },
    {
     "title_fr": "Collecte de sa fête",
-    "eng_fr": "Dieu, vous avez daigné éclairer votre Église par les mérites et les leçons du bienheureux Dominique, votre Confesseur : faites que, par son intercession, elle ne soit pas privée des secours temporels, et qu’elle fasse toujours de nouveaux progrès dans les voies spirituelles. Par notre Seigneur Jésus-Christ, votre Fils, qui, étant Dieu, vit et règne avec vous, en l’unité du Saint-Esprit, dans tous les siècles des siècles. Ainsi soit-il.",
+    "eng_fr": "Dieu, vous avez daigné éclairer votre Église par les mérites et les leçons du bienheureux Dominique, votre Confesseur : faites que, par son intercession, elle ne soit pas privée des secours temporels, et qu’elle fasse toujours de nouveaux progrès dans les voies spirituelles. Par notre Seigneur Jésus-Christ, votre Fils, qui, étant Dieu, vit et règne avec vous, en l’unité du Saint-Esprit, dans tous les siècles des siècles. Ainsi soit-il.",
     "note_fr": "4 août."
    }
   ]
@@ -394,12 +394,12 @@
  "francis": {
   "name_fr": "Saint François d’Assise",
   "title_fr": "Fondateur des Frères mineurs · Le Pauvre d’Assise",
-  "quote_fr": "Le Seigneur m’a révélé cette salutation que nous devions dire : Que le Seigneur te donne la paix.",
+  "quote_fr": "Le Seigneur m’a révélé cette salutation que nous devions dire : Que le Seigneur te donne la paix.",
   "sections_fr": [
    {
     "eng_fr": "Matin",
     "practices_fr": [
-     {"t_fr": "Adorer Notre-Seigneur dans ses églises", "d_fr": "Quand vous passez devant une église, priez comme il l’enseigna à ses frères : « Nous vous adorons, Seigneur Jésus-Christ, ici et dans toutes vos églises qui sont dans le monde entier. »"},
+     {"t_fr": "Adorer Notre-Seigneur dans ses églises", "d_fr": "Quand vous passez devant une église, priez comme il l’enseigna à ses frères : « Nous vous adorons, Seigneur Jésus-Christ, ici et dans toutes vos églises qui sont dans le monde entier. »"},
      {"t_fr": "Louer Dieu pour ses créatures", "d_fr": "Rendez grâces pour le soleil, pour l’eau, pour le jour."},
      {"t_fr": "Respecter les prêtres", "d_fr": "Il honorait tout prêtre à cause du Corps et du Sang de Notre-Seigneur, qu’eux seuls administrent. Priez pour les vôtres."}
     ]
@@ -416,7 +416,7 @@
     "eng_fr": "Soir",
     "practices_fr": [
      {"t_fr": "Le Chemin de la Croix", "d_fr": "Suivez Notre-Seigneur dans sa Passion, ne fût-ce que pour une seule station."},
-     {"t_fr": "Recommencer", "d_fr": "« Commençons, frères, à servir le Seigneur notre Dieu, car jusqu’à présent nous n’avons fait que peu ou rien », disait-il vers la fin de sa vie."}
+     {"t_fr": "Recommencer", "d_fr": "« Commençons, frères, à servir le Seigneur notre Dieu, car jusqu’à présent nous n’avons fait que peu ou rien », disait-il vers la fin de sa vie."}
     ]
    }
   ],
@@ -444,7 +444,7 @@
     "practices_fr": [
      {"t_fr": "Diriger la journée vers Dieu", "d_fr": "Demandez que toutes vos intentions, vos actions et vos œuvres soient purement dirigées au service et à la louange de sa divine Majesté."},
      {"t_fr": "Choisir un défaut", "d_fr": "Dès le lever, prenez la résolution de vous garder du défaut dont vous voulez le plus vous corriger."},
-     {"t_fr": "Regarder le Christ", "d_fr": "Passez un quart d’heure avec une scène de l’Évangile : les personnes, leurs paroles, ce qu’elles font."}
+     {"t_fr": "Regarder le Christ", "d_fr": "Passez un quart d’heure avec une scène de l’Évangile : les personnes, leurs paroles, ce qu’elles font."}
     ]
    },
    {
@@ -458,7 +458,7 @@
    {
     "eng_fr": "Soir",
     "practices_fr": [
-     {"t_fr": "L’examen général", "d_fr": "Rendez grâces ; demandez la lumière ; repassez la journée heure par heure ; demandez pardon ; prenez la résolution de vous amender."},
+     {"t_fr": "L’examen général", "d_fr": "Rendez grâces ; demandez la lumière ; repassez la journée heure par heure ; demandez pardon ; prenez la résolution de vous amender."},
      {"t_fr": "Suscipe", "d_fr": "Achevez la journée en donnant à Dieu votre liberté, votre mémoire, votre intelligence et votre volonté."}
     ]
    }
@@ -467,12 +467,12 @@
   "prayers_fr": [
    {
     "title_fr": "Suscipe",
-    "eng_fr": "Prenez, Seigneur, et recevez toute ma liberté. Recevez ma mémoire, mon intelligence et toute ma volonté. Tout ce que j’ai et tout ce que je possède, c’est vous qui me l’avez donné ; je vous le rends tout entier, et je le livre sans réserve au gouvernement de votre volonté. Donnez-moi seulement votre amour avec votre grâce, et je suis assez riche, et je ne demande rien de plus.",
+    "eng_fr": "Prenez, Seigneur, et recevez toute ma liberté. Recevez ma mémoire, mon intelligence et toute ma volonté. Tout ce que j’ai et tout ce que je possède, c’est vous qui me l’avez donné ; je vous le rends tout entier, et je le livre sans réserve au gouvernement de votre volonté. Donnez-moi seulement votre amour avec votre grâce, et je suis assez riche, et je ne demande rien de plus.",
     "note_fr": "Tirée des Exercices spirituels."
    },
    {
     "title_fr": "Collecte de sa fête",
-    "eng_fr": "Ô Dieu qui, pour propager la plus grande gloire de votre nom, avez, par le bienheureux Ignace, procuré à votre Église militante de nouveaux renforts : accordez-nous, avec son secours et combattant à son exemple sur la terre, de mériter d’être couronnés avec lui dans le ciel. Par notre Seigneur Jésus-Christ, votre Fils, qui, étant Dieu, vit et règne avec vous, en l’unité du Saint-Esprit, dans tous les siècles des siècles. Ainsi soit-il.",
+    "eng_fr": "Ô Dieu qui, pour propager la plus grande gloire de votre nom, avez, par le bienheureux Ignace, procuré à votre Église militante de nouveaux renforts : accordez-nous, avec son secours et combattant à son exemple sur la terre, de mériter d’être couronnés avec lui dans le ciel. Par notre Seigneur Jésus-Christ, votre Fils, qui, étant Dieu, vit et règne avec vous, en l’unité du Saint-Esprit, dans tous les siècles des siècles. Ainsi soit-il.",
     "note_fr": "31 juillet."
    }
   ]
