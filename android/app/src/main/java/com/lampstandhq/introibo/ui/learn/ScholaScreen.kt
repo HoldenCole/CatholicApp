@@ -26,7 +26,7 @@ import kotlinx.coroutines.launch
 import java.time.LocalDate
 
 /**
- * The Schola Latina tab (1.4): the hub, a lesson, the word review and the
+ * The Schola Latina tab (1.5): the hub, a lesson, the word review and the
  * vocabulary list. Everything it records stays inside this tab.
  * iOS mirror: Introibo/Screens/Learn/ScholaView.swift.
  */

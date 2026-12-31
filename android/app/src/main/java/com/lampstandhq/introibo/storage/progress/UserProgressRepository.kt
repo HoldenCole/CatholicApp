@@ -48,7 +48,7 @@ private object ProgressKey {
     const val ROSARY_LAST_DATE = "rosary.lastDate"     // ISO date of last completion
     const val ROSARY_LAST_SET = "rosary.lastSet"       // mystery set key
 
-    // Schola (1.4): JSON-encoded ScholaProgress. The 1.3 "learn.mastered"
+    // Schola (1.5): JSON-encoded ScholaProgress. The 1.3 "learn.mastered"
     // list belonged to the old course and is no longer read.
     const val SCHOLA = "schola.progress"
 }

@@ -335,7 +335,7 @@ so integration cannot silently misalign.
   cal-septuagesima's stray `"cat": "calendar"` (→ "Calendarium") in the
   English source, which had broken its grouping, deep-link type, and
   search category.
-- Schola Latina (1.4) — the course is a whole file per language,
+- Schola Latina (1.5) — the course is a whole file per language,
   `schola/schola_es.json` (copied to the assets by
   `scripts/schola/build_schola.py`, which also checks that its structure,
   ids, Latin and answers match `schola.json`). Localized for a Spanish

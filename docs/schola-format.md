@@ -1,4 +1,4 @@
-# Schola lesson format (1.4)
+# Schola lesson format (1.5)
 
 The Learn Latin tab reads one file, `schola.json` (both asset folders), and,
 for Spanish and French, `schola_es.json` / `schola_fr.json`: the SAME file with

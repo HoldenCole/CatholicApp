@@ -15,11 +15,15 @@ The store numbers follow their own trains and do not have to match:
 
 | App version | Date | Google Play | App Store |
 |---|---|---|---|
-| 1.4 | December 2026 | 1.4.0 (versionCode 17) | 1.5.10 |
+| 1.5 | in progress | 1.5.0 (versionCode 17, or higher at upload) | 1.5.10 |
+| 1.4 | not released: its changes are in 1.5 | — | TestFlight only |
 | 1.3 | December 2026 | 1.3.0 (versionCode 16, or higher at upload) | 1.5.9 (1.5.8 had already been approved) |
 | 1.2.5 | before December 2026 | — | — |
 
-## 1.4 — December 2026
+## 1.5 — in progress
+
+1.4 was built and tested but never released on its own. Everything in it
+is part of 1.5.
 
 - **Schola, rebuilt.** The Learn Latin tab is a new course: 16 lessons in
   four chapters (pronunciation, the common prayers, the Mass, reading on
@@ -33,6 +37,12 @@ The store numbers follow their own trains and do not have to match:
 - **The Prayers at the Foot of the Altar, whole:** the versicles after the
   *Indulgéntiam* and the *Aufer a nobis* were missing; in Passiontide and
   at Requiems only Psalm 42 is now left out.
+- **The Office of the Dead and All Souls** follow Divinum Officium's own
+  texts in every Office form and language.
+- **The Mass and the Office, checked day by day** against Divinum Officium,
+  with the errors found put right.
+- **Penance:** the "1962 discipline" is the law in force in 1962.
+- **The English Martyrology** is complete, each entry on its own day.
 
 ## 1.3 — December 2026
 

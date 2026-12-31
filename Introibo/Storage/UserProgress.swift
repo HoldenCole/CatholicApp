@@ -19,7 +19,7 @@ enum ProgressKey {
     static let rosaryLastDate = "rosary.lastDate"   // ISO date of last completion
     static let rosaryLastSet = "rosary.lastSet"     // mystery set key
 
-    // Schola (1.4): JSON-encoded ScholaProgress. The 1.3 "learn.mastered"
+    // Schola (1.5): JSON-encoded ScholaProgress. The 1.3 "learn.mastered"
     // list belonged to the old course and is no longer read.
     static let schola = "schola.progress"
 

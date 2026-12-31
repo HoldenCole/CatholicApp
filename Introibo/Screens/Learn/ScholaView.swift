@@ -1,6 +1,6 @@
 import SwiftUI
 
-// The Schola Latina tab (1.4): the hub, a lesson, the word review and the
+// The Schola Latina tab (1.5): the hub, a lesson, the word review and the
 // vocabulary list. Everything it records stays inside this tab; there are
 // no streaks. Android mirror: ui/learn/ScholaScreen.kt and ScholaHub.kt.
 

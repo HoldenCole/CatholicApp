@@ -161,7 +161,7 @@ platform :ios do
     end
 
     changelog = <<~NOTES
-      Introibo 1.4 (test build). Schola is rebuilt: 16 lessons in four
+      Introibo 1.5 (test build). Schola is rebuilt: 16 lessons in four
       chapters, with exercises, a check that seals each lesson, Repetitio
       (spaced word review) and Vocabularium, in English, Spanish and French.
       Also smoother scrolling on iPhone, and the Prayers at the Foot of the
