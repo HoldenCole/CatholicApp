@@ -5,6 +5,7 @@ import com.lampstandhq.introibo.data.model.BibleBookInfo
 import com.lampstandhq.introibo.data.model.ConfessionGuide
 import com.lampstandhq.introibo.data.model.Devotion
 import com.lampstandhq.introibo.data.model.Imitation
+import com.lampstandhq.introibo.data.model.ImitationTranslation
 import com.lampstandhq.introibo.data.model.Spirituality
 import com.lampstandhq.introibo.data.model.YearChapter
 import com.lampstandhq.introibo.data.model.MartyrologyData
@@ -246,9 +247,9 @@ class AssetsDecodeTest {
         check("confession_examen_es.json", { decode<Map<String, kotlinx.serialization.json.JsonObject>>("confession_examen_es.json") }) { it.size == 10 }
         check("confession_guides_es.json", { decode<Map<String, kotlinx.serialization.json.JsonObject>>("confession_guides_es.json") }) { it.size == 2 }
 
-        // The Cella tab and its library (scripts/library/build_library.py): a novena has nine
-        // days, every school of spirituality links to its own devotions, and every book of
-        // the Bible has the chapters its index gives, verse for verse in both languages.
+        // The Cella tab and its library (scripts/library): a novena has nine days, every
+        // school of spirituality links to its own devotions, and every book of the Bible has
+        // the chapters its index gives, verse for verse in Latin, English, Spanish and French.
         for (l in listOf("", "_es", "_fr")) {
             check("devotions$l.json", { decode<List<Devotion>>("devotions$l.json") }) { d ->
                 d.isNotEmpty() && d.all { it.days.size == (if (it.isNovena) 9 else 1) && it.days.all { day -> day.steps.isNotEmpty() } }
@@ -260,12 +261,30 @@ class AssetsDecodeTest {
         for (b in bible) check("bible_${b.id.lowercase()}.json", { decode<BibleBook>("bible_${b.id.lowercase()}.json") }) {
             it.lat.size == b.chapters && it.lat.map { c -> c.size } == it.eng.map { c -> c.size } && it.lat.all { c -> c.isNotEmpty() }
         }
-        check("imitation.json", { decode<Imitation>("imitation.json") }) { it.books.map { b -> b.chapters.size } == listOf(25, 12, 59, 18) }
+        for (l in listOf("_es", "_fr")) for (b in bible) {
+            val name = "bible_${b.id.lowercase()}"
+            check("$name$l.json", { decode<List<List<String>>>("$name$l.json") }) {
+                it.map { c -> c.size } == decode<BibleBook>("$name.json").lat.map { c -> c.size } && it.all { c -> c.none(String::isBlank) }
+            }
+        }
+        val chapters = listOf(25, 12, 59, 18)
+        check("imitation.json", { decode<Imitation>("imitation.json") }) {
+            it.books.map { b -> b.chapters.size } == chapters && it.books.all { b -> b.chapters.all { c -> c.e.isNotEmpty() && c.l.isNotEmpty() } }
+        }
+        for (l in listOf("_es", "_fr")) check("imitation$l.json", { decode<List<ImitationTranslation>>("imitation$l.json") }) {
+            it.map { b -> b.chapters.size } == chapters && it.all { b -> b.chapters.all { c -> c.title.isNotBlank() && c.text.isNotEmpty() } }
+        }
         val year = decode<List<YearChapter>>("gueranger_index.json")
-        check("gueranger_index.json", { year }) { it.size == 350 && it.map { c -> c.vol }.toSet().size == 15 }
+        check("gueranger_index.json", { year }) { it.size == 350 && it.map { c -> c.vol }.toSet().size == 15 && it.none { c -> listOf(c.title, c.es, c.fr, c.volTitle, c.volEs, c.volFr).any(String::isBlank) } }
         for ((vol, chapters) in year.groupBy { it.vol }) {
             val name = "gueranger_%02d.json".format(vol)
             check(name, { decode<Map<String, List<String>>>(name) }) { text -> chapters.all { !text["${it.id}"].isNullOrEmpty() } }
+            // The translations have every paragraph, and leave out the same passages.
+            val shape = decode<Map<String, List<String>>>(name).mapValues { it.value.map(String::isEmpty) }
+            for (l in listOf("_es", "_fr")) {
+                val translated = name.replace(".json", "$l.json")
+                check(translated, { decode<Map<String, List<String>>>(translated) }) { text -> text.mapValues { it.value.map(String::isEmpty) } == shape }
+            }
         }
 
         // Any asset shipped but not covered above would dodge this net —

@@ -34,7 +34,7 @@ data class DailyQuote(
             Choice.GOSPEL -> gospel(date, rite)
             Choice.IMITATION -> CellaDay.imitation(date)?.let { (id, c) ->
                 DailyQuote("De Imitatione Christi", "${CellaDay.roman(id.substringBefore("-").toInt())}, ${id.substringAfter("-")}",
-                    opening(c.l), if (Library.hasVernacular) opening(c.e) else "", "imitation:$id")
+                    opening(c.l), opening(c.e), "imitation:$id")
             }
             Choice.SAINTS -> ContentStore.saints.takeIf { it.isNotEmpty() }?.let { s ->
                 val saint = s[(date.dayOfYear - 1) % s.size]
@@ -54,8 +54,7 @@ data class DailyQuote(
             val chapter = Regex("""(\d+):""").findAll(g.ref).lastOrNull()?.groupValues?.get(1)?.toInt() ?: ref.chapter
             val verse = end?.groupValues?.get(2)?.toInt() ?: return null
             val lat = book.lat.getOrNull(chapter - 1)?.getOrNull(verse - 1) ?: return null
-            val eng = if (Library.hasVernacular) book.eng[chapter - 1][verse - 1] else lastSentence(g.eng.strippingEm)
-            return DailyQuote("Evangelium", Library.title(BibleRef(ref.book, chapter)) + ":$verse", lat, eng, BibleRef(ref.book, chapter, verse).link)
+            return DailyQuote("Evangelium", Library.title(BibleRef(ref.book, chapter)) + ":$verse", lat, book.eng[chapter - 1][verse - 1], BibleRef(ref.book, chapter, verse).link)
         }
 
         // A plain space only: French sets a no-break space before the closing quotation mark.
@@ -63,16 +62,9 @@ data class DailyQuote(
 
         /** The first sentences of a chapter, up to about [max] letters. */
         internal fun opening(paragraphs: List<String>, max: Int = 200): String {
-            val s = (paragraphs.firstOrNull() ?: "").split(SENTENCE)
+            val s = (paragraphs.firstOrNull { !it.startsWith("_") } ?: "").split(SENTENCE)
             var out = s.first()
             for (x in s.drop(1)) { if (out.length + x.length > max) break; out += " $x" }
-            return out
-        }
-
-        internal fun lastSentence(text: String, min: Int = 40): String {
-            val s = text.trim().split(SENTENCE)
-            var out = s.last()
-            for (x in s.dropLast(1).reversed()) { if (out.length >= min) break; out = "$x $out" }
             return out
         }
     }

@@ -72,7 +72,6 @@ internal fun BibleScreen(onBack: () -> Unit, onOpen: (String) -> Unit) {
         if (last != null) item {
             ListRow(bibleSub(last), trailing = { Chevron() }) { onOpen("bible:$last") }
         }
-        if (!Library.hasVernacular) item { Quiet(ui("latin_note", "The text is in Latin: the Clementine Vulgate."), Modifier.padding(top = 14.dp)) }
         item {
             Side(Modifier.padding(top = 6.dp)) {
                 Choices(listOf("ot" to ui("old_testament", "Old Testament"), "nt" to ui("new_testament", "New Testament")), shown) { part = it }
@@ -116,10 +115,9 @@ internal fun BibleChapterScreen(id: String, chapter: Int, verse: Int, onBack: ()
     val text by produceState<Pair<String, BibleBook>?>(null, book) { value = withContext(Dispatchers.IO) { Library.book(book)?.let { book to it } } }
     LaunchedEffect(book, n) { repo.setBibleLast(book, n) }
 
-    val both = Library.hasVernacular
     val mode = currentLanguageMode()
     var picked by rememberSaveable { mutableStateOf<String?>(null) }
-    val show = if (!both) "lat" else picked ?: when (mode) { LanguageMode.LATIN_ONLY -> "lat"; LanguageMode.VERNACULAR -> "eng"; else -> "both" }
+    val show = picked ?: when (mode) { LanguageMode.LATIN_ONLY -> "lat"; LanguageMode.VERNACULAR -> "eng"; else -> "both" }
 
     fun turn(by: Int) {
         if (n + by in 1..info.chapters) { ch = n + by; return }
@@ -143,7 +141,7 @@ internal fun BibleChapterScreen(id: String, chapter: Int, verse: Int, onBack: ()
         footer = { Turn(if (first) null else ({ turn(-1) }), if (end) null else ({ turn(1) })) },
     ) {
         item {
-            if (both) Side(Modifier.padding(top = 4.dp)) { Choices(listOf("eng" to "English", "lat" to "Latin", "both" to ui("both", "Both")), show) { picked = it } }
+            Side(Modifier.padding(top = 4.dp)) { Choices(languages() + listOf("both" to ui("both", "Both")), show) { picked = it } }
         }
         val lat = opened?.lat?.getOrNull(n - 1) ?: emptyList()
         val eng = opened?.eng?.getOrNull(n - 1) ?: emptyList()
@@ -176,10 +174,9 @@ private fun imitationChapter(id: String) = Library.imitation.books.getOrNull(id.
 
 @Composable
 internal fun ImitationScreen(onBack: () -> Unit, onOpen: (String) -> Unit) {
-    val latin = latinOnly() || !Library.hasVernacular
+    val latin = latinOnly()
     var book by rememberSaveable { mutableStateOf("1") }
     CellaPageFrame(ui("imitation", "The Imitation of Christ"), onBack) {
-        if (!Library.hasVernacular) item { Quiet(ui("latin_only", "The text is in Latin."), Modifier.padding(top = 14.dp)) }
         item {
             Side(Modifier.padding(top = 6.dp)) { Choices((1..Library.imitation.books.size).map { "$it" to CellaDay.roman(it) }, book) { book = it } }
             Side { Hairline() }
@@ -198,7 +195,6 @@ internal fun ImitationChapterScreen(id: String, onBack: () -> Unit) {
     val ch = imitationChapter(at) ?: return
     val hidden = latinOnly()
     var latin by rememberSaveable(hidden) { mutableStateOf(hidden) }
-    val shown = latin || !Library.hasVernacular
     val state = rememberLazyListState()
     LaunchedEffect(at) { state.scrollToItem(0) }
     val i = imitationIds.indexOf(at)
@@ -206,9 +202,9 @@ internal fun ImitationChapterScreen(id: String, onBack: () -> Unit) {
         CellaPages.bookAndChapter(at), onBack, state = state,
         footer = { Turn(imitationIds.getOrNull(i - 1)?.let { { at = it } }, imitationIds.getOrNull(i + 1)?.let { { at = it } }) },
     ) {
-        item { ChapterTitle(if (shown) ch.lat else ch.eng) }
-        if (Library.hasVernacular) item { LanguageChoice(latin) { latin = it } }
-        paragraphs(if (shown) ch.l else ch.e)
+        item { ChapterTitle(if (latin) ch.lat else ch.eng) }
+        item { LanguageChoice(latin) { latin = it } }
+        paragraphs(if (latin) ch.l else ch.e)
     }
 }
 

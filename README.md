@@ -109,7 +109,7 @@ Built for Catholics who attend the Traditional Latin Mass at FSSP, ICKSP, SSPX, 
 - **Customize** chooses what is shown: devotions, practices, the daily readings (the Mass's Epistle and Gospel), the saint and the psalm of the day, the Liturgical Year, the *Imitation of Christ*, the homily from Matins, and notes
 - **Spiritualities** to follow, each with its devotions, practices and feasts: Carmelite, Benedictine, Dominican, Franciscan, Ignatian, Salesian
 - **Novenas and chaplets step by step**: the Holy Face novena, chaplet and litany, and the prayers of the library
-- **Library**: the Holy Bible (Douay-Rheims and Clementine Vulgate, 73 books), the *Imitation of Christ* in Latin and English, and Dom Guéranger's *Liturgical Year* in English
+- **Library**, in English, Spanish and French: the Holy Bible, 73 books beside the Clementine Vulgate (Douay-Rheims, Torres Amat, Fillion); the *Imitation of Christ* beside the Latin; and Dom Guéranger's *Liturgical Year*. `scripts/library/check_library.py` checks that nothing is missing in any language
 - **On the home page**: a row that opens the Bible where you left it, and a daily quote chosen in Settings (a psalm, the day's Gospel, the *Imitation*, the saints, your own words, or none)
 
 ### Reference Library

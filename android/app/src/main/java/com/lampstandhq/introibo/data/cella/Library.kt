@@ -4,6 +4,7 @@ import com.lampstandhq.introibo.data.content.ContentStore
 import com.lampstandhq.introibo.data.model.BibleBook
 import com.lampstandhq.introibo.data.model.BibleBookInfo
 import com.lampstandhq.introibo.data.model.Imitation
+import com.lampstandhq.introibo.data.model.ImitationTranslation
 import com.lampstandhq.introibo.data.model.YearChapter
 import com.lampstandhq.introibo.storage.settings.VernacularLanguage
 import kotlinx.serialization.decodeFromString
@@ -15,9 +16,11 @@ data class BibleRef(val book: String, val chapter: Int, val verse: Int? = null, 
 }
 
 /**
- * The books read from the Cella tab and the home page: the Vulgate and
- * Douay-Rheims Bible, the Imitation of Christ, and Dom Guéranger's Liturgical
- * Year. They are large, so each is read from the assets when first opened.
+ * The books read from the Cella tab and the home page: the Bible (the Vulgate
+ * beside the Douay-Rheims, Torres Amat or Fillion), the Imitation of Christ, and
+ * Dom Guéranger's Liturgical Year, in the reader's language. They are large, so
+ * each is read from the assets when first opened. The English (and the Latin) is
+ * in the file without an ending, the translations in *_es.json and *_fr.json.
  * iOS mirror: Introibo/Data/Cella/Library.swift.
  */
 object Library {
@@ -31,33 +34,70 @@ object Library {
     }
 
     val bible: List<BibleBookInfo> by lazy { read<List<BibleBookInfo>>("bible_index.json") ?: emptyList() }
-    val imitation: Imitation by lazy { read<Imitation>("imitation.json") ?: Imitation() }
-    val year: List<YearChapter> by lazy { read<List<YearChapter>>("gueranger_index.json") ?: emptyList() }
+    private val yearIndex: List<YearChapter> by lazy { read<List<YearChapter>>("gueranger_index.json") ?: emptyList() }
 
+    private val language: VernacularLanguage get() = ContentStore.currentVernacular
+
+    /** How the names of the translated files end. */
+    private fun ending(l: VernacularLanguage) = if (l == VernacularLanguage.ENGLISH) "" else "_${l.rawValue}"
+
+    // What was opened last, with the language it was read in.
+    private var openImitation: Pair<String, Imitation>? = null
+    private var openYear: Pair<String, List<YearChapter>>? = null
     private var openBook: Pair<String, BibleBook>? = null
-    private var openVolume: Pair<Int, Map<String, List<String>>>? = null
+    private var openVolume: Pair<String, Map<String, List<String>>>? = null
+
+    val imitation: Imitation
+        @Synchronized get() {
+            val end = ending(language)
+            openImitation?.let { if (it.first == end) return it.second }
+            var text = read<Imitation>("imitation.json") ?: return Imitation()
+            if (end.isNotEmpty()) read<List<ImitationTranslation>>("imitation$end.json")?.let { t ->
+                text = Imitation(text.books.zip(t) { b, x -> b.copy(eng = x.title, chapters = b.chapters.zip(x.chapters) { c, y -> c.copy(eng = y.title, e = y.text) }) })
+            }
+            return text.also { openImitation = end to it }
+        }
+
+    val year: List<YearChapter>
+        @Synchronized get() {
+            val l = language
+            openYear?.let { if (it.first == ending(l)) return it.second }
+            return when (l) {
+                VernacularLanguage.ENGLISH -> yearIndex
+                VernacularLanguage.SPANISH -> yearIndex.map { it.copy(title = it.es, volTitle = it.volEs) }
+                VernacularLanguage.FRENCH -> yearIndex.map { it.copy(title = it.fr, volTitle = it.volFr) }
+            }.also { openYear = ending(l) to it }
+        }
 
     /** The text of a book; the last one opened is kept. */
     @Synchronized
     fun book(id: String): BibleBook? {
-        openBook?.let { if (it.first == id) return it.second }
-        return read<BibleBook>("bible_${id.lowercase()}.json")?.also { openBook = id to it }
+        val end = ending(language)
+        openBook?.let { if (it.first == id + end) return it.second }
+        var text = read<BibleBook>("bible_${id.lowercase()}.json") ?: return null
+        if (end.isNotEmpty()) read<List<List<String>>>("bible_${id.lowercase()}$end.json")?.let { text = text.copy(eng = it) }
+        return text.also { openBook = id + end to it }
     }
 
     /** The paragraphs of a chapter of the Liturgical Year; an empty one marks a passage left out. */
     @Synchronized
     fun yearText(c: YearChapter): List<String> {
-        val vol = openVolume?.takeIf { it.first == c.vol }?.second
-            ?: (read<Map<String, List<String>>>("gueranger_%02d.json".format(c.vol)) ?: emptyMap()).also { openVolume = c.vol to it }
+        val file = "gueranger_%02d".format(c.vol) + ending(language) + ".json"
+        val vol = openVolume?.takeIf { it.first == file }?.second
+            ?: (read<Map<String, List<String>>>(file) ?: emptyMap()).also { openVolume = file to it }
         return vol["${c.id}"] ?: emptyList()
     }
 
     fun info(id: String): BibleBookInfo? = bible.firstOrNull { it.id == id }
 
-    /** The library's English texts are shown to English readers only; the others read the Latin. */
-    val hasVernacular: Boolean get() = ContentStore.currentVernacular == VernacularLanguage.ENGLISH
+    /** The Bible's two texts by name. */
+    val bibleSource: String get() = when (language) {
+        VernacularLanguage.SPANISH -> "Torres Amat"
+        VernacularLanguage.FRENCH -> "Fillion"
+        else -> "Douay-Rheims"
+    } + " · Vulgata"
 
-    fun name(b: BibleBookInfo): String = when (ContentStore.currentVernacular) {
+    fun name(b: BibleBookInfo): String = when (language) {
         VernacularLanguage.SPANISH -> b.es
         VernacularLanguage.FRENCH -> b.fr
         else -> b.eng

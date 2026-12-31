@@ -39,7 +39,7 @@ struct DailyQuote: Equatable {
             guard let (id, c) = CellaDay.imitation(date) else { return nil }
             let (b, n) = id.cut("-")
             return DailyQuote(label: "De Imitatione Christi", ref: "\(CellaDay.romanNumeral(Int(b) ?? 0)), \(n)",
-                              lat: opening(c.l), eng: Library.hasVernacular ? opening(c.e) : "", link: "imitation:\(id)")
+                              lat: opening(c.l), eng: opening(c.e), link: "imitation:\(id)")
         case .saints:
             let s = ContentStore.shared.saints
             guard !s.isEmpty else { return nil }
@@ -61,9 +61,8 @@ struct DailyQuote: Equatable {
               let end = g.ref.groups(#"(?:(\d+):)?(?:\d+-)?(\d+)\D*$"#), let verse = Int(end[2]) else { return nil }
         let chapter = g.ref.allGroups(#"(\d+):"#).last.flatMap { Int($0[1]) } ?? ref.chapter
         guard book.lat.indices.contains(chapter - 1), book.lat[chapter - 1].indices.contains(verse - 1) else { return nil }
-        let eng = Library.hasVernacular ? book.eng[chapter - 1][verse - 1] : lastSentence(g.eng.strippingEm)
         return DailyQuote(label: "Evangelium", ref: Library.title(BibleRef(book: ref.book, chapter: chapter)) + ":\(verse)",
-                          lat: book.lat[chapter - 1][verse - 1], eng: eng,
+                          lat: book.lat[chapter - 1][verse - 1], eng: book.eng[chapter - 1][verse - 1],
                           link: BibleRef(book: ref.book, chapter: chapter, verse: verse).link)
     }
 
@@ -75,21 +74,11 @@ struct DailyQuote: Equatable {
 
     /// The first sentences of a chapter, up to about `max` letters.
     static func opening(_ paragraphs: [String], max: Int = 200) -> String {
-        let s = sentences(paragraphs.first ?? "")
+        let s = sentences(paragraphs.first { !$0.hasPrefix("_") } ?? "")
         var out = s.first ?? ""
         for x in s.dropFirst() {
             if out.count + x.count > max { break }
             out += " \(x)"
-        }
-        return out
-    }
-
-    static func lastSentence(_ text: String, min: Int = 40) -> String {
-        let s = sentences(text.trimmingCharacters(in: .whitespacesAndNewlines))
-        var out = s.last ?? ""
-        for x in s.dropLast().reversed() {
-            if out.count >= min { break }
-            out = "\(x) \(out)"
         }
         return out
     }

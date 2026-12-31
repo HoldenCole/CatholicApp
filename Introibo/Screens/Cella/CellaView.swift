@@ -61,9 +61,7 @@ private struct CellaDayPage: View {
             CellaHead(cellaText("library", "Library"))
             CellaRow(title: cellaText("bible", "The Holy Bible"), sub: Library.place(UserProgress.bibleLast())) { open("bible:") }
             CellaRow(title: cellaText("imitation", "The Imitation of Christ"), sub: "Thomas a Kempis") { open("imitation:") }
-            if Library.hasVernacular {
-                CellaRow(title: cellaText("year", "The Liturgical Year"), sub: "Dom Prosper Guéranger") { open("year:") }
-            }
+            CellaRow(title: cellaText("year", "The Liturgical Year"), sub: "Dom Prosper Guéranger") { open("year:") }
         }
         .toolbar {
             ToolbarItem(placement: .navigationBarTrailing) {
@@ -169,7 +167,7 @@ extension Library {
     static func place(_ last: String?) -> String {
         let at = (last ?? "").cut(":")
         guard info(at.0) != nil, let chapter = Int(at.1) else {
-            return hasVernacular ? "Douay-Rheims · Vulgata" : "Biblia Sacra Vulgata"
+            return bibleSource
         }
         return cellaText("continue_at", "Continue at {0}").replacingOccurrences(of: "{0}", with: title(BibleRef(book: at.0, chapter: chapter)))
     }

@@ -7,18 +7,17 @@ struct CustomizeView: View {
     @State private var editRule = false
 
     private var switches: [(id: String, name: String)] {
-        var out: [(id: String, name: String)] = [
+        [
             (CellaPlan.devotions, cellaText("devotions", "Devotions")),
             (CellaPlan.practices, cellaText("practices", "Practices")),
             (CellaPlan.daily, cellaText("daily", "Daily readings")),
             (CellaPlan.saint, cellaText("saint", "Saint of the day")),
             (CellaPlan.psalm, cellaText("psalm", "Psalm of the day")),
+            (CellaPlan.year, cellaText("year", "The Liturgical Year")),
+            (CellaPlan.imitation, cellaText("imitation", "The Imitation of Christ")),
+            (CellaPlan.homily, cellaText("homily", "Homily from Matins")),
+            (CellaPlan.notes, cellaText("notes", "Notes")),
         ]
-        if Library.hasVernacular { out.append((CellaPlan.year, cellaText("year", "The Liturgical Year"))) }
-        out.append((CellaPlan.imitation, cellaText("imitation", "The Imitation of Christ")))
-        out.append((CellaPlan.homily, cellaText("homily", "Homily from Matins")))
-        out.append((CellaPlan.notes, cellaText("notes", "Notes")))
-        return out
     }
 
     var body: some View {

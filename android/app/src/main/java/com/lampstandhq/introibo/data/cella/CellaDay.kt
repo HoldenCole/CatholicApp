@@ -104,12 +104,12 @@ object CellaDay {
             add("saint", "morning", ui("saint", "Saint of the day"), ui("martyrology", "From the Roman Martyrology"))
         }
         if (plan.shows(CellaPlan.PSALM)) add("psalm", "morning", ui("psalm", "Psalm of the day"), displayRef(DailyPsalm.verse(date).ref, latinOnly))
-        if (plan.shows(CellaPlan.YEAR) && Library.hasVernacular) GuerangerYear.chapters(date, Library.year).firstOrNull()?.let {
+        if (plan.shows(CellaPlan.YEAR)) GuerangerYear.chapters(date, Library.year).firstOrNull()?.let {
             add("year", "midday", ui("year", "The Liturgical Year"), it.title)
         }
         if (plan.shows(CellaPlan.IMITATION)) imitation(date)?.let { (id, c) ->
             add("imitation", "evening", ui("imitation", "The Imitation of Christ"),
-                "${roman(id.substringBefore("-").toInt())}, ${id.substringAfter("-")} · ${if (latinOnly || !Library.hasVernacular) c.lat else c.eng}")
+                "${roman(id.substringBefore("-").toInt())}, ${id.substringAfter("-")} · ${if (latinOnly) c.lat else c.eng}")
         }
         if (plan.shows(CellaPlan.HOMILY) && homily(date, rite).isNotEmpty()) {
             add("homily", "evening", ui("homily", "Homily from Matins"), dayName(date, rite, latinOnly))

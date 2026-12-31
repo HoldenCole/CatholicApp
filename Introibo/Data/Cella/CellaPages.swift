@@ -124,8 +124,7 @@ enum CellaPages {
             })]
         case "imitation":
             guard let (id, c) = CellaDay.imitation(date) else { return [] }
-            let eng = Library.hasVernacular
-            return [Draft(title: latinOnly || !eng ? c.lat : c.eng, sub: bookAndChapter(id), blocks: [.text(eng: eng ? c.e : [], lat: c.l)])]
+            return [Draft(title: latinOnly ? c.lat : c.eng, sub: bookAndChapter(id), blocks: [.text(eng: c.e, lat: c.l)])]
         case "year":
             return GuerangerYear.chapters(date, index: Library.year).map {
                 Draft(title: $0.title, sub: $0.volTitle, blocks: [.text(eng: Library.yearText($0), lat: [])])

@@ -130,6 +130,23 @@ class CellaTest {
         assertEquals("Blessed are the poor in spirit: for theirs is the kingdom of heaven.", Library.book("MAT")!!.eng[4][2])
     }
 
+    @Test fun theLibraryIsInTheReadersLanguage() {
+        val latin = Library.book("MAT")!!.lat
+        val year = Library.year
+        val seen = VernacularLanguage.entries.map { l ->
+            ContentStore.applyVernacular(l)
+            assertEquals(latin, Library.book("MAT")!!.lat)
+            assertEquals(year.map { it.id to it.key }, Library.year.map { it.id to it.key })
+            val quote = DailyQuote.of(DailyQuote.Choice.IMITATION, "", day("2027-02-08"), rite)!!
+            assertFalse("a speaker's name is not the quote: ${quote.eng}", quote.eng.startsWith("_"))
+            val c = Library.imitation.books[2].chapters[0]
+            listOf(Library.book("MAT")!!.eng[4][2], c.eng, c.e[1], Library.year[0].title, Library.yearText(Library.year[0])[1], quote.eng,
+                DailyQuote.of(DailyQuote.Choice.GOSPEL, "", day("2027-02-08"), rite)!!.eng)
+        }
+        for (i in seen[0].indices) assertEquals("text $i: ${seen.map { it[i] }}", 3, seen.map { it[i] }.toSet().size)
+        assertEquals("Bienheureux les pauvres en esprit, car le royaume des Cieux est à eux.", seen[2][0])
+    }
+
     @Test fun everyLinkOfTheOrdersOpens() {
         val links = ContentStore.spiritualities.flatMap { s -> s.devotions.map { it.id } + s.practices.mapNotNull { it.link } + s.reading.map { it.link } + s.saints.map { "saint:$it" } }
         for (l in links) {

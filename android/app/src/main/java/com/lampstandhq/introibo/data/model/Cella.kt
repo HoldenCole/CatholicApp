@@ -81,10 +81,12 @@ data class BibleBookInfo(
     val fr: String,
 )
 
-/** One book: chapters of verses, the same count in both languages. */
+/** One book: chapters of verses, the same count in Latin and in the reader's language ([eng]). */
 @Serializable
 data class BibleBook(val lat: List<List<String>>, val eng: List<List<String>>)
 
+/** The Imitation of Christ. [Chapter.eng] and [Chapter.e] are in the reader's language. A paragraph that begins
+ *  with "_" names who speaks, or a prayer. */
 @Serializable
 data class Imitation(val books: List<Book> = emptyList()) {
     @Serializable
@@ -94,7 +96,17 @@ data class Imitation(val books: List<Book> = emptyList()) {
     data class Chapter(val eng: String, val lat: String, val e: List<String>, val l: List<String>)
 }
 
-/** A chapter of Dom Guéranger's Liturgical Year. [key] says when it is read (GuerangerYear). */
+/** A book of the Imitation in Spanish or French (imitation_es.json, imitation_fr.json). */
+@Serializable
+data class ImitationTranslation(val title: String, val chapters: List<Chapter>) {
+    @Serializable
+    data class Chapter(val title: String, val text: List<String>)
+}
+
+/**
+ * A chapter of Dom Guéranger's Liturgical Year. [key] says when it is read (GuerangerYear).
+ * Library.year gives [title] and [volTitle] in the reader's language.
+ */
 @Serializable
 data class YearChapter(
     val id: Int,
@@ -102,4 +114,8 @@ data class YearChapter(
     val title: String,
     val vol: Int,
     val volTitle: String,
+    val es: String = "",
+    val fr: String = "",
+    val volEs: String = "",
+    val volFr: String = "",
 )

@@ -51,9 +51,6 @@ struct BibleView: View {
         let shown = part ?? (Library.info((last ?? "").cut(":").0)?.nt == true ? "nt" : "ot")
         CellaPageFrame(title: cellaText("bible", "The Holy Bible")) {
             if let last { CellaRow(title: Library.place(last)) { open("bible:\(last)") } }
-            if !Library.hasVernacular {
-                CellaQuiet(cellaText("latin_note", "The text is in Latin: the Clementine Vulgate.")).padding(.top, 14)
-            }
             CellaChoices(options: [("ot", cellaText("old_testament", "Old Testament")), ("nt", cellaText("new_testament", "New Testament"))], chosen: shown) { part = $0 }
                 .padding(.top, 6)
             Hairline(color: CellaStyle.line)
@@ -104,7 +101,6 @@ struct BibleChapterView: View {
     }
 
     private var show: String {
-        if !Library.hasVernacular { return "lat" }
         if let picked { return picked }
         switch LanguageMode(rawValue: languageRaw) ?? .both {
         case .latinOnly: return "lat"
@@ -129,17 +125,15 @@ struct BibleChapterView: View {
             ScrollViewReader { proxy in
                 ChapterPage(title: Library.title(BibleRef(book: book, chapter: n)), place: "\(book):\(n)",
                             before: first ? nil : { turn(-1, info, n) }, after: last ? nil : { turn(1, info, n) }) {
-                    if Library.hasVernacular {
-                        CellaChoices(options: [("eng", "English"), ("lat", "Latin"), ("both", cellaText("both", "Both"))], chosen: show) { picked = $0 }
-                            .padding(.top, 4)
-                    }
+                    CellaChoices(options: CellaLanguage.options + [("both", cellaText("both", "Both"))], chosen: show) { picked = $0 }
+                        .padding(.top, 4)
                     if let text, text.id == book {
                         verses(text.book, n)
                     }
                 }
                 .task(id: book) {
-                    let id = book
-                    if let read = await Task.detached(operation: { Library.book(id) }).value, id == book { text = (id, read) }
+                    let id = book, language = ContentStore.shared.vernacular
+                    if let read = await Task.detached(operation: { Library.book(id, in: language) }).value, id == book { text = (id, read) }
                     if !sought && verse > 1 {
                         try? await Task.sleep(for: .milliseconds(50))   // the verses are laid out first
                         proxy.scrollTo(verse, anchor: .top)
@@ -182,10 +176,9 @@ struct ImitationView: View {
     @State private var book = 1
 
     var body: some View {
-        let latin = languageRaw == LanguageMode.latinOnly.rawValue || !Library.hasVernacular
+        let latin = languageRaw == LanguageMode.latinOnly.rawValue
         let books = Library.imitation.books
         CellaPageFrame(title: cellaText("imitation", "The Imitation of Christ")) {
-            if !Library.hasVernacular { CellaQuiet(cellaText("latin_only", "The text is in Latin.")).padding(.top, 14) }
             CellaChoices(options: books.indices.map { ("\($0 + 1)", CellaDay.romanNumeral($0 + 1)) }, chosen: "\(book)") { book = Int($0) ?? 1 }
                 .padding(.top, 6)
             Hairline(color: CellaStyle.line)
@@ -209,14 +202,13 @@ struct ImitationChapterView: View {
 
     var body: some View {
         if let ch = CellaDay.imitationChapter(at) {
-            let shown = latin || !Library.hasVernacular
             let ids = CellaDay.imitationIds
             let i = ids.firstIndex(of: at) ?? 0
             ChapterPage(title: CellaPages.bookAndChapter(at), place: at,
                         before: i > 0 ? { at = ids[i - 1] } : nil, after: i + 1 < ids.count ? { at = ids[i + 1] } : nil) {
-                ChapterTitle(shown ? ch.lat : ch.eng)
-                if Library.hasVernacular { CellaLanguage(latin: $latin) }
-                CellaParagraphs(shown ? ch.l : ch.e)
+                ChapterTitle(latin ? ch.lat : ch.eng)
+                CellaLanguage(latin: $latin)
+                CellaParagraphs(latin ? ch.l : ch.e)
             }
         }
     }
@@ -273,7 +265,8 @@ struct YearChapterView: View {
                 if let text, text.id == at { CellaParagraphs(text.paragraphs) }
             }
             .task(id: at) {
-                let read = await Task.detached(operation: { Library.yearText(ch) }).value
+                let language = ContentStore.shared.vernacular
+                let read = await Task.detached(operation: { Library.yearText(ch, in: language) }).value
                 if ch.id == at { text = (ch.id, read) }
             }
         }

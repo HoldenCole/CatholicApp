@@ -259,7 +259,7 @@ struct CellaQuiet: View {
     }
 }
 
-/// A long text. An empty paragraph marks a passage left out.
+/// A long text. An empty paragraph marks a passage left out; one that begins with "_" names who speaks.
 struct CellaParagraphs: View {
     let text: [String]
     init(_ text: [String]) { self.text = text }
@@ -269,6 +269,9 @@ struct CellaParagraphs: View {
             Group {
                 if p.isBlank {
                     Text("[…]").foregroundStyle(Color.tertiaryText).frame(maxWidth: .infinity)
+                } else if p.hasPrefix("_") {
+                    Text(p.dropFirst()).appFont(.body.italic()).foregroundStyle(Color.secondaryText)
+                        .frame(maxWidth: .infinity, alignment: .leading).padding(.top, 6)
                 } else {
                     Text(p).foregroundStyle(Color.primaryText).frame(maxWidth: .infinity, alignment: .leading)
                 }

@@ -183,9 +183,7 @@ internal fun CellaScreen(
         item { SectionHead(ui("library", "Library")) }
         item { ListRow(ui("bible", "The Holy Bible"), bibleSub(bibleLast), trailing = { Chevron() }) { onOpen("bible:") } }
         item { ListRow(ui("imitation", "The Imitation of Christ"), "Thomas a Kempis", trailing = { Chevron() }) { onOpen("imitation:") } }
-        if (Library.hasVernacular) item {
-            ListRow(ui("year", "The Liturgical Year"), "Dom Prosper Guéranger", trailing = { Chevron() }) { onOpen("year:") }
-        }
+        item { ListRow(ui("year", "The Liturgical Year"), "Dom Prosper Guéranger", trailing = { Chevron() }) { onOpen("year:") } }
     }
 }
 
@@ -194,7 +192,7 @@ private fun timeNow(): String = LocalTime.now().hour.let { if (it < 12) "morning
 /** "Continue at Matthew 5", or what the Bible is. */
 internal fun bibleSub(last: String?): String {
     val at = last?.split(":")?.takeIf { it.size == 2 && Library.info(it[0]) != null }
-        ?: return if (Library.hasVernacular) "Douay-Rheims · Vulgata" else "Biblia Sacra Vulgata"
+        ?: return Library.bibleSource
     return ui("continue_at", "Continue at {0}").replace("{0}", Library.title(com.lampstandhq.introibo.data.cella.BibleRef(at[0], at[1].toIntOrNull() ?: 1)))
 }
 

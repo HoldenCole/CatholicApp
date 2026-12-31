@@ -30,10 +30,11 @@ is part of 1.5.
   Choose a spirituality (Carmelite, Benedictine, Dominican, Franciscan,
   Ignatian, Salesian) and follow what it recommends; pray a novena or a
   chaplet step by step; keep notes. Customize decides what is shown.
-- **A library:** the Douay-Rheims Bible with the Clementine Vulgate, the
-  *Imitation of Christ* in Latin and English, and Dom Guéranger's
-  *Liturgical Year*. The Bible also opens from the home page. English and
-  Latin for now: Spanish and French readers have the Latin.
+- **A library:** the Holy Bible, the *Imitation of Christ* and Dom
+  Guéranger's *Liturgical Year*, each in English, Spanish and French, the
+  first two with the Latin beside them. The Bible is the Douay-Rheims in
+  English, Torres Amat in Spanish and Fillion in French, verse for verse
+  with the Clementine Vulgate, and also opens from the home page.
 - **The quote on the home page** is chosen in Settings: a psalm, the day's
   Gospel, the *Imitation*, the saints, your own words, or none.
 - **The Holy Face devotions:** litany, chaplet and novena. **Four more

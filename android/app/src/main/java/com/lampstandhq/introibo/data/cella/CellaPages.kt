@@ -121,7 +121,7 @@ object CellaPages {
             "homily" -> listOf(Draft(item.title, day, blocks = CellaDay.homily(date, rite).map { CellaBlock.Line(it.lat!!.strippingEm, (it.eng ?: "").strippingEm) }))
             "imitation" -> {
                 val (id, c) = CellaDay.imitation(date) ?: return emptyList()
-                listOf(imitation(id, c, latinOnly), )
+                listOf(imitation(id, c, latinOnly))
             }
             "year" -> GuerangerYear.chapters(date, Library.year).map { c ->
                 Draft(c.title, c.volTitle, blocks = listOf(CellaBlock.Text(Library.yearText(c))))
@@ -131,12 +131,7 @@ object CellaPages {
     }
 
     private fun imitation(id: String, c: com.lampstandhq.introibo.data.model.Imitation.Chapter, latinOnly: Boolean): Draft {
-        val eng = Library.hasVernacular
-        return Draft(
-            if (latinOnly || !eng) c.lat else c.eng,
-            bookAndChapter(id),
-            blocks = listOf(CellaBlock.Text(if (eng) c.e else emptyList(), c.l)),
-        )
+        return Draft(if (latinOnly) c.lat else c.eng, bookAndChapter(id), blocks = listOf(CellaBlock.Text(c.e, c.l)))
     }
 
     /** "Book I, chapter 3" for "1-3". */

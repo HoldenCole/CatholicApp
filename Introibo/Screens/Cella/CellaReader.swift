@@ -139,8 +139,12 @@ private extension CellaBlock {
 
 struct CellaLanguage: View {
     @Binding var latin: Bool
+
+    /// The two languages a long text is read in, by name.
+    static var options: [(id: String, label: String)] { [("eng", ContentStore.shared.vernacular.displayName), ("lat", cellaText("latin", "Latin"))] }
+
     var body: some View {
-        CellaChoices(options: [("eng", "English"), ("lat", "Latin")], chosen: latin ? "lat" : "eng") { latin = $0 == "lat" }
+        CellaChoices(options: Self.options, chosen: latin ? "lat" : "eng") { latin = $0 == "lat" }
             .padding(.bottom, 4)
     }
 }

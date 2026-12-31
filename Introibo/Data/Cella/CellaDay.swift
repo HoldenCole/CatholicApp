@@ -115,13 +115,13 @@ enum CellaDay {
         if plan.shows(CellaPlan.psalm) {
             add("psalm", "morning", ui("psalm", "Psalm of the day"), displayRef(DailyPsalm.verse(for: date).ref, latinOnly: latinOnly))
         }
-        if plan.shows(CellaPlan.year), Library.hasVernacular, let c = GuerangerYear.chapters(date, index: Library.year).first {
+        if plan.shows(CellaPlan.year), let c = GuerangerYear.chapters(date, index: Library.year).first {
             add("year", "midday", ui("year", "The Liturgical Year"), c.title)
         }
         if plan.shows(CellaPlan.imitation), let (id, c) = imitation(date) {
             let (b, n) = id.cut("-")
             add("imitation", "evening", ui("imitation", "The Imitation of Christ"),
-                "\(romanNumeral(Int(b) ?? 0)), \(n) · \(latinOnly || !Library.hasVernacular ? c.lat : c.eng)")
+                "\(romanNumeral(Int(b) ?? 0)), \(n) · \(latinOnly ? c.lat : c.eng)")
         }
         if plan.shows(CellaPlan.homily), !homily(date, rite: rite).isEmpty {
             add("homily", "evening", ui("homily", "Homily from Matins"), dayName(date, rite: rite, latinOnly: latinOnly))

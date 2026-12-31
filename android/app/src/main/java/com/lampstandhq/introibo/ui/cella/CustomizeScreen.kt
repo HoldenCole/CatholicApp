@@ -38,13 +38,13 @@ internal fun CustomizeScreen(onBack: () -> Unit, onDevotions: () -> Unit, onSpir
     CellaPageFrame(ui("customize", "Customize"), onBack) {
         if (kept == null) return@CellaPageFrame
         val plan = kept.plan
-        for ((id, name) in listOfNotNull(
+        for ((id, name) in listOf(
             CellaPlan.DEVOTIONS to ui("devotions", "Devotions"),
             CellaPlan.PRACTICES to ui("practices", "Practices"),
             CellaPlan.DAILY to ui("daily", "Daily readings"),
             CellaPlan.SAINT to ui("saint", "Saint of the day"),
             CellaPlan.PSALM to ui("psalm", "Psalm of the day"),
-            (CellaPlan.YEAR to ui("year", "The Liturgical Year")).takeIf { Library.hasVernacular },
+            CellaPlan.YEAR to ui("year", "The Liturgical Year"),
             CellaPlan.IMITATION to ui("imitation", "The Imitation of Christ"),
             CellaPlan.HOMILY to ui("homily", "Homily from Matins"),
             CellaPlan.NOTES to ui("notes", "Notes"),

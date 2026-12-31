@@ -9,9 +9,11 @@ struct BibleRef: Hashable {
     var link: String { "bible:\(book):\(chapter)" + (verse.map { ":\($0)" } ?? "") }
 }
 
-/// The books read from the Cella tab and the home page: the Vulgate and
-/// Douay-Rheims Bible, the Imitation of Christ, and Dom Guéranger's Liturgical
-/// Year. They are large, so each is read from the bundle when first opened.
+/// The books read from the Cella tab and the home page: the Bible (the Vulgate
+/// beside the Douay-Rheims, Torres Amat or Fillion), the Imitation of Christ, and
+/// Dom Guéranger's Liturgical Year, in the reader's language. They are large, so
+/// each is read from the bundle when first opened. The English (and the Latin) is
+/// in the file without an ending, the translations in *_es.json and *_fr.json.
 /// Android mirror: data/cella/Library.kt.
 enum Library {
     private static func read<T: Decodable>(_ name: String, as type: T.Type) -> T? {
@@ -26,47 +28,100 @@ enum Library {
     }
 
     static let bible: [BibleBookInfo] = read("bible_index", as: [BibleBookInfo].self) ?? []
-    static let imitation: Imitation = read("imitation", as: Imitation.self) ?? Imitation()
-    static let year: [YearChapter] = read("gueranger_index", as: [YearChapter].self) ?? []
+    private static let yearIndex: [YearChapter] = read("gueranger_index", as: [YearChapter].self) ?? []
 
-    /// The book and the volume last opened. Screens read them off the main
-    /// thread, so the lock keeps the two caches whole.
+    private static var language: VernacularLanguage { ContentStore.shared.vernacular }
+
+    /// How the names of the translated files end.
+    private static func ending(_ l: VernacularLanguage) -> String { l == .english ? "" : "_\(l.rawValue)" }
+
+    /// What was last opened, with the language it was read in. Screens read the
+    /// long texts off the main thread, so the lock keeps the caches whole.
     private final class Opened: @unchecked Sendable {
         private let lock = NSLock()
-        private var book: (id: String, text: BibleBook)?
-        private var volume: (n: Int, text: [String: [String]])?
+        private var imitation: (end: String, text: Imitation)?
+        private var year: (language: VernacularLanguage, index: [YearChapter])?
+        private var book: (file: String, text: BibleBook)?
+        private var volume: (file: String, text: [String: [String]])?
 
-        func book(_ id: String) -> BibleBook? {
+        func imitation(_ l: VernacularLanguage) -> Imitation {
             lock.lock(); defer { lock.unlock() }
-            if let b = book, b.id == id { return b.text }
-            guard let text = read("bible_\(id.lowercased())", as: BibleBook.self) else { return nil }
-            book = (id, text)
+            let end = ending(l)
+            if let i = imitation, i.end == end { return i.text }
+            guard var text = read("imitation", as: Imitation.self) else { return Imitation() }
+            if !end.isEmpty, let t = read("imitation\(end)", as: [ImitationTranslation].self) {
+                for (b, x) in zip(text.books.indices, t) {
+                    text.books[b].eng = x.title
+                    for (c, y) in zip(text.books[b].chapters.indices, x.chapters) {
+                        text.books[b].chapters[c].eng = y.title
+                        text.books[b].chapters[c].e = y.text
+                    }
+                }
+            }
+            imitation = (end, text)
             return text
         }
 
-        func volume(_ n: Int) -> [String: [String]] {
+        func year(_ l: VernacularLanguage) -> [YearChapter] {
             lock.lock(); defer { lock.unlock() }
-            if let v = volume, v.n == n { return v.text }
-            let text = read(String(format: "gueranger_%02d", n), as: [String: [String]].self) ?? [:]
-            volume = (n, text)
+            if let y = year, y.language == l { return y.index }
+            let index = l == .english ? yearIndex : yearIndex.map { c in
+                var c = c
+                c.title = l == .spanish ? c.es : c.fr
+                c.volTitle = l == .spanish ? c.volEs : c.volFr
+                return c
+            }
+            year = (l, index)
+            return index
+        }
+
+        func book(_ id: String, _ l: VernacularLanguage) -> BibleBook? {
+            lock.lock(); defer { lock.unlock() }
+            let name = "bible_\(id.lowercased())", file = name + ending(l)
+            if let b = book, b.file == file { return b.text }
+            guard var text = read(name, as: BibleBook.self) else { return nil }
+            if file != name, let t = read(file, as: [[String]].self) { text.eng = t }
+            book = (file, text)
+            return text
+        }
+
+        func volume(_ n: Int, _ l: VernacularLanguage) -> [String: [String]] {
+            lock.lock(); defer { lock.unlock() }
+            let file = String(format: "gueranger_%02d", n) + ending(l)
+            if let v = volume, v.file == file { return v.text }
+            let text = read(file, as: [String: [String]].self) ?? [:]
+            volume = (file, text)
             return text
         }
     }
     private static let opened = Opened()
 
+    static var imitation: Imitation { opened.imitation(language) }
+    static var year: [YearChapter] { opened.year(language) }
+
     /// The text of a book; the last one opened is kept.
-    static func book(_ id: String) -> BibleBook? { opened.book(id) }
+    static func book(_ id: String, in language: VernacularLanguage? = nil) -> BibleBook? { opened.book(id, language ?? self.language) }
 
     /// The paragraphs of a chapter of the Liturgical Year; an empty one marks a passage left out.
-    static func yearText(_ c: YearChapter) -> [String] { opened.volume(c.vol)["\(c.id)"] ?? [] }
+    static func yearText(_ c: YearChapter, in language: VernacularLanguage? = nil) -> [String] {
+        opened.volume(c.vol, language ?? self.language)["\(c.id)"] ?? []
+    }
 
     static func info(_ id: String) -> BibleBookInfo? { bible.first { $0.id == id } }
 
-    /// The library's English texts are shown to English readers only; the others read the Latin.
-    static var hasVernacular: Bool { ContentStore.shared.vernacular == .english }
+    /// The Bible's two texts by name.
+    static var bibleSource: String {
+        let name: String
+        switch language {
+        case .spanish: name = "Torres Amat"
+        case .french: name = "Fillion"
+        case .english: name = "Douay-Rheims"
+        }
+        return name + " · Vulgata"
+    }
 
     static func name(_ b: BibleBookInfo) -> String {
-        switch ContentStore.shared.vernacular {
+        switch language {
         case .spanish: return b.es
         case .french: return b.fr
         case .english: return b.eng

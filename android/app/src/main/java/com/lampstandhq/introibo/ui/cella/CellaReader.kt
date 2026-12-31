@@ -178,10 +178,13 @@ private fun Beads(count: Int) {
     }
 }
 
+/** The two languages a long text is read in, by name. */
+internal fun languages() = listOf("eng" to ContentStore.currentVernacular.displayName, "lat" to ui("latin", "Latin"))
+
 @Composable
 internal fun LanguageChoice(latin: Boolean, onChange: (Boolean) -> Unit) {
     Side(Modifier.padding(bottom = 4.dp)) {
-        Choices(listOf("eng" to "English", "lat" to "Latin"), if (latin) "lat" else "eng") { onChange(it == "lat") }
+        Choices(languages(), if (latin) "lat" else "eng") { onChange(it == "lat") }
     }
 }
 
@@ -195,11 +198,12 @@ private fun LazyListScope.block(b: CellaBlock, latin: Boolean, onOpen: (String) 
     }
 }
 
-/** A long text. An empty paragraph marks a passage left out. */
+/** A long text. An empty paragraph marks a passage left out; one that begins with "_" names who speaks. */
 internal fun LazyListScope.paragraphs(text: List<String>) {
     for (p in text) item {
         Side(Modifier.padding(vertical = 6.dp)) {
             if (p.isBlank()) Text("[…]", style = IntroiboType.current.body, color = IntroiboTheme.colors.tertiaryText, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
+            else if (p.startsWith("_")) Text(p.drop(1), style = IntroiboType.current.body.copy(fontStyle = FontStyle.Italic), color = IntroiboTheme.colors.secondaryText, modifier = Modifier.padding(top = 6.dp))
             else Text(p, style = IntroiboType.current.body.copy(fontSize = scaledSp(18f)), lineHeight = scaledSp(26f), color = IntroiboTheme.colors.primaryText)
         }
     }

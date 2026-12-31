@@ -80,34 +80,52 @@ struct BibleBookInfo: Decodable, Hashable, Identifiable {
     let fr: String
 }
 
-/// One book: chapters of verses, the same count in both languages.
+/// One book: chapters of verses, the same count in Latin and in the reader's language (`eng`).
 struct BibleBook: Decodable {
     let lat: [[String]]
-    let eng: [[String]]
+    var eng: [[String]]
 }
 
+/// The Imitation of Christ. `Chapter.eng` and `Chapter.e` are in the reader's language. A paragraph that
+/// begins with "_" names who speaks, or a prayer.
 struct Imitation: Decodable {
     var books: [Book] = []
 
     struct Book: Decodable {
         let lat: String
-        let eng: String
-        let chapters: [Chapter]
+        var eng: String
+        var chapters: [Chapter]
     }
 
     struct Chapter: Decodable, Hashable {
-        let eng: String
+        var eng: String
         let lat: String
-        let e: [String]
+        var e: [String]
         let l: [String]
     }
 }
 
+/// A book of the Imitation in Spanish or French (imitation_es.json, imitation_fr.json).
+struct ImitationTranslation: Decodable {
+    let title: String
+    let chapters: [Chapter]
+
+    struct Chapter: Decodable {
+        let title: String
+        let text: [String]
+    }
+}
+
 /// A chapter of Dom Guéranger's Liturgical Year. `key` says when it is read (GuerangerYear).
+/// Library.year gives `title` and `volTitle` in the reader's language.
 struct YearChapter: Decodable, Hashable, Identifiable {
     let id: Int
     let key: String
-    let title: String
+    var title: String
     let vol: Int
-    let volTitle: String
+    var volTitle: String
+    let es: String
+    let fr: String
+    let volEs: String
+    let volFr: String
 }
