@@ -114,7 +114,7 @@ Built for Catholics who attend the Traditional Latin Mass at FSSP, ICKSP, SSPX, 
 
 ### Reference Library
 
-- **Liber**, at the foot of the Schola tab, with four sections: References, Propers, History, and Glossary
+- **Liber**, at the foot of the Schola tab (the link at the top goes to it), with four sections: References, Propers, History, and Glossary
 - **42 reference articles across 7 categories** covering Catholic doctrine, sacraments, devotional practice, and tradition
 - **Propers search**: full-text search across the Mass proper formularies by saint name, date, or scripture reference
 - **TLM History timeline**: 20 key events from the Last Supper (33 AD) through present day

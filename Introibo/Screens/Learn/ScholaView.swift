@@ -68,46 +68,55 @@ struct ScholaHub: View {
 
     var body: some View {
         let next = progress.continueWith(course)
-        VStack(spacing: 0) {
-            Text("Schola Latina")
-                .appFont(.titleM.italic())
-                .foregroundStyle(Color.primaryText)
-                .padding(.top, 14).padding(.bottom, 10)
-                .accessibilityAddTraits(.isHeader)
-            Hairline(color: ScholaColor.cardLine)
-            ScrollView {
-                VStack(spacing: 0) {
-                    ContinueCard(course: course, progress: progress, next: next, onOpen: onOpen)
-                        .padding(.top, 20)
-                    if !progress.words.isEmpty {
-                        ReviewCard(course: course, progress: progress, onReview: onReview).padding(.top, 16)
+        ScrollViewReader { page in
+            VStack(spacing: 0) {
+                // Liber sits below the whole course, so the title bar has a way down to it.
+                Text("Schola Latina")
+                    .appFont(.titleM.italic())
+                    .foregroundStyle(Color.primaryText)
+                    .lineLimit(1).minimumScaleFactor(0.7)
+                    .accessibilityAddTraits(.isHeader)
+                    .padding(.horizontal, 72)
+                    .frame(maxWidth: .infinity, minHeight: 48)
+                    .overlay(alignment: .trailing) {
+                        CellaLink("Liber") { withAnimation { page.scrollTo("liber", anchor: .top) } }
+                            .padding(.trailing, 20)
                     }
-                    ForEach(groups(next: next), id: \.self) { g in
-                        if isOpen(g[0], next: next) {
-                            let ch = course.chapters.first { $0.id == g[0] }!
-                            ChapterSection(chapter: ch, lessons: course.lessons(in: ch.id), progress: progress, next: next, onOpen: onOpen)
-                                .padding(.top, 22)
-                        } else {
-                            HStack(alignment: .top, spacing: 12) {
-                                ForEach(g, id: \.self) { id in
-                                    let ch = course.chapters.first { $0.id == id }!
-                                    ChapterTile(chapter: ch, count: course.lessons(in: id).count) { expanded.insert(id) }
-                                }
-                                if g.count == 1 { Color.clear.frame(maxWidth: .infinity, maxHeight: 1) }
-                            }
-                            .padding(.top, 22)
+                Hairline(color: ScholaColor.cardLine)
+                ScrollView {
+                    VStack(spacing: 0) {
+                        ContinueCard(course: course, progress: progress, next: next, onOpen: onOpen)
+                            .padding(.top, 20)
+                        if !progress.words.isEmpty {
+                            ReviewCard(course: course, progress: progress, onReview: onReview).padding(.top, 16)
                         }
+                        ForEach(groups(next: next), id: \.self) { g in
+                            if isOpen(g[0], next: next) {
+                                let ch = course.chapters.first { $0.id == g[0] }!
+                                ChapterSection(chapter: ch, lessons: course.lessons(in: ch.id), progress: progress, next: next, onOpen: onOpen)
+                                    .padding(.top, 22)
+                            } else {
+                                HStack(alignment: .top, spacing: 12) {
+                                    ForEach(g, id: \.self) { id in
+                                        let ch = course.chapters.first { $0.id == id }!
+                                        ChapterTile(chapter: ch, count: course.lessons(in: id).count) { expanded.insert(id) }
+                                    }
+                                    if g.count == 1 { Color.clear.frame(maxWidth: .infinity, maxHeight: 1) }
+                                }
+                                .padding(.top, 22)
+                            }
+                        }
+                        if !course.words.isEmpty {
+                            WordOfTheDay(course: course).padding(.top, 22)
+                        }
+                        VocabularyLink(known: progress.knownWords(course).count, onTap: onVocabulary).padding(.top, 22)
+                        LiberSection().id("liber")
                     }
-                    if !course.words.isEmpty {
-                        WordOfTheDay(course: course).padding(.top, 22)
-                    }
-                    VocabularyLink(known: progress.knownWords(course).count, onTap: onVocabulary).padding(.top, 22)
-                    LiberSection()
+                    .padding(.horizontal, 20)
+                    .padding(.bottom, 40)
+                    .frame(maxWidth: 600)
+                    .frame(maxWidth: .infinity)
                 }
-                .padding(.horizontal, 20)
-                .padding(.bottom, 40)
-                .frame(maxWidth: 600)
-                .frame(maxWidth: .infinity)
             }
         }
         .background(Color.pageBackground)

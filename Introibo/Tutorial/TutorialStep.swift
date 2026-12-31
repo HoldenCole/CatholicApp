@@ -179,7 +179,7 @@ enum FeatureTutorial: String, CaseIterable, Identifiable {
 
         case .reference:
             return [
-                TutorialStep(id: "ref.1", text: ContentStore.shared.uiString("tutorial.step.ref.1", "Liber, the reference library, is at the foot of the Schola: articles on the sacraments, the Mass, prayer, penance, and more."), spotlightElementID: nil, pillPosition: .top),
+                TutorialStep(id: "ref.1", text: ContentStore.shared.uiString("tutorial.step.ref.1", "Tap Liber at the top of the Schola for the reference library: articles on the sacraments, the Mass, prayer, penance, and more."), spotlightElementID: nil, pillPosition: .top),
                 TutorialStep(id: "ref.2", text: ContentStore.shared.uiString("tutorial.step.ref.2", "Browse by category: References, Propers, History, or Latin glossary."), spotlightElementID: nil, pillPosition: .top),
                 TutorialStep(id: "ref.3", text: ContentStore.shared.uiString("tutorial.step.ref.3", "The Propers section lets you search every Mass formulary by name or scripture."), spotlightElementID: nil, pillPosition: .center),
                 TutorialStep(id: "ref.4", text: ContentStore.shared.uiString("tutorial.step.ref.4", "The History section is a timeline of the Mass from 33 AD to the present day."), spotlightElementID: nil, pillPosition: .center),

@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ChevronRight
@@ -26,6 +27,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -50,10 +52,12 @@ import com.lampstandhq.introibo.data.model.ScholaChapter
 import com.lampstandhq.introibo.data.model.ScholaCourse
 import com.lampstandhq.introibo.data.model.ScholaLesson
 import com.lampstandhq.introibo.data.schola.ScholaProgress
+import com.lampstandhq.introibo.ui.cella.TitleBar
 import com.lampstandhq.introibo.ui.reference.LiberSection
 import com.lampstandhq.introibo.ui.theme.IntroiboTheme
 import com.lampstandhq.introibo.ui.theme.IntroiboType
 import com.lampstandhq.introibo.ui.theme.scaledSp
+import kotlinx.coroutines.launch
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
@@ -68,25 +72,21 @@ internal fun ScholaHub(
     onVocabulary: () -> Unit,
 ) {
     val c = IntroiboTheme.colors
-    val s = scholaColors()
-    val type = IntroiboType.current
     val today = LocalDate.now()
     val next = progress.continueWith(course)
     var expanded by rememberSaveable { mutableStateOf(listOf<String>()) }
+    val list = rememberLazyListState()
+    val scope = rememberCoroutineScope()
 
     Column(Modifier.fillMaxSize().background(c.pageBackground)) {
-        Box(Modifier.fillMaxWidth().padding(top = 18.dp, bottom = 10.dp), contentAlignment = Alignment.Center) {
-            Text(
-                "Schola Latina",
-                style = type.titleM.copy(fontStyle = FontStyle.Italic),
-                color = c.primaryText,
-                modifier = Modifier.semantics { heading() },
-            )
-        }
-        Box(Modifier.fillMaxWidth().height(0.5.dp).background(s.cardLine))
+        // Liber sits below the whole course, so the title bar has a way down to it.
+        TitleBar("Schola Latina", trailing = "Liber", onTrailing = {
+            scope.launch { list.animateScrollToItem(list.layoutInfo.totalItemsCount - 2) }   // Liber, then the bottom space
+        })
 
         LazyColumn(
             Modifier.fillMaxSize(),
+            state = list,
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             item { Spacer(Modifier.height(20.dp)) }
