@@ -28,12 +28,15 @@ both apps and all languages in step). Where each text comes from, all public dom
   gueranger_index.json, gueranger_<volume>.json
                        Dom Guéranger's own prose from The Liturgical Year (the
                        Shepherd / Stanbrook translation); an empty paragraph marks
-                       a passage left out (the texts of the Mass and Office)
+                       a passage left out (the texts of the Mass and Office,
+                       notes, and what the scan left unreadable; never for
+                       what it says)
   gueranger_<volume>_fr.json
                        the French original, passage for passage; where it could not
                        be had, translated from the English for the app
   gueranger_<volume>_es.json
-                       translated for the app
+                       translated for the app from the French, or from the English
+                       where the French could not be had
 """
 import json, re, sys
 from pathlib import Path
