@@ -60,7 +60,8 @@ final class Shots: XCTestCase {
         tap("Choose your spirituality"); shot("22-spiritualities"); tap("Carmelite"); shot("23-carmelite")
         tap("Follow this spirituality"); shot("24-following"); reveal("Feasts"); shot("25-carmelite-foot")
         back(); back(); shot("26-day"); tap("Customize", swipes: 0); shot("27-customize")
-        tap("Add devotions"); shot("28-devotions"); tap("Chaplet of the Holy Face"); shot("29-chaplet"); tap("Next"); tap("Next"); shot("30-chaplet-3")
+        tap("Add devotions"); shot("28-devotions"); tap("Chaplet of the Holy Face"); shot("29-chaplet")
+        back(); back(); tap("Evening"); tap("Begin"); tap("Next"); tap("Next"); shot("30-chaplet-3")
     }
 
     func testReader() {
