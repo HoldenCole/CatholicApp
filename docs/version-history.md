@@ -51,11 +51,18 @@ is part of 1.5.
   her own poem. The novena and litany of the Holy Face follow the wording of
   their source, and the Brown Scapular page tells the conditions of the
   Sabbatine privilege apart from the first promise.
-  On Android the quote and prayers of a saint no longer sit on a pink block.
+  On Android the quote and prayers of a saint no longer sit on a pink block,
+  nor do the opening words of the Hours, the confession guide and the examen.
 - **Liber is now in the Schola tab**, at the foot of the page; "Liber" at
   the top of the page goes to it.
 - **The calendar** names the weeks through the year as the 1962 books do,
   after Epiphany and after Pentecost, no longer "Ordinary Time".
+- **The colour of the day** follows the rubrics on every day of the three
+  calendars. Most days after Epiphany and after Pentecost showed white or
+  red instead of green, and a number of feasts and vigils had the wrong
+  colour (the Precious Blood, the Beheading of St. John, the Vigil of the
+  Assumption, Maundy Thursday and others). The 8th of January is no longer
+  marked as an octave.
 - **Epistle and Gospel references** filled in for 386 Masses.
 - **Advent** began a week late in years when Christmas falls on a Sunday
   (2033, 2039, 2044, 2050).

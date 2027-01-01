@@ -36,10 +36,11 @@ struct CalendarDay: Identifiable {
     /// A day within (or the day of) an octave, from the ordo title.
     /// "post octavam" is excluded — ordinary ferias are NAMED by the octave
     /// they follow ("Feria II infra Hebdomadam II post Octavam Pentecostes")
-    /// without being octave days themselves.
+    /// without being octave days themselves. So is "Die Octava Januarii": only
+    /// the eighth day of January.
     var isOctaveDay: Bool {
         guard let n = ordo?.name.lowercased() else { return false }
-        return n.contains("octav") && !n.contains("post octavam")
+        return n.contains("octav") && !n.contains("post octavam") && !n.contains("octava januarii")
     }
 
     /// Display colour for the cell's pip; nil when there is no ordo entry.

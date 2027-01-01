@@ -28,7 +28,7 @@
     "winnerKey": "01-03",
     "rank": 3.1,
     "name": "In Octava S. Joannis Apostoli et Evangelistæ",
-    "color": "red",
+    "color": "white",
     "season": "christmas",
     "commemoration": "nat09"
   },
@@ -39,7 +39,7 @@
     "winnerKey": "01-04",
     "rank": 3.1,
     "name": "In Octava Ss. Innocentium",
-    "color": "white",
+    "color": "red",
     "season": "christmas",
     "commemoration": "nat10"
   },
@@ -83,7 +83,7 @@
     "winnerKey": "01-08",
     "rank": 5.6,
     "name": "Tertia die infra Octavam Epiphaniæ",
-    "color": "green",
+    "color": "white",
     "season": "ordinary",
     "commemoration": "epi1-1"
   },
@@ -94,7 +94,7 @@
     "winnerKey": "01-09",
     "rank": 5.6,
     "name": "Quarta die infra Octavam Epiphaniæ",
-    "color": "green",
+    "color": "white",
     "season": "ordinary",
     "commemoration": "epi1-2"
   },
@@ -105,7 +105,7 @@
     "winnerKey": "01-10",
     "rank": 5.6,
     "name": "Quinta die infra Octavam Epiphaniæ",
-    "color": "green",
+    "color": "white",
     "season": "ordinary",
     "commemoration": "epi1-3"
   },
@@ -116,7 +116,7 @@
     "winnerKey": "01-11",
     "rank": 5.6,
     "name": "Sexta die infra Octavam Epiphaniæ",
-    "color": "green",
+    "color": "white",
     "season": "ordinary",
     "commemoration": "epi1-4"
   },
@@ -270,7 +270,7 @@
     "winnerKey": "01-25",
     "rank": 4.0,
     "name": "In Conversione S. Pauli Apostoli",
-    "color": "red",
+    "color": "white",
     "season": "ordinary",
     "commemoration": "epi3-4"
   },
@@ -578,7 +578,7 @@
     "winnerKey": "02-22",
     "rank": 4.0,
     "name": "In Cathedra S. Petri Apostoli Antiochiæ",
-    "color": "red",
+    "color": "white",
     "season": "lent",
     "commemoration": "quad1-4"
   },
@@ -721,7 +721,7 @@
     "winnerKey": "03-06",
     "rank": 3.0,
     "name": "Ss. Perpetuæ et Felicitatis Martyrum",
-    "color": "violet",
+    "color": "red",
     "season": "lent",
     "commemoration": "quad3-3"
   },
@@ -732,7 +732,7 @@
     "winnerKey": "03-07",
     "rank": 3.0,
     "name": "S. Thomæ de Aquino Confessoris",
-    "color": "violet",
+    "color": "white",
     "season": "lent",
     "commemoration": "quad3-4"
   },
@@ -743,7 +743,7 @@
     "winnerKey": "03-08",
     "rank": 3.0,
     "name": "S. Joannis de Deo Confessoris",
-    "color": "violet",
+    "color": "white",
     "season": "lent",
     "commemoration": "quad3-5"
   },
@@ -754,7 +754,7 @@
     "winnerKey": "03-09",
     "rank": 3.0,
     "name": "S. Franciscæ Romanæ Viduæ",
-    "color": "violet",
+    "color": "white",
     "season": "lent",
     "commemoration": "quad3-6"
   },
@@ -787,7 +787,7 @@
     "winnerKey": "03-12",
     "rank": 3.0,
     "name": "S. Gregorii Papæ Confessoris et Ecclesiæ Doctoris",
-    "color": "violet",
+    "color": "white",
     "season": "lent",
     "commemoration": "quad4-2"
   },
@@ -853,7 +853,7 @@
     "winnerKey": "03-18",
     "rank": 3.0,
     "name": "S. Cyrilli Episcopi Hierosolymitani Confessoris et Ecclesiæ Doctoris",
-    "color": "violet",
+    "color": "white",
     "season": "lent",
     "commemoration": "quad5-1"
   },
@@ -886,7 +886,7 @@
     "winnerKey": "03-21",
     "rank": 4.0,
     "name": "S. Benedicti Abbatis",
-    "color": "violet",
+    "color": "white",
     "season": "lent",
     "commemoration": "quad5-4"
   },
@@ -963,7 +963,7 @@
     "winnerKey": "quad6-4",
     "rank": 7.0,
     "name": "Feria Quinta in Cœna Domini",
-    "color": "violet",
+    "color": "white",
     "season": "lent",
     "commemoration": "03-28"
   },
@@ -1359,7 +1359,7 @@
     "winnerKey": "05-03",
     "rank": 5.1,
     "name": "Inventione Sanctæ crucis",
-    "color": "white",
+    "color": "red",
     "season": "easter",
     "commemoration": "pasc4-5"
   },
@@ -1524,7 +1524,7 @@
     "winnerKey": "pasc6-6",
     "rank": 7.0,
     "name": "In vigilia Pentecostes",
-    "color": "white",
+    "color": "red",
     "season": "easter",
     "commemoration": "05-18"
   },
@@ -1689,7 +1689,7 @@
     "winnerKey": "pent02-0",
     "rank": 5.9,
     "name": "Dominica II. Post Pentecosten",
-    "color": "green",
+    "color": "white",
     "season": "ordinary",
     "commemoration": "06-02"
   },
@@ -1700,7 +1700,7 @@
     "winnerKey": "pent02-1",
     "rank": 2.9,
     "name": "Feria Secunda infra Octavam Corporis Christi",
-    "color": "green",
+    "color": "white",
     "season": "ordinary",
     "commemoration": null
   },
@@ -1733,7 +1733,7 @@
     "winnerKey": "pent02-4",
     "rank": 6.3,
     "name": "In Octava Sanctissimi Corporis Christi",
-    "color": "green",
+    "color": "white",
     "season": "ordinary",
     "commemoration": "06-06"
   },
@@ -1755,7 +1755,7 @@
     "winnerKey": "pent02-6",
     "rank": 2.1,
     "name": "Die II infra Octavam SSmi Cordis Jesu",
-    "color": "green",
+    "color": "white",
     "season": "ordinary",
     "commemoration": null
   },
@@ -1766,7 +1766,7 @@
     "winnerKey": "pent03-0",
     "rank": 5.0,
     "name": "Dominica III Post Pentecosten infra Octavam SSmi Cordis D.N.J.C",
-    "color": "green",
+    "color": "white",
     "season": "ordinary",
     "commemoration": "06-09"
   },
@@ -1997,7 +1997,7 @@
     "winnerKey": "pent06-0",
     "rank": 5.0,
     "name": "Dominica VI Post Pentecosten",
-    "color": "green",
+    "color": "red",
     "season": "ordinary",
     "commemoration": "06-30"
   },
@@ -2008,7 +2008,7 @@
     "winnerKey": "07-01",
     "rank": 3.1,
     "name": "Pretiosissimi Sanguinis Domini Nostri Jesu Christi",
-    "color": "white",
+    "color": "red",
     "season": "ordinary",
     "commemoration": "pent06-1"
   },
@@ -2129,7 +2129,7 @@
     "winnerKey": "07-12",
     "rank": 3.0,
     "name": "S. Joannis Gualberti Abbatis",
-    "color": "green",
+    "color": "white",
     "season": "ordinary",
     "commemoration": "pent07-5"
   },
@@ -2261,7 +2261,7 @@
     "winnerKey": "07-24",
     "rank": 1.5,
     "name": "In Vigilia S. Jacobi Ap.",
-    "color": "white",
+    "color": "violet",
     "season": "ordinary",
     "commemoration": "pent09-3"
   },
@@ -2492,7 +2492,7 @@
     "winnerKey": "08-14",
     "rank": 1.5,
     "name": "In Vigilia Assumptionis B.M.V.",
-    "color": "white",
+    "color": "violet",
     "season": "ordinary",
     "commemoration": "pent12-3"
   },
@@ -2536,7 +2536,7 @@
     "winnerKey": "pent13-0",
     "rank": 5.0,
     "name": "Dominica XIII Post Pentecosten",
-    "color": "green",
+    "color": "white",
     "season": "ordinary",
     "commemoration": null
   },
@@ -2657,7 +2657,7 @@
     "winnerKey": "08-29",
     "rank": 3.0,
     "name": "In Decollatione S. Joannis Baptistæ",
-    "color": "white",
+    "color": "red",
     "season": "ordinary",
     "commemoration": "pent14-4"
   },
@@ -2833,7 +2833,7 @@
     "winnerKey": "09-14",
     "rank": 4.0,
     "name": "In Exaltatione Sanctæ Crucis",
-    "color": "white",
+    "color": "red",
     "season": "ordinary",
     "commemoration": "pent16-6"
   },
@@ -2866,7 +2866,7 @@
     "winnerKey": "09-17",
     "rank": 3.0,
     "name": "Impressionis Stigmatum S. Francisci",
-    "color": "green",
+    "color": "white",
     "season": "ordinary",
     "commemoration": "pent17-2"
   },
@@ -3240,7 +3240,7 @@
     "winnerKey": "10-21",
     "rank": 1.1,
     "name": "S. Hilarionis Abbatis",
-    "color": "green",
+    "color": "white",
     "season": "ordinary",
     "commemoration": "pent22-1"
   },
@@ -3350,7 +3350,7 @@
     "winnerKey": "10-31",
     "rank": 1.5,
     "name": "In Vigilia Omnium Sanctorum",
-    "color": "white",
+    "color": "violet",
     "season": "ordinary",
     "commemoration": "pent23-4"
   },
@@ -3383,7 +3383,7 @@
     "winnerKey": "pent24-0",
     "rank": 5.0,
     "name": "Dominica XXIV Post Pentecosten",
-    "color": "green",
+    "color": "white",
     "season": "ordinary",
     "commemoration": null
   },
@@ -3636,7 +3636,7 @@
     "winnerKey": "11-26",
     "rank": 1.1,
     "name": "S. Silvestri Abbatis",
-    "color": "green",
+    "color": "white",
     "season": "ordinary",
     "commemoration": null
   },
@@ -3669,7 +3669,7 @@
     "winnerKey": "11-29",
     "rank": 1.5,
     "name": "In Vigilia S. Andreæ Apostoli",
-    "color": "red",
+    "color": "violet",
     "season": "ordinary",
     "commemoration": null
   },
@@ -3724,7 +3724,7 @@
     "winnerKey": "12-04",
     "rank": 3.0,
     "name": "S. Petri Chrysologi Episcopi Confessoris et Ecclesiæ Doctoris",
-    "color": "violet",
+    "color": "white",
     "season": "advent",
     "commemoration": "adv1-3"
   },
@@ -3944,7 +3944,7 @@
     "winnerKey": "12-24",
     "rank": 6.1,
     "name": "In Vigilia Nativitatis Domini",
-    "color": "white",
+    "color": "violet",
     "season": "advent",
     "commemoration": "adv4-2"
   },
@@ -3977,7 +3977,7 @@
     "winnerKey": "12-27",
     "rank": 5.3,
     "name": "S. Joannis Apostoli et Evangelistæ",
-    "color": "red",
+    "color": "white",
     "season": "christmas",
     "commemoration": "nat27"
   },
@@ -3988,7 +3988,7 @@
     "winnerKey": "12-28",
     "rank": 5.2,
     "name": "Ss. Innocentium",
-    "color": "white",
+    "color": "violet",
     "season": "christmas",
     "commemoration": "nat28"
   },
@@ -4054,7 +4054,7 @@
     "winnerKey": "01-03",
     "rank": 3.1,
     "name": "In Octava S. Joannis Apostoli et Evangelistæ",
-    "color": "red",
+    "color": "white",
     "season": "christmas",
     "commemoration": "nat09"
   },
@@ -4065,7 +4065,7 @@
     "winnerKey": "01-04",
     "rank": 3.1,
     "name": "In Octava Ss. Innocentium",
-    "color": "white",
+    "color": "red",
     "season": "christmas",
     "commemoration": "nat10"
   },
@@ -4109,7 +4109,7 @@
     "winnerKey": "01-08",
     "rank": 5.6,
     "name": "Tertia die infra Octavam Epiphaniæ",
-    "color": "green",
+    "color": "white",
     "season": "christmas",
     "commemoration": null
   },
@@ -4120,7 +4120,7 @@
     "winnerKey": "01-09",
     "rank": 5.6,
     "name": "Quarta die infra Octavam Epiphaniæ",
-    "color": "green",
+    "color": "white",
     "season": "christmas",
     "commemoration": null
   },
@@ -4131,7 +4131,7 @@
     "winnerKey": "01-10",
     "rank": 5.6,
     "name": "Quinta die infra Octavam Epiphaniæ",
-    "color": "green",
+    "color": "white",
     "season": "christmas",
     "commemoration": null
   },
@@ -4142,7 +4142,7 @@
     "winnerKey": "01-11",
     "rank": 5.6,
     "name": "Sexta die infra Octavam Epiphaniæ",
-    "color": "green",
+    "color": "white",
     "season": "christmas",
     "commemoration": null
   },
@@ -4296,7 +4296,7 @@
     "winnerKey": "01-25",
     "rank": 4.0,
     "name": "In Conversione S. Pauli Apostoli",
-    "color": "red",
+    "color": "white",
     "season": "ordinary",
     "commemoration": "epi2-6"
   },
@@ -4527,7 +4527,7 @@
     "winnerKey": "02-15",
     "rank": 1.1,
     "name": "SS. Faustini et Jovitæ",
-    "color": "green",
+    "color": "red",
     "season": "ordinary",
     "commemoration": "epi5-6"
   },
@@ -4604,7 +4604,7 @@
     "winnerKey": "02-22",
     "rank": 4.0,
     "name": "In Cathedra S. Petri Apostoli Antiochiæ",
-    "color": "red",
+    "color": "white",
     "season": "pre-lent",
     "commemoration": "quadp1-6"
   },
@@ -4736,7 +4736,7 @@
     "winnerKey": "03-06",
     "rank": 3.0,
     "name": "Ss. Perpetuæ et Felicitatis Martyrum",
-    "color": "green",
+    "color": "red",
     "season": "lent",
     "commemoration": "quadp3-4"
   },
@@ -4747,7 +4747,7 @@
     "winnerKey": "03-07",
     "rank": 3.0,
     "name": "S. Thomæ de Aquino Confessoris",
-    "color": "green",
+    "color": "white",
     "season": "lent",
     "commemoration": "quadp3-5"
   },
@@ -4758,7 +4758,7 @@
     "winnerKey": "03-08",
     "rank": 3.0,
     "name": "S. Joannis de Deo Confessoris",
-    "color": "green",
+    "color": "white",
     "season": "lent",
     "commemoration": "quadp3-6"
   },
@@ -4780,7 +4780,7 @@
     "winnerKey": "03-10",
     "rank": 2.2,
     "name": "Ss. Quadraginta Martyrum",
-    "color": "violet",
+    "color": "red",
     "season": "lent",
     "commemoration": "quad1-1"
   },
@@ -4802,7 +4802,7 @@
     "winnerKey": "03-12",
     "rank": 3.0,
     "name": "S. Gregorii Papæ Confessoris et Ecclesiæ Doctoris",
-    "color": "violet",
+    "color": "white",
     "season": "lent",
     "commemoration": "quad1-3"
   },
@@ -4857,7 +4857,7 @@
     "winnerKey": "03-17",
     "rank": 3.0,
     "name": "S. Patricii Episcopi et Confessoris",
-    "color": "violet",
+    "color": "white",
     "season": "lent",
     "commemoration": "quad2-1"
   },
@@ -4868,7 +4868,7 @@
     "winnerKey": "03-18",
     "rank": 3.0,
     "name": "S. Cyrilli Episcopi Hierosolymitani Confessoris et Ecclesiæ Doctoris",
-    "color": "violet",
+    "color": "white",
     "season": "lent",
     "commemoration": "quad2-2"
   },
@@ -4901,7 +4901,7 @@
     "winnerKey": "03-21",
     "rank": 4.0,
     "name": "S. Benedicti Abbatis",
-    "color": "violet",
+    "color": "white",
     "season": "lent",
     "commemoration": "quad2-5"
   },
@@ -4934,7 +4934,7 @@
     "winnerKey": "03-24",
     "rank": 4.0,
     "name": "S. Gabrielis Archangeli",
-    "color": "violet",
+    "color": "white",
     "season": "lent",
     "commemoration": "quad3-1"
   },
@@ -4978,7 +4978,7 @@
     "winnerKey": "03-28",
     "rank": 2.2,
     "name": "S. Joannis a Capistrano Confessoris",
-    "color": "violet",
+    "color": "white",
     "season": "lent",
     "commemoration": "quad3-5"
   },
@@ -5033,7 +5033,7 @@
     "winnerKey": "04-02",
     "rank": 3.0,
     "name": "S. Francisci de Paula Confessoris",
-    "color": "violet",
+    "color": "white",
     "season": "lent",
     "commemoration": "quad4-3"
   },
@@ -5055,7 +5055,7 @@
     "winnerKey": "04-04",
     "rank": 3.0,
     "name": "S. Isidori Episcopi Confessoris et Ecclesiæ Doctoris",
-    "color": "violet",
+    "color": "white",
     "season": "lent",
     "commemoration": "quad4-5"
   },
@@ -5198,7 +5198,7 @@
     "winnerKey": "quad6-4",
     "rank": 7.0,
     "name": "Feria Quinta in Cœna Domini",
-    "color": "violet",
+    "color": "white",
     "season": "lent",
     "commemoration": "04-17"
   },
@@ -5374,7 +5374,7 @@
     "winnerKey": "05-03",
     "rank": 5.1,
     "name": "Inventione Sanctæ crucis",
-    "color": "white",
+    "color": "red",
     "season": "easter",
     "commemoration": "pasc1-6"
   },
@@ -5759,7 +5759,7 @@
     "winnerKey": "pasc6-6",
     "rank": 7.0,
     "name": "In vigilia Pentecostes",
-    "color": "white",
+    "color": "red",
     "season": "easter",
     "commemoration": null
   },
@@ -5902,7 +5902,7 @@
     "winnerKey": "pent01-5",
     "rank": 2.9,
     "name": "Feria Sexta infra octavam Corporis Christi",
-    "color": "green",
+    "color": "white",
     "season": "ordinary",
     "commemoration": "06-20"
   },
@@ -5924,7 +5924,7 @@
     "winnerKey": "pent02-0",
     "rank": 5.9,
     "name": "Dominica II. Post Pentecosten",
-    "color": "green",
+    "color": "white",
     "season": "ordinary",
     "commemoration": "06-22"
   },
@@ -5935,7 +5935,7 @@
     "winnerKey": "pent02-1",
     "rank": 2.9,
     "name": "Feria Secunda infra Octavam Corporis Christi",
-    "color": "green",
+    "color": "white",
     "season": "ordinary",
     "commemoration": "06-23"
   },
@@ -5968,7 +5968,7 @@
     "winnerKey": "pent02-4",
     "rank": 6.3,
     "name": "In Octava Sanctissimi Corporis Christi",
-    "color": "green",
+    "color": "white",
     "season": "ordinary",
     "commemoration": "06-26"
   },
@@ -6023,7 +6023,7 @@
     "winnerKey": "07-01",
     "rank": 3.1,
     "name": "Pretiosissimi Sanguinis Domini Nostri Jesu Christi",
-    "color": "white",
+    "color": "red",
     "season": "ordinary",
     "commemoration": "pent03-2"
   },
@@ -6078,7 +6078,7 @@
     "winnerKey": "pent04-0",
     "rank": 5.0,
     "name": "Dominica IV Post Pentecosten",
-    "color": "green",
+    "color": "red",
     "season": "ordinary",
     "commemoration": "07-06"
   },
@@ -6144,7 +6144,7 @@
     "winnerKey": "07-12",
     "rank": 3.0,
     "name": "S. Joannis Gualberti Abbatis",
-    "color": "green",
+    "color": "white",
     "season": "ordinary",
     "commemoration": "pent04-6"
   },
@@ -6276,7 +6276,7 @@
     "winnerKey": "07-24",
     "rank": 1.5,
     "name": "In Vigilia S. Jacobi Ap.",
-    "color": "white",
+    "color": "violet",
     "season": "ordinary",
     "commemoration": "pent06-4"
   },
@@ -6507,7 +6507,7 @@
     "winnerKey": "08-14",
     "rank": 1.5,
     "name": "In Vigilia Assumptionis B.M.V.",
-    "color": "white",
+    "color": "violet",
     "season": "ordinary",
     "commemoration": "pent09-4"
   },
@@ -6540,7 +6540,7 @@
     "winnerKey": "pent10-0",
     "rank": 5.0,
     "name": "Dominica X Post Pentecosten",
-    "color": "green",
+    "color": "white",
     "season": "ordinary",
     "commemoration": "08-17"
   },
@@ -6672,7 +6672,7 @@
     "winnerKey": "08-29",
     "rank": 3.0,
     "name": "In Decollatione S. Joannis Baptistæ",
-    "color": "white",
+    "color": "red",
     "season": "ordinary",
     "commemoration": "pent11-5"
   },
@@ -6705,7 +6705,7 @@
     "winnerKey": "09-01",
     "rank": 1.1,
     "name": "S. Ægidii Abbatis",
-    "color": "green",
+    "color": "white",
     "season": "ordinary",
     "commemoration": "pent12-1"
   },
@@ -6881,7 +6881,7 @@
     "winnerKey": "09-17",
     "rank": 3.0,
     "name": "Impressionis Stigmatum S. Francisci",
-    "color": "green",
+    "color": "white",
     "season": "ordinary",
     "commemoration": "pent14-3"
   },
@@ -7255,7 +7255,7 @@
     "winnerKey": "10-21",
     "rank": 1.1,
     "name": "S. Hilarionis Abbatis",
-    "color": "green",
+    "color": "white",
     "season": "ordinary",
     "commemoration": "pent19-2"
   },
@@ -7321,7 +7321,7 @@
     "winnerKey": "10-27",
     "rank": 1.5,
     "name": "In Vigilia Ss. Simonis et Judæ Ap.",
-    "color": "white",
+    "color": "violet",
     "season": "ordinary",
     "commemoration": "pent20-1"
   },
@@ -7365,7 +7365,7 @@
     "winnerKey": "10-31",
     "rank": 1.5,
     "name": "In Vigilia Omnium Sanctorum",
-    "color": "white",
+    "color": "violet",
     "season": "ordinary",
     "commemoration": "pent20-5"
   },
@@ -7387,7 +7387,7 @@
     "winnerKey": "pent21-0",
     "rank": 5.0,
     "name": "Dominica XXI Post Pentecosten",
-    "color": "green",
+    "color": "white",
     "season": "ordinary",
     "commemoration": "11-02"
   },
@@ -7651,7 +7651,7 @@
     "winnerKey": "11-26",
     "rank": 1.1,
     "name": "S. Silvestri Abbatis",
-    "color": "green",
+    "color": "white",
     "season": "ordinary",
     "commemoration": "pent24-3"
   },
@@ -7684,7 +7684,7 @@
     "winnerKey": "11-29",
     "rank": 1.5,
     "name": "In Vigilia S. Andreæ Apostoli",
-    "color": "red",
+    "color": "violet",
     "season": "ordinary",
     "commemoration": "pent24-6"
   },
@@ -7739,7 +7739,7 @@
     "winnerKey": "12-04",
     "rank": 3.0,
     "name": "S. Petri Chrysologi Episcopi Confessoris et Ecclesiæ Doctoris",
-    "color": "violet",
+    "color": "white",
     "season": "advent",
     "commemoration": "adv1-4"
   },
@@ -7959,7 +7959,7 @@
     "winnerKey": "12-24",
     "rank": 6.1,
     "name": "In Vigilia Nativitatis Domini",
-    "color": "white",
+    "color": "violet",
     "season": "advent",
     "commemoration": "adv4-3"
   },
@@ -7992,7 +7992,7 @@
     "winnerKey": "12-27",
     "rank": 5.3,
     "name": "S. Joannis Apostoli et Evangelistæ",
-    "color": "red",
+    "color": "white",
     "season": "christmas",
     "commemoration": "nat27"
   },
@@ -8003,7 +8003,7 @@
     "winnerKey": "12-28",
     "rank": 5.2,
     "name": "Ss. Innocentium",
-    "color": "white",
+    "color": "red",
     "season": "christmas",
     "commemoration": "nat1-0"
   },
@@ -8069,7 +8069,7 @@
     "winnerKey": "01-03",
     "rank": 3.1,
     "name": "In Octava S. Joannis Apostoli et Evangelistæ",
-    "color": "red",
+    "color": "white",
     "season": "christmas",
     "commemoration": "nat09"
   },
@@ -8080,7 +8080,7 @@
     "winnerKey": "01-04",
     "rank": 3.1,
     "name": "In Octava Ss. Innocentium",
-    "color": "white",
+    "color": "red",
     "season": "christmas",
     "commemoration": "nat10"
   },
@@ -8124,7 +8124,7 @@
     "winnerKey": "01-08",
     "rank": 5.6,
     "name": "Tertia die infra Octavam Epiphaniæ",
-    "color": "green",
+    "color": "white",
     "season": "christmas",
     "commemoration": null
   },
@@ -8135,7 +8135,7 @@
     "winnerKey": "01-09",
     "rank": 5.6,
     "name": "Quarta die infra Octavam Epiphaniæ",
-    "color": "green",
+    "color": "white",
     "season": "christmas",
     "commemoration": null
   },
@@ -8146,7 +8146,7 @@
     "winnerKey": "01-10",
     "rank": 5.6,
     "name": "Quinta die infra Octavam Epiphaniæ",
-    "color": "green",
+    "color": "white",
     "season": "christmas",
     "commemoration": null
   },
@@ -8751,7 +8751,7 @@
     "winnerKey": "03-06",
     "rank": 3.0,
     "name": "Ss. Perpetuæ et Felicitatis Martyrum",
-    "color": "violet",
+    "color": "red",
     "season": "lent",
     "commemoration": "quad2-5"
   },
@@ -8762,7 +8762,7 @@
     "winnerKey": "03-07",
     "rank": 3.0,
     "name": "S. Thomæ de Aquino Confessoris",
-    "color": "violet",
+    "color": "white",
     "season": "lent",
     "commemoration": "quad2-6"
   },
@@ -8784,7 +8784,7 @@
     "winnerKey": "03-09",
     "rank": 3.0,
     "name": "S. Franciscæ Romanæ Viduæ",
-    "color": "violet",
+    "color": "white",
     "season": "lent",
     "commemoration": "quad3-1"
   },
@@ -8795,7 +8795,7 @@
     "winnerKey": "03-10",
     "rank": 2.2,
     "name": "Ss. Quadraginta Martyrum",
-    "color": "violet",
+    "color": "red",
     "season": "lent",
     "commemoration": "quad3-2"
   },
@@ -8817,7 +8817,7 @@
     "winnerKey": "03-12",
     "rank": 3.0,
     "name": "S. Gregorii Papæ Confessoris et Ecclesiæ Doctoris",
-    "color": "violet",
+    "color": "white",
     "season": "lent",
     "commemoration": "quad3-4"
   },
@@ -8872,7 +8872,7 @@
     "winnerKey": "03-17",
     "rank": 3.0,
     "name": "S. Patricii Episcopi et Confessoris",
-    "color": "violet",
+    "color": "white",
     "season": "lent",
     "commemoration": "quad4-2"
   },
@@ -8883,7 +8883,7 @@
     "winnerKey": "03-18",
     "rank": 3.0,
     "name": "S. Cyrilli Episcopi Hierosolymitani Confessoris et Ecclesiæ Doctoris",
-    "color": "violet",
+    "color": "white",
     "season": "lent",
     "commemoration": "quad4-3"
   },
@@ -8916,7 +8916,7 @@
     "winnerKey": "03-21",
     "rank": 4.0,
     "name": "S. Benedicti Abbatis",
-    "color": "violet",
+    "color": "white",
     "season": "lent",
     "commemoration": "quad4-6"
   },
@@ -8949,7 +8949,7 @@
     "winnerKey": "03-24",
     "rank": 4.0,
     "name": "S. Gabrielis Archangeli",
-    "color": "violet",
+    "color": "white",
     "season": "lent",
     "commemoration": "quad5-2"
   },
@@ -8993,7 +8993,7 @@
     "winnerKey": "03-28",
     "rank": 2.2,
     "name": "S. Joannis a Capistrano Confessoris",
-    "color": "violet",
+    "color": "white",
     "season": "lent",
     "commemoration": "quad5-6"
   },
@@ -9048,7 +9048,7 @@
     "winnerKey": "quad6-4",
     "rank": 7.0,
     "name": "Feria Quinta in Cœna Domini",
-    "color": "violet",
+    "color": "white",
     "season": "lent",
     "commemoration": "04-02"
   },
@@ -9389,7 +9389,7 @@
     "winnerKey": "05-03",
     "rank": 5.1,
     "name": "Inventione Sanctæ crucis",
-    "color": "white",
+    "color": "red",
     "season": "easter",
     "commemoration": "pasc4-0"
   },
@@ -9609,7 +9609,7 @@
     "winnerKey": "pasc6-6",
     "rank": 7.0,
     "name": "In vigilia Pentecostes",
-    "color": "white",
+    "color": "red",
     "season": "easter",
     "commemoration": "05-23"
   },
@@ -9774,7 +9774,7 @@
     "winnerKey": "pent02-0",
     "rank": 5.9,
     "name": "Dominica II. Post Pentecosten",
-    "color": "green",
+    "color": "white",
     "season": "ordinary",
     "commemoration": null
   },
@@ -9785,7 +9785,7 @@
     "winnerKey": "pent02-1",
     "rank": 2.9,
     "name": "Feria Secunda infra Octavam Corporis Christi",
-    "color": "green",
+    "color": "white",
     "season": "ordinary",
     "commemoration": null
   },
@@ -9796,7 +9796,7 @@
     "winnerKey": "pent02-2",
     "rank": 2.9,
     "name": "Feria Tertia infra Octavam Corporis Christi",
-    "color": "green",
+    "color": "white",
     "season": "ordinary",
     "commemoration": "06-09"
   },
@@ -9807,7 +9807,7 @@
     "winnerKey": "pent02-3",
     "rank": 2.9,
     "name": "Feria Quarta infra Octavam Corporis Christi",
-    "color": "green",
+    "color": "white",
     "season": "ordinary",
     "commemoration": "06-10"
   },
@@ -9818,7 +9818,7 @@
     "winnerKey": "pent02-4",
     "rank": 6.3,
     "name": "In Octava Sanctissimi Corporis Christi",
-    "color": "green",
+    "color": "white",
     "season": "ordinary",
     "commemoration": "06-11"
   },
@@ -9851,7 +9851,7 @@
     "winnerKey": "pent03-0",
     "rank": 5.0,
     "name": "Dominica III Post Pentecosten infra Octavam SSmi Cordis D.N.J.C",
-    "color": "green",
+    "color": "white",
     "season": "ordinary",
     "commemoration": "06-14"
   },
@@ -9862,7 +9862,7 @@
     "winnerKey": "pent03-1",
     "rank": 2.1,
     "name": "Die IV infra Octavam SSmi Cordis Jesu",
-    "color": "green",
+    "color": "white",
     "season": "ordinary",
     "commemoration": "06-15"
   },
@@ -9873,7 +9873,7 @@
     "winnerKey": "pent03-2",
     "rank": 2.1,
     "name": "Die V infra Octavam SSmi Cordis Jesu",
-    "color": "green",
+    "color": "white",
     "season": "ordinary",
     "commemoration": null
   },
@@ -9884,7 +9884,7 @@
     "winnerKey": "pent03-3",
     "rank": 2.1,
     "name": "Die VI infra Octavam SSmi Cordis Jesu",
-    "color": "green",
+    "color": "white",
     "season": "ordinary",
     "commemoration": null
   },
@@ -9895,7 +9895,7 @@
     "winnerKey": "pent03-4",
     "rank": 2.1,
     "name": "Die VII infra Octavam SSmi Cordis Jesu",
-    "color": "green",
+    "color": "white",
     "season": "ordinary",
     "commemoration": "06-18"
   },
@@ -9950,7 +9950,7 @@
     "winnerKey": "06-23",
     "rank": 1.5,
     "name": "In Vigilia S. Joannis Baptistæ",
-    "color": "white",
+    "color": "violet",
     "season": "ordinary",
     "commemoration": "pent04-2"
   },
@@ -10005,7 +10005,7 @@
     "winnerKey": "pent05-0",
     "rank": 5.0,
     "name": "Dominica V Post Pentecosten",
-    "color": "green",
+    "color": "white",
     "season": "ordinary",
     "commemoration": "06-28"
   },
@@ -10038,7 +10038,7 @@
     "winnerKey": "07-01",
     "rank": 3.1,
     "name": "Pretiosissimi Sanguinis Domini Nostri Jesu Christi",
-    "color": "white",
+    "color": "red",
     "season": "ordinary",
     "commemoration": "pent05-3"
   },
@@ -10082,7 +10082,7 @@
     "winnerKey": "pent06-0",
     "rank": 5.0,
     "name": "Dominica VI Post Pentecosten",
-    "color": "green",
+    "color": "red",
     "season": "ordinary",
     "commemoration": "07-05"
   },
@@ -10291,7 +10291,7 @@
     "winnerKey": "07-24",
     "rank": 1.5,
     "name": "In Vigilia S. Jacobi Ap.",
-    "color": "white",
+    "color": "violet",
     "season": "ordinary",
     "commemoration": "pent08-5"
   },
@@ -10522,7 +10522,7 @@
     "winnerKey": "08-14",
     "rank": 1.5,
     "name": "In Vigilia Assumptionis B.M.V.",
-    "color": "white",
+    "color": "violet",
     "season": "ordinary",
     "commemoration": "pent11-5"
   },
@@ -10687,7 +10687,7 @@
     "winnerKey": "08-29",
     "rank": 3.0,
     "name": "In Decollatione S. Joannis Baptistæ",
-    "color": "white",
+    "color": "red",
     "season": "ordinary",
     "commemoration": "pent13-6"
   },
@@ -10720,7 +10720,7 @@
     "winnerKey": "09-01",
     "rank": 1.1,
     "name": "S. Ægidii Abbatis",
-    "color": "green",
+    "color": "white",
     "season": "ordinary",
     "commemoration": "pent14-2"
   },
@@ -10863,7 +10863,7 @@
     "winnerKey": "09-14",
     "rank": 4.0,
     "name": "In Exaltatione Sanctæ Crucis",
-    "color": "white",
+    "color": "red",
     "season": "ordinary",
     "commemoration": "pent16-1"
   },
@@ -10896,7 +10896,7 @@
     "winnerKey": "09-17",
     "rank": 3.0,
     "name": "Impressionis Stigmatum S. Francisci",
-    "color": "green",
+    "color": "white",
     "season": "ordinary",
     "commemoration": "pent16-4"
   },
@@ -11270,7 +11270,7 @@
     "winnerKey": "10-21",
     "rank": 1.1,
     "name": "S. Hilarionis Abbatis",
-    "color": "green",
+    "color": "white",
     "season": "ordinary",
     "commemoration": "pent21-3"
   },
@@ -11336,7 +11336,7 @@
     "winnerKey": "10-27",
     "rank": 1.5,
     "name": "In Vigilia Ss. Simonis et Judæ Ap.",
-    "color": "white",
+    "color": "violet",
     "season": "ordinary",
     "commemoration": "pent22-2"
   },
@@ -11380,7 +11380,7 @@
     "winnerKey": "10-31",
     "rank": 1.5,
     "name": "In Vigilia Omnium Sanctorum",
-    "color": "white",
+    "color": "violet",
     "season": "ordinary",
     "commemoration": "pent22-6"
   },
@@ -11468,7 +11468,7 @@
     "winnerKey": "pent24-0",
     "rank": 5.0,
     "name": "Dominica XXIV Post Pentecosten",
-    "color": "green",
+    "color": "white",
     "season": "ordinary",
     "commemoration": "11-08"
   },
@@ -11666,7 +11666,7 @@
     "winnerKey": "11-26",
     "rank": 1.1,
     "name": "S. Silvestri Abbatis",
-    "color": "green",
+    "color": "white",
     "season": "ordinary",
     "commemoration": null
   },
@@ -11754,7 +11754,7 @@
     "winnerKey": "12-04",
     "rank": 3.0,
     "name": "S. Petri Chrysologi Episcopi Confessoris et Ecclesiæ Doctoris",
-    "color": "violet",
+    "color": "white",
     "season": "advent",
     "commemoration": "adv1-5"
   },
@@ -11974,7 +11974,7 @@
     "winnerKey": "12-24",
     "rank": 6.1,
     "name": "In Vigilia Nativitatis Domini",
-    "color": "white",
+    "color": "violet",
     "season": "advent",
     "commemoration": "adv4-4"
   },
@@ -12007,7 +12007,7 @@
     "winnerKey": "12-27",
     "rank": 5.3,
     "name": "S. Joannis Apostoli et Evangelistæ",
-    "color": "red",
+    "color": "white",
     "season": "christmas",
     "commemoration": "nat1-0"
   },
@@ -12018,7 +12018,7 @@
     "winnerKey": "12-28",
     "rank": 5.2,
     "name": "Ss. Innocentium",
-    "color": "white",
+    "color": "violet",
     "season": "christmas",
     "commemoration": "nat28"
   },
@@ -12084,7 +12084,7 @@
     "winnerKey": "01-03",
     "rank": 3.1,
     "name": "In Octava S. Joannis Apostoli et Evangelistæ",
-    "color": "red",
+    "color": "white",
     "season": "christmas",
     "commemoration": "nat09"
   },
@@ -12095,7 +12095,7 @@
     "winnerKey": "01-04",
     "rank": 3.1,
     "name": "In Octava Ss. Innocentium",
-    "color": "white",
+    "color": "red",
     "season": "christmas",
     "commemoration": "nat10"
   },
@@ -12139,7 +12139,7 @@
     "winnerKey": "01-08",
     "rank": 5.6,
     "name": "Tertia die infra Octavam Epiphaniæ",
-    "color": "green",
+    "color": "white",
     "season": "christmas",
     "commemoration": null
   },
@@ -12150,7 +12150,7 @@
     "winnerKey": "01-09",
     "rank": 5.6,
     "name": "Quarta die infra Octavam Epiphaniæ",
-    "color": "green",
+    "color": "white",
     "season": "christmas",
     "commemoration": null
   },
@@ -12172,7 +12172,7 @@
     "winnerKey": "01-11",
     "rank": 5.6,
     "name": "Sexta die infra Octavam Epiphaniæ",
-    "color": "green",
+    "color": "white",
     "season": "ordinary",
     "commemoration": "epi1-1"
   },
@@ -12326,7 +12326,7 @@
     "winnerKey": "01-25",
     "rank": 4.0,
     "name": "In Conversione S. Pauli Apostoli",
-    "color": "red",
+    "color": "white",
     "season": "pre-lent",
     "commemoration": "quadp1-1"
   },
@@ -12634,7 +12634,7 @@
     "winnerKey": "02-22",
     "rank": 4.0,
     "name": "In Cathedra S. Petri Apostoli Antiochiæ",
-    "color": "red",
+    "color": "white",
     "season": "lent",
     "commemoration": "quad2-1"
   },
@@ -12766,7 +12766,7 @@
     "winnerKey": "03-06",
     "rank": 3.0,
     "name": "Ss. Perpetuæ et Felicitatis Martyrum",
-    "color": "violet",
+    "color": "red",
     "season": "lent",
     "commemoration": "quad3-6"
   },
@@ -12788,7 +12788,7 @@
     "winnerKey": "03-08",
     "rank": 3.0,
     "name": "S. Joannis de Deo Confessoris",
-    "color": "violet",
+    "color": "white",
     "season": "lent",
     "commemoration": "quad4-1"
   },
@@ -12799,7 +12799,7 @@
     "winnerKey": "03-09",
     "rank": 3.0,
     "name": "S. Franciscæ Romanæ Viduæ",
-    "color": "violet",
+    "color": "white",
     "season": "lent",
     "commemoration": "quad4-2"
   },
@@ -12810,7 +12810,7 @@
     "winnerKey": "03-10",
     "rank": 2.2,
     "name": "Ss. Quadraginta Martyrum",
-    "color": "violet",
+    "color": "red",
     "season": "lent",
     "commemoration": "quad4-3"
   },
@@ -12832,7 +12832,7 @@
     "winnerKey": "03-12",
     "rank": 3.0,
     "name": "S. Gregorii Papæ Confessoris et Ecclesiæ Doctoris",
-    "color": "violet",
+    "color": "white",
     "season": "lent",
     "commemoration": "quad4-5"
   },
@@ -12887,7 +12887,7 @@
     "winnerKey": "03-17",
     "rank": 3.0,
     "name": "S. Patricii Episcopi et Confessoris",
-    "color": "violet",
+    "color": "white",
     "season": "lent",
     "commemoration": "quad5-3"
   },
@@ -12898,7 +12898,7 @@
     "winnerKey": "03-18",
     "rank": 3.0,
     "name": "S. Cyrilli Episcopi Hierosolymitani Confessoris et Ecclesiæ Doctoris",
-    "color": "violet",
+    "color": "white",
     "season": "lent",
     "commemoration": "quad5-4"
   },
@@ -12975,7 +12975,7 @@
     "winnerKey": "quad6-4",
     "rank": 7.0,
     "name": "Feria Quinta in Cœna Domini",
-    "color": "violet",
+    "color": "white",
     "season": "lent",
     "commemoration": "03-25"
   },
@@ -13404,7 +13404,7 @@
     "winnerKey": "05-03",
     "rank": 5.1,
     "name": "Inventione Sanctæ crucis",
-    "color": "white",
+    "color": "red",
     "season": "easter",
     "commemoration": "pasc5-1"
   },
@@ -13536,7 +13536,7 @@
     "winnerKey": "pasc6-6",
     "rank": 7.0,
     "name": "In vigilia Pentecostes",
-    "color": "white",
+    "color": "red",
     "season": "easter",
     "commemoration": "05-15"
   },
@@ -13690,7 +13690,7 @@
     "winnerKey": "pent01-6",
     "rank": 2.9,
     "name": "Sabbato infra octavam Corporis Christi",
-    "color": "green",
+    "color": "white",
     "season": "ordinary",
     "commemoration": "05-29"
   },
@@ -13701,7 +13701,7 @@
     "winnerKey": "pent02-0",
     "rank": 5.9,
     "name": "Dominica II. Post Pentecosten",
-    "color": "green",
+    "color": "white",
     "season": "ordinary",
     "commemoration": "05-30"
   },
@@ -13734,7 +13734,7 @@
     "winnerKey": "pent02-3",
     "rank": 2.9,
     "name": "Feria Quarta infra Octavam Corporis Christi",
-    "color": "green",
+    "color": "white",
     "season": "ordinary",
     "commemoration": "06-02"
   },
@@ -13745,7 +13745,7 @@
     "winnerKey": "pent02-4",
     "rank": 6.3,
     "name": "In Octava Sanctissimi Corporis Christi",
-    "color": "green",
+    "color": "white",
     "season": "ordinary",
     "commemoration": null
   },
@@ -13778,7 +13778,7 @@
     "winnerKey": "pent03-0",
     "rank": 5.0,
     "name": "Dominica III Post Pentecosten infra Octavam SSmi Cordis D.N.J.C",
-    "color": "green",
+    "color": "white",
     "season": "ordinary",
     "commemoration": "06-06"
   },
@@ -13789,7 +13789,7 @@
     "winnerKey": "pent03-1",
     "rank": 2.1,
     "name": "Die IV infra Octavam SSmi Cordis Jesu",
-    "color": "green",
+    "color": "white",
     "season": "ordinary",
     "commemoration": null
   },
@@ -13800,7 +13800,7 @@
     "winnerKey": "pent03-2",
     "rank": 2.1,
     "name": "Die V infra Octavam SSmi Cordis Jesu",
-    "color": "green",
+    "color": "white",
     "season": "ordinary",
     "commemoration": null
   },
@@ -13811,7 +13811,7 @@
     "winnerKey": "pent03-3",
     "rank": 2.1,
     "name": "Die VI infra Octavam SSmi Cordis Jesu",
-    "color": "green",
+    "color": "white",
     "season": "ordinary",
     "commemoration": "06-09"
   },
@@ -13965,7 +13965,7 @@
     "winnerKey": "06-23",
     "rank": 1.5,
     "name": "In Vigilia S. Joannis Baptistæ",
-    "color": "white",
+    "color": "violet",
     "season": "ordinary",
     "commemoration": "pent05-3"
   },
@@ -14009,7 +14009,7 @@
     "winnerKey": "pent06-0",
     "rank": 5.0,
     "name": "Dominica VI Post Pentecosten",
-    "color": "green",
+    "color": "white",
     "season": "ordinary",
     "commemoration": null
   },
@@ -14053,7 +14053,7 @@
     "winnerKey": "07-01",
     "rank": 3.1,
     "name": "Pretiosissimi Sanguinis Domini Nostri Jesu Christi",
-    "color": "white",
+    "color": "red",
     "season": "ordinary",
     "commemoration": "pent06-4"
   },
@@ -14086,7 +14086,7 @@
     "winnerKey": "pent07-0",
     "rank": 5.0,
     "name": "Dominica VII Post Pentecosten",
-    "color": "green",
+    "color": "red",
     "season": "ordinary",
     "commemoration": null
   },
@@ -14174,7 +14174,7 @@
     "winnerKey": "07-12",
     "rank": 3.0,
     "name": "S. Joannis Gualberti Abbatis",
-    "color": "green",
+    "color": "white",
     "season": "ordinary",
     "commemoration": "pent08-1"
   },
@@ -14306,7 +14306,7 @@
     "winnerKey": "07-24",
     "rank": 1.5,
     "name": "In Vigilia S. Jacobi Ap.",
-    "color": "white",
+    "color": "violet",
     "season": "ordinary",
     "commemoration": "pent09-6"
   },
@@ -14537,7 +14537,7 @@
     "winnerKey": "08-14",
     "rank": 1.5,
     "name": "In Vigilia Assumptionis B.M.V.",
-    "color": "white",
+    "color": "violet",
     "season": "ordinary",
     "commemoration": "pent12-6"
   },
@@ -14735,7 +14735,7 @@
     "winnerKey": "09-01",
     "rank": 1.1,
     "name": "S. Ægidii Abbatis",
-    "color": "green",
+    "color": "white",
     "season": "ordinary",
     "commemoration": "pent15-3"
   },
@@ -14878,7 +14878,7 @@
     "winnerKey": "09-14",
     "rank": 4.0,
     "name": "In Exaltatione Sanctæ Crucis",
-    "color": "white",
+    "color": "red",
     "season": "ordinary",
     "commemoration": "pent17-2"
   },
@@ -14911,7 +14911,7 @@
     "winnerKey": "09-17",
     "rank": 3.0,
     "name": "Impressionis Stigmatum S. Francisci",
-    "color": "green",
+    "color": "white",
     "season": "ordinary",
     "commemoration": "pent17-5"
   },
@@ -15285,7 +15285,7 @@
     "winnerKey": "10-21",
     "rank": 1.1,
     "name": "S. Hilarionis Abbatis",
-    "color": "green",
+    "color": "white",
     "season": "ordinary",
     "commemoration": "pent22-4"
   },
@@ -15351,7 +15351,7 @@
     "winnerKey": "10-27",
     "rank": 1.5,
     "name": "In Vigilia Ss. Simonis et Judæ Ap.",
-    "color": "white",
+    "color": "violet",
     "season": "ordinary",
     "commemoration": "pent23-3"
   },
@@ -15472,7 +15472,7 @@
     "winnerKey": "pent25-0",
     "rank": 0.0,
     "name": "Feria",
-    "color": "green",
+    "color": "white",
     "season": "ordinary",
     "commemoration": null
   },
@@ -15681,7 +15681,7 @@
     "winnerKey": "11-26",
     "rank": 1.1,
     "name": "S. Silvestri Abbatis",
-    "color": "green",
+    "color": "white",
     "season": "ordinary",
     "commemoration": null
   },
@@ -15769,7 +15769,7 @@
     "winnerKey": "12-04",
     "rank": 3.0,
     "name": "S. Petri Chrysologi Episcopi Confessoris et Ecclesiæ Doctoris",
-    "color": "violet",
+    "color": "white",
     "season": "advent",
     "commemoration": "adv1-6"
   },
@@ -15989,7 +15989,7 @@
     "winnerKey": "12-24",
     "rank": 6.1,
     "name": "In Vigilia Nativitatis Domini",
-    "color": "white",
+    "color": "violet",
     "season": "advent",
     "commemoration": "adv4-5"
   },
@@ -16022,7 +16022,7 @@
     "winnerKey": "12-27",
     "rank": 5.3,
     "name": "S. Joannis Apostoli et Evangelistæ",
-    "color": "red",
+    "color": "white",
     "season": "christmas",
     "commemoration": "nat27"
   },
@@ -16033,7 +16033,7 @@
     "winnerKey": "12-28",
     "rank": 5.2,
     "name": "Ss. Innocentium",
-    "color": "white",
+    "color": "violet",
     "season": "christmas",
     "commemoration": "nat28"
   },
@@ -16099,7 +16099,7 @@
     "winnerKey": "01-03",
     "rank": 3.1,
     "name": "In Octava S. Joannis Apostoli et Evangelistæ",
-    "color": "red",
+    "color": "white",
     "season": "christmas",
     "commemoration": "nat09"
   },
@@ -16110,7 +16110,7 @@
     "winnerKey": "01-04",
     "rank": 3.1,
     "name": "In Octava Ss. Innocentium",
-    "color": "white",
+    "color": "red",
     "season": "christmas",
     "commemoration": "nat10"
   },
@@ -16154,7 +16154,7 @@
     "winnerKey": "01-08",
     "rank": 5.6,
     "name": "Tertia die infra Octavam Epiphaniæ",
-    "color": "green",
+    "color": "white",
     "season": "christmas",
     "commemoration": null
   },
@@ -16176,7 +16176,7 @@
     "winnerKey": "01-10",
     "rank": 5.6,
     "name": "Quinta die infra Octavam Epiphaniæ",
-    "color": "green",
+    "color": "white",
     "season": "ordinary",
     "commemoration": "epi1-1"
   },
@@ -16187,7 +16187,7 @@
     "winnerKey": "01-11",
     "rank": 5.6,
     "name": "Sexta die infra Octavam Epiphaniæ",
-    "color": "green",
+    "color": "white",
     "season": "ordinary",
     "commemoration": "epi1-2"
   },
@@ -16341,7 +16341,7 @@
     "winnerKey": "01-25",
     "rank": 4.0,
     "name": "In Conversione S. Pauli Apostoli",
-    "color": "red",
+    "color": "white",
     "season": "ordinary",
     "commemoration": "epi3-2"
   },
@@ -16572,7 +16572,7 @@
     "winnerKey": "02-15",
     "rank": 1.1,
     "name": "SS. Faustini et Jovitæ",
-    "color": "green",
+    "color": "red",
     "season": "pre-lent",
     "commemoration": "quadp1-2"
   },
@@ -16649,7 +16649,7 @@
     "winnerKey": "02-22",
     "rank": 4.0,
     "name": "In Cathedra S. Petri Apostoli Antiochiæ",
-    "color": "red",
+    "color": "white",
     "season": "pre-lent",
     "commemoration": "quadp2-2"
   },
@@ -16792,7 +16792,7 @@
     "winnerKey": "03-06",
     "rank": 3.0,
     "name": "Ss. Perpetuæ et Felicitatis Martyrum",
-    "color": "violet",
+    "color": "red",
     "season": "lent",
     "commemoration": "quad1-1"
   },
@@ -16803,7 +16803,7 @@
     "winnerKey": "03-07",
     "rank": 3.0,
     "name": "S. Thomæ de Aquino Confessoris",
-    "color": "violet",
+    "color": "white",
     "season": "lent",
     "commemoration": "quad1-2"
   },
@@ -16814,7 +16814,7 @@
     "winnerKey": "03-08",
     "rank": 3.0,
     "name": "S. Joannis de Deo Confessoris",
-    "color": "violet",
+    "color": "white",
     "season": "lent",
     "commemoration": "quad1-3"
   },
@@ -16825,7 +16825,7 @@
     "winnerKey": "03-09",
     "rank": 3.0,
     "name": "S. Franciscæ Romanæ Viduæ",
-    "color": "violet",
+    "color": "white",
     "season": "lent",
     "commemoration": "quad1-4"
   },
@@ -16836,7 +16836,7 @@
     "winnerKey": "03-10",
     "rank": 2.2,
     "name": "Ss. Quadraginta Martyrum",
-    "color": "violet",
+    "color": "red",
     "season": "lent",
     "commemoration": "quad1-5"
   },
@@ -16913,7 +16913,7 @@
     "winnerKey": "03-17",
     "rank": 3.0,
     "name": "S. Patricii Episcopi et Confessoris",
-    "color": "violet",
+    "color": "white",
     "season": "lent",
     "commemoration": "quad2-5"
   },
@@ -16924,7 +16924,7 @@
     "winnerKey": "03-18",
     "rank": 3.0,
     "name": "S. Cyrilli Episcopi Hierosolymitani Confessoris et Ecclesiæ Doctoris",
-    "color": "violet",
+    "color": "white",
     "season": "lent",
     "commemoration": "quad2-6"
   },
@@ -16957,7 +16957,7 @@
     "winnerKey": "03-21",
     "rank": 4.0,
     "name": "S. Benedicti Abbatis",
-    "color": "violet",
+    "color": "white",
     "season": "lent",
     "commemoration": "quad3-2"
   },
@@ -16990,7 +16990,7 @@
     "winnerKey": "03-24",
     "rank": 4.0,
     "name": "S. Gabrielis Archangeli",
-    "color": "violet",
+    "color": "white",
     "season": "lent",
     "commemoration": "quad3-5"
   },
@@ -17034,7 +17034,7 @@
     "winnerKey": "03-28",
     "rank": 2.2,
     "name": "S. Joannis a Capistrano Confessoris",
-    "color": "violet",
+    "color": "white",
     "season": "lent",
     "commemoration": "quad4-2"
   },
@@ -17111,7 +17111,7 @@
     "winnerKey": "04-04",
     "rank": 3.0,
     "name": "S. Isidori Episcopi Confessoris et Ecclesiæ Doctoris",
-    "color": "violet",
+    "color": "white",
     "season": "lent",
     "commemoration": "quad5-2"
   },
@@ -17210,7 +17210,7 @@
     "winnerKey": "quad6-4",
     "rank": 7.0,
     "name": "Feria Quinta in Cœna Domini",
-    "color": "violet",
+    "color": "white",
     "season": "lent",
     "commemoration": "04-13"
   },
@@ -17661,7 +17661,7 @@
     "winnerKey": "pasc5-3",
     "rank": 1.0,
     "name": "Feria Quarta in Rogationibus, In Vigilia Ascensionis",
-    "color": "violet",
+    "color": "white",
     "season": "easter",
     "commemoration": null
   },
@@ -17771,7 +17771,7 @@
     "winnerKey": "pasc6-6",
     "rank": 7.0,
     "name": "In vigilia Pentecostes",
-    "color": "white",
+    "color": "red",
     "season": "easter",
     "commemoration": null
   },
@@ -17914,7 +17914,7 @@
     "winnerKey": "pent01-5",
     "rank": 2.9,
     "name": "Feria Sexta infra octavam Corporis Christi",
-    "color": "green",
+    "color": "white",
     "season": "ordinary",
     "commemoration": null
   },
@@ -17925,7 +17925,7 @@
     "winnerKey": "pent01-6",
     "rank": 2.9,
     "name": "Sabbato infra octavam Corporis Christi",
-    "color": "green",
+    "color": "white",
     "season": "ordinary",
     "commemoration": null
   },
@@ -17936,7 +17936,7 @@
     "winnerKey": "pent02-0",
     "rank": 5.9,
     "name": "Dominica II. Post Pentecosten",
-    "color": "green",
+    "color": "white",
     "season": "ordinary",
     "commemoration": "06-18"
   },
@@ -17958,7 +17958,7 @@
     "winnerKey": "pent02-2",
     "rank": 2.9,
     "name": "Feria Tertia infra Octavam Corporis Christi",
-    "color": "green",
+    "color": "white",
     "season": "ordinary",
     "commemoration": "06-20"
   },
@@ -17980,7 +17980,7 @@
     "winnerKey": "pent02-4",
     "rank": 6.3,
     "name": "In Octava Sanctissimi Corporis Christi",
-    "color": "green",
+    "color": "white",
     "season": "ordinary",
     "commemoration": "06-22"
   },
@@ -18013,7 +18013,7 @@
     "winnerKey": "pent03-0",
     "rank": 5.0,
     "name": "Dominica III Post Pentecosten infra Octavam SSmi Cordis D.N.J.C",
-    "color": "green",
+    "color": "white",
     "season": "ordinary",
     "commemoration": "06-25"
   },
@@ -18035,7 +18035,7 @@
     "winnerKey": "pent03-2",
     "rank": 2.1,
     "name": "Die V infra Octavam SSmi Cordis Jesu",
-    "color": "green",
+    "color": "white",
     "season": "ordinary",
     "commemoration": null
   },
@@ -18079,7 +18079,7 @@
     "winnerKey": "07-01",
     "rank": 3.1,
     "name": "Pretiosissimi Sanguinis Domini Nostri Jesu Christi",
-    "color": "white",
+    "color": "red",
     "season": "ordinary",
     "commemoration": "pent03-6"
   },
@@ -18200,7 +18200,7 @@
     "winnerKey": "07-12",
     "rank": 3.0,
     "name": "S. Joannis Gualberti Abbatis",
-    "color": "green",
+    "color": "white",
     "season": "ordinary",
     "commemoration": "pent05-3"
   },
@@ -18332,7 +18332,7 @@
     "winnerKey": "07-24",
     "rank": 1.5,
     "name": "In Vigilia S. Jacobi Ap.",
-    "color": "white",
+    "color": "violet",
     "season": "ordinary",
     "commemoration": "pent07-1"
   },
@@ -18563,7 +18563,7 @@
     "winnerKey": "08-14",
     "rank": 1.5,
     "name": "In Vigilia Assumptionis B.M.V.",
-    "color": "white",
+    "color": "violet",
     "season": "ordinary",
     "commemoration": "pent10-1"
   },
@@ -18629,7 +18629,7 @@
     "winnerKey": "pent11-0",
     "rank": 5.0,
     "name": "Dominica XI Post Pentecosten",
-    "color": "green",
+    "color": "white",
     "season": "ordinary",
     "commemoration": "08-20"
   },
@@ -18728,7 +18728,7 @@
     "winnerKey": "08-29",
     "rank": 3.0,
     "name": "In Decollatione S. Joannis Baptistæ",
-    "color": "white",
+    "color": "red",
     "season": "ordinary",
     "commemoration": "pent12-2"
   },
@@ -18761,7 +18761,7 @@
     "winnerKey": "09-01",
     "rank": 1.1,
     "name": "S. Ægidii Abbatis",
-    "color": "green",
+    "color": "white",
     "season": "ordinary",
     "commemoration": "pent12-5"
   },
@@ -18904,7 +18904,7 @@
     "winnerKey": "09-14",
     "rank": 4.0,
     "name": "In Exaltatione Sanctæ Crucis",
-    "color": "white",
+    "color": "red",
     "season": "ordinary",
     "commemoration": "pent14-4"
   },
@@ -19311,7 +19311,7 @@
     "winnerKey": "10-21",
     "rank": 1.1,
     "name": "S. Hilarionis Abbatis",
-    "color": "green",
+    "color": "white",
     "season": "ordinary",
     "commemoration": "pent19-6"
   },
@@ -19377,7 +19377,7 @@
     "winnerKey": "10-27",
     "rank": 1.5,
     "name": "In Vigilia Ss. Simonis et Judæ Ap.",
-    "color": "white",
+    "color": "violet",
     "season": "ordinary",
     "commemoration": "pent20-5"
   },
@@ -19421,7 +19421,7 @@
     "winnerKey": "10-31",
     "rank": 1.5,
     "name": "In Vigilia Omnium Sanctorum",
-    "color": "white",
+    "color": "violet",
     "season": "ordinary",
     "commemoration": "pent21-2"
   },
@@ -19476,7 +19476,7 @@
     "winnerKey": "pent22-0",
     "rank": 5.0,
     "name": "Dominica XXII Post Pentecosten",
-    "color": "green",
+    "color": "white",
     "season": "ordinary",
     "commemoration": null
   },
@@ -19707,7 +19707,7 @@
     "winnerKey": "11-26",
     "rank": 1.1,
     "name": "S. Silvestri Abbatis",
-    "color": "green",
+    "color": "white",
     "season": "ordinary",
     "commemoration": null
   },
@@ -19740,7 +19740,7 @@
     "winnerKey": "11-29",
     "rank": 1.5,
     "name": "In Vigilia S. Andreæ Apostoli",
-    "color": "red",
+    "color": "violet",
     "season": "ordinary",
     "commemoration": null
   },
@@ -19795,7 +19795,7 @@
     "winnerKey": "12-04",
     "rank": 3.0,
     "name": "S. Petri Chrysologi Episcopi Confessoris et Ecclesiæ Doctoris",
-    "color": "violet",
+    "color": "white",
     "season": "advent",
     "commemoration": "adv1-1"
   },
@@ -20048,7 +20048,7 @@
     "winnerKey": "12-27",
     "rank": 5.3,
     "name": "S. Joannis Apostoli et Evangelistæ",
-    "color": "red",
+    "color": "white",
     "season": "christmas",
     "commemoration": "nat27"
   },
@@ -20059,7 +20059,7 @@
     "winnerKey": "12-28",
     "rank": 5.2,
     "name": "Ss. Innocentium",
-    "color": "white",
+    "color": "violet",
     "season": "christmas",
     "commemoration": "nat28"
   },
@@ -20125,7 +20125,7 @@
     "winnerKey": "01-03",
     "rank": 3.1,
     "name": "In Octava S. Joannis Apostoli et Evangelistæ",
-    "color": "red",
+    "color": "white",
     "season": "christmas",
     "commemoration": "nat09"
   },
@@ -20136,7 +20136,7 @@
     "winnerKey": "01-04",
     "rank": 3.1,
     "name": "In Octava Ss. Innocentium",
-    "color": "white",
+    "color": "red",
     "season": "christmas",
     "commemoration": "nat10"
   },
@@ -20180,7 +20180,7 @@
     "winnerKey": "01-08",
     "rank": 5.6,
     "name": "Tertia die infra Octavam Epiphaniæ",
-    "color": "green",
+    "color": "white",
     "season": "ordinary",
     "commemoration": "epi1-1"
   },
@@ -20191,7 +20191,7 @@
     "winnerKey": "01-09",
     "rank": 5.6,
     "name": "Quarta die infra Octavam Epiphaniæ",
-    "color": "green",
+    "color": "white",
     "season": "ordinary",
     "commemoration": "epi1-2"
   },
@@ -20202,7 +20202,7 @@
     "winnerKey": "01-10",
     "rank": 5.6,
     "name": "Quinta die infra Octavam Epiphaniæ",
-    "color": "green",
+    "color": "white",
     "season": "ordinary",
     "commemoration": "epi1-3"
   },
@@ -20213,7 +20213,7 @@
     "winnerKey": "01-11",
     "rank": 5.6,
     "name": "Sexta die infra Octavam Epiphaniæ",
-    "color": "green",
+    "color": "white",
     "season": "ordinary",
     "commemoration": "epi1-4"
   },
@@ -20367,7 +20367,7 @@
     "winnerKey": "01-25",
     "rank": 4.0,
     "name": "In Conversione S. Pauli Apostoli",
-    "color": "red",
+    "color": "white",
     "season": "ordinary",
     "commemoration": "epi3-4"
   },
@@ -20675,7 +20675,7 @@
     "winnerKey": "02-22",
     "rank": 4.0,
     "name": "In Cathedra S. Petri Apostoli Antiochiæ",
-    "color": "red",
+    "color": "white",
     "season": "lent",
     "commemoration": "quad1-4"
   },
@@ -20807,7 +20807,7 @@
     "winnerKey": "03-06",
     "rank": 3.0,
     "name": "Ss. Perpetuæ et Felicitatis Martyrum",
-    "color": "violet",
+    "color": "red",
     "season": "lent",
     "commemoration": "quad3-2"
   },
@@ -20818,7 +20818,7 @@
     "winnerKey": "03-07",
     "rank": 3.0,
     "name": "S. Thomæ de Aquino Confessoris",
-    "color": "violet",
+    "color": "white",
     "season": "lent",
     "commemoration": "quad3-3"
   },
@@ -20829,7 +20829,7 @@
     "winnerKey": "03-08",
     "rank": 3.0,
     "name": "S. Joannis de Deo Confessoris",
-    "color": "violet",
+    "color": "white",
     "season": "lent",
     "commemoration": "quad3-4"
   },
@@ -20840,7 +20840,7 @@
     "winnerKey": "03-09",
     "rank": 3.0,
     "name": "S. Franciscæ Romanæ Viduæ",
-    "color": "violet",
+    "color": "white",
     "season": "lent",
     "commemoration": "quad3-5"
   },
@@ -20851,7 +20851,7 @@
     "winnerKey": "03-10",
     "rank": 2.2,
     "name": "Ss. Quadraginta Martyrum",
-    "color": "violet",
+    "color": "red",
     "season": "lent",
     "commemoration": "quad3-6"
   },
@@ -20873,7 +20873,7 @@
     "winnerKey": "03-12",
     "rank": 3.0,
     "name": "S. Gregorii Papæ Confessoris et Ecclesiæ Doctoris",
-    "color": "violet",
+    "color": "white",
     "season": "lent",
     "commemoration": "quad4-1"
   },
@@ -20928,7 +20928,7 @@
     "winnerKey": "03-17",
     "rank": 3.0,
     "name": "S. Patricii Episcopi et Confessoris",
-    "color": "violet",
+    "color": "white",
     "season": "lent",
     "commemoration": "quad4-6"
   },
@@ -20972,7 +20972,7 @@
     "winnerKey": "03-21",
     "rank": 4.0,
     "name": "S. Benedicti Abbatis",
-    "color": "violet",
+    "color": "white",
     "season": "lent",
     "commemoration": "quad5-3"
   },
@@ -21005,7 +21005,7 @@
     "winnerKey": "03-24",
     "rank": 4.0,
     "name": "S. Gabrielis Archangeli",
-    "color": "violet",
+    "color": "white",
     "season": "lent",
     "commemoration": "quad5-6"
   },
@@ -21060,7 +21060,7 @@
     "winnerKey": "quad6-4",
     "rank": 7.0,
     "name": "Feria Quinta in Cœna Domini",
-    "color": "violet",
+    "color": "white",
     "season": "lent",
     "commemoration": null
   },
@@ -21445,7 +21445,7 @@
     "winnerKey": "05-03",
     "rank": 5.1,
     "name": "Inventione Sanctæ crucis",
-    "color": "white",
+    "color": "red",
     "season": "easter",
     "commemoration": "pasc4-4"
   },
@@ -21621,7 +21621,7 @@
     "winnerKey": "pasc6-6",
     "rank": 7.0,
     "name": "In vigilia Pentecostes",
-    "color": "white",
+    "color": "red",
     "season": "easter",
     "commemoration": "05-19"
   },
@@ -21775,7 +21775,7 @@
     "winnerKey": "pent01-6",
     "rank": 2.9,
     "name": "Sabbato infra octavam Corporis Christi",
-    "color": "green",
+    "color": "white",
     "season": "ordinary",
     "commemoration": "06-02"
   },
@@ -21786,7 +21786,7 @@
     "winnerKey": "pent02-0",
     "rank": 5.9,
     "name": "Dominica II. Post Pentecosten",
-    "color": "green",
+    "color": "white",
     "season": "ordinary",
     "commemoration": null
   },
@@ -21830,7 +21830,7 @@
     "winnerKey": "pent02-4",
     "rank": 6.3,
     "name": "In Octava Sanctissimi Corporis Christi",
-    "color": "green",
+    "color": "white",
     "season": "ordinary",
     "commemoration": null
   },
@@ -21852,7 +21852,7 @@
     "winnerKey": "pent02-6",
     "rank": 2.1,
     "name": "Die II infra Octavam SSmi Cordis Jesu",
-    "color": "green",
+    "color": "white",
     "season": "ordinary",
     "commemoration": "06-09"
   },
@@ -21863,7 +21863,7 @@
     "winnerKey": "pent03-0",
     "rank": 5.0,
     "name": "Dominica III Post Pentecosten infra Octavam SSmi Cordis D.N.J.C",
-    "color": "green",
+    "color": "white",
     "season": "ordinary",
     "commemoration": "06-10"
   },
@@ -22006,7 +22006,7 @@
     "winnerKey": "06-23",
     "rank": 1.5,
     "name": "In Vigilia S. Joannis Baptistæ",
-    "color": "white",
+    "color": "violet",
     "season": "ordinary",
     "commemoration": "pent04-6"
   },
@@ -22215,7 +22215,7 @@
     "winnerKey": "07-12",
     "rank": 3.0,
     "name": "S. Joannis Gualberti Abbatis",
-    "color": "green",
+    "color": "white",
     "season": "ordinary",
     "commemoration": "pent07-4"
   },
@@ -22347,7 +22347,7 @@
     "winnerKey": "07-24",
     "rank": 1.5,
     "name": "In Vigilia S. Jacobi Ap.",
-    "color": "white",
+    "color": "violet",
     "season": "ordinary",
     "commemoration": "pent09-2"
   },
@@ -22578,7 +22578,7 @@
     "winnerKey": "08-14",
     "rank": 1.5,
     "name": "In Vigilia Assumptionis B.M.V.",
-    "color": "white",
+    "color": "violet",
     "season": "ordinary",
     "commemoration": "pent12-2"
   },
@@ -22633,7 +22633,7 @@
     "winnerKey": "pent13-0",
     "rank": 5.0,
     "name": "Dominica XIII Post Pentecosten",
-    "color": "green",
+    "color": "white",
     "season": "ordinary",
     "commemoration": "08-19"
   },
@@ -22743,7 +22743,7 @@
     "winnerKey": "08-29",
     "rank": 3.0,
     "name": "In Decollatione S. Joannis Baptistæ",
-    "color": "white",
+    "color": "red",
     "season": "ordinary",
     "commemoration": "pent14-3"
   },
@@ -22776,7 +22776,7 @@
     "winnerKey": "09-01",
     "rank": 1.1,
     "name": "S. Ægidii Abbatis",
-    "color": "green",
+    "color": "white",
     "season": "ordinary",
     "commemoration": "pent14-6"
   },
@@ -22919,7 +22919,7 @@
     "winnerKey": "09-14",
     "rank": 4.0,
     "name": "In Exaltatione Sanctæ Crucis",
-    "color": "white",
+    "color": "red",
     "season": "ordinary",
     "commemoration": "pent16-5"
   },
@@ -22952,7 +22952,7 @@
     "winnerKey": "09-17",
     "rank": 3.0,
     "name": "Impressionis Stigmatum S. Francisci",
-    "color": "green",
+    "color": "white",
     "season": "ordinary",
     "commemoration": "pent17-1"
   },
@@ -23392,7 +23392,7 @@
     "winnerKey": "10-27",
     "rank": 1.5,
     "name": "In Vigilia Ss. Simonis et Judæ Ap.",
-    "color": "white",
+    "color": "violet",
     "season": "ordinary",
     "commemoration": "pent22-6"
   },
@@ -23436,7 +23436,7 @@
     "winnerKey": "10-31",
     "rank": 1.5,
     "name": "In Vigilia Omnium Sanctorum",
-    "color": "white",
+    "color": "violet",
     "season": "ordinary",
     "commemoration": "pent23-3"
   },
@@ -23480,7 +23480,7 @@
     "winnerKey": "pent24-0",
     "rank": 5.0,
     "name": "Dominica XXIV Post Pentecosten",
-    "color": "green",
+    "color": "white",
     "season": "ordinary",
     "commemoration": "11-04"
   },
@@ -23722,7 +23722,7 @@
     "winnerKey": "11-26",
     "rank": 1.1,
     "name": "S. Silvestri Abbatis",
-    "color": "green",
+    "color": "white",
     "season": "ordinary",
     "commemoration": null
   },
@@ -23755,7 +23755,7 @@
     "winnerKey": "11-29",
     "rank": 1.5,
     "name": "In Vigilia S. Andreæ Apostoli",
-    "color": "red",
+    "color": "violet",
     "season": "ordinary",
     "commemoration": null
   },
@@ -23810,7 +23810,7 @@
     "winnerKey": "12-04",
     "rank": 3.0,
     "name": "S. Petri Chrysologi Episcopi Confessoris et Ecclesiæ Doctoris",
-    "color": "violet",
+    "color": "white",
     "season": "advent",
     "commemoration": "adv1-2"
   },
@@ -24030,7 +24030,7 @@
     "winnerKey": "12-24",
     "rank": 6.1,
     "name": "In Vigilia Nativitatis Domini",
-    "color": "white",
+    "color": "violet",
     "season": "advent",
     "commemoration": "adv4-1"
   },
@@ -24063,7 +24063,7 @@
     "winnerKey": "12-27",
     "rank": 5.3,
     "name": "S. Joannis Apostoli et Evangelistæ",
-    "color": "red",
+    "color": "white",
     "season": "christmas",
     "commemoration": "nat27"
   },
@@ -24074,7 +24074,7 @@
     "winnerKey": "12-28",
     "rank": 5.2,
     "name": "Ss. Innocentium",
-    "color": "white",
+    "color": "violet",
     "season": "christmas",
     "commemoration": "nat28"
   },
@@ -24140,7 +24140,7 @@
     "winnerKey": "01-03",
     "rank": 3.1,
     "name": "In Octava S. Joannis Apostoli et Evangelistæ",
-    "color": "red",
+    "color": "white",
     "season": "christmas",
     "commemoration": "nat09"
   },
@@ -24151,7 +24151,7 @@
     "winnerKey": "01-04",
     "rank": 3.1,
     "name": "In Octava Ss. Innocentium",
-    "color": "white",
+    "color": "red",
     "season": "christmas",
     "commemoration": "nat10"
   },
@@ -24195,7 +24195,7 @@
     "winnerKey": "01-08",
     "rank": 5.6,
     "name": "Tertia die infra Octavam Epiphaniæ",
-    "color": "green",
+    "color": "white",
     "season": "ordinary",
     "commemoration": "epi1-2"
   },
@@ -24206,7 +24206,7 @@
     "winnerKey": "01-09",
     "rank": 5.6,
     "name": "Quarta die infra Octavam Epiphaniæ",
-    "color": "green",
+    "color": "white",
     "season": "ordinary",
     "commemoration": "epi1-3"
   },
@@ -24217,7 +24217,7 @@
     "winnerKey": "01-10",
     "rank": 5.6,
     "name": "Quinta die infra Octavam Epiphaniæ",
-    "color": "green",
+    "color": "white",
     "season": "ordinary",
     "commemoration": "epi1-4"
   },
@@ -24228,7 +24228,7 @@
     "winnerKey": "01-11",
     "rank": 5.6,
     "name": "Sexta die infra Octavam Epiphaniæ",
-    "color": "green",
+    "color": "white",
     "season": "ordinary",
     "commemoration": "epi1-5"
   },
@@ -24382,7 +24382,7 @@
     "winnerKey": "01-25",
     "rank": 4.0,
     "name": "In Conversione S. Pauli Apostoli",
-    "color": "red",
+    "color": "white",
     "season": "ordinary",
     "commemoration": "epi3-5"
   },
@@ -24613,7 +24613,7 @@
     "winnerKey": "02-15",
     "rank": 1.1,
     "name": "SS. Faustini et Jovitæ",
-    "color": "green",
+    "color": "red",
     "season": "ordinary",
     "commemoration": "epi6-5"
   },
@@ -24690,7 +24690,7 @@
     "winnerKey": "02-22",
     "rank": 4.0,
     "name": "In Cathedra S. Petri Apostoli Antiochiæ",
-    "color": "red",
+    "color": "white",
     "season": "pre-lent",
     "commemoration": "quadp1-5"
   },
@@ -24833,7 +24833,7 @@
     "winnerKey": "03-07",
     "rank": 3.0,
     "name": "S. Thomæ de Aquino Confessoris",
-    "color": "green",
+    "color": "white",
     "season": "lent",
     "commemoration": "quadp3-4"
   },
@@ -24844,7 +24844,7 @@
     "winnerKey": "03-08",
     "rank": 3.0,
     "name": "S. Joannis de Deo Confessoris",
-    "color": "green",
+    "color": "white",
     "season": "lent",
     "commemoration": "quadp3-5"
   },
@@ -24855,7 +24855,7 @@
     "winnerKey": "03-09",
     "rank": 3.0,
     "name": "S. Franciscæ Romanæ Viduæ",
-    "color": "green",
+    "color": "white",
     "season": "lent",
     "commemoration": "quadp3-6"
   },
@@ -24888,7 +24888,7 @@
     "winnerKey": "03-12",
     "rank": 3.0,
     "name": "S. Gregorii Papæ Confessoris et Ecclesiæ Doctoris",
-    "color": "violet",
+    "color": "white",
     "season": "lent",
     "commemoration": "quad1-2"
   },
@@ -24954,7 +24954,7 @@
     "winnerKey": "03-18",
     "rank": 3.0,
     "name": "S. Cyrilli Episcopi Hierosolymitani Confessoris et Ecclesiæ Doctoris",
-    "color": "violet",
+    "color": "white",
     "season": "lent",
     "commemoration": "quad2-1"
   },
@@ -24987,7 +24987,7 @@
     "winnerKey": "03-21",
     "rank": 4.0,
     "name": "S. Benedicti Abbatis",
-    "color": "violet",
+    "color": "white",
     "season": "lent",
     "commemoration": "quad2-4"
   },
@@ -25064,7 +25064,7 @@
     "winnerKey": "03-28",
     "rank": 2.2,
     "name": "S. Joannis a Capistrano Confessoris",
-    "color": "violet",
+    "color": "white",
     "season": "lent",
     "commemoration": "quad3-4"
   },
@@ -25119,7 +25119,7 @@
     "winnerKey": "04-02",
     "rank": 3.0,
     "name": "S. Francisci de Paula Confessoris",
-    "color": "violet",
+    "color": "white",
     "season": "lent",
     "commemoration": "quad4-2"
   },
@@ -25141,7 +25141,7 @@
     "winnerKey": "04-04",
     "rank": 3.0,
     "name": "S. Isidori Episcopi Confessoris et Ecclesiæ Doctoris",
-    "color": "violet",
+    "color": "white",
     "season": "lent",
     "commemoration": "quad4-4"
   },
@@ -25295,7 +25295,7 @@
     "winnerKey": "quad6-4",
     "rank": 7.0,
     "name": "Feria Quinta in Cœna Domini",
-    "color": "violet",
+    "color": "white",
     "season": "lent",
     "commemoration": null
   },
@@ -25460,7 +25460,7 @@
     "winnerKey": "05-03",
     "rank": 5.1,
     "name": "Inventione Sanctæ crucis",
-    "color": "white",
+    "color": "red",
     "season": "easter",
     "commemoration": "pasc1-5"
   },
@@ -25856,7 +25856,7 @@
     "winnerKey": "pasc6-6",
     "rank": 7.0,
     "name": "In vigilia Pentecostes",
-    "color": "white",
+    "color": "red",
     "season": "easter",
     "commemoration": null
   },
@@ -26010,7 +26010,7 @@
     "winnerKey": "pent01-6",
     "rank": 2.9,
     "name": "Sabbato infra octavam Corporis Christi",
-    "color": "green",
+    "color": "white",
     "season": "ordinary",
     "commemoration": "06-22"
   },
@@ -26021,7 +26021,7 @@
     "winnerKey": "pent02-0",
     "rank": 5.9,
     "name": "Dominica II. Post Pentecosten",
-    "color": "green",
+    "color": "white",
     "season": "ordinary",
     "commemoration": "06-23"
   },
@@ -26054,7 +26054,7 @@
     "winnerKey": "pent02-3",
     "rank": 2.9,
     "name": "Feria Quarta infra Octavam Corporis Christi",
-    "color": "green",
+    "color": "white",
     "season": "ordinary",
     "commemoration": "06-26"
   },
@@ -26065,7 +26065,7 @@
     "winnerKey": "pent02-4",
     "rank": 6.3,
     "name": "In Octava Sanctissimi Corporis Christi",
-    "color": "green",
+    "color": "white",
     "season": "ordinary",
     "commemoration": null
   },
@@ -26098,7 +26098,7 @@
     "winnerKey": "pent03-0",
     "rank": 5.0,
     "name": "Dominica III Post Pentecosten infra Octavam SSmi Cordis D.N.J.C",
-    "color": "green",
+    "color": "white",
     "season": "ordinary",
     "commemoration": "06-30"
   },
@@ -26109,7 +26109,7 @@
     "winnerKey": "07-01",
     "rank": 3.1,
     "name": "Pretiosissimi Sanguinis Domini Nostri Jesu Christi",
-    "color": "white",
+    "color": "red",
     "season": "ordinary",
     "commemoration": "pent03-1"
   },
@@ -26142,7 +26142,7 @@
     "winnerKey": "pent03-4",
     "rank": 2.1,
     "name": "Die VII infra Octavam SSmi Cordis Jesu",
-    "color": "green",
+    "color": "white",
     "season": "ordinary",
     "commemoration": null
   },
@@ -26230,7 +26230,7 @@
     "winnerKey": "07-12",
     "rank": 3.0,
     "name": "S. Joannis Gualberti Abbatis",
-    "color": "green",
+    "color": "white",
     "season": "ordinary",
     "commemoration": "pent04-5"
   },
@@ -26362,7 +26362,7 @@
     "winnerKey": "07-24",
     "rank": 1.5,
     "name": "In Vigilia S. Jacobi Ap.",
-    "color": "white",
+    "color": "violet",
     "season": "ordinary",
     "commemoration": "pent06-3"
   },
@@ -26593,7 +26593,7 @@
     "winnerKey": "08-14",
     "rank": 1.5,
     "name": "In Vigilia Assumptionis B.M.V.",
-    "color": "white",
+    "color": "violet",
     "season": "ordinary",
     "commemoration": "pent09-3"
   },
@@ -26637,7 +26637,7 @@
     "winnerKey": "pent10-0",
     "rank": 5.0,
     "name": "Dominica X Post Pentecosten",
-    "color": "green",
+    "color": "white",
     "season": "ordinary",
     "commemoration": null
   },
@@ -26758,7 +26758,7 @@
     "winnerKey": "08-29",
     "rank": 3.0,
     "name": "In Decollatione S. Joannis Baptistæ",
-    "color": "white",
+    "color": "red",
     "season": "ordinary",
     "commemoration": "pent11-4"
   },
@@ -26934,7 +26934,7 @@
     "winnerKey": "09-14",
     "rank": 4.0,
     "name": "In Exaltatione Sanctæ Crucis",
-    "color": "white",
+    "color": "red",
     "season": "ordinary",
     "commemoration": "pent13-6"
   },
@@ -26967,7 +26967,7 @@
     "winnerKey": "09-17",
     "rank": 3.0,
     "name": "Impressionis Stigmatum S. Francisci",
-    "color": "green",
+    "color": "white",
     "season": "ordinary",
     "commemoration": "pent14-2"
   },
@@ -27341,7 +27341,7 @@
     "winnerKey": "10-21",
     "rank": 1.1,
     "name": "S. Hilarionis Abbatis",
-    "color": "green",
+    "color": "white",
     "season": "ordinary",
     "commemoration": "pent19-1"
   },
@@ -27451,7 +27451,7 @@
     "winnerKey": "10-31",
     "rank": 1.5,
     "name": "In Vigilia Omnium Sanctorum",
-    "color": "white",
+    "color": "violet",
     "season": "ordinary",
     "commemoration": "pent20-4"
   },
@@ -27484,7 +27484,7 @@
     "winnerKey": "pent21-0",
     "rank": 5.0,
     "name": "Dominica XXI Post Pentecosten",
-    "color": "green",
+    "color": "white",
     "season": "ordinary",
     "commemoration": null
   },
@@ -27737,7 +27737,7 @@
     "winnerKey": "11-26",
     "rank": 1.1,
     "name": "S. Silvestri Abbatis",
-    "color": "green",
+    "color": "white",
     "season": "ordinary",
     "commemoration": "pent24-2"
   },
@@ -27770,7 +27770,7 @@
     "winnerKey": "11-29",
     "rank": 1.5,
     "name": "In Vigilia S. Andreæ Apostoli",
-    "color": "red",
+    "color": "violet",
     "season": "ordinary",
     "commemoration": "pent24-5"
   },
@@ -27825,7 +27825,7 @@
     "winnerKey": "12-04",
     "rank": 3.0,
     "name": "S. Petri Chrysologi Episcopi Confessoris et Ecclesiæ Doctoris",
-    "color": "violet",
+    "color": "white",
     "season": "advent",
     "commemoration": "adv1-3"
   },
@@ -28045,7 +28045,7 @@
     "winnerKey": "12-24",
     "rank": 6.1,
     "name": "In Vigilia Nativitatis Domini",
-    "color": "white",
+    "color": "violet",
     "season": "advent",
     "commemoration": "adv4-2"
   },
@@ -28078,7 +28078,7 @@
     "winnerKey": "12-27",
     "rank": 5.3,
     "name": "S. Joannis Apostoli et Evangelistæ",
-    "color": "red",
+    "color": "white",
     "season": "christmas",
     "commemoration": "nat27"
   },
@@ -28089,7 +28089,7 @@
     "winnerKey": "12-28",
     "rank": 5.2,
     "name": "Ss. Innocentium",
-    "color": "white",
+    "color": "violet",
     "season": "christmas",
     "commemoration": "nat28"
   },

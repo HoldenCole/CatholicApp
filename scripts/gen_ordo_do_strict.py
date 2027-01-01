@@ -5,6 +5,7 @@ winnerKey from the existing sanctoral index."""
 import json, re, unicodedata, datetime, sys
 sys.path.insert(0,"scripts")
 from gen_ordo_temporal import temporal_key, season_of_date
+from ordo_colours import colour_for
 
 def norm(s):
     s=unicodedata.normalize("NFD",s); s="".join(c for c in s if unicodedata.category(c)!="Mn").lower()
@@ -33,30 +34,6 @@ RANK_MAP={
     "iii. classis": lambda n,mmdd: 3.0,
     "iv. classis": lambda n,mmdd: 1.0,
 }
-# Color inference from DO title + class
-COLOR_KEYWORDS={
-    "martyr":"red","apostol":"red","evangel":"red","passione":"red","crucis":"red",
-    "innocen":"red","stephani":"red","laurenti":"red","joannis baptistæ":"red",
-    "pentecoste":"red","spiritus":"red",
-    "confess":"white","virgin":"white","purific":"white","nativitat":"white",
-    "assumpt":"white","concept":"white","corpus":"white","cordis":"white",
-    "dedic":"white","angeli":"white","michael":"red","raphael":"white",
-    "joseph":"white","annuntiat":"white","transf":"white","epiphan":"white",
-    "resurrect":"white","ascension":"white","trinit":"white","omni sancto":"white",
-    "defunct":"black","animarum":"black","requiem":"black",
-}
-
-def infer_color(name, season, cls_str):
-    nn=norm(name)
-    for kw,col in COLOR_KEYWORDS.items():
-        if kw in nn: return col
-    if "dominica" in nn:
-        return {"advent":"violet","lent":"violet","pre-lent":"violet","easter":"white","christmas":"white"}.get(season,"green")
-    if "feria" in nn or "sabbato" in nn:
-        return {"advent":"violet","lent":"violet","pre-lent":"violet","easter":"white","christmas":"white"}.get(season,"green")
-    if "ii. classis" in cls_str or "i. classis" in cls_str: return "white"
-    return "white"  # saints default
-
 def infer_rank(name, cls_str, season, mmdd):
     nn=norm(name)
     cls=cls_str.strip().rstrip(".")
@@ -127,7 +104,7 @@ def assemble(date_str, title, commem):
                 "rank":1.0,"name":name,"color":"white","season":season,"commemoration":tk}
     sanct=is_sanctoral_winner(name,nn,tkk or tk,mmdd,season)
     rank=infer_rank(name,cls,season,mmdd)
-    color=infer_color(name,season,cls)
+    color=None  # set by rule from the winner, in with_colour()
     # Resolve the index entry, allowing for DO dropping an "In Festo "/"Festum "
     # prefix that the source data carries (e.g. Christ the King).
     cnn = nn if nn in COMBINED else next(
@@ -165,6 +142,11 @@ def assemble(date_str, title, commem):
         entry["commemoration"]=mmdd if has_commem else None
         return entry
 
+def with_colour(date_str, entry):
+    """The colour by the rubrics, never by words in the title."""
+    entry["color"]=colour_for("1962", date_str, entry)
+    return entry
+
 def load_rows():
     rows={}
     for line in open("/tmp/ordo_gen/do_winners.tsv"):
@@ -176,7 +158,7 @@ if __name__=="__main__":
     rows=load_rows()
     ordo={}
     for date in sorted(rows):
-        ordo[date]=assemble(date,*rows[date])
+        ordo[date]=with_colour(date, assemble(date,*rows[date]))
     print(f"generated {len(ordo)} entries")
     # Quick winner distribution
     from collections import Counter
@@ -191,7 +173,7 @@ def write_ordo(dest_ios, dest_android):
     rows=load_rows()
     ordo={}
     for date in sorted(rows):
-        ordo[date]=assemble(date,*rows[date])
+        ordo[date]=with_colour(date, assemble(date,*rows[date]))
     json.dump(ordo, open(dest_ios,"w"), ensure_ascii=False, indent=2)
     json.dump(ordo, open(dest_android,"w"), ensure_ascii=False, indent=2)
     print(f"wrote {len(ordo)} entries to {dest_ios} + {dest_android}")

@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -30,6 +31,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.text.font.FontStyle
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.lampstandhq.introibo.data.model.ConfessionGuide
@@ -91,6 +93,7 @@ fun GuideReaderScreen(
                         text = guide.title,
                         style = type.pageTitle,
                         color = colors.ivory,
+                        textAlign = TextAlign.Center,
                         modifier = Modifier.padding(horizontal = 28.dp),
                     )
                     Text(
@@ -118,8 +121,9 @@ fun GuideReaderScreen(
                         Box(modifier = Modifier.fillMaxWidth()) {
                             Box(
                                 modifier = Modifier
-                                    .width(1.dp)
                                     .matchParentSize()
+                                    .wrapContentWidth(Alignment.Start)
+                                    .width(1.dp)
                                     .background(colors.sanctuaryRed.copy(alpha = 0.4f)),
                             )
                             Text(
