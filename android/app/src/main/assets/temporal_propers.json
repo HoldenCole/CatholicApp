@@ -16139,7 +16139,7 @@
     },
     "special_vespera_1": {
       "lat": "#Sabbato Sancto special Paschal Vespera\nPater noster, qui es in cælis, sanctificétur nomen tuum. Advéniat regnum tuum. Fiat volúntas tua, sicut in cælo et in terra. Panem nostrum quotidiánum da nobis hódie. Et dimítte nobis débita nostra, sicut et nos dimíttimus debitóribus nostris. Et ne nos indúcas in tentatiónem: sed líbera nos a malo. Amen.\n$Ave Maria\nAnt. Allelúja, Allelúja, Allelúja.",
-      "eng": "#Sabbato Sancto special Paschal Vespera\nOur Father, Who art in heaven, hallowed be Thy name. Thy kingdom come. Thy will be done on earth as it is in heaven. Give us this day our daily bread. And forgive us our trespasses, as we forgive those who trespass against us. And lead us not into temptation: but deliver us from evil. Amen.\n$Ave Maria\nAnt. Alleluia, alleluia, alleluia.\nAnt. Alleluia, alleluia, alleluia.\nAnt. And in the end of the sabbath, when it began to dawn towards the first day of the week, came Mary Magdalen and the other Mary, to see the sepulchre, alleluia.\nAnt. And in the end of the sabbath, when it began to dawn towards the first day of the week, came Mary Magdalen and the other Mary, to see the sepulchre, alleluia.\n\n℣. The Lord be with you. ℟. And with thy spirit.\nPour forth, O Lord, we beseech thee, the Spirit of thy love into our hearts, and by thy mercy make all them to be of one mind to whom Thou hast given to eat of thy mystic Passover.\nThrough our Lord Jesus Christ, Thy Son, Who liveth and reigneth with Thee in the unity of the Holy Ghost, God, world without end. Amen. eiusdem\n℣. The Lord be with you. ℟. And with thy spirit.\n\nV. Let us bless the Lord, alleluia, alleluia.\nR. Thanks be to God, alleluia, alleluia.\n$Fidelium animae\nOur Father, Who art in heaven, hallowed be Thy name. Thy kingdom come. Thy will be done on earth as it is in heaven. Give us this day our daily bread. And forgive us our trespasses, as we forgive those who trespass against us. And lead us not into temptation: but deliver us from evil. Amen.",
+      "eng": "#Sabbato Sancto special Paschal Vespera\nOur Father, Who art in heaven, hallowed be Thy name. Thy kingdom come. Thy will be done on earth as it is in heaven. Give us this day our daily bread. And forgive us our trespasses, as we forgive those who trespass against us. And lead us not into temptation: but deliver us from evil. Amen.\n$Ave Maria\nAnt. Alleluia, alleluia, alleluia.\nAnt. Alleluia, alleluia, alleluia.\nAnt. And in the end of the sabbath, when it began to dawn towards the first day of the week, came Mary Magdalen and the other Mary, to see the sepulchre, alleluia.\nAnt. And in the end of the sabbath, when it began to dawn towards the first day of the week, came Mary Magdalen and the other Mary, to see the sepulchre, alleluia.\n\n℣. The Lord be with you. ℟. And with thy spirit.\nPour forth, O Lord, we beseech thee, the Spirit of thy love into our hearts, and by thy mercy make all them to be of one mind to whom Thou hast given to eat of thy mystic Passover.\nThrough our Lord Jesus Christ, Thy Son, Who liveth and reigneth with Thee in the unity of the same Holy Ghost, God, world without end. Amen.\n℣. The Lord be with you. ℟. And with thy spirit.\n\nV. Let us bless the Lord, alleluia, alleluia.\nR. Thanks be to God, alleluia, alleluia.\n$Fidelium animae\nOur Father, Who art in heaven, hallowed be Thy name. Thy kingdom come. Thy will be done on earth as it is in heaven. Give us this day our daily bread. And forgive us our trespasses, as we forgive those who trespass against us. And lead us not into temptation: but deliver us from evil. Amen.",
       "type": "vr",
       "variationKey": "special_vespera_1"
     },
@@ -22069,8 +22069,8 @@
       "variationKey": "ant_1"
     },
     "oratio": {
-      "lat": "Deus, qui hodiérna die corda fidélium Sancti Spíritus illustratióne docuísti: da nobis in eódem Spíritu recta sápere; et de ejus semper consolatióne gaudére.\nPer Dóminum nostrum Jesum Christum, Fílium tuum: qui tecum vivit et regnat in unitáte Spíritus Sancti, Deus, per ómnia sǽcula sæculórum. Amen. eiusdem",
-      "eng": "O God, Who on this day didst teach the hearts of thy faithful people, by the sending to them the light of thine Holy Spirit, grant us by the same Spirit to have a right judgment in all things, and evermore to rejoice in His holy comfort.\nThrough our Lord Jesus Christ, Thy Son, Who liveth and reigneth with Thee in the unity of the Holy Ghost, God, world without end. Amen. eiusdem",
+      "lat": "Deus, qui hodiérna die corda fidélium Sancti Spíritus illustratióne docuísti: da nobis in eódem Spíritu recta sápere; et de ejus semper consolatióne gaudére.\nPer Dóminum nostrum Jesum Christum, Fílium tuum: qui tecum vivit et regnat in unitáte ejúsdem Spíritus Sancti, Deus, per ómnia sǽcula sæculórum. Amen.",
+      "eng": "O God, Who on this day didst teach the hearts of thy faithful people, by the sending to them the light of thine Holy Spirit, grant us by the same Spirit to have a right judgment in all things, and evermore to rejoice in His holy comfort.\nThrough our Lord Jesus Christ, Thy Son, Who liveth and reigneth with Thee in the unity of the same Holy Ghost, God, world without end. Amen.",
       "type": "collect",
       "variationKey": "oratio"
     },
@@ -22641,8 +22641,8 @@
   },
   "pasc7-1": {
     "oratio": {
-      "lat": "Deus, qui Apóstolis tuis Sanctum dedísti Spíritum: concéde plebi tuæ piæ petitiónis efféctum; ut, quibus dedísti fidem, largiáris et pacem.\nPer Dóminum nostrum Jesum Christum, Fílium tuum: qui tecum vivit et regnat in unitáte Spíritus Sancti, Deus, per ómnia sǽcula sæculórum. Amen. eiusdem",
-      "eng": "O God, Who didst give thine Holy Spirit unto thine Apostles, grant unto thy people the effectual fruit of their godly supplications, and as Thou hast given them faith, give them also peace.\nThrough our Lord Jesus Christ, Thy Son, Who liveth and reigneth with Thee in the unity of the Holy Ghost, God, world without end. Amen. eiusdem",
+      "lat": "Deus, qui Apóstolis tuis Sanctum dedísti Spíritum: concéde plebi tuæ piæ petitiónis efféctum; ut, quibus dedísti fidem, largiáris et pacem.\nPer Dóminum nostrum Jesum Christum, Fílium tuum: qui tecum vivit et regnat in unitáte ejúsdem Spíritus Sancti, Deus, per ómnia sǽcula sæculórum. Amen.",
+      "eng": "O God, Who didst give thine Holy Spirit unto thine Apostles, grant unto thy people the effectual fruit of their godly supplications, and as Thou hast given them faith, give them also peace.\nThrough our Lord Jesus Christ, Thy Son, Who liveth and reigneth with Thee in the unity of the same Holy Ghost, God, world without end. Amen.",
       "type": "collect",
       "variationKey": "oratio"
     },
@@ -22691,8 +22691,8 @@
   },
   "pasc7-2": {
     "oratio": {
-      "lat": "Adsit nobis, quǽsumus, Dómine, virtus Spíritus Sancti: quæ et corda nostra cleménter expúrget, et ab ómnibus tueátur advérsis.\nPer Dóminum nostrum Jesum Christum, Fílium tuum: qui tecum vivit et regnat in unitáte Spíritus Sancti, Deus, per ómnia sǽcula sæculórum. Amen. eiusdem",
-      "eng": "O Lord, we beseech thee, that thy Holy Spirit may dwell in us in much power, mercifully cleansing our hearts, and shielding us from all things hurtful.\nThrough our Lord Jesus Christ, Thy Son, Who liveth and reigneth with Thee in the unity of the Holy Ghost, God, world without end. Amen. eiusdem",
+      "lat": "Adsit nobis, quǽsumus, Dómine, virtus Spíritus Sancti: quæ et corda nostra cleménter expúrget, et ab ómnibus tueátur advérsis.\nPer Dóminum nostrum Jesum Christum, Fílium tuum: qui tecum vivit et regnat in unitáte ejúsdem Spíritus Sancti, Deus, per ómnia sǽcula sæculórum. Amen.",
+      "eng": "O Lord, we beseech thee, that thy Holy Spirit may dwell in us in much power, mercifully cleansing our hearts, and shielding us from all things hurtful.\nThrough our Lord Jesus Christ, Thy Son, Who liveth and reigneth with Thee in the unity of the same Holy Ghost, God, world without end. Amen.",
       "type": "collect",
       "variationKey": "oratio"
     },
@@ -22741,8 +22741,8 @@
   },
   "pasc7-3": {
     "oratio": {
-      "lat": "Mentes nostras, quǽsumus, Dómine, Paráclitus, qui a te procédit, illúminet: et indúcat in omnem, sicut tuus promísit Fílius, veritátem:\nQui tecum vivit et regnat in unitáte Spíritus Sancti, Deus, per ómnia sǽcula sæculórum. Amen. eiusdem",
-      "eng": "O Lord, we beseech thee, that the Comforter, Which proceeded from thee, may enlighten our minds, and lead us into all truth, even as thy Son hath promised unto us.\nWho liveth and reigneth with Thee in the unity of the Holy Ghost, God, world without end. Amen. eiusdem",
+      "lat": "Mentes nostras, quǽsumus, Dómine, Paráclitus, qui a te procédit, illúminet: et indúcat in omnem, sicut tuus promísit Fílius, veritátem:\nQui tecum vivit et regnat in unitáte ejúsdem Spíritus Sancti, Deus, per ómnia sǽcula sæculórum. Amen.",
+      "eng": "O Lord, we beseech thee, that the Comforter, Which proceeded from thee, may enlighten our minds, and lead us into all truth, even as thy Son hath promised unto us.\nWho liveth and reigneth with Thee in the unity of the same Holy Ghost, God, world without end. Amen.",
       "type": "collect",
       "variationKey": "oratio"
     },
@@ -22791,10 +22791,10 @@
   },
   "pasc7-4": {
     "oratio": {
-      "lat": "Deus, qui hodiérna die corda fidélium Sancti Spíritus illustratióne docuísti: da nobis in eódem Spíritu recta sápere; et de ejus semper consolatióne gaudére.\nPer Dóminum nostrum Jesum Christum, Fílium tuum: qui tecum vivit et regnat in unitáte Spíritus Sancti, Deus, per ómnia sǽcula sæculórum. Amen. eiusdem",
+      "lat": "Deus, qui hodiérna die corda fidélium Sancti Spíritus illustratióne docuísti: da nobis in eódem Spíritu recta sápere; et de ejus semper consolatióne gaudére.\nPer Dóminum nostrum Jesum Christum, Fílium tuum: qui tecum vivit et regnat in unitáte ejúsdem Spíritus Sancti, Deus, per ómnia sǽcula sæculórum. Amen.",
       "type": "collect",
       "variationKey": "oratio",
-      "eng": "O God, Who on this day didst teach the hearts of thy faithful people, by the sending to them the light of thine Holy Spirit, grant us by the same Spirit to have a right judgment in all things, and evermore to rejoice in His holy comfort.\nThrough our Lord Jesus Christ, thy Son, who liveth and reigneth with thee in the unity of the Holy Ghost, God, world without end. Amen."
+      "eng": "O God, Who on this day didst teach the hearts of thy faithful people, by the sending to them the light of thine Holy Spirit, grant us by the same Spirit to have a right judgment in all things, and evermore to rejoice in His holy comfort.\nThrough our Lord Jesus Christ, thy Son, who liveth and reigneth with thee in the unity of the same Holy Ghost, God, world without end. Amen."
     },
     "lectio1": {
       "lat": "Léctio sancti Evangélii secúndum Lucam\nIn illo témpore: Convocátis Jesus duódecim Apóstolis, dedit illis virtútem et potestátem super ómnia dæmónia, et ut languóres curárent. Et réliqua.\nHomilía sancti Ambrósii Epíscopi\nQualis débeat esse, qui evangelízat regnum Dei, præcéptis evangélicis designátur: ut sine virga, sine pera, sine calceaménto, sine pane, sine pecúnia, hoc est, subsídii sæculáris adminícula non requírens, fidéque tutus, putet sibi quo minus ea requírat, magis posse suppétere. Quæ possunt, qui volunt, ad eum deriváre tractátum, ut spiritálem tantúmmodo locus iste formáre videátur afféctum: qui velut induméntum quoddam videátur córporis exuísse, non solum potestáte rejécta contemptísque divítiis, sed étiam carnis ipsíus illécebris abdicátis. Quibus primo ómnium datur pacis atque constántiæ generále mandátum, ut pacem ferant, constántiam servent, hospitális necessitúdinis jura custódiant: aliénum a prædicatóre regni cæléstis ástruens cursitáre per domos, et inviolábilis hospítii jura mutáre.",
@@ -22841,8 +22841,8 @@
   },
   "pasc7-5": {
     "oratio": {
-      "lat": "Da, quǽsumus, Ecclésiæ tuæ, miséricors Deus: ut, Sancto Spíritu congregáta, hostíli nullátenus incursióne turbétur.\nPer Dóminum nostrum Jesum Christum, Fílium tuum: qui tecum vivit et regnat in unitáte Spíritus Sancti, Deus, per ómnia sǽcula sæculórum. Amen. eiusdem",
-      "eng": "O most merciful God, we beseech thee to grant unto thy Church that, forasmuch as she is gathered together in the Holy Ghost, no assaults of her enemies may be able to trouble her.\nThrough our Lord Jesus Christ, Thy Son, Who liveth and reigneth with Thee in the unity of the Holy Ghost, God, world without end. Amen. eiusdem",
+      "lat": "Da, quǽsumus, Ecclésiæ tuæ, miséricors Deus: ut, Sancto Spíritu congregáta, hostíli nullátenus incursióne turbétur.\nPer Dóminum nostrum Jesum Christum, Fílium tuum: qui tecum vivit et regnat in unitáte ejúsdem Spíritus Sancti, Deus, per ómnia sǽcula sæculórum. Amen.",
+      "eng": "O most merciful God, we beseech thee to grant unto thy Church that, forasmuch as she is gathered together in the Holy Ghost, no assaults of her enemies may be able to trouble her.\nThrough our Lord Jesus Christ, Thy Son, Who liveth and reigneth with Thee in the unity of the same Holy Ghost, God, world without end. Amen.",
       "type": "collect",
       "variationKey": "oratio"
     },
@@ -22891,8 +22891,8 @@
   },
   "pasc7-6": {
     "oratio": {
-      "lat": "Méntibus nostris, quǽsumus, Dómine, Spíritum Sanctum benígnus infúnde: cujus et sapiéntia cónditi sumus, et providéntia gubernámur.\nPer Dóminum nostrum Jesum Christum, Fílium tuum: qui tecum vivit et regnat in unitáte Spíritus Sancti, Deus, per ómnia sǽcula sæculórum. Amen. eiusdem",
-      "eng": "We beseech Thee, O Lord, mercifully to pour into our hearts Thy Holy Spirit, by Whose Wisdom we have been created, and by Whose Providence all our ways are ordered.\nThrough our Lord Jesus Christ, Thy Son, Who liveth and reigneth with Thee in the unity of the Holy Ghost, God, world without end. Amen. eiusdem",
+      "lat": "Méntibus nostris, quǽsumus, Dómine, Spíritum Sanctum benígnus infúnde: cujus et sapiéntia cónditi sumus, et providéntia gubernámur.\nPer Dóminum nostrum Jesum Christum, Fílium tuum: qui tecum vivit et regnat in unitáte ejúsdem Spíritus Sancti, Deus, per ómnia sǽcula sæculórum. Amen.",
+      "eng": "We beseech Thee, O Lord, mercifully to pour into our hearts Thy Holy Spirit, by Whose Wisdom we have been created, and by Whose Providence all our ways are ordered.\nThrough our Lord Jesus Christ, Thy Son, Who liveth and reigneth with Thee in the unity of the same Holy Ghost, God, world without end. Amen.",
       "type": "collect",
       "variationKey": "oratio"
     },

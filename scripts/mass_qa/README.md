@@ -46,9 +46,17 @@ day by day, for a liturgical year.
    written by `do_missa.py --out`) and is idempotent. The calendars themselves
    are built by `scripts/build_ordo_older.py`.
 
+7. `build_commemorations.py EV_DIR` writes `mass_commemorations*.json`, the
+   second prayers of every day in the three books, from renders of every day
+   (`EV_DIR/<version>`; its heading has the details), with `commemoration_names.py` (the names in Latin,
+   English, Spanish and French) and `commemoration_texts.py` (our own
+   translations and corrections). It also gives an ending to the prayers of the
+   Masses that had none, and fills the texts without a translation. Idempotent.
+
 Categories: structural (psalm42, versiculi, aufer, introit_gp, gloria, credo,
 preface, communicantes, hanc, lavabo_gp, agnus_req, qui_dixisti, dismissal,
-blessing, last_gospel, leonine), chant shape, Ember lessons, commemorations,
+blessing, last_gospel, leonine), chant shape, Ember lessons, second prayers
+(second_prayers_number, _text, _endings),
 and `text_*` (word-sequence similarity < 0.80 per proper). Some differences are
 deliberate (see the comments in `MassPlan`); DO also uses a few prefaces
 the 1962 Missal does not have (Advent, Dedication, St John Baptist,

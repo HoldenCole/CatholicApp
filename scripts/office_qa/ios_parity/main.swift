@@ -138,6 +138,9 @@ if let massDir = env["MASS_JSON_DIR"] {
                         return ["kind": "proper", "part": "\(part)", "lat": t.lat, "eng": t.eng]
                     case .reading(let part, let r):
                         return ["kind": "reading", "part": "\(part)", "lat": r.lat, "eng": r.eng, "ref": r.ref]
+                    case .added(let part, let a):
+                        return ["kind": "added", "part": "\(part)", "lat": a.text.lat, "eng": a.text.eng,
+                                "name": a.name.lat, "nameEng": a.name.eng, "link": "\(a.link)"]
                     }
                 }
             }

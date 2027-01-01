@@ -2,6 +2,7 @@ package com.lampstandhq.introibo.data.content
 
 import com.lampstandhq.introibo.data.liturgical.LiturgicalContext
 import com.lampstandhq.introibo.data.liturgical.LiturgicalSeason
+import com.lampstandhq.introibo.data.model.AddedPrayer
 import com.lampstandhq.introibo.data.model.MassProper
 import com.lampstandhq.introibo.data.model.MissalSection
 import com.lampstandhq.introibo.data.model.OrdoEntry
@@ -29,6 +30,8 @@ sealed class MassStep {
     data class Ordinary(val section: MissalSection, val canon: Boolean = false) : MassStep()
     data class Proper(val part: MassPart, val text: ProperText) : MassStep()
     data class Reading(val part: MassPart, val reading: ProperReading) : MassStep()
+    /** A commemoration or other second prayer after the Collect, Secret or Postcommunion. */
+    data class Added(val part: MassPart, val prayer: AddedPrayer) : MassStep()
 }
 
 /**
@@ -432,6 +435,57 @@ object MassPlan {
         return out
     }
 
+    /**
+     * The day's own prayer and the second prayers after it. The first keeps its
+     * conclusion, unless the next is said under one conclusion with it; of the
+     * others only the last has one (Rubricae generales 1960, nn. 436-437, 446),
+     * and with it the one that may be said in its place.
+     */
+    private fun prayers(d: Day, part: MassPart, own: ProperText): List<MassStep> {
+        val table = ContentStore.massCommemorations()
+        val ids = table.days[d.rite.rawValue]?.get(d.ctx.date.toString())?.split(" ").orEmpty()
+        val added = ids.mapNotNull { sign -> table.prayers[sign.trimStart('&', '|', '?')]?.let { sign[0] to it } }
+        if (added.isEmpty()) return listOf(MassStep.Proper(part, own))
+        val joined = added[0].first == '&'
+        val out = mutableListOf<MassStep>(MassStep.Proper(part, if (joined) withoutConclusion(own) else own))
+        added.forEachIndexed { i, (sign, p) ->
+            val t = when (part) {
+                MassPart.SECRET -> p.secreta
+                MassPart.POSTCOMMUNION -> p.postcommunio
+                else -> p.oratio
+            }
+            val last = i == added.lastIndex || sign == '&' || (i == added.lastIndex - 1 && added[i + 1].first == '|')
+            val end = if (last) table.conclusions[t.end] else null
+            out.add(MassStep.Added(part, AddedPrayer(
+                name = p.name,
+                text = ProperText(
+                    lat = if (end == null) closed(t.lat) else t.lat + "\n" + end.lat,
+                    eng = if (end == null) closed(t.eng) else t.eng + "\n" + end.eng,
+                ),
+                common = p.common,
+                link = when (sign) {
+                    '&' -> AddedPrayer.Link.ONE_CONCLUSION
+                    '|' -> AddedPrayer.Link.OR
+                    '?' -> AddedPrayer.Link.AD_LIBITUM
+                    else -> AddedPrayer.Link.NONE
+                },
+            )))
+        }
+        return out
+    }
+
+    /** A prayer without its last line, the conclusion. */
+    private fun withoutConclusion(t: ProperText): ProperText = t.copy(
+        lat = closed(t.lat.trimEnd().substringBeforeLast("\n")),
+        eng = closed(t.eng.trimEnd().substringBeforeLast("\n")),
+    )
+
+    /** A prayer that leads on to its conclusion ("liberémur:") ends in a full stop without it. */
+    private fun closed(s: String): String {
+        val t = s.trimEnd(' ', ':', ';', ',')
+        return if (t.length < s.length || t.lastOrNull()?.isLetter() == true) "$t." else s
+    }
+
     fun steps(proper: MassProper, ctx: LiturgicalContext, rite: MissalRite, showLeonine: Boolean): List<MassStep> {
         val d = Day(proper, ctx, rite, ContentStore.ordoForDate(ctx.date, rite))
         return steps(d, showLeonine)
@@ -466,13 +520,20 @@ object MassPlan {
         }
         ord("kyrie")
         if (gloria(d)) ord("gloria")
-        out.add(MassStep.Proper(MassPart.COLLECT, p.collect))
         // Ember days: the lessons before the Epistle, each with its chant and
-        // the collect that follows it.
-        p.lessons?.forEach { l ->
+        // the collect that follows it. The second prayers come after the last
+        // collect, before the Epistle (n. 442).
+        val lessons = p.lessons.orEmpty()
+        val lastCollect = lessons.indexOfLast { it.collect != null }
+        if (lastCollect < 0) out.addAll(prayers(d, MassPart.COLLECT, p.collect))
+        else out.add(MassStep.Proper(MassPart.COLLECT, p.collect))
+        lessons.forEachIndexed { i, l ->
             out.add(MassStep.Reading(MassPart.LESSON, l.lesson))
             l.chant?.let { out.add(MassStep.Proper(if (l.hymn) MassPart.HYMN else MassPart.GRADUAL, it)) }
-            l.collect?.let { out.add(MassStep.Proper(MassPart.COLLECT, it)) }
+            l.collect?.let {
+                if (i == lastCollect) out.addAll(prayers(d, MassPart.COLLECT, it))
+                else out.add(MassStep.Proper(MassPart.COLLECT, it))
+            }
         }
         out.add(MassStep.Reading(MassPart.EPISTLE, epistle))
         p.gradual?.let { out.add(MassStep.Proper(MassPart.GRADUAL, it)) }
@@ -485,7 +546,7 @@ object MassPlan {
         // No Offertory antiphon at the Vigil.
         if (!vigil) out.add(MassStep.Proper(MassPart.OFFERTORY, p.offertory))
         ord("offertory_prayers") { if (d.passiontideOfSeason || d.requiem) withoutLavaboGloria(it) else it }
-        out.add(MassStep.Proper(MassPart.SECRET, p.secret))
+        out.addAll(prayers(d, MassPart.SECRET, p.secret))
 
         ord(prefaceSlug(d))
         ord("sanctus")
@@ -514,7 +575,7 @@ object MassPlan {
         // At the Vigil, Lauds of Easter take the place of the Communion antiphon.
         if (!vigil) out.add(MassStep.Proper(MassPart.COMMUNION, p.communion))
         ord("ablutiones")
-        out.add(MassStep.Proper(MassPart.POSTCOMMUNION, p.postcommunion))
+        out.addAll(prayers(d, MassPart.POSTCOMMUNION, p.postcommunion))
         // Lenten ferias: the Prayer over the People.
         p.superPopulum?.let { out.add(MassStep.Proper(MassPart.SUPER_POPULUM, it)) }
 

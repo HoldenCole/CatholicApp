@@ -6,6 +6,25 @@ enum MassPartName {
     static func of(_ id: String, _ en: String) -> String {
         ContentStore.shared.uiString("missal.part.\(id)", en)
     }
+    /// The heading of a second prayer: "Commemoratio · Commemoration", or the prayer's own name.
+    static func heading(_ p: AddedPrayer) -> (lat: String, eng: String) {
+        if !p.common { return ("Commemoratio", of("commemoration", "Commemoration")) }
+        if case .or = p.link { return ("vel \(p.name.lat)", "\(of("or", "or")) \(p.name.eng)") }
+        return (p.name.lat, p.name.eng)
+    }
+
+    /// What stands under that heading: whose commemoration it is, and how it is said.
+    static func underHeading(_ p: AddedPrayer) -> [(lat: String, eng: String)] {
+        var out: [(lat: String, eng: String)] = []
+        if !p.common { out.append((p.name.lat, p.name.eng)) }
+        switch p.link {
+        case .oneConclusion: out.append(("sub una conclusióne", of("one_conclusion", "under one conclusion")))
+        case .adLibitum: out.append(("tértia ad líbitum", of("ad_libitum", "the third, at the priest’s choice")))
+        case .or, .none: break
+        }
+        return out
+    }
+
     static var introit: String { of("introit", "Introit") }
     static var collect: String { of("collect", "Collect") }
     static var lesson: String { of("lesson", "Lesson") }

@@ -78,6 +78,17 @@ final class ContentStore {
         officeLessonsData = v
         return v
     }
+    /// The commemorations and other second prayers of the Mass, loaded with the first Mass shown.
+    @ObservationIgnored private var massCommemorationsData: MassCommemorations?
+    func massCommemorations() -> MassCommemorations {
+        if let d = massCommemorationsData { return d }
+        var v = load("mass_commemorations", as: MassCommemorations.self) ?? MassCommemorations()
+        if vernacular != .english, let es = loadOverlay("mass_commemorations", as: MassCommemorationsES.self) {
+            v = v.overlaid(with: es)
+        }
+        massCommemorationsData = v
+        return v
+    }
     private func officeDoxologies() -> OfficeDoxologies {
         if let d = officeDoxologiesData { return d }
         let v = load("office_doxologies", as: OfficeDoxologies.self) ?? OfficeDoxologies()
@@ -402,6 +413,7 @@ final class ContentStore {
             officePropersCache.removeAll()
             officeOrdoCache.removeAll()
             officeLessonsESData = nil
+            massCommemorationsData = nil
             mysterySets       = load("mysteries", as: [MysterySetData].self) ?? []
             rosaryPrayers     = load("rosary_prayers", as: [RosaryPrayer].self) ?? []
         }

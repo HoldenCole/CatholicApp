@@ -18,6 +18,8 @@ enum MassStep {
     case ordinary(MissalSection, canon: Bool)
     case proper(MassPart, ProperText)
     case reading(MassPart, ProperReading)
+    /// A commemoration or other second prayer after the Collect, Secret or Postcommunion.
+    case added(MassPart, AddedPrayer)
 }
 
 /// The rubrics that assemble the Mass of a day from the Ordinary
@@ -433,6 +435,64 @@ enum MassPlan {
         return out
     }
 
+    /// The day's own prayer and the second prayers after it. The first keeps its
+    /// conclusion, unless the next is said under one conclusion with it; of the
+    /// others only the last has one (Rubricae generales 1960, nn. 436-437, 446),
+    /// and with it the one that may be said in its place.
+    private static func prayers(_ d: Day, _ part: MassPart, _ own: ProperText) -> [MassStep] {
+        let table = ContentStore.shared.massCommemorations()
+        let c = Calendar.liturgical.dateComponents([.year, .month, .day], from: d.ctx.date)
+        let key = String(format: "%04d-%02d-%02d", c.year ?? 0, c.month ?? 0, c.day ?? 0)
+        let ids = table.days[d.rite.rawValue]?[key]?.split(separator: " ") ?? []
+        let added = ids.compactMap { sign -> (sign: Character, prayer: SecondPrayers)? in
+            let id = String(sign.drop { "&|?".contains($0) })
+            guard let p = table.prayers[id], let first = sign.first else { return nil }
+            return (sign: first, prayer: p)
+        }
+        guard let first = added.first else { return [.proper(part, own)] }
+        var out: [MassStep] = [.proper(part, first.sign == "&" ? withoutConclusion(own) : own)]
+        for (i, a) in added.enumerated() {
+            let t: SecondPrayer
+            switch part {
+            case .secret: t = a.prayer.secreta
+            case .postcommunion: t = a.prayer.postcommunio
+            default: t = a.prayer.oratio
+            }
+            let last = i == added.count - 1 || a.sign == "&" || (i == added.count - 2 && added[i + 1].sign == "|")
+            let end = last ? table.conclusions[t.end] : nil
+            let link: AddedPrayer.Link
+            switch a.sign {
+            case "&": link = .oneConclusion
+            case "|": link = .or
+            case "?": link = .adLibitum
+            default: link = .none
+            }
+            out.append(.added(part, AddedPrayer(
+                name: a.prayer.name,
+                text: ProperText(lat: end.map { t.lat + "\n" + $0.lat } ?? closed(t.lat),
+                                 eng: end.map { t.eng + "\n" + $0.eng } ?? closed(t.eng)),
+                common: a.prayer.common ?? false,
+                link: link)))
+        }
+        return out
+    }
+
+    /// A prayer without its last line, the conclusion.
+    private static func withoutConclusion(_ t: ProperText) -> ProperText {
+        func cut(_ s: String) -> String {
+            let lines = s.trimmingCharacters(in: .whitespacesAndNewlines).components(separatedBy: "\n")
+            return lines.count > 1 ? lines.dropLast().joined(separator: "\n") : s
+        }
+        return ProperText(lat: closed(cut(t.lat)), eng: closed(cut(t.eng)), ref: t.ref)
+    }
+
+    /// A prayer that leads on to its conclusion ("liberémur:") ends in a full stop without it.
+    private static func closed(_ s: String) -> String {
+        var t = Substring(s)
+        while let c = t.last, " :;,".contains(c) { t = t.dropLast() }
+        return t.count < s.count || t.last?.isLetter == true ? t + "." : s
+    }
+
     static func steps(proper: MassProper, ctx: LiturgicalContext, rite: MissalRite, showLeonine: Bool) -> [MassStep] {
         let ordo = ContentStore.shared.ordoForDate(ctx.date, rite: rite)
         return steps(Day(proper: proper, ctx: ctx, rite: rite, ordo: ordo), showLeonine: showLeonine)
@@ -472,13 +532,16 @@ enum MassPlan {
         }
         ord("kyrie")
         if gloria(d) { ord("gloria") }
-        out.append(.proper(.collect, p.collect))
         // Ember days: the lessons before the Epistle, each with its chant and
-        // the collect that follows it.
-        for l in p.lessons ?? [] {
+        // the collect that follows it. The second prayers come after the last
+        // collect, before the Epistle (n. 442).
+        let lessons = p.lessons ?? []
+        let lastCollect = lessons.lastIndex { $0.collect != nil }
+        out += lastCollect == nil ? prayers(d, .collect, p.collect) : [.proper(.collect, p.collect)]
+        for (i, l) in lessons.enumerated() {
             out.append(.reading(.lesson, l.lesson))
             if let c = l.chant { out.append(.proper(l.hymn ? .hymn : .gradual, c)) }
-            if let c = l.collect { out.append(.proper(.collect, c)) }
+            if let c = l.collect { out += i == lastCollect ? prayers(d, .collect, c) : [.proper(.collect, c)] }
         }
         out.append(.reading(.epistle, epistle))
         if let g = p.gradual { out.append(.proper(.gradual, g)) }
@@ -491,7 +554,7 @@ enum MassPlan {
         // No Offertory antiphon at the Vigil.
         if !vigil { out.append(.proper(.offertory, p.offertory)) }
         ord("offertory_prayers") { (d.passiontideOfSeason || d.requiem) ? withoutLavaboGloria($0) : $0 }
-        out.append(.proper(.secret, p.secret))
+        out += prayers(d, .secret, p.secret)
 
         ord(prefaceSlug(d))
         ord("sanctus")
@@ -526,7 +589,7 @@ enum MassPlan {
         // At the Vigil, Lauds of Easter take the place of the Communion antiphon.
         if !vigil { out.append(.proper(.communion, p.communion)) }
         ord("ablutiones")
-        out.append(.proper(.postcommunion, p.postcommunion))
+        out += prayers(d, .postcommunion, p.postcommunion)
         // Lenten ferias: the Prayer over the People.
         if let sp = p.superPopulum { out.append(.proper(.superPopulum, sp)) }
 

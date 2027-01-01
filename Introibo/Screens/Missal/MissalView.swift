@@ -152,6 +152,8 @@ struct MissalView: View {
             properSection(Self.latinLabel(part), subtitle: Self.partName(part), text: text)
         case .reading(let part, let reading):
             readingSection(Self.latinLabel(part), subtitle: Self.partName(part), reading: reading)
+        case .added(_, let prayer):
+            addedPrayerSection(prayer)
         }
     }
 
@@ -188,6 +190,11 @@ struct MissalView: View {
             case .reading(let part, let reading):
                 return MassShareItem.properText(label: "\(Self.latinLabel(part)) · \(Self.partName(part))",
                                                 lat: reading.lat.strippingEm, eng: reading.eng.strippingEm, ref: reading.ref)
+            case .added(_, let prayer):
+                let h = MassPartName.heading(prayer)
+                return MassShareItem.properText(label: "\(h.lat)  ·  \(h.eng)",
+                                                lat: prayer.text.lat.strippingEm, eng: prayer.text.eng.strippingEm,
+                                                ref: MassPartName.underHeading(prayer).map { "\($0.lat) · \($0.eng)" }.joined(separator: "; "))
             }
         }
     }
@@ -338,6 +345,39 @@ struct MissalView: View {
                 .frame(width: 2)
             , alignment: .leading
         )
+    }
+
+    /// A commemoration or other second prayer, under the Collect, Secret or Postcommunion.
+    private func addedPrayerSection(_ prayer: AddedPrayer) -> some View {
+        VStack(alignment: .leading, spacing: 2) {
+            Text(oneLine(MassPartName.heading(prayer)))
+                .smallLabel(color: Color.sanctuaryRed)
+            ForEach(Array(MassPartName.underHeading(prayer).enumerated()), id: \.offset) { _, line in
+                Text(oneLine(line))
+                    .appFont(.captionSm)
+                    .italic()
+                    .foregroundStyle(Color.secondaryText)
+            }
+            BilingualLine(lat: prayer.text.lat, eng: prayer.text.eng, sideBySide: true)
+                .padding(.top, 4)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(.vertical, 4)
+        .padding(.leading, 4)
+        .overlay(
+            Rectangle()
+                .fill(Color.sanctuaryRed.opacity(0.15))
+                .frame(width: 2)
+            , alignment: .leading
+        )
+    }
+
+    private func oneLine(_ t: (lat: String, eng: String)) -> String {
+        switch mode {
+        case .latinOnly: return t.lat
+        case .vernacular: return t.eng
+        case .both: return "\(t.lat) · \(t.eng)"
+        }
     }
 
     private func readingSection(_ latin: String, subtitle: String, reading: ProperReading) -> some View {

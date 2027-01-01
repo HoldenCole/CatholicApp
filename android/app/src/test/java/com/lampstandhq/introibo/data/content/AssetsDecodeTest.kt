@@ -195,6 +195,11 @@ class AssetsDecodeTest {
         check("office_names_fr.json", { decode<Map<String, String>>("office_names_fr.json") }) { it.isNotEmpty() }
         check("ordo_names_fr.json", { decode<Map<String, String>>("ordo_names_fr.json") }) { it.size > 900 }
         check("psalter_fr.json", { decode<Map<String, kotlinx.serialization.json.JsonObject>>("psalter_fr.json") }) { it.size > 150 }
+        val seconds = decode<com.lampstandhq.introibo.data.model.MassCommemorations>("mass_commemorations.json")
+        check("mass_commemorations.json", { seconds }) { it.prayers.size > 400 && it.days.size == 3 }
+        for (code in listOf("es", "fr")) check("mass_commemorations_$code.json", {
+            decode<com.lampstandhq.introibo.data.model.MassCommemorationsES>("mass_commemorations_$code.json")
+        }) { it.prayers.keys == seconds.prayers.keys }
         check("missal_propers_fr.json", { decode<Map<String, Map<String, String>>>("missal_propers_fr.json") }) { it.size > 500 }
         check("missal_readings_fr.json", { decode<Map<String, Map<String, String>>>("missal_readings_fr.json") }) { it.size > 500 }
         check("missal_fr.json", { decode<Map<String, kotlinx.serialization.json.JsonObject>>("missal_fr.json") }) { it.size == 48 }

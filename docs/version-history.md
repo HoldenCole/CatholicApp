@@ -55,6 +55,10 @@ is part of 1.5.
   nor do the opening words of the Hours, the confession guide and the examen.
 - **Liber is now in the Schola tab**, at the foot of the page; "Liber" at
   the top of the page goes to it.
+- **The second prayers at Mass.** The commemorations now follow the Collect,
+  the Secret and the Postcommunion, in the 1962, 1955 and pre-1955 books and in
+  the three languages; before 1955 also the prayers of the season. About ninety
+  prayers of the Saints that stopped without their ending have it again.
 - **The calendar** names the weeks through the year as the 1962 books do,
   after Epiphany and after Pentecost, no longer "Ordinary Time".
 - **The colour of the day** follows the rubrics on every day of the three

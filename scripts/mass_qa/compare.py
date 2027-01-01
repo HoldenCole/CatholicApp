@@ -125,6 +125,37 @@ def do_feat(d):
     f['communion_text'] = body(cm[-1][1:]) if cm else ''
     return f
 
+HEADING = re.compile(r'^(!|Pro Octava|Commemoratio\b|Deinde Sacerdos|.*[^.:,;!?\s]\s*$)')  # a prayer ends in a stop, a heading does not
+def said(lines):
+    """The prayers of one part in order: [text, its ending or '']."""
+    out = []
+    for x in lines:
+        x = x.strip().replace('quæ; sumus', 'quǽsumus').replace('fámulum tuum Leónem', 'fámulum tuum N.')  # the Pope
+        if not x or x in ('Orémus.', 'Secreta', 'S. Amen.') or re.match(r'^(℣|℟|S|M)\. ', x) or HEADING.match(x): continue
+        n = norm(x)
+        if re.match(r'^(per (eundem )?dominum|per eundem|qui (tecum )?viv|qui cum|qui te ?cum)', n) and out:
+            out[-1][1] = re.match(r'^(per eundem|per dominum|qui tecum|qui cum|qui vivis|qui vivit)?', n).group(0) + (' ejusdem' if 'eiusdem spir' in n else '')
+        else: out.append([x, ''])
+    return out
+
+def do_said(d):
+    cells = [c for c in d['cells'] if c]
+    oc = next((c for c in cells if c[0] == 'Oratio'), ['Oratio'])
+    if 'Lectio' in oc: oc = oc[len(oc) - 1 - oc[::-1].index('Oratio'):]
+    sec = next((c[c.index('Secreta'):] for c in cells if 'Secreta' in c), [])
+    pc = next((c for c in cells if c[0] == 'Postcommunio'), ['Postcommunio'])
+    pc = pc[:next((k for k, x in enumerate(pc) if x.lower().startswith('oratio super populum')), len(pc))]
+    return [said(oc[1:]), said(sec), said(pc[1:])]
+
+def app_said(d):
+    parts = {'Orátio': [], 'Secréta': [], 'Postcommúnio': []}; cur = None
+    for it in d['full']:
+        lab = it.get('label', '').split(' · ')[0]
+        if it['kind'] == 'proper' and lab in parts: cur = lab; parts[cur] = [it['lat']]
+        elif it['kind'] == 'proper' and '  ·  ' in it['label'] and cur: parts[cur].append(it['lat'])
+        else: cur = None
+    return [said([y for x in v for y in x.split('\n')]) for v in parts.values()]
+
 def app_feat(d):
     full = d['full']; f = {}
     def find(title_pred):
@@ -225,8 +256,15 @@ if __name__ == '__main__':
             out['communicantes'].append(f"{tag}: DO={comm_kind(D['communicantes'])} app={comm_kind(A['communicantes'])}")
         if hanc_kind(D['hanc']) != hanc_kind(A['hanc']):
             out['hanc'].append(f"{tag}: DO={hanc_kind(D['hanc'])} app={hanc_kind(A['hanc'])}")
-        if len(D['collects']) > 1:
-            out['commemorations'].append(f"{tag}: DO adds {[h for h, _ in D['collects'][1:]]}")
+        for part, x, y in zip(('collect', 'secret', 'postcommunion'), do_said(dd), app_said(a)):
+            if len(x) != len(y):
+                out['second_prayers_number'].append(f"{tag} {part}: DO={[t[:45] for t, _ in x]} app={[t[:45] for t, _ in y]}"); continue
+            for (t, e), (u, f) in zip(x[1:], y[1:]):
+                if sim(t, u) < 0.97: out['second_prayers_text'].append(f"{tag} {part}:\n      DO : {t[:170]}\n      app: {u[:170]}")
+            # "vel": the prayer and the one that may take its place both get the ending in the app.
+            if len(y) > 2 and any('  ·  ' in it.get('label', '') and it['label'].startswith('vel ') for it in a['full']): y[-2][1] = x[-2][1]
+            if [e for _, e in x] != [f for _, f in y]:
+                out['second_prayers_endings'].append(f"{tag} {part}: DO={[e for _, e in x]} app={[f for _, f in y]}")
         if D['ember_lessons'] != A['lessons']:
             out['ember'].append(f"{tag}: DO has {D['ember_lessons']} lesson(s) before the Epistle; app {A['lessons']}")
         if bool(D['super_populum']) != bool(A['super_populum']) or (D['super_populum'] and sim(D['super_populum'], A['super_populum']) < 0.8):
@@ -244,9 +282,7 @@ if __name__ == '__main__':
         for k, dv, av in (('introit', D['introit_text'], A['introit_text']), ('epistle', D['epistle_text'], A['epistle_text']),
                           ('gospel', D['gospel_text'], A['gospel_text']), ('offertory', D['offertory_text'], A['offertory_text']),
                           ('communion', D['communion_text'], A['communion_text']), ('chant', dchant, A['chant']),
-                          ('collect', D['collects'][0][1] if D['collects'] else '', A['collect_text']),
-                          ('secret', D['secrets'][0][1] if D['secrets'] else '', A['secret_text']),
-                          ('postcomm', D['postcomms'][0][1] if D['postcomms'] else '', A['postcomm_text'])):
+                          *((k, x[0][0] if x else '', y[0][0] if y else '') for k, x, y in zip(('collect', 'secret', 'postcomm'), do_said(dd), app_said(a)))):
             s = sim(dv, av)
             if s < 0.80: out['text_' + k].append(f"{tag}: sim={s:.2f}\n      DO : {dv[:150]}\n      app: {av[:150]}")
     for k, v in out.items():

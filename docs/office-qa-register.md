@@ -314,9 +314,25 @@ missing. Both platforms; `OfficeAuditFixesTest` pins each on a day that showed i
     pulls Septuagesima lessons (temporal lesson lookup for pent25).
 
 ## Open — Missal layer
-19. [gap] **Commemorated collects at Mass not modeled**: MassProper has no
-    second-collect field; ordo.commemoration is never read on the Mass
-    path (the office renders commemorations; the Mass cannot).
+19. **FIXED (January 2027)** — the second prayers at Mass: the commemorations
+    (and before 1955 the prayers of the season) now follow the Collect, Secret
+    and Postcommunion in the three books and languages, also in the shared
+    text and PDF. `mass_commemorations*.json`, built by
+    `scripts/mass_qa/build_commemorations.py`; `MassPlan.prayers` puts them
+    together on both platforms; `MassCommemorationsTest` holds the limits and
+    known days. 1962: Rubricae generales nn. 106-114, 433-453; 1955: *Cum
+    nostra hac aetate*, title III; before: *Additiones et variationes* and
+    O'Connell, *The Celebration of Mass* (1940), pp. 130-133, 178-183.
+    Where it departs from Divinum Officium (the list is `correct()` in the
+    builder): the Greater Litanies also in Easter week and on a Sunday; the
+    vigil of the Ascension on a feast; the prayer for the Propagation of the
+    Faith always last; before 1955 the Sunday before the octave at the Holy
+    Family; no second prayers on Palm Sunday and All Souls; wrong or misspelt
+    prayers (St Mark Pope, St Agapitus, St Sabina and others).
+    My reading, not settled by a text: no Rogation commemoration in 1955 (the
+    decree is silent, Divinum Officium has none); before 1955, on Rogation
+    Wednesday, the vigil before the Rogations. The app does not say that in
+    1962 a sung Mass keeps only the privileged commemorations.
 20. [wrong-content] Tract/alleluia merged into the gradual field with no
     label (Septuagesima's De profundis, Lenten tracts); schema supports
     tractus but data never populates it. ~90 commune "N." saint-name
@@ -340,7 +356,10 @@ missing. Both platforms; `OfficeAuditFixesTest` pins each on a day that showed i
     of 1962 to 2050 (January 2027):
     - before 1955, the last Gospel of a commemorated Sunday, feria or vigil
       (186 days of the seven years) is not shown: the prologue of St John is;
-    - the second prayers (item 19) in every book;
+    - before 1955, the Office of Trinity Sunday, the Sacred Heart and All Souls
+      has some commemorations at Lauds that its rubrics leave out, and the 1955
+      Lauds of 20 October 2024 and 2030 lack St John Cantius;
+    - the screen with the propers alone shows only the day's own prayers;
     - before 1955, the Mass of an impeded Sunday "resumed" in the week is given
       only where the calendar itself has it (8 January 2024 and 2029);
     - before 1955: the Creed on the Friday after the octave of the Ascension,

@@ -44,6 +44,7 @@ import com.lampstandhq.introibo.data.content.MassPlan
 import com.lampstandhq.introibo.data.content.MassStep
 import com.lampstandhq.introibo.export.MassHTMLExporter
 import com.lampstandhq.introibo.data.liturgical.LiturgicalContext
+import com.lampstandhq.introibo.data.model.AddedPrayer
 import com.lampstandhq.introibo.data.model.MassProper
 import com.lampstandhq.introibo.data.model.MissalSection
 import com.lampstandhq.introibo.data.model.ProperReading
@@ -274,6 +275,9 @@ private fun androidx.compose.foundation.lazy.LazyListScope.interleavedMassItems(
             is MassStep.Reading -> item(key = "reading_$i") {
                 ReadingSection(latin = latinLabel(step.part), subtitle = partName(step.part), reading = step.reading)
             }
+            is MassStep.Added -> item(key = "added_$i") {
+                AddedPrayerSection(step.prayer)
+            }
         }
     }
 }
@@ -406,6 +410,39 @@ fun ProperSection(
             Column(modifier = Modifier.padding(start = 8.dp)) {
                 BilingualLine(lat = text.lat, eng = text.eng, sideBySide = true)
             }
+        }
+    }
+}
+
+/** A commemoration or other second prayer, under the Collect, Secret or Postcommunion. */
+@Composable
+fun AddedPrayerSection(prayer: AddedPrayer) {
+    val colors = IntroiboTheme.colors
+    val type = IntroiboType.current
+
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(vertical = 4.dp)
+            .padding(start = 4.dp),
+    ) {
+        Box(
+            modifier = Modifier
+                .width(2.dp)
+                .background(colors.sanctuaryRed.copy(alpha = 0.15f)),
+        )
+        Column(modifier = Modifier.padding(start = 8.dp)) {
+            Text(text = MassPartName.heading(prayer).uppercase(), style = type.smallLabel, color = colors.sanctuaryRed)
+            MassPartName.underHeading(prayer).forEach { line ->
+                Text(
+                    text = line,
+                    style = type.captionSm.copy(fontStyle = FontStyle.Italic),
+                    color = colors.secondaryText,
+                    modifier = Modifier.padding(top = 2.dp),
+                )
+            }
+            Spacer(Modifier.height(6.dp))
+            BilingualLine(lat = prayer.text.lat, eng = prayer.text.eng, sideBySide = true)
         }
     }
 }
@@ -547,6 +584,12 @@ private fun buildFullMassItems(
                 lat = step.reading.lat,
                 eng = step.reading.eng,
                 ref = step.reading.ref,
+            )
+            is MassStep.Added -> MassShareItem.ProperText(
+                label = MassPartName.heading(step.prayer),
+                lat = step.prayer.text.lat,
+                eng = step.prayer.text.eng,
+                ref = MassPartName.underHeading(step.prayer).joinToString("; "),
             )
         }
     }

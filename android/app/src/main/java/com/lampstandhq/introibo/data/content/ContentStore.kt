@@ -11,6 +11,8 @@ import com.lampstandhq.introibo.data.model.ExamenEntry
 import com.lampstandhq.introibo.data.model.Hour
 import com.lampstandhq.introibo.data.model.MarianAntiphonData
 import com.lampstandhq.introibo.data.model.MartyrologyData
+import com.lampstandhq.introibo.data.model.MassCommemorations
+import com.lampstandhq.introibo.data.model.MassCommemorationsES
 import com.lampstandhq.introibo.data.model.MassProper
 import com.lampstandhq.introibo.data.model.MissalProperEntry
 import com.lampstandhq.introibo.data.model.MissalSection
@@ -219,6 +221,24 @@ object ContentStore {
     private var officeLessonsESData: List<String?>? = null
     private fun officeLessonsES(): List<String?> =
         officeLessonsESData ?: (loadOverlay<List<String?>>("office_lessons") ?: emptyList()).also { officeLessonsESData = it }
+    /** The commemorations and other second prayers of the Mass, loaded with the first Mass shown. */
+    private var massCommemorationsData: MassCommemorations? = null
+    internal fun massCommemorations(): MassCommemorations = massCommemorationsData ?: run {
+        val base = load<MassCommemorations>("mass_commemorations.json") ?: MassCommemorations()
+        val es = if (appliedVernacular == VernacularLanguage.ENGLISH) null else loadOverlay<MassCommemorationsES>("mass_commemorations")
+        if (es == null) base else base.copy(
+            conclusions = base.conclusions.mapValues { (k, v) -> v.copy(eng = es.conclusions[k] ?: v.eng) },
+            prayers = base.prayers.mapValues { (k, v) ->
+                val t = es.prayers[k] ?: return@mapValues v
+                v.copy(
+                    name = v.name.copy(eng = t["name"] ?: v.name.eng),
+                    oratio = v.oratio.copy(eng = t["oratio"] ?: v.oratio.eng),
+                    secreta = v.secreta.copy(eng = t["secreta"] ?: v.secreta.eng),
+                    postcommunio = v.postcommunio.copy(eng = t["postcommunio"] ?: v.postcommunio.eng),
+                )
+            },
+        )
+    }.also { massCommemorationsData = it }
     internal var hymnsSeasonalData: Map<String, Map<String, Hour.Part>> = emptyMap()
     internal var temporalData: Map<String, Map<String, Hour.Part>> = emptyMap()
     internal var psalterTextData: Map<String, Map<String, List<String>>> = emptyMap()
@@ -475,6 +495,7 @@ object ContentStore {
         officeLessonsData = null
         officeLessonsESData = null
         officeDoxologiesData = null
+        massCommemorationsData = null
         mysterySets = load("mysteries.json") ?: emptyList()
         rosaryPrayers = load("rosary_prayers.json") ?: emptyList()
 

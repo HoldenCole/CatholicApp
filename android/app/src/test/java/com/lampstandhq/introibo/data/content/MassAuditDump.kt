@@ -11,6 +11,7 @@ import com.lampstandhq.introibo.data.model.MissalSection
 import com.lampstandhq.introibo.data.model.ProperReading
 import com.lampstandhq.introibo.data.model.ProperText
 import com.lampstandhq.introibo.storage.settings.MissalRite
+import com.lampstandhq.introibo.storage.settings.VernacularLanguage
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
@@ -81,6 +82,7 @@ class MassAuditDump {
                     is MassStep.Ordinary -> out.add(v.section)
                     is MassStep.Proper -> out.add(v.text)
                     is MassStep.Reading -> out.add(v.reading)
+                    is MassStep.Added -> out.add(v.prayer.text)
                     is MissalSection, is ProperText, is ProperReading, is String -> out.add(v)
                     is Function<*> -> out.addAll(captured(v, depth + 1))
                     else -> if (v.javaClass.name.contains("ComposableLambda")) out.addAll(captured(v, depth + 1))
@@ -131,6 +133,10 @@ class MassAuditDump {
     fun dump() {
         val outDir = System.getenv("MASS_AUDIT_OUT") ?: return
         ContentStore.initFromDirectory(assets)
+        when (System.getenv("MASS_AUDIT_LANG")) {
+            "es" -> ContentStore.applyVernacular(VernacularLanguage.SPANISH)
+            "fr" -> ContentStore.applyVernacular(VernacularLanguage.FRENCH)
+        }
         val start = LocalDate.parse(System.getenv("MASS_AUDIT_START") ?: "2026-11-29")
         val end = LocalDate.parse(System.getenv("MASS_AUDIT_END") ?: "2027-11-27")
         val rites = (System.getenv("MASS_AUDIT_RITES") ?: "1962").split(",")
