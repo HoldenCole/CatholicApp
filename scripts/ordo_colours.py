@@ -73,6 +73,8 @@ def sunday_octave_colour(date):
 def temporal_colour(rite, date, key, name):
     if key.startswith("adv"):
         return "rose" if key == "adv3-0" else "violet"
+    if key == "quad5-5" and name.startswith("Septem Dolorum"):
+        return "white"  # a feast of Our Lady (XVIII, 2), on the Friday of Passion week
     if key.startswith("quad"):  # Septuagesima (quadp) to Holy Saturday
         return {"quad4-0": "rose", "quad6-4": "white", "quad6-5": "black"}.get(key, "violet")
     if key.startswith("093-"):

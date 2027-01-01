@@ -37,6 +37,15 @@ class SameDayTest {
     /** Before 1955 a vigil in Advent has its Mass, but the Office is of the feria. */
     private val vigilsInAdvent = setOf("2027-11-29", "2027-12-20", "2029-12-20")
 
+    /** Rogation Tuesday: the Mass of the Rogations, the Office of the weekday. */
+    private val rogations = setOf("2028-05-23")
+
+    /**
+     * The Mass of the Sunday within the octave of the Epiphany, given way to the
+     * Holy Family: on the Monday, whose Office is of the octave (the Missal).
+     */
+    private val epiphanySunday = setOf("2026-01-12", "2027-01-11", "2028-01-10")
+
     /** The same day under the names the Mass and the Office files give it. */
     private fun day(key: String): String {
         val k = key.substringAfter(':').lowercase()
@@ -70,7 +79,11 @@ class SameDayTest {
                 val got = if (want.startsWith("ember-") && Regex("""tempora:pent1[3-9]-\d""").matches(o)) "ember-" + o.last() else day(o)
                 if (want == got) null else "$date Mass $m, Office $o"
             }
-            val known = if (massFile == "ordo_pre1955.json") vigilsInAdvent else emptySet()
+            val known = when (massFile) {
+                "ordo_pre1955.json" -> vigilsInAdvent + rogations + epiphanySunday
+                "ordo_1955.json" -> rogations
+                else -> emptySet()
+            }
             assertEquals(massFile, known, wrong.map { it.substringBefore(' ') }.toSet().also {
                 if (it != known) println(wrong.joinToString("\n"))
             })

@@ -9,6 +9,9 @@
   "easter": {
    "eng_fr": "Unis dans une même communion et célébrant le jour très saint de la résurrection de notre Seigneur Jésus-Christ selon la chair, nous vénérons d’abord la mémoire de la glorieuse Marie toujours vierge, mère de notre même Dieu et Seigneur Jésus-Christ, puis de vos bienheureux apôtres et martyrs, Pierre et Paul, André, Jacques, Jean, Thomas, Jacques, Philippe, Barthélémy, Matthieu, Simon et Jude, Lin, Clet, Clément, Xyste, Corneille, Cyprien, Laurent, Chrysogone, Jean et Paul, Côme et Damien, et de tous vos saints. À leurs prières et par leurs mérites, accordez-nous d’être fortifiés en toute occasion par le secours de votre protection. Par le même Christ notre Seigneur. Ainsi soit-il."
   },
+  "easter_vigil": {
+   "eng_fr": "Unis dans une même communion et célébrant la nuit très sainte de la résurrection de notre Seigneur Jésus-Christ selon la chair, nous vénérons d’abord la mémoire de la glorieuse Marie toujours vierge, mère de notre même Dieu et Seigneur Jésus-Christ, puis de vos bienheureux apôtres et martyrs, Pierre et Paul, André, Jacques, Jean, Thomas, Jacques, Philippe, Barthélémy, Matthieu, Simon et Jude, Lin, Clet, Clément, Xyste, Corneille, Cyprien, Laurent, Chrysogone, Jean et Paul, Côme et Damien, et de tous vos saints. À leurs prières et par leurs mérites, accordez-nous d’être fortifiés en toute occasion par le secours de votre protection. Par le même Christ notre Seigneur. Ainsi soit-il."
+  },
   "ascension": {
    "eng_fr": "Unis dans une même communion et célébrant le jour très saint où votre Fils unique, notre Seigneur, a placé à la droite de votre gloire notre fragile nature qu’il s’était unie, nous vénérons d’abord la mémoire de la glorieuse Marie toujours vierge, mère de notre même Dieu et Seigneur Jésus-Christ, puis de vos bienheureux apôtres et martyrs, Pierre et Paul, André, Jacques, Jean, Thomas, Jacques, Philippe, Barthélémy, Matthieu, Simon et Jude, Lin, Clet, Clément, Xyste, Corneille, Cyprien, Laurent, Chrysogone, Jean et Paul, Côme et Damien, et de tous vos saints. À leurs prières et par leurs mérites, accordez-nous d’être fortifiés en toute occasion par le secours de votre protection. Par le même Christ notre Seigneur. Ainsi soit-il."
   },
@@ -23,6 +26,9 @@
   "easter": {
    "eng_fr": "Cette oblation donc de notre ministère, mais aussi de votre famille entière, aujourd’hui spécialement pour ceux que vous avez daigné régénérer par l’eau et l’Esprit-Saint en leur accordant la rémission de tous leurs péchés, nous vous prions, Seigneur, de l’accepter avec bienveillance, de disposer nos jours dans votre paix, et d’ordonner que nous soyons arrachés à la damnation éternelle et comptés dans la troupe de vos élus. Par le Christ notre Seigneur. Ainsi soit-il."
   },
+  "easter_vigil": {
+   "eng_fr": "Cette oblation donc de notre ministère, mais aussi de votre famille entière, aujourd’hui spécialement pour ceux que vous avez daigné régénérer par l’eau et l’Esprit-Saint en leur accordant la rémission de tous leurs péchés, nous vous prions, Seigneur, de l’accepter avec bienveillance, de disposer nos jours dans votre paix, et d’ordonner que nous soyons arrachés à la damnation éternelle et comptés dans la troupe de vos élus. Par le Christ notre Seigneur. Ainsi soit-il."
+  },
   "pentecost": {
    "eng_fr": "Cette oblation donc de notre ministère, mais aussi de votre famille entière, aujourd’hui spécialement pour ceux que vous avez daigné régénérer par l’eau et l’Esprit-Saint en leur accordant la rémission de tous leurs péchés, nous vous prions, Seigneur, de l’accepter avec bienveillance, de disposer nos jours dans votre paix, et d’ordonner que nous soyons arrachés à la damnation éternelle et comptés dans la troupe de vos élus. Par le Christ notre Seigneur. Ainsi soit-il."
   },
@@ -33,6 +39,59 @@
  "qui_pridie": {
   "holy_thursday": {
    "eng_fr": "La veille du jour où il a souffert pour notre salut et celui de tous, c’est-à-dire aujourd’hui, il a pris du pain dans ses mains saintes et vénérables et, les yeux levés au ciel vers vous, Dieu son Père tout-puissant, vous rendant grâces, l’a béni, rompu et donné à ses disciples, en disant : « Prenez et mangez tous de ceci :"
+  }
+ },
+ "preface_words": {
+  "bvm": {
+   "eng_fr": "en la fête de la bienheureuse Marie"
+  },
+  "bvm-annunciation": {
+   "eng_fr": "en l’Annonciation de la bienheureuse Marie"
+  },
+  "bvm-visitation": {
+   "eng_fr": "en la Visitation de la bienheureuse Marie"
+  },
+  "bvm-assumption": {
+   "eng_fr": "en l’Assomption de la bienheureuse Marie"
+  },
+  "bvm-nativity": {
+   "eng_fr": "en la Nativité de la bienheureuse Marie"
+  },
+  "bvm-presentation": {
+   "eng_fr": "en la Présentation de la bienheureuse Marie"
+  },
+  "bvm-conception": {
+   "eng_fr": "en l’Immaculée Conception de la bienheureuse Marie"
+  },
+  "bvm-transfixion": {
+   "eng_fr": "en la Transfixion de la bienheureuse Marie"
+  },
+  "bvm-commemoration": {
+   "eng_fr": "en la Commémoraison de la bienheureuse Marie"
+  },
+  "bvm-veneration": {
+   "eng_fr": "en la vénération de la bienheureuse Marie"
+  },
+  "joseph": {
+   "eng_fr": "en la fête du bienheureux Joseph"
+  },
+  "joseph-solemnity": {
+   "eng_fr": "en la solennité du bienheureux Joseph"
+  },
+  "easter": {
+   "eng_fr": "en ce jour"
+  },
+  "easter-night": {
+   "eng_fr": "en cette nuit"
+  },
+  "easter-season": {
+   "eng_fr": "en ce temps"
+  },
+  "pentecost": {
+   "eng_fr": "il répandit sur les enfants"
+  },
+  "pentecost-day": {
+   "eng_fr": "il répandit en ce jour sur les enfants"
   }
  }
 }

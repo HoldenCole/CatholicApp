@@ -902,8 +902,11 @@ class OfficeRubrics(
     fun commemorationsFor(hourSlug: String, date: LocalDate, rite: MissalRite, res: Resolution): List<Map<String, Hour.Part>> {
         riteCtx.set(rite)
         val o = res.office
-        // DO: no commemorations at all on a Duplex I classis of the first rank (rank 7).
-        if (o.rank >= 7) return emptyList()
+        // DO: no commemorations of its own on a Duplex I classis of the first rank
+        // (rank 7); only those its calendar lists (commemorations_older.py).
+        val top = o.rank >= 7
+        val listed = ordoFor(rite, date)?.let { if (hourSlug == "vesperae") it.v else it.l }
+        if (top && listed?.cv == null && listed?.cm.isNullOrEmpty() && listed?.cm1.isNullOrEmpty()) return emptyList()
         val entries = ArrayList<Pair<Double, Map<String, Hour.Part>>>()
         var ccind = 0
         val vespers = hourSlug == "vesperae"
@@ -913,7 +916,7 @@ class OfficeRubrics(
         // taken from at the Saturday/Sunday boundary (the older books).
         val ov = if (vespers && !is1960(rite)) o.octVespera else 0
         // The office's own [Commemoratio] sections.
-        for (d in ownCommemorations(o, hourSlug, res.vespera, date, rite, ov)) {
+        for (d in if (top) emptyList() else ownCommemorations(o, hourSlug, res.vespera, date, rite, ov)) {
             ccind++
             val t = d["name"]?.lat ?: ""
             val key = if (sunday.containsMatchIn(t)) 3000.0

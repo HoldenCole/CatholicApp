@@ -21,7 +21,7 @@ was the first to do. For the 1955 dump take "1960" off the line
 "Tempora/Quad5-5=Tempora/Quad5-5Feria" in web/www/Tabulae/Tempora/Generale.txt.
 
 A day whose Mass was already right keeps its entry, but for the week of the
-season (`temporal`) where that was wrong.
+season (`temporal`), the rank and the slips in names.
 """
 import collections
 import datetime
@@ -42,6 +42,12 @@ SANCTI = {"10-DU": "10-du", "10-DUr": "10-du", "12-25m1": "12-25", "11-02m1": "1
 TEMPORA_IN_SANCTI = {"01-08g": "epi1-0a"}
 # Days where Divinum Officium's Missal parts from its own Breviary, settled by
 # the rubrics in favour of the Breviary.
+ROGATIONS = {"winner": "temporal", "winnerKey": "pasc5-1", "name": "Feria Tertia in Rogationibus"}
+# The Mass of the Sunday within the octave of the Epiphany gives way to the Holy
+# Family and is said "in proximiorem sequentem Feriam, in qua Officium agatur de
+# Octava" (the Missal, that Sunday): the Monday, whatever its date.
+EPIPHANY_SUNDAY = {"winner": "temporal", "winnerKey": "epi1-0a", "rank": 5.61,
+                   "name": "Dominica infra Octavam Epiphaniæ", "commemoration": None}
 RUBRICS = {
     "1955": {
         # A double of the 2nd class takes an ordinary Sunday, as on every other
@@ -53,8 +59,14 @@ RUBRICS = {
         # The semidoubles became simples (Cum nostra, tit. I, n. 2): the vigil of
         # the Ascension comes before one.
         "2030-05-29": {"winner": "temporal", "winnerKey": "pasc5-3", "rank": 1.0, "commemoration": "05-29"},
+        # On the Tuesday of the Rogations, when no feast falls on it, the Mass is
+        # that of the Rogations (the Missal, after the fifth Sunday after Easter;
+        # O'Connell, The Celebration of Mass, 1940, p. 179).
+        "2028-05-23": ROGATIONS,
     },
     "pre1955": {
+        "2026-01-12": EPIPHANY_SUNDAY, "2027-01-11": EPIPHANY_SUNDAY, "2028-01-10": EPIPHANY_SUNDAY,
+        "2028-05-23": ROGATIONS,
         "2029-11-18": {"winner": "sanctoral", "winnerKey": "11-18", "rank": 4.0, "commemoration": "epi6-0"},
     },
 }
@@ -97,7 +109,16 @@ SLIPS = {
     "Inventione Sanctæ Crucis": "In Inventione Sanctæ Crucis",
     "Inventione Sanctæ crucis": "In Inventione Sanctæ Crucis",
     "In Vigilia Ss. Simonis et Judæ Ap.": "In Vigilia Ss. Simonis et Judæ Apostolorum",
+    # 12 January: the Holy Family had left its Sunday's name on the day.
+    "De Dominica infra Octavam Epiphaniæ": "Septima die infra Octavam Epiphaniæ",
 }
+# Doctors of the Church that the old tables did not call so.
+DOCTORS = {
+    "S. Thomæ de Aquino Confessoris", "S. Leonis I Papæ Confessoris", "S. Antonii de Padua Confessoris",
+    "S. Bernardi Abbatis", "S. Gregorii Nazianzeni Episcopi Confessoris", "S. Bonaventuræ Episcopi Confessoris",
+    "S. Joannis a Cruce Confessoris", "S. Hilarii Episcopi Confessoris",
+}
+SLIPS.update({x: x + (" et" if "Hilarii" not in x else "") + " Ecclesiæ Doctoris" for x in DOCTORS})
 
 
 def stem(path):
@@ -169,7 +190,8 @@ def agrees(entry, winner, key):
 def rank_of(rite, do):
     line = float((do["line"].split(";;") + ["", ""])[2] or 0)
     # 1955 lowers the semidoubles to simples (the line still has the old rank).
-    return do["rank"] if rite == "1955" and "Semiduplex" in do["line"] and "Dominica" not in do["line"] else line
+    rank = do["rank"] if rite == "1955" and "Semiduplex" in do["line"] and "Dominica" not in do["line"] else line
+    return round(rank, 2)
 
 
 def build(rite, days, mass, masses, names62):
@@ -206,6 +228,8 @@ def build(rite, days, mass, masses, names62):
         elif e["winnerKey"].endswith("-pj"):
             new["winnerKey"] = k
             changed[("key", "key")].append((iso, e["winnerKey"], e["name"], k, e["name"], e["rank"]))
+        if iso not in RUBRICS[rite]:
+            new["rank"] = rank_of(rite, do)
         new["name"] = SLIPS.get(new["name"], new["name"])
         new["color"] = colour_for(rite, iso, new)
         out[iso] = new

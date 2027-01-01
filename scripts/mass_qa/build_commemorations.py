@@ -555,6 +555,32 @@ DAYS = {r: OrderedDict() for r in RITES}
 LOOSE = []  # (rite, date, position, heading): a commemoration with its Collect only
 
 
+# Before 1955: a Sunday on which a greater feast is kept has its Mass "resumed"
+# on the first day of the week that leaves room for it (Additiones I, 6). On a
+# weekday without a feast the app gives the Sunday's own Mass; on these days, of a
+# simple feast or within a common octave, the Mass of the day commemorates it
+# (O'Connell, The Celebration of Mass, 1940, n. 11, note 15: "But not the last
+# Gospel of the Sunday").
+RESUMED = {
+    "2024-10-01": "pent19-0", "2025-02-03": "epi4-0", "2025-08-11": "pent09-0", "2025-08-26": "pent11-0",
+    "2026-07-27": "pent09-0", "2026-08-18": "pent12-0", "2026-11-03": "pent23-0", "2027-07-27": "pent10-0",
+    "2027-08-18": "pent13-0", "2027-08-26": "pent14-0", "2027-11-03": "epi4-0", "2028-07-04": "pent04-0",
+    "2028-08-11": "pent09-0", "2029-05-30": "pent01-0a", "2029-06-27": "pent05-0", "2029-07-04": "pent06-0",
+    "2030-01-19": "epi1-0a", "2030-10-01": "pent16-0",
+}
+SUNDAY_NAMES = {"pent01-0a": "Pro Dominicam I post Pentecosten", "epi1-0a": "Dominica infra Octavam Epiphaniæ"}
+
+
+def sunday(rite, key):
+    """The prayers of a Sunday of the year, as a commemoration."""
+    name = SUNDAY_NAMES.get(key)
+    if not name:
+        n = ("", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII", "XIII", "XIV", "XV", "XVI",
+             "XVII", "XVIII", "XIX", "XX", "XXI", "XXII", "XXIII")[int(re.search(r"\d+", key)[0])]
+        name = f"Dominica {n} Post " + ("Pentecosten" if key.startswith("pent") else "Epiphaniam")
+    return from_entry(rite, key, name)
+
+
 # Headings of days that correct() sets by hand.
 IGNORE = {("1955", "2030-01-13", "Die Octava Epiphaniæ")}
 
@@ -742,6 +768,8 @@ def correct():
     DAYS["1955"]["2027-04-25"] = [saint("1955", "pasc4-0", "Dominica IV Post Pascha"), lit["1955"]]
     for r in ("1955", "pre1955"):
         DAYS[r]["2029-11-18"] = [saint(r, "epi6-0", "Dominica VI Post Epiphaniam")]
+        # The Assumption on a Sunday: a feast of Our Lady does not take the Sunday's place.
+        DAYS[r]["2027-08-15"] = [sunday(r, "pent13-0")]
     # Before 1955: Trinity Sunday commemorates the Sunday alone, as a primary
     # feast of the Lord (Additiones VII, 1); Low Sunday the saint of the day; the
     # Saturday within the octave of Our Lady's Nativity its simple feast.
@@ -759,6 +787,14 @@ def correct():
     vigil = by_name("pre1955", "In Vigilia Conceptionis Immaculatæ")
     P["2025-12-07"].remove(vigil)
     P["2025-12-06"].append(vigil)
+    # The Mass of the Sunday within the octave of the Epiphany, on the Monday.
+    for d in ("2024-01-08", "2026-01-12", "2027-01-11", "2028-01-10", "2029-01-08"):
+        P[d] = [by_name("pre1955", "Infra Octavam Epiphaniæ")] + [x for x in P[d] if SETS[x]["name"][0].startswith("S. ")]
+    # The Sundays resumed: one prayer more, so one fewer of the common ones.
+    for d, key in RESUMED.items():
+        special = [x for x in P[d] if kind_of(x) == "c"]
+        common = [x for x in P[d] if kind_of(x) != "c"]
+        P[d] = [sunday("pre1955", key)] + special + (common[:1] if not special else [])
     # The vigil of All Saints, anticipated on Saturday, has the prayers of its own day.
     P["2027-10-30"] = [spirit, by_name("pre1955", "Contra persecutores Ecclesiæ"), "|" + by_name("pre1955", "Pro papa")]
 
@@ -864,7 +900,7 @@ if __name__ == "__main__":
         en["prayers"][i] = e
     for r in RITES:
         en["days"][r] = OrderedDict((d, " ".join(v)) for d, v in DAYS[r].items() if v)
-    gospels = last_gospels({d: v.split() for d, v in en["days"]["pre1955"].items()}, lambda i: SETS[i]["name"][0], read("ordo_pre1955.json"), {**T, **S})
+    gospels = last_gospels({d: v.split() for d, v in en["days"]["pre1955"].items()}, lambda i: SETS[i]["name"][0], read("ordo_pre1955.json"), {**T, **S}, RESUMED)
     en["last_gospels"] = OrderedDict((d, f"{i} {key}") for d, (i, key) in gospels.items())
     print(len(gospels), "days with another last Gospel than St John's before 1955")
     out = {"mass_commemorations.json": en}

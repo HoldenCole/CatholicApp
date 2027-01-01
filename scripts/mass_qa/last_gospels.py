@@ -78,9 +78,11 @@ def start(ref):
     return re.sub(r"[-–].*", "", ref)
 
 
-def last_gospels(days, name, ordo, masses):
+def last_gospels(days, name, ordo, masses, resumed=()):
     """{date: (prayer id, Mass key)} for the days on which another Gospel takes
-    the Prologue's place. days: {date: [signed ids]}; name(id): its Latin name."""
+    the Prologue's place. days: {date: [signed ids]}; name(id): its Latin name;
+    resumed: the weekdays that commemorate a Sunday whose Mass, but not its Office,
+    is taken up again, which has no Gospel at the end."""
     out, octave = OrderedDict(), set()
     for date, ids in days.items():
         day = datetime.date.fromisoformat(date)
@@ -90,6 +92,8 @@ def last_gospels(days, name, ordo, masses):
         for x in ids:
             x = x.lstrip("&|?")
             n = name(x)
+            if n.startswith("Dominica") and date in resumed:
+                continue
             if n.startswith("Dominica"):
                 if entry["winnerKey"].startswith("12-24") or (day.month == 1 and 2 <= day.day <= 4):
                     continue

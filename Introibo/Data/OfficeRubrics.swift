@@ -1171,8 +1171,12 @@ final class OfficeRubrics {
     func commemorationsFor(_ hourSlug: String, _ date: LDate, _ rite: MissalRite, _ res: Resolution) -> [[String: Hour.Part]] {
         riteCtx = rite
         let o = res.office
-        // DO: no commemorations at all on a Duplex I classis of the first rank (rank 7).
-        if o.rank >= 7 { return [] }
+        // DO: no commemorations of its own on a Duplex I classis of the first rank
+        // (rank 7); only those its calendar lists (commemorations_older.py).
+        let top = o.rank >= 7
+        let day = ordoFor(rite, date)
+        let listed = hourSlug == "vesperae" ? day?.v : day?.l
+        if top && listed?.cv == nil && (listed?.cm ?? []).isEmpty && (listed?.cm1 ?? []).isEmpty { return [] }
         var entries: [(Double, [String: Hour.Part])] = []
         var ccind = 0
         let vespers = hourSlug == "vesperae"
@@ -1183,7 +1187,7 @@ final class OfficeRubrics {
         let ov = (vespers && !is1960(rite)) ? o.octVespera : 0
         func nameOf(_ d: [String: Hour.Part]) -> String { d["name"]?.lat ?? "" }
         // The office's own [Commemoratio] sections.
-        for d in ownCommemorations(o, hourSlug, res.vespera, date, rite, ov) {
+        for d in top ? [] : ownCommemorations(o, hourSlug, res.vespera, date, rite, ov) {
             ccind += 1
             let t = nameOf(d)
             let key: Double

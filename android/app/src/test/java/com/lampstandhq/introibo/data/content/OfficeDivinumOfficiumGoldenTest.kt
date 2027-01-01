@@ -58,6 +58,22 @@ class OfficeDivinumOfficiumGoldenTest {
         "1955 2027-05-03 laudes", "1955 2027-11-01 completorium",
     )
 
+    /**
+     * Hours whose commemorations follow the Breviary's own rubrics where Divinum
+     * Officium's list departs from them (scripts/office_qa/commemorations_older.py;
+     * OlderBooksTest holds what they say). Everything else in them is compared.
+     */
+    private val COMMEMORATIONS = setOf(
+        // No saint at Lauds of the Sacred Heart, no simple feast with St Joseph's Solemnity.
+        "pre1955 2026-06-12 laudes", "pre1955 2027-06-04 laudes", "pre1955 2027-04-14 laudes",
+        // The next day's feast at II Vespers of the Ascension, Pentecost Tuesday, Corpus Christi, the Assumption.
+        "pre1955 2026-05-14 vesperae", "pre1955 2027-05-06 vesperae", "pre1955 2026-05-26 vesperae", "pre1955 2027-05-18 vesperae",
+        "pre1955 2026-06-04 vesperae", "pre1955 2027-05-27 vesperae", "pre1955 2026-08-15 vesperae",
+        // The Assumption on a Saturday and on a Sunday: the Sunday.
+        "pre1955 2027-08-14 vesperae", "pre1955 2027-08-15 laudes", "pre1955 2027-08-15 vesperae",
+        "1955 2026-08-15 vesperae", "1955 2027-08-14 vesperae", "1955 2027-08-15 laudes", "1955 2027-08-15 vesperae",
+    )
+
     private val hours = listOf("matutinum", "laudes", "prima", "tertia", "sexta", "nona", "vesperae", "completorium")
 
     @Test fun rite1962MatchesDivinumOfficium() = check(MissalRite.RITE_1962)
@@ -82,11 +98,12 @@ class OfficeDivinumOfficiumGoldenTest {
                 val hour = ContentStore.hourForDate(slug, date, rite) ?: run { mismatches += "$dateStr $slug: null hour"; null } ?: continue
                 compared++
                 val parts = hour.parts
+                val ownCommemorations = "${rite.rawValue} $dateStr $slug" in COMMEMORATIONS
                 fun diff(cat: String, app: Any?, expected: Any?) {
                     if (app != expected) mismatches += "$dateStr $slug $cat: app=$app expected=$expected"
                 }
                 g["ps"]?.takeIf { it !is JsonNull }?.let { diff("psalms", appPsalms(parts).map { psalmKey(it) }, strings(it)) }
-                g["an"]?.takeIf { it !is JsonNull }?.let {
+                g["an"]?.takeIf { it !is JsonNull && !ownCommemorations }?.let {
                     var aa = appAntiphons(parts)
                     if (slug == "completorium") aa = aa.sorted()
                     diff("antiphons", aa, strings(it))
@@ -105,7 +122,7 @@ class OfficeDivinumOfficiumGoldenTest {
                 if (slug != "matutinum") diff("capitulum", appCapitulum(parts), str(g["ca"]))
                 if (slug !in listOf("prima", "completorium")) diff("versicle", appVersicles(parts, slug), strings(g["ve"]))
                 if (slug != "matutinum") diff("responsory", appResponsory(parts), str(g["re"]))
-                g["co"]?.takeIf { it !is JsonNull }?.let { diff("collect", appCollects(parts), strings(it)) }
+                if (!ownCommemorations) g["co"]?.takeIf { it !is JsonNull }?.let { diff("collect", appCollects(parts), strings(it)) }
                 if (slug == "matutinum") g["le"]?.jsonArray?.let { le ->
                     val (n, td) = appLessons(parts)
                     diff("lessons", listOf(n, td), listOf(le[0].jsonPrimitive.int, le[1].jsonPrimitive.boolean))

@@ -306,12 +306,11 @@ missing. Both platforms; `OfficeAuditFixesTest` pins each on a day that showed i
     keep the same day. Three vigils in Advent (St Andrew 2027, St Thomas 2027
     and 2029, before 1955) differ on purpose: the Office is of the feria, the
     Mass of the vigil.
-18. [wrong-content] **The pre-1955 "<key>o" overlay is a blanket
-    heuristic** (ContentStore, both platforms): it layers DO's Tridentine
-    "o" files over Divino-Afflatu offices that never use them — 12-08
-    gets the pre-1863 Conception office. Needs a data-driven whitelist of
-    which o-files the DA rubrics actually use. Also: 1955 11-18 Matins
-    pulls Septuagesima lessons (temporal lesson lookup for pent25).
+18. **SETTLED (January 2027)** — the two examples no longer hold: 8 December
+    before 1955 has the Office of 1863 (Pius IX), and 18 November 1955 its own
+    lessons of the Dedication. The older books now agree with Divinum Officium
+    hour by hour for two whole years, but for the hours listed with their reasons
+    in `OfficeDivinumOfficiumGoldenTest`.
 
 ## Open — Missal layer
 19. **FIXED (January 2027)** — the second prayers at Mass: the commemorations
@@ -364,16 +363,44 @@ missing. Both platforms; `OfficeAuditFixesTest` pins each on a day that showed i
       2030); the vigil of the Immaculate Conception on a Sunday (2025, now on the
       Saturday); English Gospel headings without the Evangelist's name; misprints
       and mixed i/j in the Latin of the Masses;
-    - before 1955, the Office of Trinity Sunday, the Sacred Heart and All Souls
-      has some commemorations at Lauds that its rubrics leave out, and the 1955
-      Lauds of 20 October 2024 and 2030 lack St John Cantius;
+    - **done:** the commemorations of the Office on the greater feasts, after the
+      Breviary's *Additiones et Variationes* VII
+      (`scripts/office_qa/commemorations_older.py`; every feast of the first and
+      second class of 2024-2030 was checked against it). Before 1955: no saint at
+      Lauds of the Sacred Heart, no simple feast with Trinity Sunday or St
+      Joseph's Solemnity; the next day's feast at II Vespers of the Ascension and
+      the Assumption, which Divinum Officium passes over (the app also dropped it
+      on Easter and Pentecost Tuesday and Corpus Christi); the Sunday with the
+      Assumption in 2026 and 2027, also in 1955; St John Cantius on 20 October
+      1955;
+    - **done:** before 1955, the Sundays that give way to a feast and return on
+      the first free weekday: their prayers are the first commemoration (18 days
+      of the seven years, `RESUMED` in `build_commemorations.py`), and the Sunday
+      within the octave of the Epiphany has its Mass on the Monday;
+    - **done:** the Creed on every Sunday, whatever feast is kept; the Seven
+      Sorrows in Passion week (1955 and before) white, with Gloria, Creed and Our
+      Lady's preface; St Peter in Chains with the preface of the Apostles;
+      Rogation Tuesday (2028) with the Mass of the Rogations;
+    - **done, in the three books:** the words of a preface that change with the
+      day ("Et te in Annuntiatióne", "in hac potíssimum nocte", "hodiérna die")
+      and "noctem sacratíssimam" in the Canon of the Easter Vigil
+      (`MassPlan.prefaceWords`, `preface_words` in `canon_variants*.json`);
+    - looked into and right as they are: no Creed on the Friday after the octave of
+      the Ascension; Our Lady's preface for St Damasus; no Lauda Sion on the Sunday
+      within the octave of Corpus Christi;
+    - `OlderBooksTest` holds these points;
     - the screen with the propers alone shows only the day's own prayers;
-    - before 1955, the Mass of an impeded Sunday "resumed" in the week is given
-      only where the calendar itself has it (8 January 2024 and 2029);
-    - before 1955: the Creed on the Friday after the octave of the Ascension,
-      St Damasus' preface in Advent and the Lauda Sion on the Sunday within the
-      octave of Corpus Christi are not settled;
-    - the calendars of 1955 and before 1955 end in 2030.
+    - the calendars of 1955 and before 1955, and every table of the Office, end in
+      2030; the calendar of the 1962 Mass goes to 2050.
+27. [gap] **The ceremonies of Holy Week, in the three books.** Palm Sunday lacks the
+    blessing of palms and the procession; Maundy Thursday the washing of the feet
+    and the stripping of the altars; Good Friday the Solemn Prayers, the adoration
+    of the Cross and the Communion (before 1955 the Mass of the Presanctified);
+    the Easter Vigil the fire and the candle, the chants and collects of the
+    prophecies (twelve before 1955), the font, the litany and the renewal of
+    promises. Before 1955 also the prophecies and the font of the Vigil of
+    Pentecost. Divinum Officium has the Latin, English and French whole, the
+    Spanish only in part.
 
 ## Deliberately out of scope (design decisions, unchanged)
 - Antiphon doubling display (pre-1960 incipit-only before canticles).

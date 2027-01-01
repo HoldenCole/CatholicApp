@@ -9609,9 +9609,9 @@
     "officium": "Septem Dolorum Beatæ Mariæ Virgine",
     "rank": 4,
     "rule": {
-      "gloria": false,
+      "gloria": true,
       "credo": true,
-      "preface": "Quad5"
+      "preface": "Maria"
     },
     "introitus": {
       "lat": "Stabant juxta Crucem Jesu Mater ejus, et soror Matris ejus, María Cléophæ, et Salóme et María Magdaléne.\nMúlier, ecce fílius tuus: dixit Jesus; ad discípulum autem: Ecce Mater tua.\nGlória Patri, et Fílio, et Spirítui Sancto. Sicut erat in princípio, et nunc, et semper, et in sǽcula sæculórum. Amen.\nStabant juxta Crucem Jesu Mater ejus, et soror Matris ejus, María Cléophæ, et Salóme et María Magdaléne.",

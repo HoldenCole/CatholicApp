@@ -11388,7 +11388,11 @@
       "gloria": true,
       "byRite": {
         "pre1955": {
-          "credo": true
+          "credo": true,
+          "preface": "Apostolis"
+        },
+        "1955": {
+          "preface": "Apostolis"
         }
       }
     },

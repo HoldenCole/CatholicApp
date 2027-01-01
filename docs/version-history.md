@@ -76,6 +76,13 @@ is part of 1.5.
   before 1955 (2024 to 2030): saints over the weekday, lost or abolished
   octaves and vigils, saints on Sundays of November, moved feasts. The 1955
   Office keeps the Seven Sorrows on the Friday of Passion week.
+- **The older books, finished off.** The Creed is said on every Sunday. The
+  Seven Sorrows in Passion week has its white vestments, Gloria, Creed and
+  preface. Before 1955, a Sunday that gives way to a feast is commemorated on the
+  first free day of the week, and the Office commemorates on the greater feasts
+  exactly what the Breviary's rubrics say.
+- **The Preface names the day**, in all three books: "in the Annunciation", "on
+  this night" at the Easter Vigil, "this day" in Pentecost week, and so on.
 - **Every Mass was checked against Divinum Officium**, in all three calendars.
   In 1962: no Advent preface (the Trinity on Sundays, the common preface on
   weekdays), the common preface at Corpus Christi, the weekday's own Mass on

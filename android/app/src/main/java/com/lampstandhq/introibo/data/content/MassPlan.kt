@@ -150,9 +150,10 @@ object MassPlan {
     fun credo(d: Day): Boolean {
         if (d.triduum != Triduum.NONE) return false
         if (octaveBefore1955(d) != null && !d.requiem && !isFeriaOrVigil(d)) return true
-        d.proper.credoOverride?.let { return it }
-        if (d.ctx.isSunday) return true
         if (d.requiem) return false
+        // Every Sunday, whatever is kept on it: also a feast that has none of its own.
+        if (d.ctx.isSunday) return true
+        d.proper.credoOverride?.let { return it }
         val name = d.ordo?.name ?: d.proper.title
         if (name.contains("Vigilia", ignoreCase = true)) return false
         // Within the octave of Christmas.
@@ -255,6 +256,63 @@ object MassPlan {
         t == "pasc5-4" || t == "pasc5-5" || t == "pasc5-6" ||
             (t.startsWith("pasc6-") && t != "pasc6-6")
 
+    /**
+     * The words of a preface that change with the day, as two keys of the
+     * "preface_words" in canon_variants.json: those that stand in missal.json
+     * and those of the day. The rubrics before the Prefaces in the Missal: "Et
+     * te in Annuntiatióne, vel Visitatióne … secundum denominationem Festi";
+     * at Easter "in hac potíssimum nocte", "die" to the Saturday, then "in hoc
+     * potíssimum"; "hodiérna die" from the Vigil of Pentecost to the Saturday.
+     */
+    fun prefaceWords(d: Day, slug: String): Pair<String, String>? {
+        val t = d.temporal
+        return when (slug) {
+            "preface-bvm" -> occasionOfOurLady(d)?.let { "bvm" to "bvm-$it" }
+            "preface-joseph" -> if (d.proper.slug.startsWith("05-01")) "joseph" to "joseph-solemnity" else null
+            "preface-easter" -> when {
+                t == "quad6-6" -> "easter" to "easter-night"
+                t.startsWith("pasc0-") -> null
+                else -> "easter" to "easter-season"
+            }
+            "preface-pentecost" -> if (t == "pasc6-6" || t.startsWith("pasc7-")) "pentecost" to "pentecost-day" else null
+            else -> null
+        }
+    }
+
+    /** Null for the other feasts of Our Lady: "Et te in Festivitáte". */
+    private fun occasionOfOurLady(d: Day): String? {
+        val p = d.proper.slug
+        val day = d.ctx.date.monthValue * 100 + d.ctx.date.dayOfMonth
+        return when {
+            p.startsWith("C10") -> "veneration"  // her Saturday
+            p.startsWith("03-25") -> "annunciation"
+            p.startsWith("07-02") -> "visitation"
+            p.startsWith("08-15") -> "assumption"
+            p.startsWith("09-08") || p.startsWith("09-sab-oct") -> "nativity"
+            p.startsWith("11-21") -> "presentation"
+            // Lourdes too: "In Apparitióne B.M.V. Immaculátæ".
+            p.startsWith("12-08") || p.startsWith("02-11") -> "conception"
+            p.startsWith("09-15") || p.startsWith("quad5-5") -> "transfixion"
+            p.startsWith("07-16") -> "commemoration"
+            // Within her octaves, the day's feast (but the Immaculate Heart on the 22nd).
+            d.rite != MissalRite.PRE_1955 -> null
+            day in 816..821 -> "assumption"
+            day in 1209..1215 -> "conception"
+            else -> null
+        }
+    }
+
+    fun preface(d: Day): MissalSection? {
+        val slug = prefaceSlug(d)
+        val section = section(slug) ?: return null
+        val (stands, said) = prefaceWords(d, slug) ?: return section
+        val old = ContentStore.canonVariant("preface_words", stands) ?: return section
+        val new = ContentStore.canonVariant("preface_words", said) ?: return section
+        return section.copy(body = section.body.map { line ->
+            line.copy(lat = line.lat.replaceFirst(old.first, new.first), eng = line.eng.replaceFirst(old.second, new.second))
+        })
+    }
+
     // ---- Canon ------------------------------------------------------------------
 
     /**
@@ -272,7 +330,8 @@ object MassPlan {
             (m == 12 && day >= 25) || (m == 1 && day == 1) -> "christmas"
             m == 1 && day == 6 -> "epiphany"
             pre1955 && m == 1 && day in 7..13 -> "epiphany"
-            t == "quad6-6" || t.startsWith("pasc0-") -> "easter"
+            t == "quad6-6" -> "easter_vigil"
+            t.startsWith("pasc0-") -> "easter"
             t == "pasc5-4" -> "ascension"
             pre1955 && (t == "pasc5-5" || t == "pasc5-6" || (t.startsWith("pasc6-") && t != "pasc6-5" && t != "pasc6-6")) -> "ascension"
             t == "pasc6-6" || t.startsWith("pasc7-") -> "pentecost"
@@ -577,7 +636,7 @@ object MassPlan {
         ord("offertory_prayers") { if (d.passiontideOfSeason || d.requiem) withoutLavaboGloria(it) else it }
         out.addAll(prayers(d, MassPart.SECRET, p.secret))
 
-        ord(prefaceSlug(d))
+        preface(d)?.let { out.add(MassStep.Ordinary(it)) }
         ord("sanctus")
         canon(d)?.let { out.add(MassStep.Ordinary(it, canon = true)) }
         ord("pater")

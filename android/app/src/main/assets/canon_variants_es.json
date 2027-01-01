@@ -9,6 +9,9 @@
     "easter": {
       "eng_es": "Unidos en una misma comunión, y celebrando el día sacratísimo de la Resurrección de nuestro Señor Jesucristo según la carne: y venerando la memoria, en primer lugar, de la gloriosa siempre Virgen María, Madre del mismo Jesucristo, nuestro Dios y Señor: y también de tus bienaventurados Apóstoles y Mártires: Pedro y Pablo, Andrés, Santiago, Juan, Tomás, Santiago, Felipe, Bartolomé, Mateo, Simón y Tadeo; Lino, Cleto, Clemente, Sixto, Cornelio, Cipriano, Lorenzo, Crisógono, Juan y Pablo, Cosme y Damián, y de todos tus Santos; por cuyos méritos y ruegos concédenos que en todo seamos fortalecidos con el auxilio de tu protección. Por el mismo Cristo nuestro Señor. Amén."
     },
+    "easter_vigil": {
+      "eng_es": "Unidos en una misma comunión, y celebrando la noche sacratísima de la Resurrección de nuestro Señor Jesucristo según la carne: y venerando la memoria, en primer lugar, de la gloriosa siempre Virgen María, Madre del mismo Jesucristo, nuestro Dios y Señor: y también de tus bienaventurados Apóstoles y Mártires: Pedro y Pablo, Andrés, Santiago, Juan, Tomás, Santiago, Felipe, Bartolomé, Mateo, Simón y Tadeo; Lino, Cleto, Clemente, Sixto, Cornelio, Cipriano, Lorenzo, Crisógono, Juan y Pablo, Cosme y Damián, y de todos tus Santos; por cuyos méritos y ruegos concédenos que en todo seamos fortalecidos con el auxilio de tu protección. Por el mismo Cristo nuestro Señor. Amén."
+    },
     "ascension": {
       "eng_es": "Unidos en una misma comunión, y celebrando el día sacratísimo en que nuestro Señor, tu unigénito Hijo, colocó a la diestra de tu gloria la substancia de nuestra frágil naturaleza, que había unido a sí: y venerando la memoria, en primer lugar, de la gloriosa siempre Virgen María, Madre del mismo Jesucristo, nuestro Dios y Señor: y también de tus bienaventurados Apóstoles y Mártires: Pedro y Pablo, Andrés, Santiago, Juan, Tomás, Santiago, Felipe, Bartolomé, Mateo, Simón y Tadeo; Lino, Cleto, Clemente, Sixto, Cornelio, Cipriano, Lorenzo, Crisógono, Juan y Pablo, Cosme y Damián, y de todos tus Santos; por cuyos méritos y ruegos concédenos que en todo seamos fortalecidos con el auxilio de tu protección. Por el mismo Cristo nuestro Señor. Amén."
     },
@@ -23,6 +26,9 @@
     "easter": {
       "eng_es": "Te rogamos, pues, Señor, que recibas aplacado esta ofrenda de nosotros tus siervos y de toda tu familia, que te ofrecemos también por éstos a quienes te has dignado regenerar por el agua y el Espíritu Santo, concediéndoles la remisión de todos sus pecados; ordena en tu paz nuestros días, líbranos de la eterna condenación y cuéntanos en el número de tus elegidos. Por Cristo nuestro Señor. Amén."
     },
+    "easter_vigil": {
+      "eng_es": "Te rogamos, pues, Señor, que recibas aplacado esta ofrenda de nosotros tus siervos y de toda tu familia, que te ofrecemos también por éstos a quienes te has dignado regenerar por el agua y el Espíritu Santo, concediéndoles la remisión de todos sus pecados; ordena en tu paz nuestros días, líbranos de la eterna condenación y cuéntanos en el número de tus elegidos. Por Cristo nuestro Señor. Amén."
+    },
     "pentecost": {
       "eng_es": "Te rogamos, pues, Señor, que recibas aplacado esta ofrenda de nosotros tus siervos y de toda tu familia, que te ofrecemos también por éstos a quienes te has dignado regenerar por el agua y el Espíritu Santo, concediéndoles la remisión de todos sus pecados; ordena en tu paz nuestros días, líbranos de la eterna condenación y cuéntanos en el número de tus elegidos. Por Cristo nuestro Señor. Amén."
     },
@@ -33,6 +39,59 @@
   "qui_pridie": {
     "holy_thursday": {
       "eng_es": "El cual, la víspera de padecer por nuestra salvación y la de todos, es decir, hoy, tomó el pan en sus santas y venerables manos, y levantando los ojos al cielo hacia ti, oh Dios, su Padre omnipotente, dándote gracias, lo bendijo, lo partió y lo dio a sus discípulos, diciendo: Tomad y comed todos de él:"
+    }
+  },
+  "preface_words": {
+    "bvm": {
+      "eng_es": "en la Festividad de la bienaventurada"
+    },
+    "bvm-annunciation": {
+      "eng_es": "en la Anunciación de la bienaventurada"
+    },
+    "bvm-visitation": {
+      "eng_es": "en la Visitación de la bienaventurada"
+    },
+    "bvm-assumption": {
+      "eng_es": "en la Asunción de la bienaventurada"
+    },
+    "bvm-nativity": {
+      "eng_es": "en la Natividad de la bienaventurada"
+    },
+    "bvm-presentation": {
+      "eng_es": "en la Presentación de la bienaventurada"
+    },
+    "bvm-conception": {
+      "eng_es": "en la Inmaculada Concepción de la bienaventurada"
+    },
+    "bvm-transfixion": {
+      "eng_es": "en la Transfixión de la bienaventurada"
+    },
+    "bvm-commemoration": {
+      "eng_es": "en la Conmemoración de la bienaventurada"
+    },
+    "bvm-veneration": {
+      "eng_es": "en la Veneración de la bienaventurada"
+    },
+    "joseph": {
+      "eng_es": "en la Festividad de San José"
+    },
+    "joseph-solemnity": {
+      "eng_es": "en la Solemnidad de San José"
+    },
+    "easter": {
+      "eng_es": "en este día"
+    },
+    "easter-night": {
+      "eng_es": "en esta noche"
+    },
+    "easter-season": {
+      "eng_es": "en este tiempo"
+    },
+    "pentecost": {
+      "eng_es": "derramó el Espíritu Santo prometido sobre"
+    },
+    "pentecost-day": {
+      "eng_es": "derramó en este día el Espíritu Santo prometido sobre"
     }
   }
 }

@@ -33,6 +33,9 @@ written byte-identically to `Introibo/Resources/` and
     office_ordo_<rite>.json    DO's precedence per date: the winner, its rank, the Vespers
                                concurrence, the commemoration lists, hymn shifts, ...
 
+Then `seven_sorrows_1955.py` and `commemorations_older.py --write` put right the
+days where the older books' own rubrics differ from Divinum Officium's list.
+
 ## Differential QA
 
 `do_extract.py` renders DO's HTML for every hour of a date range and

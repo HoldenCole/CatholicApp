@@ -137,9 +137,10 @@ enum MassPlan {
     static func credo(_ d: Day) -> Bool {
         if d.triduum != .none { return false }
         if octaveBefore1955(d) != nil && !d.requiem && !isFeriaOrVigil(d) { return true }
-        if let o = d.proper.credoOverride { return o }
-        if d.ctx.isSunday { return true }
         if d.requiem { return false }
+        // Every Sunday, whatever is kept on it: also a feast that has none of its own.
+        if d.ctx.isSunday { return true }
+        if let o = d.proper.credoOverride { return o }
         let name = d.ordo?.name ?? d.proper.title
         if name.range(of: "Vigilia", options: .caseInsensitive) != nil { return false }
         // Within the octave of Christmas.
@@ -235,6 +236,70 @@ enum MassPlan {
         t == "pasc5-4" || t == "pasc5-5" || t == "pasc5-6" || (t.hasPrefix("pasc6-") && t != "pasc6-6")
     }
 
+    /// The words of a preface that change with the day, as two keys of the
+    /// "preface_words" in canon_variants.json: those that stand in missal.json
+    /// and those of the day. The rubrics before the Prefaces in the Missal: "Et
+    /// te in Annuntiatióne, vel Visitatióne … secundum denominationem Festi";
+    /// at Easter "in hac potíssimum nocte", "die" to the Saturday, then "in hoc
+    /// potíssimum"; "hodiérna die" from the Vigil of Pentecost to the Saturday.
+    static func prefaceWords(_ d: Day, _ slug: String) -> (stands: String, said: String)? {
+        let t = d.temporal
+        switch slug {
+        case "preface-bvm":
+            return occasionOfOurLady(d).map { ("bvm", "bvm-\($0)") }
+        case "preface-joseph":
+            return d.proper.slug.hasPrefix("05-01") ? ("joseph", "joseph-solemnity") : nil
+        case "preface-easter":
+            if t == "quad6-6" { return ("easter", "easter-night") }
+            return t.hasPrefix("pasc0-") ? nil : ("easter", "easter-season")
+        case "preface-pentecost":
+            return t == "pasc6-6" || t.hasPrefix("pasc7-") ? ("pentecost", "pentecost-day") : nil
+        default:
+            return nil
+        }
+    }
+
+    /// Nil for the other feasts of Our Lady: "Et te in Festivitáte".
+    private static func occasionOfOurLady(_ d: Day) -> String? {
+        let p = d.proper.slug
+        if p.hasPrefix("C10") { return "veneration" }  // her Saturday
+        if p.hasPrefix("03-25") { return "annunciation" }
+        if p.hasPrefix("07-02") { return "visitation" }
+        if p.hasPrefix("08-15") { return "assumption" }
+        if p.hasPrefix("09-08") || p.hasPrefix("09-sab-oct") { return "nativity" }
+        if p.hasPrefix("11-21") { return "presentation" }
+        // Lourdes too: "In Apparitióne B.M.V. Immaculátæ".
+        if p.hasPrefix("12-08") || p.hasPrefix("02-11") { return "conception" }
+        if p.hasPrefix("09-15") || p.hasPrefix("quad5-5") { return "transfixion" }
+        if p.hasPrefix("07-16") { return "commemoration" }
+        // Within her octaves, the day's feast (but the Immaculate Heart on the 22nd).
+        if d.rite != .pre1955 { return nil }
+        let day = d.month * 100 + d.dayOfMonth
+        if (816...821).contains(day) { return "assumption" }
+        if (1209...1215).contains(day) { return "conception" }
+        return nil
+    }
+
+    static func preface(_ d: Day) -> MissalSection? {
+        let slug = prefaceSlug(d)
+        guard var s = section(slug) else { return nil }
+        let store = ContentStore.shared
+        guard let words = prefaceWords(d, slug),
+              let old = store.canonVariant("preface_words", key: words.stands),
+              let new = store.canonVariant("preface_words", key: words.said) else { return s }
+        func first(_ text: String, _ a: String, _ b: String) -> String {
+            guard let r = text.range(of: a) else { return text }
+            return text.replacingCharacters(in: r, with: b)
+        }
+        s.body = s.body.map { line in
+            var l = line
+            l.lat = first(l.lat, old.lat, new.lat)
+            l.eng = first(l.eng, old.eng, new.eng)
+            return l
+        }
+        return s
+    }
+
     // MARK: Canon
 
     /// The proper Communicántes / Hanc ígitur (and on Holy Thursday the
@@ -247,7 +312,8 @@ enum MassPlan {
         if (m == 12 && day >= 25) || (m == 1 && day == 1) { return "christmas" }
         if m == 1 && day == 6 { return "epiphany" }
         if pre1955 && m == 1 && (7...13).contains(day) { return "epiphany" }
-        if t == "quad6-6" || t.hasPrefix("pasc0-") { return "easter" }
+        if t == "quad6-6" { return "easter_vigil" }
+        if t.hasPrefix("pasc0-") { return "easter" }
         if t == "pasc5-4" { return "ascension" }
         if pre1955 && (t == "pasc5-5" || t == "pasc5-6" || (t.hasPrefix("pasc6-") && t != "pasc6-5" && t != "pasc6-6")) {
             return "ascension"
@@ -591,7 +657,7 @@ enum MassPlan {
         ord("offertory_prayers") { (d.passiontideOfSeason || d.requiem) ? withoutLavaboGloria($0) : $0 }
         out += prayers(d, .secret, p.secret)
 
-        ord(prefaceSlug(d))
+        if let s = preface(d) { out.append(.ordinary(s, canon: false)) }
         ord("sanctus")
         if let c = canon(d) { out.append(.ordinary(c, canon: true)) }
         ord("pater")
