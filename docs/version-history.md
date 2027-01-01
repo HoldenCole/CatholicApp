@@ -81,6 +81,16 @@ is part of 1.5.
   preface. Before 1955, a Sunday that gives way to a feast is commemorated on the
   first free day of the week, and the Office commemorates on the greater feasts
   exactly what the Breviary's rubrics say.
+- **Holy Week, whole, in all three books.** Palm Sunday has the blessing of palms
+  and the procession; Maundy Thursday the washing of the feet, the procession to
+  the altar of repose and the stripping of the altars; Good Friday the Solemn
+  Prayers, the adoration of the Cross and Holy Communion (before 1955 the Mass of
+  the Presanctified); the Easter Vigil the new fire, the candle, the Exsultet, the
+  lessons or the twelve prophecies, the litany, the font and the baptismal
+  promises. Before 1955 also the prophecies and font of the Vigil of Pentecost. A
+  list at the top of the Missal goes to each part. The pre-1955 Easter Vigil has its
+  prayers at the foot of the altar and its last Gospel again. In Latin with
+  English, Spanish and French.
 - **The Preface names the day**, in all three books: "in the Annunciation", "on
   this night" at the Easter Vigil, "this day" in Pentecost week, and so on.
 - **Every Mass was checked against Divinum Officium**, in all three calendars.

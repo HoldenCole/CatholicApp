@@ -69,6 +69,12 @@ so integration cannot silently misalign.
   on ": y también de tus bienaventurados Apóstoles" (the validator pins
   the anchor). The overlay remains partial-capable for any future
   sections.
+- `ceremonies.json` (Holy Week and the pre-1955 Vigil of Pentecost) —
+  **COMPLETE: all 75 sections** in `ceremonies_es.json`. DO has these
+  days in Spanish only in part, so the prayers, antiphons and rubrics were
+  translated for 1.5 from the Latin and are **not yet read by a Spanish
+  speaker**. The readings are from the app's Torres Amat Bible; the psalms,
+  hymns, litany, and the parts shared with the Ordinary are the app's own.
 - `ordo_names_en.json` (1,184 feast names) — **DONE, 100% coverage**:
   `scripts/translate_ordo_names_es.py` generates `ordo_names_es.json`
   from the normalized English table (pattern rules for the temporal

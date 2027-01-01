@@ -32,18 +32,20 @@ struct MissalView: View {
     var body: some View {
         NavigationStack {
             GeometryReader { geo in
-                ScrollView(.vertical, showsIndicators: true) {
-                    VStack(spacing: 24) {
-                        if let proper = todayProper {
-                            interleavedMass(proper)
-                        } else {
-                            ordinaryOnly
+                ScrollViewReader { scroll in
+                    ScrollView(.vertical, showsIndicators: true) {
+                        VStack(spacing: 24) {
+                            if let proper = todayProper {
+                                interleavedMass(proper, scroll)
+                            } else {
+                                ordinaryOnly
+                            }
                         }
+                        .padding(.horizontal, 20)
+                        .padding(.top, 24)
+                        .padding(.bottom, 40)
+                        .frame(width: geo.size.width)
                     }
-                    .padding(.horizontal, 20)
-                    .padding(.top, 24)
-                    .padding(.bottom, 40)
-                    .frame(width: geo.size.width)
                 }
             }
             .background(Color.pageBackground.ignoresSafeArea())
@@ -106,7 +108,6 @@ struct MissalView: View {
         case .communion: return "Commúnio"
         case .postcommunion: return "Postcommúnio"
         case .superPopulum: return "Orátio super pópulum"
-        case .reproaches: return "Impropéria"
         case .hymn: return "Hymnus"
         }
     }
@@ -128,7 +129,6 @@ struct MissalView: View {
         case .communion: return MassPartName.communion
         case .postcommunion: return MassPartName.postcommunion
         case .superPopulum: return MassPartName.superPopulum
-        case .reproaches: return MassPartName.reproaches
         case .hymn: return MassPartName.hymn
         }
     }
@@ -136,10 +136,33 @@ struct MissalView: View {
     /// The day's Mass, Ordinary and propers interleaved. The order and every
     /// rubric (Psalm 42, Glória, Credo, preface, Canon, dismissal, Last
     /// Gospel, the Triduum) live in MassPlan, shared with the share/PDF walk.
-    private func interleavedMass(_ proper: MassProper) -> some View {
+    @ViewBuilder
+    private func interleavedMass(_ proper: MassProper, _ scroll: ScrollViewProxy) -> some View {
         let steps = MassPlan.steps(proper: proper, ctx: ctx, rite: rite, showLeonine: showLeoninePrayers)
-        return ForEach(Array(steps.enumerated()), id: \.offset) { _, step in
-            massStepView(step)
+        let parts = MassPlan.contents(steps)
+        if !parts.isEmpty { partsList(parts, scroll) }
+        ForEach(Array(steps.enumerated()), id: \.offset) { i, step in
+            massStepView(step).id("step-\(i)")
+        }
+    }
+
+    /// The names of the day's parts, one to a line; a tap goes to the part.
+    private func partsList(_ parts: [(name: String, step: Int)], _ scroll: ScrollViewProxy) -> some View {
+        VStack(alignment: .leading, spacing: 0) {
+            ForEach(parts, id: \.step) { part in
+                Button {
+                    withAnimation { scroll.scrollTo("step-\(part.step)", anchor: .top) }
+                } label: {
+                    Text(part.name)
+                        .appFont(.titleM)
+                        .foregroundStyle(Color.sanctuaryRed)
+                        .multilineTextAlignment(.leading)
+                        .padding(.vertical, 8)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+            }
         }
     }
 

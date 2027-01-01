@@ -5,6 +5,7 @@ import com.lampstandhq.introibo.data.liturgical.LiturgicalContext
 import com.lampstandhq.introibo.data.liturgical.LiturgicalSeason
 import com.lampstandhq.introibo.storage.settings.MissalRite
 import com.lampstandhq.introibo.storage.settings.VernacularLanguage
+import com.lampstandhq.introibo.data.model.Ceremonies
 import com.lampstandhq.introibo.data.model.ConfessionGuide
 import com.lampstandhq.introibo.data.model.ScholaCourse
 import com.lampstandhq.introibo.data.model.ExamenEntry
@@ -243,6 +244,29 @@ object ContentStore {
             },
         )
     }.also { massCommemorationsData = it }
+
+    /** The ceremonies of Holy Week, loaded with the first Mass that has any. */
+    private var ceremoniesData: Ceremonies? = null
+    internal fun ceremonies(): Ceremonies = ceremoniesData ?: run {
+        val base = load<Ceremonies>("ceremonies.json") ?: Ceremonies()
+        val es = if (appliedVernacular == VernacularLanguage.ENGLISH) null else loadOverlay<Map<String, MissalSectionES>>("ceremonies")
+        if (es == null) base else base.copy(sections = base.sections.map { withVernacular(it, es[it.slug]) })
+    }.also { ceremoniesData = it }
+
+    /** A section of the Mass in Spanish or French; one whose lines don't match stays English. */
+    private fun withVernacular(s: MissalSection, o: MissalSectionES?): MissalSection {
+        if (o == null || o.body_es.size != s.body.size) return s
+        return s.copy(
+            english = o.english_es ?: s.english,
+            contents = if (s.contents == null) null else o.contents_es ?: s.contents,
+            body = s.body.mapIndexed { i, line ->
+                line.copy(
+                    eng = o.body_es[i].eng_es,
+                    rubric = if (line.rubric != null) o.body_es[i].rubric_es ?: line.rubric else null,
+                )
+            },
+        )
+    }
     internal var hymnsSeasonalData: Map<String, Map<String, Hour.Part>> = emptyMap()
     internal var temporalData: Map<String, Map<String, Hour.Part>> = emptyMap()
     internal var psalterTextData: Map<String, Map<String, List<String>>> = emptyMap()
@@ -426,6 +450,7 @@ object ContentStore {
     @kotlinx.serialization.Serializable
     private data class MissalSectionES(
         val english_es: String? = null,
+        val contents_es: String? = null,
         val body_es: List<MissalLineES>,
     )
 
@@ -500,6 +525,7 @@ object ContentStore {
         officeLessonsESData = null
         officeDoxologiesData = null
         massCommemorationsData = null
+        ceremoniesData = null
         mysterySets = load("mysteries.json") ?: emptyList()
         rosaryPrayers = load("rosary_prayers.json") ?: emptyList()
 
@@ -932,23 +958,7 @@ object ContentStore {
                 }
             }
             loadOverlay<Map<String, MissalSectionES>>("missal")?.let { es ->
-                missal = missal.map { s ->
-                    val o = es[s.slug] ?: return@map s
-                    if (o.body_es.size != s.body.size) return@map s
-                    s.copy(
-                        english = o.english_es ?: s.english,
-                        body = s.body.mapIndexed { i, line ->
-                            line.copy(
-                                eng = o.body_es[i].eng_es,
-                                rubric = if (line.rubric != null) {
-                                    o.body_es[i].rubric_es ?: line.rubric
-                                } else {
-                                    line.rubric
-                                },
-                            )
-                        },
-                    )
-                }
+                missal = missal.map { withVernacular(it, es[it.slug]) }
             }
             loadOverlay<Map<String, Map<String, Map<String, String>>>>("canon_variants")?.let { es ->
                 canonVariants = canonVariants.mapValues { (group, entries) ->

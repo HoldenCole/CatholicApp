@@ -338,8 +338,7 @@ missing. Both platforms; `OfficeAuditFixesTest` pins each on a day that showed i
     placeholders unsubstituted. Nine oration refs carry commemoration
     headings. Christmas m1/m2/m3 Masses all modeled but no UI picker
     (composite 12-25 = third Mass always). Pre-1955 Good Friday
-    (Presanctified) and its "r" stubs incomplete — 1962/55 content served
-    to pre-1955 users; Triduum pseudo-formulary slot labels misleading
+    (Presanctified): **done, no. 27.** Triduum pseudo-formulary slot labels misleading
     ("Introit" over a tract).
 21. [minor] Final-QA deferrals (reviewed, consciously not shipped):
     Munda cor meum + the Gospel dialogue absent from the printed Ordinary;
@@ -392,15 +391,33 @@ missing. Both platforms; `OfficeAuditFixesTest` pins each on a day that showed i
     - the screen with the propers alone shows only the day's own prayers;
     - the calendars of 1955 and before 1955, and every table of the Office, end in
       2030; the calendar of the 1962 Mass goes to 2050.
-27. [gap] **The ceremonies of Holy Week, in the three books.** Palm Sunday lacks the
-    blessing of palms and the procession; Maundy Thursday the washing of the feet
-    and the stripping of the altars; Good Friday the Solemn Prayers, the adoration
-    of the Cross and the Communion (before 1955 the Mass of the Presanctified);
-    the Easter Vigil the fire and the candle, the chants and collects of the
-    prophecies (twelve before 1955), the font, the litany and the renewal of
-    promises. Before 1955 also the prophecies and the font of the Vigil of
-    Pentecost. Divinum Officium has the Latin, English and French whole, the
-    Spanish only in part.
+27. [done] **The ceremonies of Holy Week, in the three books** (`ceremonies.json`,
+    `MassPlan.ceremonies`, `HolyWeekTest`): Palm Sunday's blessing, procession and
+    hymn; Maundy Thursday's washing of the feet, procession to the altar of repose
+    and stripping of the altars; on Good Friday the Solemn Prayers, the adoration of
+    the Cross with the whole Reproaches and hymn, and the Communion (before 1955 the
+    Mass of the Presanctified); at the Easter Vigil the fire, the candle, the Exsultet,
+    the lessons (twelve prophecies before 1955) with their chants and prayers, the
+    litany, the font, the promises, and the Lauds or Vespers in the Mass; before 1955
+    also the prophecies, font and litany of the Vigil of Pentecost.
+    - 1955 and 1962 have the same rite. They differ in the prayer for the Jews on
+      Good Friday: 1955 (and before, without the genuflection) "pro pérfidis Judǽis
+      … judáicam perfídiam"; the 1962 Missal "pro Judǽis … qui Judǽos étiam", as
+      changed in 1959. Divinum Officium's 1960 text of it is the prayer of 2008.
+    - Palm Sunday: the Mass shows what changes when it follows the procession (from
+      1955 no prayers at the foot of the altar and no last Gospel; before, St John's
+      last Gospel in place of Matt 21).
+    - The Easter Vigil before 1955 had lost the prayers at the foot of the altar and
+      the last Gospel of its Mass; both are there. No Leonine prayers on Maundy
+      Thursday before 1955 either.
+    - Errors of Divinum Officium not followed, checked in the Missal of 1939: two
+      Good Friday prayers without "Omnípotens sempitérne"; St Andrew and St Lawrence
+      missing from the Vigil's litany; "ad honórem sua" for "sui" in the blessing of
+      the water. Its Vexílla Regis of Good Friday has the verse of Paschaltide; that
+      of Passiontide is said (the Missal gives only the first words of the hymn).
+    - The prayer for the Emperor and his clause in the Exsultet stand in their place,
+      with a note that they are left out.
+    - The Chrism Mass is not in the app.
 
 ## Deliberately out of scope (design decisions, unchanged)
 - Antiphon doubling display (pre-1960 incipit-only before canticles).

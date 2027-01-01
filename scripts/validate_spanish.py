@@ -73,34 +73,55 @@ def validate_missal():
     """missal_es.json is PARTIAL by design (the Ordinary translates section
     by section); covered sections must align line-for-line with the source
     body, rubrics included."""
-    path = ES / "missal_es.json"
+    validate_sections("missal", json.load(open(SRC / "missal.json")), complete=False)
+
+
+def validate_ceremonies():
+    """The ceremonies of Holy Week: every section, line and rubric."""
+    src = json.load(open(SRC / "ceremonies.json"))
+    validate_sections("ceremonies", src["sections"], complete=True)
+    slugs = {s["slug"] for s in src["sections"]}
+    for rite, days in src["plan"].items():
+        for day, slots in days.items():
+            for slot, used in slots.items():
+                check(slot in ("before", "gospel", "postcommunion", "after"), f"ceremonies[{rite}][{day}]: no such slot {slot}")
+                check(set(used) <= slugs, f"ceremonies[{rite}][{day}]: no such section {set(used) - slugs}")
+
+
+def validate_sections(base, sections, complete):
+    path = ES / f"{base}_es.json"
     if not path.exists():
-        print("missal_es.json: not present (skipped)")
+        print(f"{base}_es.json: not present (skipped)")
         return
-    src = {s["slug"]: s for s in json.load(open(SRC / "missal.json"))}
+    src = {s["slug"]: s for s in sections}
     es = json.load(open(path))
+    if complete:
+        check(set(es) == set(src), f"{base}: missing {set(src) - set(es)}, extra {set(es) - set(src)}")
+        for slug in set(es) & set(src):
+            for f in ("english", "contents"):
+                check(bool(src[slug].get(f)) == bool(es[slug].get(f + "_es")), f"{base}[{slug}]: {f}_es")
     for slug, entry in es.items():
         if slug.startswith("_"):
             continue
-        check(slug in src, f"missal[{slug}]: no such section in missal.json")
+        check(slug in src, f"{base}[{slug}]: no such section in {base}.json")
         if slug not in src:
             continue
         body = entry.get("body_es", [])
         want = len(src[slug].get("body", []))
-        check(len(body) == want, f"missal[{slug}]: line count {len(body)} != source {want}")
+        check(len(body) == want, f"{base}[{slug}]: line count {len(body)} != source {want}")
         for i, line in enumerate(body):
             check(isinstance(line.get("eng_es"), str) and line["eng_es"].strip(),
-                  f"missal[{slug}].body_es[{i}]: empty eng_es")
+                  f"{base}[{slug}].body_es[{i}]: empty eng_es")
             src_rubric = (src[slug]["body"][i].get("rubric") or "").strip() \
                 if i < want else ""
             got_rubric = line.get("rubric_es")
             if src_rubric:
                 check(isinstance(got_rubric, str) and got_rubric.strip(),
-                      f"missal[{slug}].body_es[{i}]: source has a rubric, rubric_es empty")
+                      f"{base}[{slug}].body_es[{i}]: source has a rubric, rubric_es empty")
             else:
                 check(got_rubric is None,
-                      f"missal[{slug}].body_es[{i}]: rubric_es present, source has none")
-    print(f"missal_es.json: {len(es)} sections checked (partial coverage OK)")
+                      f"{base}[{slug}].body_es[{i}]: rubric_es present, source has none")
+    print(f"{base}_es.json: {len(es)} sections checked" + ("" if complete else " (partial coverage OK)"))
 
 
 def validate_canon_variants():
@@ -813,6 +834,7 @@ def main():
     validate_keyed("hours_es.json", "hours.json",
                    ["name_es", "time_es", "intro_es"])
     validate_missal()
+    validate_ceremonies()
     validate_canon_variants()
     # ui_strings_es.json has no bundled source; just require valid JSON + strings.
     ui = ES / "ui_strings_es.json"

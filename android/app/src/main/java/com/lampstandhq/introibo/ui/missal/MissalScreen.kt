@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Share
 import androidx.compose.material3.DropdownMenu
@@ -31,6 +32,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -55,14 +57,16 @@ import com.lampstandhq.introibo.ui.components.BilingualLine
 import com.lampstandhq.introibo.ui.components.SmallLabel
 import com.lampstandhq.introibo.ui.theme.IntroiboTheme
 import com.lampstandhq.introibo.ui.theme.IntroiboType
+import kotlinx.coroutines.launch
+import java.time.LocalDate
 
 /**
  * Missal (Missa) tab screen. Displays the interleaved Ordinary + Propers
- * of the Mass. Ported from iOS MissalView.swift.
+ * of the Mass of [date]. Ported from iOS MissalView.swift.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun MissalScreen() {
+fun MissalScreen(date: LocalDate = LocalDate.now()) {
     val context = LocalContext.current
     val colors = IntroiboTheme.colors
     val type = IntroiboType.current
@@ -75,8 +79,8 @@ fun MissalScreen() {
 
     // Rebuild context and proper whenever the rite setting changes so a
     // 1955/pre-1955 user sees their rite's Mass (iOS parity).
-    val ctx = remember(rite) { LiturgicalContext.forDate(java.time.LocalDate.now(), rite = rite) }
-    val todayProper = remember(rite) {
+    val ctx = remember(date, rite) { LiturgicalContext.forDate(date, rite = rite) }
+    val todayProper = remember(date, rite) {
         ContentStore.properForDate(ctx.date, rite) ?: ctx.properSlug?.let { ContentStore.proper(it) }
     }
 
@@ -167,7 +171,14 @@ fun MissalScreen() {
         )
 
         // Mass content
+        val steps = remember(todayProper, ctx, rite, showLeonine) {
+            todayProper?.let { MassPlan.steps(it, ctx, rite, showLeonine) }.orEmpty()
+        }
+        val parts = remember(steps) { MassPlan.contents(steps) }
+        val list = rememberLazyListState()
+        val scope = rememberCoroutineScope()
         LazyColumn(
+            state = list,
             modifier = Modifier
                 .fillMaxSize()
                 .padding(horizontal = 20.dp),
@@ -176,8 +187,13 @@ fun MissalScreen() {
             item { Spacer(Modifier.height(4.dp)) }
 
             if (todayProper != null) {
+                // The parts of a day with ceremonies, to go to them by. The
+                // steps follow the spacer and this list.
+                if (parts.isNotEmpty()) item(key = "parts") {
+                    MassPartsList(parts.map { it.first }) { i -> scope.launch { list.animateScrollToItem(parts[i].second + 2) } }
+                }
                 // Interleaved Mass: Ordinary + Propers
-                interleavedMassItems(todayProper, ctx, rite, showLeonine)
+                interleavedMassItems(steps)
             } else {
                 // Ordinary only — hide sections that appear only when selected
                 // for a specific season/feast/rite (iOS parity).
@@ -229,7 +245,6 @@ internal fun latinLabel(part: MassPart): String = when (part) {
     MassPart.COMMUNION -> "Commúnio"
     MassPart.POSTCOMMUNION -> "Postcommúnio"
     MassPart.SUPER_POPULUM -> "Orátio super pópulum"
-    MassPart.REPROACHES -> "Impropéria"
     MassPart.HYMN -> "Hymnus"
 }
 
@@ -249,7 +264,6 @@ internal fun partName(part: MassPart): String = when (part) {
     MassPart.COMMUNION -> MassPartName.communion
     MassPart.POSTCOMMUNION -> MassPartName.postcommunion
     MassPart.SUPER_POPULUM -> MassPartName.superPopulum
-    MassPart.REPROACHES -> MassPartName.reproaches
     MassPart.HYMN -> MassPartName.hymn
 }
 
@@ -259,12 +273,9 @@ internal fun partName(part: MassPart): String = when (part) {
  * the Triduum) live in MassPlan, shared with the share/PDF walk below.
  */
 private fun androidx.compose.foundation.lazy.LazyListScope.interleavedMassItems(
-    proper: MassProper,
-    ctx: LiturgicalContext,
-    rite: MissalRite,
-    showLeonine: Boolean = true,
+    steps: List<MassStep>,
 ) {
-    MassPlan.steps(proper, ctx, rite, showLeonine).forEachIndexed { i, step ->
+    steps.forEachIndexed { i, step ->
         when (step) {
             is MassStep.Ordinary -> item(key = "ordinary_${i}_${step.section.slug}") {
                 OrdinarySectionBlock(section = step.section)
@@ -278,6 +289,24 @@ private fun androidx.compose.foundation.lazy.LazyListScope.interleavedMassItems(
             is MassStep.Added -> item(key = "added_$i") {
                 AddedPrayerSection(step.prayer)
             }
+        }
+    }
+}
+
+/** The names of the day's parts, one to a line; a tap goes to the part. */
+@Composable
+internal fun MassPartsList(names: List<String>, onTap: (Int) -> Unit) {
+    Column(modifier = Modifier.fillMaxWidth()) {
+        names.forEachIndexed { i, name ->
+            Text(
+                text = name,
+                style = IntroiboType.current.titleM,
+                color = IntroiboTheme.colors.sanctuaryRed,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clickable { onTap(i) }
+                    .padding(vertical = 8.dp),
+            )
         }
     }
 }

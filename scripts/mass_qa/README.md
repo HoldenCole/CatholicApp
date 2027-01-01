@@ -55,6 +55,17 @@ day by day, for a liturgical year.
    `last_gospels.py` (used by it) holds the rule of the pre-1955 Missal for the
    last Gospel, with its Latin, and names the day's Gospel under `last_gospels`.
 
+8. `ceremonies.json` (with `ceremonies_es.json` and `ceremonies_fr.json`) holds the
+   ceremonies of Holy Week and of the pre-1955 Vigil of Pentecost: `sections`, in the
+   format of `missal.json`, and `plan`, which says for each rite and day of the
+   season what stands before the Mass, after the Gospel, before the Postcommunion
+   and after the Mass. It is edited by hand, like `missal.json`; nothing rebuilds it.
+   The Latin is DO's (`missa.pl`, the 1955 and the pre-1955 versions), corrected
+   from a Missal of 1939; the English and French are DO's, corrected; `contents` is
+   the name of a part in the list at the top of the Missal. The differences from
+   DO are in `docs/office-qa-register.md`, no. 27.
+   `scripts/validate_spanish.py` and `HolyWeekTest` check that it is complete.
+
 Categories: structural (psalm42, versiculi, aufer, introit_gp, gloria, credo,
 preface, communicantes, hanc, lavabo_gp, agnus_req, qui_dixisti, dismissal,
 blessing, last_gospel (also its text), leonine), chant shape, Ember lessons, second prayers

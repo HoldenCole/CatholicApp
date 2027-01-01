@@ -92,6 +92,31 @@ final class ContentStore {
         massCommemorationsData = v
         return v
     }
+
+    /// The ceremonies of Holy Week, loaded with the first Mass that has any.
+    @ObservationIgnored private var ceremoniesData: Ceremonies?
+    func ceremonies() -> Ceremonies {
+        if let d = ceremoniesData { return d }
+        var v = load("ceremonies", as: Ceremonies.self) ?? Ceremonies()
+        if vernacular != .english, let es = loadOverlay("ceremonies", as: [String: MissalSectionES].self) {
+            v.sections = v.sections.map { Self.withVernacular($0, es[$0.slug]) }
+        }
+        ceremoniesData = v
+        return v
+    }
+
+    /// A section of the Mass in Spanish or French; one whose lines don't match stays English.
+    private static func withVernacular(_ s: MissalSection, _ o: MissalSectionES?) -> MissalSection {
+        guard let o, o.body_es.count == s.body.count else { return s }
+        var m = s
+        if let e = o.english_es { m.english = e }
+        if m.contents != nil, let c = o.contents_es { m.contents = c }
+        for i in m.body.indices {
+            m.body[i].eng = o.body_es[i].eng_es
+            if m.body[i].rubric != nil, let r = o.body_es[i].rubric_es { m.body[i].rubric = r }
+        }
+        return m
+    }
     private func officeDoxologies() -> OfficeDoxologies {
         if let d = officeDoxologiesData { return d }
         let v = load("office_doxologies", as: OfficeDoxologies.self) ?? OfficeDoxologies()
@@ -363,6 +388,7 @@ final class ContentStore {
     }
     private struct MissalSectionES: Decodable {
         let english_es: String?
+        let contents_es: String?
         let body_es: [MissalLineES]
     }
 
@@ -417,6 +443,7 @@ final class ContentStore {
             officeOrdoCache.removeAll()
             officeLessonsESData = nil
             massCommemorationsData = nil
+            ceremoniesData = nil
             mysterySets       = load("mysteries", as: [MysterySetData].self) ?? []
             rosaryPrayers     = load("rosary_prayers", as: [RosaryPrayer].self) ?? []
         }
@@ -845,18 +872,7 @@ final class ContentStore {
             }
         }
         if let es = loadOverlay("missal", as: [String: MissalSectionES].self) {
-            missal = missal.map { s in
-                guard let o = es[s.slug], o.body_es.count == s.body.count else { return s }
-                var m = s
-                if let e = o.english_es { m.english = e }
-                for i in m.body.indices {
-                    m.body[i].eng = o.body_es[i].eng_es
-                    if m.body[i].rubric != nil, let r = o.body_es[i].rubric_es {
-                        m.body[i].rubric = r
-                    }
-                }
-                return m
-            }
+            missal = missal.map { Self.withVernacular($0, es[$0.slug]) }
         }
         if let es = loadOverlay("canon_variants", as: [String: [String: [String: String]]].self) {
             for (group, entries) in es {

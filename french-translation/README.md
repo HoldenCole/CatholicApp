@@ -24,6 +24,7 @@ matched to the app's data by its Latin. Nothing was machine-translated.
 | `missal_propers_fr.json` | Mass antiphons, orations, sequences | with the readings (`missal_readings_fr.json`), every field a year's Mass shows in the three rites; the 35 DO's French has no line-for-line text for (Holy Week, a few saints' prayers) are in `missal_fixes_fr.json`, composed from DO's French or translated from the Latin (St Luke 22:1-38), and laid over the import |
 | `missal_readings_fr.json` | Epistles and Gospels (title lines in the hand missals' form, by rule) | ≈ 93 % of fields |
 | `missal_fr.json` | The Ordinary of the Mass: 173 of its 179 lines are DO's French (Ordo, Prefationes, Prayers); 4 complete a DO text, 2 are placeholders; the section headings and the app's own rubrics are translated by hand | complete |
+| `ceremonies_fr.json` | The ceremonies of Holy Week and of the pre-1955 Vigil of Pentecost | complete: the prayers and chants are DO's French, with its misprints corrected; the seven prayers of the Vigil of Pentecost, which DO has only in Latin, the titles and the rubrics are translated by hand |
 | `canon_variants_fr.json` | The proper Communicantes and Hanc igitur | complete, all from DO |
 | `marian_antiphons_fr.json` | The four final antiphons with versicle and collect | complete |
 | `ordo_names_fr.json` | Calendar titles (feast and feria names) | all 1,184: 1,013 from DO, 171 (what DO lacks or left in Latin) in `ordo_names_fixes_fr.json` |

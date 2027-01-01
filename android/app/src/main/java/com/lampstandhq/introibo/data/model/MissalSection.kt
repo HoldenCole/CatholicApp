@@ -13,6 +13,8 @@ data class MissalSection(
     val title: String,
     val english: String? = null,
     val body: List<Line>,
+    /** A ceremony's name in the list of the day's parts, where it opens one. */
+    val contents: String? = null,
 ) {
     @Serializable
     data class Line(

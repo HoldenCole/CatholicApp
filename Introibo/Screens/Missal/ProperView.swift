@@ -40,7 +40,6 @@ enum MassPartName {
     static var communion: String { of("communion", "Communion") }
     static var postcommunion: String { of("postcommunion", "Postcommunion") }
     static var superPopulum: String { of("super_populum", "Prayer over the People") }
-    static var reproaches: String { of("reproaches", "The Reproaches") }
     static var hymn: String { of("hymn", "Hymn") }
 }
 

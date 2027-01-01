@@ -4,8 +4,6 @@ import Foundation
 enum MassPart {
     case introit, collect, lesson, epistle, gradual, alleluia, tract, sequence, gospel
     case offertory, secret, communion, postcommunion, superPopulum
-    /// Good Friday: the Reproaches at the Adoration of the Cross.
-    case reproaches
     /// Ember Saturday: the hymn of the three young men after the fifth lesson.
     case hymn
 }
@@ -444,19 +442,31 @@ enum MassPlan {
 
     /// The Last Gospel's section slug, or nil where none is said.
     static func lastGospelSlug(_ d: Day, gospelIsPrologue: Bool) -> String? {
-        // Holy Thursday (the procession to the altar of repose follows), the Vigil.
-        if d.triduum != .none { return nil }
+        // Holy Thursday (the procession to the altar of repose follows), the
+        // Vigil; before 1955 both have St John's.
+        if d.triduum != .none { return d.triduum == .easterVigil && d.rite == .pre1955 ? "ultimum" : nil }
         // A Mass whose Gospel is the Prologue of St John (the third Mass of
         // Christmas): none in 1960; before, the Gospel of the Epiphany.
         if gospelIsPrologue {
             return (d.rite == .rite1962 || section("ultimum-epiphany") == nil) ? nil : "ultimum-epiphany"
         }
-        // Palm Sunday: the Mass here follows no blessing of palms, so its
-        // Last Gospel is the Gospel of the blessing (Matt 21:1-9).
+        // Palm Sunday: a Mass that follows no blessing of palms has the
+        // Gospel of the blessing (Matt 21:1-9). `palmSunday` adds when.
         if (d.proper.slug.hasPrefix("quad6-0") || d.temporal == "quad6-0") && section("ultimum-palm-sunday") != nil {
             return "ultimum-palm-sunday"
         }
         return "ultimum"
+    }
+
+    /// Palm Sunday, whose Mass differs as it follows the procession or not.
+    private static func palmSunday(_ d: Day) -> Bool { !d.sanctoral && d.temporal == "quad6-0" }
+
+    /// `s` with `note` at its head.
+    private static func withNote(_ s: MissalSection, _ note: String) -> MissalSection {
+        guard !s.body.isEmpty else { return s }
+        var m = s
+        m.body[0].rubric = [note, s.body[0].rubric].compactMap { $0 }.joined(separator: " ")
+        return m
     }
 
     /// Before 1955 the Gospel of a commemorated Sunday, greater weekday or vigil, or of
@@ -525,16 +535,49 @@ enum MassPlan {
         }
     }
 
+    /// The ceremonies of the day that stand at `slot` (ceremonies.json); most days have none.
+    private static func ceremonies(_ d: Day, _ slot: Ceremonies.Slot) -> [MassStep] {
+        guard !d.sanctoral, d.temporal.hasPrefix("quad6-") || d.temporal == "pasc6-6" else { return [] }
+        let table = ContentStore.shared.ceremonies()
+        let slugs = table.plan[d.rite.rawValue]?[d.temporal]?[slot.rawValue] ?? []
+        return slugs.compactMap { slug in table.sections.first { $0.slug == slug } }.map { .ordinary($0, canon: false) }
+    }
+
+    /// The parts of a day that has ceremonies, each with the place in `steps`
+    /// where it begins: a list to go to them by. Empty on every other day.
+    static func contents(_ steps: [MassStep]) -> [(name: String, step: Int)] {
+        let named = steps.enumerated().compactMap { i, s -> (name: String, step: Int)? in
+            guard case .ordinary(let section, _) = s, let name = section.contents else { return nil }
+            return (name, i)
+        }
+        if named.isEmpty { return [] }
+        // The Mass begins at the foot of the altar, or at the Kyrie; Good Friday has none.
+        let mass = steps.firstIndex {
+            if case .ordinary(let s, _) = $0 { return s.slug == "preces" || s.slug == "kyrie" }
+            return false
+        }
+        let passion = steps.firstIndex {
+            if case .reading(.gospel, _) = $0 { return true }
+            return false
+        }
+        let own = mass.map { (name: ContentStore.shared.uiString("missal.contents.mass", "The Mass"), step: $0) }
+            ?? (name: ContentStore.shared.uiString("missal.contents.passion", "The Passion"), step: passion ?? 0)
+        return (named + [own]).sorted { $0.step < $1.step }
+    }
+
     /// Good Friday: no Mass is said, so none of the Ordinary. The proper
     /// texts in the order of the rite: the first lesson and its tract, the
-    /// prayer, the second lesson and its tract, the Passion, the Reproaches.
-    private static func goodFriday(_ p: MassProper) -> [MassStep] {
+    /// prayer, the second lesson and its tract, the Passion. The ceremonies
+    /// stand before them (from 1955) and after them.
+    private static func goodFriday(_ d: Day) -> [MassStep] {
+        let p = d.proper
         let lessons = splitLessons(p.epistle)
-        var out: [MassStep] = [.reading(.lesson, lessons[0]), .proper(.tract, p.introit), .proper(.collect, p.collect)]
+        var out = ceremonies(d, .before)
+        out += [.reading(.lesson, lessons[0]), .proper(.tract, p.introit), .proper(.collect, p.collect)]
         for l in lessons.dropFirst() { out.append(.reading(.lesson, l)) }
         if let g = p.gradual { out.append(.proper(.tract, g)) }
         out.append(.reading(.gospel, p.gospel))
-        out.append(.proper(.reproaches, p.offertory))
+        out += ceremonies(d, .gospel)
         return out
     }
 
@@ -606,29 +649,33 @@ enum MassPlan {
             if let s = section(slug) { out.append(.ordinary(adapt(s), canon: false)) }
         }
 
-        if d.triduum == .goodFriday { return goodFriday(p) }
+        if d.triduum == .goodFriday { return goodFriday(d) }
+        out += ceremonies(d, .before)
         // The Easter Vigil's Mass begins at the Kyrie (the Litany ends in
-        // it): no Prayers at the Foot of the Altar, no Introit.
+        // it): no Introit, and from 1955 no Prayers at the Foot of the Altar.
         let vigil = d.triduum == .easterVigil
-        // The Vigil: the Exsultet and the prophecies precede the Mass; its
-        // Epistle (Col 3:1-4) is the last lesson of the slot.
-        let vigilParts = vigil ? splitLessons(p.epistle) : []
-        let vigilLessons = vigilParts.count >= 2
+        // Its Epistle (Col 3:1-4) is the last lesson of the slot; the others
+        // are among the ceremonies.
         var epistle = p.epistle
-        if vigilLessons {
-            for l in vigilParts.dropLast() { out.append(.reading(.lesson, ProperReading(ref: "", lat: l.lat, eng: l.eng))) }
-            let last = vigilParts[vigilParts.count - 1]
+        if vigil, let last = splitLessons(p.epistle).last {
             let ref = p.epistle.ref.components(separatedBy: ";").last?.trimmingCharacters(in: .whitespaces) ?? ""
             epistle = ProperReading(ref: ref, lat: last.lat, eng: last.eng)
         }
 
-        if !vigil {
+        if !vigil || d.rite == .pre1955 {
             // Prayers at the Foot of the Altar. Psalm 42 is left out in Masses
             // of the season in Passiontide and at Requiems; the rest is said.
-            ord("preces") { (d.passiontideOfSeason || d.requiem) ? $0.withoutPsalm42() : $0 }
+            ord("preces") {
+                let s = (d.passiontideOfSeason || d.requiem) ? $0.withoutPsalm42() : $0
+                guard palmSunday(d), d.rite != .pre1955 else { return s }
+                return withNote(s, ContentStore.shared.uiString("missal.note.after_procession",
+                    "Left out, as far as the Introit, when the Mass follows the procession."))
+            }
             ord("confiteor")
             ord("versiculi")
             ord("aufer")
+        }
+        if !vigil {
             out.append(.proper(.introit, d.passiontideOfSeason ? stripIntroitGloria(p.introit) : p.introit))
         }
         ord("kyrie")
@@ -650,6 +697,7 @@ enum MassPlan {
         if let t = p.tract { out.append(.proper(.tract, t)) }
         if let s = p.sequence { out.append(.proper(.sequence, s)) }
         out.append(.reading(.gospel, p.gospel))
+        out += ceremonies(d, .gospel)
         if credo(d) { ord("credo") }
 
         // No Offertory antiphon at the Vigil.
@@ -687,9 +735,10 @@ enum MassPlan {
         // The Confiteor and communion of the faithful (retained in
         // preconciliar practice; suppressed by Inter Oecumenici 1964).
         ord("confiteor-communion")
-        // At the Vigil, Lauds of Easter take the place of the Communion antiphon.
+        // At the Vigil, Lauds of Easter (Vespers before 1955) take the place of the Communion antiphon.
         if !vigil { out.append(.proper(.communion, p.communion)) }
         ord("ablutiones")
+        out += ceremonies(d, .postcommunion)
         out += prayers(d, .postcommunion, p.postcommunion)
         // Lenten ferias: the Prayer over the People.
         if let sp = p.superPopulum { out.append(.proper(.superPopulum, sp)) }
@@ -700,10 +749,27 @@ enum MassPlan {
         ord("placeat")
         if !d.requiem && d.triduum != .holyThursday { ord("benedictio") }
         if let lg = lastGospelSlug(d, gospelIsPrologue: p.gospel.lat.contains("In princípio erat Verbum")) {
-            if lg == "ultimum", let own = commemoratedLastGospel(d) { out.append(.ordinary(own, canon: false)) } else { ord(lg) }
+            if lg == "ultimum", let own = commemoratedLastGospel(d) {
+                out.append(.ordinary(own, canon: false))
+            } else if lg != "ultimum-palm-sunday" {
+                ord(lg)
+            } else if d.rite == .pre1955 {
+                // After the blessing of palms: St John's, and from 1955 none.
+                ord("ultimum") {
+                    withNote($0, ContentStore.shared.uiString("missal.note.after_palms",
+                        "When the Mass follows the blessing of palms:"))
+                }
+                ord(lg)
+            } else {
+                ord(lg) {
+                    withNote($0, ContentStore.shared.uiString("missal.note.no_last_gospel",
+                        "There is no Last Gospel when the Mass follows the blessing of palms."))
+                }
+            }
         }
         // Leonine Prayers — after Low Mass (a setting); not on Holy Thursday.
-        if showLeonine && d.triduum == .none { ord("leonine") }
+        if showLeonine && d.triduum == .none && d.temporal != "quad6-4" { ord("leonine") }
+        out += ceremonies(d, .after)
         return out
     }
 }

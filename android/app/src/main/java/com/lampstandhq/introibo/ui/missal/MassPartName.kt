@@ -43,6 +43,5 @@ object MassPartName {
     val communion: String get() = of("communion", "Communion")
     val postcommunion: String get() = of("postcommunion", "Postcommunion")
     val superPopulum: String get() = of("super_populum", "Prayer over the People")
-    val reproaches: String get() = of("reproaches", "The Reproaches")
     val hymn: String get() = of("hymn", "Hymn")
 }

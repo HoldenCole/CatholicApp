@@ -11,6 +11,8 @@ struct MissalSection: Identifiable, Decodable, Hashable {
     // in place (ContentStore.applyVernacularOverlay).
     var english: String?
     var body: [Line]
+    /// A ceremony's name in the list of the day's parts, where it opens one.
+    var contents: String? = nil
 
     var id: String { slug }
 

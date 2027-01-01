@@ -151,7 +151,7 @@ class MassAuditDump {
                     ?: ctx.properSlug?.let { ContentStore.proper(it) }
                 val ordo = ContentStore.ordoForDate(d, rite)
                 val full = buildFull.invoke(null, proper, rite, ctx, true) as List<*>
-                val view = if (proper != null) Recorder().also { interleaved.invoke(null, it, proper, ctx, rite, true) }.items else emptyList()
+                val view = if (proper != null) Recorder().also { interleaved.invoke(null, it, MassPlan.steps(proper, ctx, rite, showLeonine = true)) }.items else emptyList()
                 val json = buildJsonObject {
                     put("date", d.toString())
                     put("season", ctx.season.key); put("isSunday", ctx.isSunday)

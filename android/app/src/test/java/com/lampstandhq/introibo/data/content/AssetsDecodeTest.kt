@@ -202,6 +202,11 @@ class AssetsDecodeTest {
         }) { it.prayers.keys == seconds.prayers.keys }
         check("missal_propers_fr.json", { decode<Map<String, Map<String, String>>>("missal_propers_fr.json") }) { it.size > 500 }
         check("missal_readings_fr.json", { decode<Map<String, Map<String, String>>>("missal_readings_fr.json") }) { it.size > 500 }
+        val ceremonies = decode<com.lampstandhq.introibo.data.model.Ceremonies>("ceremonies.json")
+        check("ceremonies.json", { ceremonies }) { it.sections.isNotEmpty() && it.plan.size == 3 }
+        for (code in listOf("es", "fr")) check("ceremonies_$code.json", {
+            decode<Map<String, kotlinx.serialization.json.JsonObject>>("ceremonies_$code.json")
+        }) { it.keys == ceremonies.sections.map { s -> s.slug }.toSet() }
         check("missal_fr.json", { decode<Map<String, kotlinx.serialization.json.JsonObject>>("missal_fr.json") }) {
             it.keys == decode<List<com.lampstandhq.introibo.data.model.MissalSection>>("missal.json").map { s -> s.slug }.toSet()
         }

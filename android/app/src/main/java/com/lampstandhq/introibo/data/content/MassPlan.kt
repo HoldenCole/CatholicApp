@@ -3,6 +3,7 @@ package com.lampstandhq.introibo.data.content
 import com.lampstandhq.introibo.data.liturgical.LiturgicalContext
 import com.lampstandhq.introibo.data.liturgical.LiturgicalSeason
 import com.lampstandhq.introibo.data.model.AddedPrayer
+import com.lampstandhq.introibo.data.model.Ceremonies.Slot
 import com.lampstandhq.introibo.data.model.MassProper
 import com.lampstandhq.introibo.data.model.MissalSection
 import com.lampstandhq.introibo.data.model.OrdoEntry
@@ -14,8 +15,6 @@ import com.lampstandhq.introibo.storage.settings.MissalRite
 enum class MassPart {
     INTROIT, COLLECT, LESSON, EPISTLE, GRADUAL, ALLELUIA, TRACT, SEQUENCE, GOSPEL,
     OFFERTORY, SECRET, COMMUNION, POSTCOMMUNION, SUPER_POPULUM,
-    /** Good Friday: the Reproaches at the Adoration of the Cross. */
-    REPROACHES,
     /** Ember Saturday: the hymn of the three young men after the fifth lesson. */
     HYMN,
 }
@@ -434,19 +433,31 @@ object MassPlan {
 
     /** The Last Gospel's section slug, or null where none is said. */
     fun lastGospelSlug(d: Day, gospelIsPrologue: Boolean): String? {
-        // Holy Thursday (the procession to the altar of repose follows), the Vigil.
-        if (d.triduum != Triduum.NONE) return null
+        // Holy Thursday (the procession to the altar of repose follows), the
+        // Vigil; before 1955 both have St John's.
+        if (d.triduum != Triduum.NONE) {
+            return if (d.triduum == Triduum.EASTER_VIGIL && d.rite == MissalRite.PRE_1955) "ultimum" else null
+        }
         // A Mass whose Gospel is the Prologue of St John (the third Mass of
         // Christmas): none in 1960; before, the Gospel of the Epiphany.
         if (gospelIsPrologue) {
             return if (d.rite == MissalRite.RITE_1962 || section("ultimum-epiphany") == null) null else "ultimum-epiphany"
         }
-        // Palm Sunday: the Mass here follows no blessing of palms, so its
-        // Last Gospel is the Gospel of the blessing (Matt 21:1-9).
+        // Palm Sunday: a Mass that follows no blessing of palms has the
+        // Gospel of the blessing (Matt 21:1-9). [palmSunday] adds when.
         if ((d.proper.slug.startsWith("quad6-0") || d.temporal == "quad6-0") && section("ultimum-palm-sunday") != null) {
             return "ultimum-palm-sunday"
         }
         return "ultimum"
+    }
+
+    /** Palm Sunday, whose Mass differs as it follows the procession or not. */
+    private fun palmSunday(d: Day): Boolean = !d.sanctoral && d.temporal == "quad6-0"
+
+    /** [s] with [note] at its head. */
+    private fun withNote(s: MissalSection, note: String): MissalSection {
+        val first = s.body.firstOrNull() ?: return s
+        return s.copy(body = listOf(first.copy(rubric = listOfNotNull(note, first.rubric).joinToString(" "))) + s.body.drop(1))
     }
 
     /**
@@ -505,21 +516,46 @@ object MassPlan {
         }
     }
 
+    /** The ceremonies of the day that stand at [slot] (ceremonies.json); most days have none. */
+    private fun ceremonies(d: Day, slot: Slot): List<MassStep> {
+        if (d.sanctoral || !(d.temporal.startsWith("quad6-") || d.temporal == "pasc6-6")) return emptyList()
+        val table = ContentStore.ceremonies()
+        val slugs = table.plan[d.rite.rawValue]?.get(d.temporal)?.get(slot.key).orEmpty()
+        return slugs.mapNotNull { slug -> table.sections.firstOrNull { it.slug == slug } }.map { MassStep.Ordinary(it) }
+    }
+
+    /**
+     * The parts of a day that has ceremonies, each with the place in [steps]
+     * where it begins: a list to go to them by. Empty on every other day.
+     */
+    fun contents(steps: List<MassStep>): List<Pair<String, Int>> {
+        val named = steps.mapIndexedNotNull { i, s -> (s as? MassStep.Ordinary)?.section?.contents?.let { it to i } }
+        if (named.isEmpty()) return emptyList()
+        // The Mass begins at the foot of the altar, or at the Kyrie; Good Friday has none.
+        val mass = steps.indexOfFirst { it is MassStep.Ordinary && it.section.slug in setOf("preces", "kyrie") }
+        val own = if (mass >= 0) ContentStore.uiString("missal.contents.mass", "The Mass") to mass
+        else ContentStore.uiString("missal.contents.passion", "The Passion") to
+            steps.indexOfFirst { it is MassStep.Reading && it.part == MassPart.GOSPEL }
+        return (named + own).sortedBy { it.second }
+    }
+
     /**
      * Good Friday: no Mass is said, so none of the Ordinary. The proper
      * texts in the order of the rite: the first lesson and its tract, the
-     * prayer, the second lesson and its tract, the Passion, the Reproaches.
+     * prayer, the second lesson and its tract, the Passion. The ceremonies
+     * stand before them (from 1955) and after them.
      */
-    private fun goodFriday(p: MassProper): List<MassStep> {
+    private fun goodFriday(d: Day): List<MassStep> {
+        val p = d.proper
         val lessons = splitLessons(p.epistle)
-        val out = mutableListOf<MassStep>()
+        val out = ceremonies(d, Slot.BEFORE).toMutableList()
         out.add(MassStep.Reading(MassPart.LESSON, lessons[0]))
         out.add(MassStep.Proper(MassPart.TRACT, p.introit))
         out.add(MassStep.Proper(MassPart.COLLECT, p.collect))
         lessons.drop(1).forEach { out.add(MassStep.Reading(MassPart.LESSON, it)) }
         p.gradual?.let { out.add(MassStep.Proper(MassPart.TRACT, it)) }
         out.add(MassStep.Reading(MassPart.GOSPEL, p.gospel))
-        out.add(MassStep.Proper(MassPart.REPROACHES, p.offertory))
+        out.addAll(ceremonies(d, Slot.GOSPEL))
         return out
     }
 
@@ -586,26 +622,29 @@ object MassPlan {
             section(slug)?.let { out.add(MassStep.Ordinary(adapt(it))) }
         }
 
-        if (d.triduum == Triduum.GOOD_FRIDAY) return goodFriday(p)
+        if (d.triduum == Triduum.GOOD_FRIDAY) return goodFriday(d)
+        out.addAll(ceremonies(d, Slot.BEFORE))
         // The Easter Vigil's Mass begins at the Kyrie (the Litany ends in
-        // it): no Prayers at the Foot of the Altar, no Introit.
+        // it): no Introit, and from 1955 no Prayers at the Foot of the Altar.
         val vigil = d.triduum == Triduum.EASTER_VIGIL
-        // The Vigil: the Exsultet and the prophecies precede the Mass; its
-        // Epistle (Col 3:1-4) is the last lesson of the slot.
-        val vigilParts = if (vigil) splitLessons(p.epistle) else emptyList()
-        val vigilLessons = vigilParts.size >= 2
-        if (vigilLessons) vigilParts.dropLast(1).forEach { out.add(MassStep.Reading(MassPart.LESSON, it.copy(ref = ""))) }
-        val epistle = if (vigilLessons) vigilParts.last().copy(ref = p.epistle.ref.split(";").last().trim()) else p.epistle
+        // Its Epistle (Col 3:1-4) is the last lesson of the slot; the others
+        // are among the ceremonies.
+        val epistle = if (vigil) splitLessons(p.epistle).last().copy(ref = p.epistle.ref.split(";").last().trim()) else p.epistle
 
-        if (!vigil) {
+        if (!vigil || d.rite == MissalRite.PRE_1955) {
             // Prayers at the Foot of the Altar. Psalm 42 is left out in Masses
             // of the season in Passiontide and at Requiems; the rest is said.
-            ord("preces") { if (d.passiontideOfSeason || d.requiem) it.withoutPsalm42() else it }
+            ord("preces") {
+                val s = if (d.passiontideOfSeason || d.requiem) it.withoutPsalm42() else it
+                if (!palmSunday(d) || d.rite == MissalRite.PRE_1955) s
+                else withNote(s, ContentStore.uiString("missal.note.after_procession",
+                    "Left out, as far as the Introit, when the Mass follows the procession."))
+            }
             ord("confiteor")
             ord("versiculi")
             ord("aufer")
-            out.add(MassStep.Proper(MassPart.INTROIT, if (d.passiontideOfSeason) stripIntroitGloria(p.introit) else p.introit))
         }
+        if (!vigil) out.add(MassStep.Proper(MassPart.INTROIT, if (d.passiontideOfSeason) stripIntroitGloria(p.introit) else p.introit))
         ord("kyrie")
         if (gloria(d)) ord("gloria")
         // Ember days: the lessons before the Epistle, each with its chant and
@@ -629,6 +668,7 @@ object MassPlan {
         p.tract?.let { out.add(MassStep.Proper(MassPart.TRACT, it)) }
         p.sequence?.let { out.add(MassStep.Proper(MassPart.SEQUENCE, it)) }
         out.add(MassStep.Reading(MassPart.GOSPEL, p.gospel))
+        out.addAll(ceremonies(d, Slot.GOSPEL))
         if (credo(d)) ord("credo")
 
         // No Offertory antiphon at the Vigil.
@@ -660,9 +700,10 @@ object MassPlan {
         // The Confiteor and communion of the faithful (retained in
         // preconciliar practice; suppressed by Inter Oecumenici 1964).
         ord("confiteor-communion")
-        // At the Vigil, Lauds of Easter take the place of the Communion antiphon.
+        // At the Vigil, Lauds of Easter (Vespers before 1955) take the place of the Communion antiphon.
         if (!vigil) out.add(MassStep.Proper(MassPart.COMMUNION, p.communion))
         ord("ablutiones")
+        out.addAll(ceremonies(d, Slot.POSTCOMMUNION))
         out.addAll(prayers(d, MassPart.POSTCOMMUNION, p.postcommunion))
         // Lenten ferias: the Prayer over the People.
         p.superPopulum?.let { out.add(MassStep.Proper(MassPart.SUPER_POPULUM, it)) }
@@ -674,10 +715,22 @@ object MassPlan {
         if (!d.requiem && d.triduum != Triduum.HOLY_THURSDAY) ord("benedictio")
         lastGospelSlug(d, gospelIsPrologue = p.gospel.lat.contains("In princípio erat Verbum"))?.let { slug ->
             val own = if (slug == "ultimum") commemoratedLastGospel(d) else null
-            if (own != null) out.add(MassStep.Ordinary(own)) else ord(slug)
+            when {
+                own != null -> out.add(MassStep.Ordinary(own))
+                slug != "ultimum-palm-sunday" -> ord(slug)
+                // After the blessing of palms: St John's, and from 1955 none.
+                d.rite == MissalRite.PRE_1955 -> {
+                    ord("ultimum") { withNote(it, ContentStore.uiString("missal.note.after_palms",
+                        "When the Mass follows the blessing of palms:")) }
+                    ord(slug)
+                }
+                else -> ord(slug) { withNote(it, ContentStore.uiString("missal.note.no_last_gospel",
+                    "There is no Last Gospel when the Mass follows the blessing of palms.")) }
+            }
         }
         // Leonine Prayers — after Low Mass (a setting); not on Holy Thursday.
-        if (showLeonine && d.triduum == Triduum.NONE) ord("leonine")
+        if (showLeonine && d.triduum == Triduum.NONE && d.temporal != "quad6-4") ord("leonine")
+        out.addAll(ceremonies(d, Slot.AFTER))
         return out
     }
 }
