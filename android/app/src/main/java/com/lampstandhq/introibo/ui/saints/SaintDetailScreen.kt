@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.relocation.BringIntoViewRequester
 import androidx.compose.foundation.relocation.bringIntoViewRequester
@@ -210,8 +211,9 @@ fun SaintDetailScreen(
                     Box(modifier = Modifier.fillMaxWidth()) {
                         Box(
                             modifier = Modifier
-                                .width(1.dp)
                                 .matchParentSize()
+                                .wrapContentWidth(Alignment.Start)
+                                .width(1.dp)
                                 .background(colors.sanctuaryRed.copy(alpha = 0.4f)),
                         )
                         Text(
@@ -492,8 +494,9 @@ private fun SaintPrayersBlock(
                 Box(modifier = Modifier.fillMaxWidth()) {
                     Box(
                         modifier = Modifier
-                            .width(2.dp)
                             .matchParentSize()
+                            .wrapContentWidth(Alignment.Start)
+                            .width(2.dp)
                             .background(colors.sanctuaryRed.copy(alpha = 0.15f)),
                     )
                     Column(

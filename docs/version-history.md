@@ -45,6 +45,13 @@ is part of 1.5.
   Gospel, the *Imitation*, the saints, your own words, or none.
 - **The Holy Face devotions:** litany, chaplet and novena. **Four more
   saints:** John of the Cross, Dominic, Francis of Assisi and Ignatius.
+- **St. Thérèse and St. Teresa in their own words.** The Act of Oblation is
+  now complete (it was two sentences, with words that were not hers), the "Prayer of
+  Confidence" is named as a part of it, and St. Teresa's self-offering is
+  her own poem. The novena and litany of the Holy Face follow the wording of
+  their source, and the Brown Scapular page tells the conditions of the
+  Sabbatine privilege apart from the first promise.
+  On Android the quote and prayers of a saint no longer sit on a pink block.
 - **Liber is now in the Schola tab**, at the foot of the page; "Liber" at
   the top of the page goes to it.
 - **The calendar** names the weeks through the year as the 1962 books do,
