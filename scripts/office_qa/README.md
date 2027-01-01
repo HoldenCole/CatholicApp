@@ -16,6 +16,7 @@ DO's resolved data as JSON, one mode at a time:
     perl scripts/office_qa/dodump.pl "Rubrics 1960 - 1960" commune > docommune_1962.json
     perl scripts/office_qa/dodump.pl "Rubrics 1960 - 1960" propers > dopropers_1962.json
     perl scripts/office_qa/dodump.pl "Rubrics 1960 - 1960" ordo 2024-01-01 2030-12-31 > doordo_1962.json
+    perl scripts/office_qa/dodump.pl "Reduced - 1955" mass 2024-01-01 2030-12-31 > mass_1955.json   # the Mass's day, for scripts/build_ordo_older.py
 
 (the versions: `Rubrics 1960 - 1960`, `Reduced - 1955`, `Divino Afflatu - 1954`).
 `build_office_psalterium.py` turns the dumps into the bundled assets,

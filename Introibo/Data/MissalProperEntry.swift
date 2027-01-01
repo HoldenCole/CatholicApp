@@ -222,7 +222,7 @@ struct MissalProperEntry: Decodable {
         case "Requiem", "Defunctorum": return "requiem"
         case "Cord", "CordJesu", "Cordis": return "sacred-heart"
         case "Regis", "ChristiRegis", "Rex": return "christ-king"
-        case "Communis", "Common", "": return nil
+        case "Communis", "Common": return "common"
         default: return nil // unknown code → fall through to common preface
         }
     }

@@ -1084,9 +1084,9 @@ object ContentStore {
     fun properForDate(date: java.time.LocalDate, rite: MissalRite = MissalRite.RITE_1962): MassProper? {
         val entry = ordoForDate(date, rite) ?: return null
         var proper = resolveProper(date, entry, rite) ?: return null
-        // 1960: the January ferias (2–5, 7–12) repeat a feast's Mass without
-        // its Credo (DO keeps it in 1955 and before).
-        if (rite == MissalRite.RITE_1962 && entry.name.startsWith("Die ") && entry.name.contains("Januarii")) {
+        // 1955 and 1960: the January ferias (2–5, 7–12) repeat a feast's Mass
+        // without its Credo (Cum nostra hac ætate, nn. 14–15).
+        if (rite != MissalRite.PRE_1955 && entry.name.startsWith("Die ") && entry.name.contains("Januarii")) {
             proper = proper.copy(credoOverride = false)
         }
         return withResumedSundayChants(proper, date)
@@ -1105,6 +1105,11 @@ object ContentStore {
             // beside the entry as "<key>p".
             if (entry.season == "easter") {
                 missalSanctoral["${key}p"]?.toMassProper("${key}p", entry, rite)?.let { return it }
+            }
+            // A feast whose chants the 1960 Missal changed (6 March): its
+            // earlier Mass, kept beside the entry as "<key>old".
+            if (rite != MissalRite.RITE_1962) {
+                missalSanctoral["${key}old"]?.toMassProper("${key}old", entry, rite)?.let { return it }
             }
             // The rite's own formulary where two share a date (DO's "r"
             // files: 1960's St Joseph the Worker on 1 May, the Vigil of
@@ -1130,9 +1135,22 @@ object ContentStore {
                 missalTempora["epi1-0a"]?.toMassProper("epi1-0a", entry, rite)?.let { return it }
             }
         }
-        // 1960: the ferias of Ascensiontide repeat the Mass of the Ascension
-        // (before, the octave and then the Sunday after it).
-        if (rite == MissalRite.RITE_1962 && entry.winner == "temporal" && isFerialName(entry.name) &&
+        // A feria on a day another rite gives to a feast (1960: the Friday of
+        // the Seven Sorrows; 1955 and 1960: the Wednesday of the Patronage of
+        // St Joseph) has its own Mass, else the Sunday's, not the feast's.
+        if (entry.winner == "temporal" && isFerialName(entry.name)) {
+            val own = missalTempora[key]
+            if (own?.introitus != null && nameScore(entry.name, own.officium) == 0) {
+                missalTempora["${key}feria"]?.toMassProper("${key}feria", entry, rite)?.let { return it }
+                precedingSundayKey(entry)?.let { sunday ->
+                    missalTempora[sunday]?.toMassProper(sunday, entry, rite, ferialRepeat = true)?.let { return it }
+                }
+            }
+        }
+        // 1955 and 1960: the ferias of Ascensiontide repeat the Mass of the
+        // Ascension without its Credo (Cum nostra hac ætate, n. 17; before,
+        // the octave and then the Sunday after it).
+        if (rite != MissalRite.PRE_1955 && entry.winner == "temporal" && isFerialName(entry.name) &&
             (key == "pasc5-5" || key == "pasc5-6" || (key.startsWith("pasc6-") && key != "pasc6-0" && key != "pasc6-6"))
         ) {
             missalTempora["pasc5-4"]?.toMassProper("pasc5-4", entry, rite)?.let { return it.copy(credoOverride = false) }
@@ -1261,7 +1279,13 @@ object ContentStore {
         if (daySuffix.length != 1) return null
         val dayNum = daySuffix.toIntOrNull() ?: return null
         if (dayNum < 1 || dayNum > 6) return null
-        return temporal.substring(0, dashIdx + 1) + "0"
+        // Trinity Sunday and the Holy Family stand over a Sunday whose own
+        // Mass the ferias repeat: the 1st after Pentecost, the one within
+        // the octave of the Epiphany.
+        return when (val sunday = temporal.substring(0, dashIdx + 1) + "0") {
+            "pent01-0", "epi1-0" -> "${sunday}a"
+            else -> sunday
+        }
     }
 
     /**

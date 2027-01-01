@@ -13,13 +13,13 @@
   "2024-01-02": {
     "temporal": "nat08",
     "sanctoral": "01-02",
-    "winner": "sanctoral",
-    "winnerKey": "01-02",
-    "rank": 3.1,
-    "name": "In Octava S. Stephani Protomartyris",
-    "color": "red",
+    "winner": "temporal",
+    "winnerKey": "nat2-0",
+    "rank": 5.0,
+    "name": "Sanctissimi Nominis Jesu",
+    "color": "white",
     "season": "christmas",
-    "commemoration": "nat08"
+    "commemoration": "01-02"
   },
   "2024-01-03": {
     "temporal": "nat09",
@@ -79,13 +79,13 @@
   "2024-01-08": {
     "temporal": "epi1-1",
     "sanctoral": "01-08",
-    "winner": "sanctoral",
-    "winnerKey": "01-08",
-    "rank": 5.6,
-    "name": "Tertia die infra Octavam Epiphaniæ",
+    "winner": "temporal",
+    "winnerKey": "epi1-0a",
+    "rank": 5.61,
+    "name": "Dominica infra Octavam Epiphaniæ",
     "color": "white",
     "season": "ordinary",
-    "commemoration": "epi1-1"
+    "commemoration": null
   },
   "2024-01-09": {
     "temporal": "epi1-2",
@@ -366,12 +366,12 @@
     "temporal": "quadp1-6",
     "sanctoral": "02-03",
     "winner": "sanctoral",
-    "winnerKey": "02-03",
-    "rank": 1.1,
-    "name": "S. Blasii Episcopi et Martyris",
-    "color": "red",
+    "winnerKey": "bvm-sab",
+    "rank": 1.3,
+    "name": "Sanctæ Mariæ Sabbato",
+    "color": "white",
     "season": "pre-lent",
-    "commemoration": "quadp1-6"
+    "commemoration": "02-03"
   },
   "2024-02-04": {
     "temporal": "quadp2-0",
@@ -585,24 +585,24 @@
   "2024-02-23": {
     "temporal": "quad1-5",
     "sanctoral": "02-23",
-    "winner": "temporal",
-    "winnerKey": "quad1-5",
-    "rank": 2.1,
-    "name": "Feria Sexta Quattuor Temporum",
-    "color": "violet",
+    "winner": "sanctoral",
+    "winnerKey": "02-23r",
+    "rank": 3.0,
+    "name": "S. Petri Damiani Episcopi Confessoris et Ecclesiæ Doctoris",
+    "color": "white",
     "season": "lent",
-    "commemoration": null
+    "commemoration": "quad1-5"
   },
   "2024-02-24": {
     "temporal": "quad1-6",
     "sanctoral": "02-24",
-    "winner": "sanctoral",
-    "winnerKey": "02-24",
-    "rank": 5.1,
-    "name": "S. Matthiæ Apostoli",
-    "color": "red",
+    "winner": "temporal",
+    "winnerKey": "quad1-6",
+    "rank": 2.1,
+    "name": "Sabbato Quattuor Temporum Quadragesimæ",
+    "color": "violet",
     "season": "lent",
-    "commemoration": "quad1-6"
+    "commemoration": "02-23"
   },
   "2024-02-25": {
     "temporal": "quad2-0",
@@ -618,35 +618,35 @@
   "2024-02-26": {
     "temporal": "quad2-1",
     "sanctoral": "02-26",
-    "winner": "temporal",
-    "winnerKey": "quad2-1",
-    "rank": 2.1,
-    "name": "Feria Secunda infra Hebdomadam II in Quadragesima",
-    "color": "violet",
+    "winner": "sanctoral",
+    "winnerKey": "02-24",
+    "rank": 5.1,
+    "name": "S. Matthiæ Apostoli",
+    "color": "red",
     "season": "lent",
-    "commemoration": null
+    "commemoration": "quad2-1"
   },
   "2024-02-27": {
     "temporal": "quad2-2",
     "sanctoral": "02-27",
+    "winner": "temporal",
+    "winnerKey": "quad2-2",
+    "rank": 2.1,
+    "name": "Feria Tertia infra Hebdomadam II in Quadragesima",
+    "color": "violet",
+    "season": "lent",
+    "commemoration": null
+  },
+  "2024-02-28": {
+    "temporal": "quad2-3",
+    "sanctoral": "02-28",
     "winner": "sanctoral",
     "winnerKey": "02-27",
     "rank": 3.0,
     "name": "S. Gabrielis a Virgine Perdolente Confessoris",
     "color": "white",
     "season": "lent",
-    "commemoration": "quad2-2"
-  },
-  "2024-02-28": {
-    "temporal": "quad2-3",
-    "sanctoral": "02-28",
-    "winner": "temporal",
-    "winnerKey": "quad2-3",
-    "rank": 2.1,
-    "name": "Feria Quarta infra Hebdomadam II in Quadragesima",
-    "color": "violet",
-    "season": "lent",
-    "commemoration": null
+    "commemoration": "quad2-3"
   },
   "2024-02-29": {
     "temporal": "quad2-4",
@@ -896,7 +896,7 @@
     "winner": "temporal",
     "winnerKey": "quad5-5",
     "rank": 4.1,
-    "name": "Septem Dolorum Beatæ Mariæ Virgine",
+    "name": "Septem Dolorum Beatæ Mariæ Virginis",
     "color": "violet",
     "season": "lent",
     "commemoration": null
@@ -1080,10 +1080,10 @@
   "2024-04-08": {
     "temporal": "pasc1-1",
     "sanctoral": "04-08",
-    "winner": "temporal",
-    "winnerKey": "pasc1-1",
-    "rank": 1.0,
-    "name": "Feria Secunda infra Hebdomadam I post Octavam Paschæ",
+    "winner": "sanctoral",
+    "winnerKey": "03-25",
+    "rank": 6.5,
+    "name": "In Annuntiatione Beatæ Mariæ Virginis",
     "color": "white",
     "season": "easter",
     "commemoration": null
@@ -1334,7 +1334,7 @@
     "temporal": "pasc4-3",
     "sanctoral": "05-01-pj",
     "winner": "sanctoral",
-    "winnerKey": "05-01-pj",
+    "winnerKey": "05-01",
     "rank": 5.1,
     "name": "Ss. Philippi et Jacobi Apostolorum",
     "color": "red",
@@ -1358,7 +1358,7 @@
     "winner": "sanctoral",
     "winnerKey": "05-03",
     "rank": 5.1,
-    "name": "Inventione Sanctæ crucis",
+    "name": "In Inventione Sanctæ Crucis",
     "color": "red",
     "season": "easter",
     "commemoration": "pasc4-5"
@@ -1663,24 +1663,24 @@
   "2024-05-31": {
     "temporal": "pent01-5",
     "sanctoral": "05-31",
-    "winner": "sanctoral",
-    "winnerKey": "05-31",
-    "rank": 5.1,
-    "name": "Beatæ Mariæ Virginis Reginæ",
+    "winner": "temporal",
+    "winnerKey": "pent01-5",
+    "rank": 5.6,
+    "name": "Feria Sexta infra octavam Corporis Christi",
     "color": "white",
     "season": "ordinary",
-    "commemoration": "pent01-5"
+    "commemoration": "05-31"
   },
   "2024-06-01": {
     "temporal": "pent01-6",
     "sanctoral": "06-01",
-    "winner": "sanctoral",
-    "winnerKey": "06-01",
-    "rank": 3.0,
-    "name": "S. Angelæ Mericiæ Virginis",
+    "winner": "temporal",
+    "winnerKey": "pent01-6",
+    "rank": 5.6,
+    "name": "Sabbato infra octavam Corporis Christi",
     "color": "white",
     "season": "ordinary",
-    "commemoration": "pent01-6"
+    "commemoration": "06-01"
   },
   "2024-06-02": {
     "temporal": "pent02-0",
@@ -1707,24 +1707,24 @@
   "2024-06-04": {
     "temporal": "pent02-2",
     "sanctoral": "06-04",
-    "winner": "sanctoral",
-    "winnerKey": "06-04",
-    "rank": 3.0,
-    "name": "S. Francisci Caracciolo Confessoris",
+    "winner": "temporal",
+    "winnerKey": "pent02-2",
+    "rank": 5.6,
+    "name": "Feria Tertia infra Octavam Corporis Christi",
     "color": "white",
     "season": "ordinary",
-    "commemoration": "pent02-2"
+    "commemoration": "06-04"
   },
   "2024-06-05": {
     "temporal": "pent02-3",
     "sanctoral": "06-05",
-    "winner": "sanctoral",
-    "winnerKey": "06-05",
-    "rank": 3.0,
-    "name": "S. Bonifatii Episcopi et Martyris",
-    "color": "red",
+    "winner": "temporal",
+    "winnerKey": "pent02-3",
+    "rank": 5.6,
+    "name": "Feria Quarta infra Octavam Corporis Christi",
+    "color": "white",
     "season": "ordinary",
-    "commemoration": "pent02-3"
+    "commemoration": "06-05"
   },
   "2024-06-06": {
     "temporal": "pent02-4",
@@ -1751,13 +1751,13 @@
   "2024-06-08": {
     "temporal": "pent02-6",
     "sanctoral": "06-08",
-    "winner": "temporal",
-    "winnerKey": "pent02-6",
-    "rank": 2.1,
-    "name": "Die II infra Octavam SSmi Cordis Jesu",
+    "winner": "sanctoral",
+    "winnerKey": "05-31",
+    "rank": 5.1,
+    "name": "Beatæ Mariæ Virginis Reginæ",
     "color": "white",
     "season": "ordinary",
-    "commemoration": null
+    "commemoration": "pent02-6"
   },
   "2024-06-09": {
     "temporal": "pent03-0",
@@ -1829,12 +1829,12 @@
     "temporal": "pent03-6",
     "sanctoral": "06-15",
     "winner": "sanctoral",
-    "winnerKey": "06-15",
-    "rank": 1.1,
-    "name": "Ss. Viti, Modesti atque Crescentiæ Martyrum",
-    "color": "red",
+    "winnerKey": "bvm-sab",
+    "rank": 1.3,
+    "name": "Sanctæ Mariæ Sabbato",
+    "color": "white",
     "season": "ordinary",
-    "commemoration": "pent03-6"
+    "commemoration": "06-15"
   },
   "2024-06-16": {
     "temporal": "pent04-0",
@@ -1960,11 +1960,11 @@
   "2024-06-27": {
     "temporal": "pent05-4",
     "sanctoral": "06-27",
-    "winner": "temporal",
-    "winnerKey": "pent05-4",
-    "rank": 1.0,
-    "name": "Feria quinta infra Hebdomadam V post Octavam Pentecostes",
-    "color": "green",
+    "winner": "sanctoral",
+    "winnerKey": "06-27oct",
+    "rank": 2.0,
+    "name": "Quarta die infra Octavam Nativitatis S. Joannis Baptistæ",
+    "color": "white",
     "season": "ordinary",
     "commemoration": null
   },
@@ -2037,11 +2037,11 @@
   "2024-07-04": {
     "temporal": "pent06-4",
     "sanctoral": "07-04",
-    "winner": "temporal",
-    "winnerKey": "pent06-4",
-    "rank": 1.0,
-    "name": "Feria quinta infra Hebdomadam VI post Octavam Pentecostes",
-    "color": "green",
+    "winner": "sanctoral",
+    "winnerKey": "07-04oct",
+    "rank": 2.0,
+    "name": "Sexta die infra Octavam Ss. Apostolorum Petri et Pauli",
+    "color": "red",
     "season": "ordinary",
     "commemoration": null
   },
@@ -2291,12 +2291,12 @@
     "temporal": "pent09-6",
     "sanctoral": "07-27",
     "winner": "sanctoral",
-    "winnerKey": "07-27",
-    "rank": 1.1,
-    "name": "S. Pantaleonis Martyris",
-    "color": "red",
+    "winnerKey": "bvm-sab",
+    "rank": 1.3,
+    "name": "Sanctæ Mariæ Sabbato",
+    "color": "white",
     "season": "ordinary",
-    "commemoration": "pent09-6"
+    "commemoration": "07-27"
   },
   "2024-07-28": {
     "temporal": "pent10-0",
@@ -2871,7 +2871,7 @@
     "commemoration": "pent17-2"
   },
   "2024-09-18": {
-    "temporal": "pent17-3",
+    "temporal": "093-3",
     "sanctoral": "09-18",
     "winner": "sanctoral",
     "winnerKey": "09-18",
@@ -2895,16 +2895,16 @@
   "2024-09-20": {
     "temporal": "093-5",
     "sanctoral": "09-20",
-    "winner": "temporal",
-    "winnerKey": "093-5",
-    "rank": 2.1,
-    "name": "Feria Sexta Quattuor Temporum Septembris",
-    "color": "violet",
+    "winner": "sanctoral",
+    "winnerKey": "09-20",
+    "rank": 3.0,
+    "name": "Ss. Eustachii et Sociorum Martyrum",
+    "color": "red",
     "season": "ordinary",
-    "commemoration": "09-20;09-20o"
+    "commemoration": "pent17-5"
   },
   "2024-09-21": {
-    "temporal": "pent17-6",
+    "temporal": "093-6",
     "sanctoral": "09-21",
     "winner": "sanctoral",
     "winnerKey": "09-21",
@@ -3061,12 +3061,12 @@
     "temporal": "pent19-6",
     "sanctoral": "10-05",
     "winner": "sanctoral",
-    "winnerKey": "10-05",
-    "rank": 3.0,
-    "name": "Ss. Placidi et Sociorum Martyrum",
-    "color": "red",
+    "winnerKey": "bvm-sab",
+    "rank": 1.3,
+    "name": "Sanctæ Mariæ Sabbato",
+    "color": "white",
     "season": "ordinary",
-    "commemoration": "pent19-6"
+    "commemoration": "10-05"
   },
   "2024-10-06": {
     "temporal": "pent20-0",
@@ -3292,12 +3292,12 @@
     "temporal": "pent22-6",
     "sanctoral": "10-26",
     "winner": "sanctoral",
-    "winnerKey": "10-26",
-    "rank": 1.2,
-    "name": "S. Evaristi Papæ et Martyris",
-    "color": "red",
+    "winnerKey": "10-27",
+    "rank": 1.5,
+    "name": "In Vigilia Ss. Simonis et Judæ Apostolorum",
+    "color": "violet",
     "season": "ordinary",
-    "commemoration": "pent22-6"
+    "commemoration": "10-26"
   },
   "2024-10-27": {
     "temporal": "pent23-0",
@@ -3377,18 +3377,18 @@
     "commemoration": "pent23-6"
   },
   "2024-11-03": {
-    "temporal": "pent24-0",
+    "temporal": "epi4-0",
     "sanctoral": "11-03",
     "winner": "temporal",
-    "winnerKey": "pent24-0",
+    "winnerKey": "epi4-0",
     "rank": 5.0,
-    "name": "Dominica XXIV Post Pentecosten",
-    "color": "white",
+    "name": "Dominica IV Post Epiphaniam",
+    "color": "green",
     "season": "ordinary",
-    "commemoration": null
+    "commemoration": "11-03oct"
   },
   "2024-11-04": {
-    "temporal": "pent24-1",
+    "temporal": "epi4-1",
     "sanctoral": "11-04",
     "winner": "sanctoral",
     "winnerKey": "11-04",
@@ -3399,40 +3399,40 @@
     "commemoration": "pent24-1"
   },
   "2024-11-05": {
-    "temporal": "pent24-2",
+    "temporal": "epi4-2",
     "sanctoral": "11-05",
-    "winner": "temporal",
-    "winnerKey": "pent24-2",
-    "rank": 1.0,
-    "name": "Feria Tertia infra Hebdomadam XXIV post Octavam Pentecostes",
-    "color": "green",
+    "winner": "sanctoral",
+    "winnerKey": "11-05oct",
+    "rank": 2.0,
+    "name": "Quinta die infra Octavam Omnium Sanctorum",
+    "color": "white",
     "season": "ordinary",
     "commemoration": null
   },
   "2024-11-06": {
-    "temporal": "pent24-3",
+    "temporal": "epi4-3",
     "sanctoral": "11-06",
-    "winner": "temporal",
-    "winnerKey": "pent24-3",
-    "rank": 1.0,
-    "name": "Feria Quarta infra Hebdomadam XXIV post Octavam Pentecostes",
-    "color": "green",
+    "winner": "sanctoral",
+    "winnerKey": "11-06oct",
+    "rank": 2.0,
+    "name": "Sexta die infra Octavam Omnium Sanctorum",
+    "color": "white",
     "season": "ordinary",
     "commemoration": null
   },
   "2024-11-07": {
-    "temporal": "pent24-4",
+    "temporal": "epi4-4",
     "sanctoral": "11-07",
-    "winner": "temporal",
-    "winnerKey": "pent24-4",
-    "rank": 1.0,
-    "name": "Feria Quinta infra Hebdomadam XXIV post Octavam Pentecostes",
-    "color": "green",
+    "winner": "sanctoral",
+    "winnerKey": "11-07oct",
+    "rank": 2.0,
+    "name": "Septima die infra Octavam Omnium Sanctorum",
+    "color": "white",
     "season": "ordinary",
     "commemoration": null
   },
   "2024-11-08": {
-    "temporal": "pent24-5",
+    "temporal": "epi4-5",
     "sanctoral": "11-08",
     "winner": "sanctoral",
     "winnerKey": "11-08",
@@ -3443,7 +3443,7 @@
     "commemoration": "pent24-5"
   },
   "2024-11-09": {
-    "temporal": "pent24-6",
+    "temporal": "epi4-6",
     "sanctoral": "11-09",
     "winner": "sanctoral",
     "winnerKey": "11-09",
@@ -3454,18 +3454,18 @@
     "commemoration": "pent24-6"
   },
   "2024-11-10": {
-    "temporal": "pent25-0",
+    "temporal": "epi5-0",
     "sanctoral": "11-10",
-    "winner": "sanctoral",
-    "winnerKey": "11-10",
-    "rank": 3.0,
-    "name": "S. Andreæ Avellini Confessoris",
-    "color": "white",
+    "winner": "temporal",
+    "winnerKey": "epi5-0",
+    "rank": 5.0,
+    "name": "Dominica V Post Epiphaniam",
+    "color": "green",
     "season": "ordinary",
-    "commemoration": null
+    "commemoration": "11-10"
   },
   "2024-11-11": {
-    "temporal": "pent25-1",
+    "temporal": "epi5-1",
     "sanctoral": "11-11",
     "winner": "sanctoral",
     "winnerKey": "11-11",
@@ -3476,7 +3476,7 @@
     "commemoration": null
   },
   "2024-11-12": {
-    "temporal": "pent25-2",
+    "temporal": "epi5-2",
     "sanctoral": "11-12",
     "winner": "sanctoral",
     "winnerKey": "11-12",
@@ -3487,7 +3487,7 @@
     "commemoration": null
   },
   "2024-11-13": {
-    "temporal": "pent25-3",
+    "temporal": "epi5-3",
     "sanctoral": "11-13",
     "winner": "sanctoral",
     "winnerKey": "11-13",
@@ -3498,7 +3498,7 @@
     "commemoration": null
   },
   "2024-11-14": {
-    "temporal": "pent25-4",
+    "temporal": "epi5-4",
     "sanctoral": "11-14",
     "winner": "sanctoral",
     "winnerKey": "11-14",
@@ -3509,7 +3509,7 @@
     "commemoration": null
   },
   "2024-11-15": {
-    "temporal": "pent25-5",
+    "temporal": "epi5-5",
     "sanctoral": "11-15",
     "winner": "sanctoral",
     "winnerKey": "11-15",
@@ -3520,7 +3520,7 @@
     "commemoration": null
   },
   "2024-11-16": {
-    "temporal": "pent25-6",
+    "temporal": "epi5-6",
     "sanctoral": "11-16",
     "winner": "sanctoral",
     "winnerKey": "11-16",
@@ -3531,18 +3531,18 @@
     "commemoration": null
   },
   "2024-11-17": {
-    "temporal": "pent26-0",
+    "temporal": "epi6-0",
     "sanctoral": "11-17",
-    "winner": "sanctoral",
-    "winnerKey": "11-17",
-    "rank": 1.1,
-    "name": "S. Gregorii Thaumaturgi Episcopi et Confessoris",
-    "color": "white",
+    "winner": "temporal",
+    "winnerKey": "epi6-0",
+    "rank": 5.0,
+    "name": "Dominica VI Post Epiphaniam",
+    "color": "green",
     "season": "ordinary",
-    "commemoration": null
+    "commemoration": "11-17"
   },
   "2024-11-18": {
-    "temporal": "pent26-1",
+    "temporal": "epi6-1",
     "sanctoral": "11-18",
     "winner": "sanctoral",
     "winnerKey": "11-18",
@@ -3553,7 +3553,7 @@
     "commemoration": null
   },
   "2024-11-19": {
-    "temporal": "pent26-2",
+    "temporal": "epi6-2",
     "sanctoral": "11-19",
     "winner": "sanctoral",
     "winnerKey": "11-19",
@@ -3564,7 +3564,7 @@
     "commemoration": null
   },
   "2024-11-20": {
-    "temporal": "pent26-3",
+    "temporal": "epi6-3",
     "sanctoral": "11-20",
     "winner": "sanctoral",
     "winnerKey": "11-20",
@@ -3575,7 +3575,7 @@
     "commemoration": null
   },
   "2024-11-21": {
-    "temporal": "pent26-4",
+    "temporal": "epi6-4",
     "sanctoral": "11-21",
     "winner": "sanctoral",
     "winnerKey": "11-21",
@@ -3586,7 +3586,7 @@
     "commemoration": null
   },
   "2024-11-22": {
-    "temporal": "pent26-5",
+    "temporal": "epi6-5",
     "sanctoral": "11-22",
     "winner": "sanctoral",
     "winnerKey": "11-22",
@@ -3597,7 +3597,7 @@
     "commemoration": null
   },
   "2024-11-23": {
-    "temporal": "pent26-6",
+    "temporal": "epi6-6",
     "sanctoral": "11-23",
     "winner": "sanctoral",
     "winnerKey": "11-23",
@@ -3608,18 +3608,18 @@
     "commemoration": null
   },
   "2024-11-24": {
-    "temporal": "pent27-0",
+    "temporal": "pent24-0",
     "sanctoral": "11-24",
-    "winner": "sanctoral",
-    "winnerKey": "11-24",
-    "rank": 3.0,
-    "name": "S. Joannis a Cruce Confessoris",
-    "color": "white",
+    "winner": "temporal",
+    "winnerKey": "pent24-0",
+    "rank": 5.0,
+    "name": "Dominica XXIV et ultima Post Pentecosten",
+    "color": "green",
     "season": "ordinary",
-    "commemoration": null
+    "commemoration": "11-24"
   },
   "2024-11-25": {
-    "temporal": "pent27-1",
+    "temporal": "pent24-1",
     "sanctoral": "11-25",
     "winner": "sanctoral",
     "winnerKey": "11-25",
@@ -3630,7 +3630,7 @@
     "commemoration": null
   },
   "2024-11-26": {
-    "temporal": "pent27-2",
+    "temporal": "pent24-2",
     "sanctoral": "11-26",
     "winner": "sanctoral",
     "winnerKey": "11-26",
@@ -3641,29 +3641,29 @@
     "commemoration": null
   },
   "2024-11-27": {
-    "temporal": "pent27-3",
+    "temporal": "pent24-3",
     "sanctoral": "11-27",
     "winner": "temporal",
-    "winnerKey": "pent27-3",
-    "rank": 0.0,
-    "name": "Feria",
+    "winnerKey": "pent24-3",
+    "rank": 1.0,
+    "name": "Feria Quarta infra Hebdomadam XXIV post Octavam Pentecostes",
     "color": "green",
     "season": "ordinary",
     "commemoration": null
   },
   "2024-11-28": {
-    "temporal": "pent27-4",
+    "temporal": "pent24-4",
     "sanctoral": "11-28",
     "winner": "temporal",
-    "winnerKey": "pent27-4",
-    "rank": 0.0,
-    "name": "Feria",
+    "winnerKey": "pent24-4",
+    "rank": 1.0,
+    "name": "Feria Quinta infra Hebdomadam XXIV post Octavam Pentecostes",
     "color": "green",
     "season": "ordinary",
     "commemoration": null
   },
   "2024-11-29": {
-    "temporal": "pent27-5",
+    "temporal": "pent24-5",
     "sanctoral": "11-29",
     "winner": "sanctoral",
     "winnerKey": "11-29",
@@ -3674,7 +3674,7 @@
     "commemoration": null
   },
   "2024-11-30": {
-    "temporal": "pent27-6",
+    "temporal": "pent24-6",
     "sanctoral": "11-30",
     "winner": "sanctoral",
     "winnerKey": "11-30",
@@ -3698,13 +3698,13 @@
   "2024-12-02": {
     "temporal": "adv1-1",
     "sanctoral": "12-02",
-    "winner": "temporal",
-    "winnerKey": "adv1-1",
-    "rank": 2.1,
-    "name": "Feria II infra Hebdomadam I Adventus",
-    "color": "violet",
+    "winner": "sanctoral",
+    "winnerKey": "12-02",
+    "rank": 2.2,
+    "name": "S. Bibianæ Virginis et Martyris",
+    "color": "red",
     "season": "advent",
-    "commemoration": "12-02"
+    "commemoration": "adv1-1"
   },
   "2024-12-03": {
     "temporal": "adv1-2",
@@ -3775,46 +3775,46 @@
   "2024-12-09": {
     "temporal": "adv2-1",
     "sanctoral": "12-09",
-    "winner": "temporal",
-    "winnerKey": "adv2-1",
-    "rank": 2.1,
-    "name": "Feria II infra Hebdomadam II Adventus",
-    "color": "violet",
+    "winner": "sanctoral",
+    "winnerKey": "12-09bmv",
+    "rank": 2.19,
+    "name": "Secunda die infra Octavam Conceptionis Immaculatæ Beatæ Mariæ Virginis",
+    "color": "white",
     "season": "advent",
-    "commemoration": null
+    "commemoration": "adv2-1"
   },
   "2024-12-10": {
     "temporal": "adv2-2",
     "sanctoral": "12-10",
-    "winner": "temporal",
-    "winnerKey": "adv2-2",
-    "rank": 2.1,
-    "name": "Feria III infra Hebdomadam II Adventus",
-    "color": "violet",
+    "winner": "sanctoral",
+    "winnerKey": "12-10bmv",
+    "rank": 2.19,
+    "name": "Tertia die infra Octavam Conceptionis Immaculatæ Beatæ Mariæ Virginis",
+    "color": "white",
     "season": "advent",
-    "commemoration": null
+    "commemoration": "adv2-2"
   },
   "2024-12-11": {
     "temporal": "adv2-3",
     "sanctoral": "12-11",
-    "winner": "temporal",
-    "winnerKey": "adv2-3",
-    "rank": 2.1,
-    "name": "Feria IV infra Hebdomadam II Adventus",
-    "color": "violet",
+    "winner": "sanctoral",
+    "winnerKey": "12-11",
+    "rank": 2.2,
+    "name": "S. Damasi Papæ et Confessoris",
+    "color": "white",
     "season": "advent",
-    "commemoration": "12-11"
+    "commemoration": "adv2-3"
   },
   "2024-12-12": {
     "temporal": "adv2-4",
     "sanctoral": "12-12",
-    "winner": "temporal",
-    "winnerKey": "adv2-4",
-    "rank": 2.1,
-    "name": "Feria V infra Hebdomadam II Adventus",
-    "color": "violet",
+    "winner": "sanctoral",
+    "winnerKey": "12-12bmv",
+    "rank": 2.19,
+    "name": "Quinta die infra Octavam Conceptionis Immaculatæ Beatæ Mariæ Virginis",
+    "color": "white",
     "season": "advent",
-    "commemoration": null
+    "commemoration": "adv2-4"
   },
   "2024-12-13": {
     "temporal": "adv2-5",
@@ -3830,13 +3830,13 @@
   "2024-12-14": {
     "temporal": "adv2-6",
     "sanctoral": "12-14",
-    "winner": "temporal",
-    "winnerKey": "adv2-6",
-    "rank": 2.1,
-    "name": "Sabbato infra Hebdomadam II Adventus",
-    "color": "violet",
+    "winner": "sanctoral",
+    "winnerKey": "12-14bmv",
+    "rank": 2.5,
+    "name": "Septima die infra Octavam Conceptionis Immaculatæ Beatæ Mariæ Virginis",
+    "color": "white",
     "season": "advent",
-    "commemoration": null
+    "commemoration": "adv2-6"
   },
   "2024-12-15": {
     "temporal": "adv3-0",
@@ -3852,13 +3852,13 @@
   "2024-12-16": {
     "temporal": "adv3-1",
     "sanctoral": "12-16",
-    "winner": "temporal",
-    "winnerKey": "adv3-1",
-    "rank": 2.1,
-    "name": "Feria II infra Hebdomadam III Adventus",
-    "color": "violet",
+    "winner": "sanctoral",
+    "winnerKey": "12-16",
+    "rank": 2.5,
+    "name": "S. Eusebii Episcopi et Martyris",
+    "color": "red",
     "season": "advent",
-    "commemoration": "12-16"
+    "commemoration": "adv3-1"
   },
   "2024-12-17": {
     "temporal": "adv3-2",
@@ -4072,13 +4072,13 @@
   "2025-01-05": {
     "temporal": "nat11",
     "sanctoral": "01-05",
-    "winner": "sanctoral",
-    "winnerKey": "01-05",
-    "rank": 2.9,
-    "name": "In Vigilia Epiphaniæ",
+    "winner": "temporal",
+    "winnerKey": "nat2-0",
+    "rank": 5.0,
+    "name": "Sanctissimi Nominis Jesu",
     "color": "white",
     "season": "christmas",
-    "commemoration": "nat11"
+    "commemoration": "01-05"
   },
   "2025-01-06": {
     "temporal": "nat12",
@@ -4523,13 +4523,13 @@
   "2025-02-15": {
     "temporal": "epi5-6",
     "sanctoral": "02-15",
-    "winner": "sanctoral",
-    "winnerKey": "02-15",
-    "rank": 1.1,
-    "name": "SS. Faustini et Jovitæ",
-    "color": "red",
+    "winner": "temporal",
+    "winnerKey": "epi6-0",
+    "rank": 5.0,
+    "name": "Dominica VI Post Epiphaniam",
+    "color": "green",
     "season": "ordinary",
-    "commemoration": "epi5-6"
+    "commemoration": "02-15"
   },
   "2025-02-16": {
     "temporal": "quadp1-0",
@@ -4834,7 +4834,7 @@
     "winner": "temporal",
     "winnerKey": "quad1-6",
     "rank": 2.1,
-    "name": "Sabbato Quattuor Temporum Quadrageismæ",
+    "name": "Sabbato Quattuor Temporum Quadragesimæ",
     "color": "violet",
     "season": "lent",
     "commemoration": null
@@ -5131,7 +5131,7 @@
     "winner": "temporal",
     "winnerKey": "quad5-5",
     "rank": 4.1,
-    "name": "Septem Dolorum Beatæ Mariæ Virgine",
+    "name": "Septem Dolorum Beatæ Mariæ Virginis",
     "color": "violet",
     "season": "lent",
     "commemoration": "04-11"
@@ -5316,12 +5316,12 @@
     "temporal": "pasc1-1",
     "sanctoral": "04-28",
     "winner": "sanctoral",
-    "winnerKey": "04-28",
-    "rank": 3.0,
-    "name": "S. Pauli a Cruce Confessoris",
-    "color": "white",
+    "winnerKey": "04-25",
+    "rank": 5.1,
+    "name": "S. Marci Evangelistæ",
+    "color": "red",
     "season": "easter",
-    "commemoration": "pasc1-1"
+    "commemoration": "04-28"
   },
   "2025-04-29": {
     "temporal": "pasc1-2",
@@ -5349,7 +5349,7 @@
     "temporal": "pasc1-4",
     "sanctoral": "05-01-pj",
     "winner": "sanctoral",
-    "winnerKey": "05-01-pj",
+    "winnerKey": "05-01",
     "rank": 5.1,
     "name": "Ss. Philippi et Jacobi Apostolorum",
     "color": "red",
@@ -5373,7 +5373,7 @@
     "winner": "sanctoral",
     "winnerKey": "05-03",
     "rank": 5.1,
-    "name": "Inventione Sanctæ crucis",
+    "name": "In Inventione Sanctæ Crucis",
     "color": "red",
     "season": "easter",
     "commemoration": "pasc1-6"
@@ -5469,13 +5469,13 @@
   "2025-05-12": {
     "temporal": "pasc3-1",
     "sanctoral": "05-12",
-    "winner": "temporal",
-    "winnerKey": "pasc3-1",
-    "rank": 2.0,
-    "name": "Die VI infra Octavam Patrocinii St Joseph",
-    "color": "white",
+    "winner": "sanctoral",
+    "winnerKey": "05-12",
+    "rank": 2.2,
+    "name": "Ss. Nerei, Achillei et Domitillæ Virg. atque Pancratii Martyrum",
+    "color": "red",
     "season": "easter",
-    "commemoration": "05-12"
+    "commemoration": "pasc3-1"
   },
   "2025-05-13": {
     "temporal": "pasc3-2",
@@ -5590,13 +5590,13 @@
   "2025-05-23": {
     "temporal": "pasc4-5",
     "sanctoral": "05-23",
-    "winner": "sanctoral",
-    "winnerKey": "05-23",
-    "rank": 3.0,
-    "name": "S. Joannis Baptistæ de Rossi Confessoris",
+    "winner": "temporal",
+    "winnerKey": "pasc4-5",
+    "rank": 1.0,
+    "name": "Feria Sexta infra Hebdomadam IV post Octavam Paschæ",
     "color": "white",
     "season": "easter",
-    "commemoration": "pasc4-5"
+    "commemoration": null
   },
   "2025-05-24": {
     "temporal": "pasc4-6",
@@ -5909,13 +5909,13 @@
   "2025-06-21": {
     "temporal": "pent01-6",
     "sanctoral": "06-21",
-    "winner": "sanctoral",
-    "winnerKey": "06-21",
-    "rank": 3.0,
-    "name": "S. Aloisii Gonzagæ Confessoris",
+    "winner": "temporal",
+    "winnerKey": "pent01-6",
+    "rank": 5.6,
+    "name": "Sabbato infra octavam Corporis Christi",
     "color": "white",
     "season": "ordinary",
-    "commemoration": "pent01-6"
+    "commemoration": "06-21"
   },
   "2025-06-22": {
     "temporal": "pent02-0",
@@ -5953,13 +5953,13 @@
   "2025-06-25": {
     "temporal": "pent02-3",
     "sanctoral": "06-25",
-    "winner": "sanctoral",
-    "winnerKey": "06-25",
-    "rank": 3.0,
-    "name": "S. Gulielmi Abbatis",
+    "winner": "temporal",
+    "winnerKey": "pent02-3",
+    "rank": 5.6,
+    "name": "Feria Quarta infra Octavam Corporis Christi",
     "color": "white",
     "season": "ordinary",
-    "commemoration": "pent02-3"
+    "commemoration": "06-25"
   },
   "2025-06-26": {
     "temporal": "pent02-4",
@@ -6459,13 +6459,13 @@
   "2025-08-10": {
     "temporal": "pent09-0",
     "sanctoral": "08-10",
-    "winner": "temporal",
-    "winnerKey": "pent09-0",
+    "winner": "sanctoral",
+    "winnerKey": "08-10",
     "rank": 5.0,
-    "name": "Dominica IX Post Pentecosten",
-    "color": "green",
+    "name": "S. Laurentii Martyris",
+    "color": "red",
     "season": "ordinary",
-    "commemoration": "08-10"
+    "commemoration": "pent09-0"
   },
   "2025-08-11": {
     "temporal": "pent09-1",
@@ -6547,13 +6547,13 @@
   "2025-08-18": {
     "temporal": "pent10-1",
     "sanctoral": "08-18",
-    "winner": "temporal",
-    "winnerKey": "pent10-1",
-    "rank": 1.0,
-    "name": "Feria secunda infra Hebdomadam X post Octavam Pentecostes",
-    "color": "green",
+    "winner": "sanctoral",
+    "winnerKey": "08-18bmv",
+    "rank": 2.0,
+    "name": "Quarta die infra Octavam Assumptionis Beatæ Mariæ Virginis",
+    "color": "white",
     "season": "ordinary",
-    "commemoration": null
+    "commemoration": "08-18"
   },
   "2025-08-19": {
     "temporal": "pent10-2",
@@ -6834,23 +6834,23 @@
     "temporal": "pent13-6",
     "sanctoral": "09-13",
     "winner": "sanctoral",
-    "winnerKey": "bvm-sab",
-    "rank": 1.0,
+    "winnerKey": "09-sab-oct",
+    "rank": 1.3,
     "name": "Sanctæ Mariæ Sabbato",
     "color": "white",
     "season": "ordinary",
-    "commemoration": "pent13-6"
+    "commemoration": null
   },
   "2025-09-14": {
     "temporal": "pent14-0",
     "sanctoral": "09-14",
-    "winner": "temporal",
-    "winnerKey": "pent14-0",
-    "rank": 5.0,
-    "name": "Dominica XIV Post Pentecosten",
-    "color": "green",
+    "winner": "sanctoral",
+    "winnerKey": "09-14",
+    "rank": 4.0,
+    "name": "In Exaltatione Sanctæ Crucis",
+    "color": "red",
     "season": "ordinary",
-    "commemoration": "09-14"
+    "commemoration": "pent14-0"
   },
   "2025-09-15": {
     "temporal": "pent14-1",
@@ -6875,7 +6875,7 @@
     "commemoration": "pent14-2"
   },
   "2025-09-17": {
-    "temporal": "pent14-3",
+    "temporal": "093-3",
     "sanctoral": "09-17",
     "winner": "sanctoral",
     "winnerKey": "09-17",
@@ -6899,24 +6899,24 @@
   "2025-09-19": {
     "temporal": "093-5",
     "sanctoral": "09-19",
-    "winner": "temporal",
-    "winnerKey": "093-5",
-    "rank": 2.1,
-    "name": "Feria Sexta Quattuor Temporum Septembris",
-    "color": "violet",
+    "winner": "sanctoral",
+    "winnerKey": "09-19",
+    "rank": 3.0,
+    "name": "S. Januarii Episcopi et Sociorum Martyrum",
+    "color": "red",
     "season": "ordinary",
-    "commemoration": "09-19"
+    "commemoration": "pent14-5"
   },
   "2025-09-20": {
     "temporal": "093-6",
     "sanctoral": "09-20",
-    "winner": "temporal",
-    "winnerKey": "093-6",
-    "rank": 2.1,
-    "name": "Sabbato Quattuor Temporum Septembris",
-    "color": "violet",
+    "winner": "sanctoral",
+    "winnerKey": "09-20",
+    "rank": 3.0,
+    "name": "Ss. Eustachii et Sociorum Martyrum",
+    "color": "red",
     "season": "ordinary",
-    "commemoration": "09-20;09-20o"
+    "commemoration": "pent14-6"
   },
   "2025-09-21": {
     "temporal": "pent15-0",
@@ -7296,12 +7296,12 @@
     "temporal": "pent19-6",
     "sanctoral": "10-25",
     "winner": "sanctoral",
-    "winnerKey": "10-25",
-    "rank": 1.1,
-    "name": "Ss. Chrysanthi et Dariæ Martyrum",
-    "color": "red",
+    "winnerKey": "bvm-sab",
+    "rank": 1.3,
+    "name": "Sanctæ Mariæ Sabbato",
+    "color": "white",
     "season": "ordinary",
-    "commemoration": "pent19-6"
+    "commemoration": "10-25"
   },
   "2025-10-26": {
     "temporal": "pent20-0",
@@ -7320,7 +7320,7 @@
     "winner": "sanctoral",
     "winnerKey": "10-27",
     "rank": 1.5,
-    "name": "In Vigilia Ss. Simonis et Judæ Ap.",
+    "name": "In Vigilia Ss. Simonis et Judæ Apostolorum",
     "color": "violet",
     "season": "ordinary",
     "commemoration": "pent20-1"
@@ -7416,33 +7416,33 @@
   "2025-11-05": {
     "temporal": "pent21-3",
     "sanctoral": "11-05",
-    "winner": "temporal",
-    "winnerKey": "pent21-3",
-    "rank": 1.0,
-    "name": "Feria Quarta infra Hebdomadam XXI post Octavam Pentecostes",
-    "color": "green",
+    "winner": "sanctoral",
+    "winnerKey": "11-05oct",
+    "rank": 2.0,
+    "name": "Quinta die infra Octavam Omnium Sanctorum",
+    "color": "white",
     "season": "ordinary",
     "commemoration": null
   },
   "2025-11-06": {
     "temporal": "pent21-4",
     "sanctoral": "11-06",
-    "winner": "temporal",
-    "winnerKey": "pent21-4",
-    "rank": 1.0,
-    "name": "Feria Quinta infra Hebdomadam XXI post Octavam Pentecostes",
-    "color": "green",
+    "winner": "sanctoral",
+    "winnerKey": "11-06oct",
+    "rank": 2.0,
+    "name": "Sexta die infra Octavam Omnium Sanctorum",
+    "color": "white",
     "season": "ordinary",
     "commemoration": null
   },
   "2025-11-07": {
     "temporal": "pent21-5",
     "sanctoral": "11-07",
-    "winner": "temporal",
-    "winnerKey": "pent21-5",
-    "rank": 1.0,
-    "name": "Feria Sexta infra Hebdomadam XXI post Octavam Pentecostes",
-    "color": "green",
+    "winner": "sanctoral",
+    "winnerKey": "11-07oct",
+    "rank": 2.0,
+    "name": "Septima die infra Octavam Omnium Sanctorum",
+    "color": "white",
     "season": "ordinary",
     "commemoration": null
   },
@@ -7702,24 +7702,24 @@
   "2025-12-01": {
     "temporal": "adv1-1",
     "sanctoral": "12-01",
-    "winner": "temporal",
-    "winnerKey": "adv1-1",
-    "rank": 2.1,
-    "name": "Feria II infra Hebdomadam I Adventus",
-    "color": "violet",
+    "winner": "sanctoral",
+    "winnerKey": "11-30",
+    "rank": 5.1,
+    "name": "S. Andreæ Apostoli",
+    "color": "red",
     "season": "advent",
-    "commemoration": null
+    "commemoration": "adv1-1"
   },
   "2025-12-02": {
     "temporal": "adv1-2",
     "sanctoral": "12-02",
-    "winner": "temporal",
-    "winnerKey": "adv1-2",
-    "rank": 2.1,
-    "name": "Feria III infra Hebdomadam I Adventus",
-    "color": "violet",
+    "winner": "sanctoral",
+    "winnerKey": "12-02",
+    "rank": 2.2,
+    "name": "S. Bibianæ Virginis et Martyris",
+    "color": "red",
     "season": "advent",
-    "commemoration": "12-02"
+    "commemoration": "adv1-2"
   },
   "2025-12-03": {
     "temporal": "adv1-3",
@@ -7790,46 +7790,46 @@
   "2025-12-09": {
     "temporal": "adv2-2",
     "sanctoral": "12-09",
-    "winner": "temporal",
-    "winnerKey": "adv2-2",
-    "rank": 2.1,
-    "name": "Feria III infra Hebdomadam II Adventus",
-    "color": "violet",
+    "winner": "sanctoral",
+    "winnerKey": "12-09bmv",
+    "rank": 2.19,
+    "name": "Secunda die infra Octavam Conceptionis Immaculatæ Beatæ Mariæ Virginis",
+    "color": "white",
     "season": "advent",
-    "commemoration": null
+    "commemoration": "adv2-2"
   },
   "2025-12-10": {
     "temporal": "adv2-3",
     "sanctoral": "12-10",
-    "winner": "temporal",
-    "winnerKey": "adv2-3",
-    "rank": 2.1,
-    "name": "Feria IV infra Hebdomadam II Adventus",
-    "color": "violet",
+    "winner": "sanctoral",
+    "winnerKey": "12-10bmv",
+    "rank": 2.19,
+    "name": "Tertia die infra Octavam Conceptionis Immaculatæ Beatæ Mariæ Virginis",
+    "color": "white",
     "season": "advent",
-    "commemoration": null
+    "commemoration": "adv2-3"
   },
   "2025-12-11": {
     "temporal": "adv2-4",
     "sanctoral": "12-11",
-    "winner": "temporal",
-    "winnerKey": "adv2-4",
-    "rank": 2.1,
-    "name": "Feria V infra Hebdomadam II Adventus",
-    "color": "violet",
+    "winner": "sanctoral",
+    "winnerKey": "12-11",
+    "rank": 2.2,
+    "name": "S. Damasi Papæ et Confessoris",
+    "color": "white",
     "season": "advent",
-    "commemoration": "12-11"
+    "commemoration": "adv2-4"
   },
   "2025-12-12": {
     "temporal": "adv2-5",
     "sanctoral": "12-12",
-    "winner": "temporal",
-    "winnerKey": "adv2-5",
-    "rank": 2.1,
-    "name": "Feria VI infra Hebdomadam II Adventus",
-    "color": "violet",
+    "winner": "sanctoral",
+    "winnerKey": "12-12bmv",
+    "rank": 2.19,
+    "name": "Quinta die infra Octavam Conceptionis Immaculatæ Beatæ Mariæ Virginis",
+    "color": "white",
     "season": "advent",
-    "commemoration": null
+    "commemoration": "adv2-5"
   },
   "2025-12-13": {
     "temporal": "adv2-6",
@@ -7867,13 +7867,13 @@
   "2025-12-16": {
     "temporal": "adv3-2",
     "sanctoral": "12-16",
-    "winner": "temporal",
-    "winnerKey": "adv3-2",
-    "rank": 2.1,
-    "name": "Feria III infra Hebdomadam III Adventus",
-    "color": "violet",
+    "winner": "sanctoral",
+    "winnerKey": "12-16",
+    "rank": 2.5,
+    "name": "S. Eusebii Episcopi et Martyris",
+    "color": "red",
     "season": "advent",
-    "commemoration": "12-16"
+    "commemoration": "adv3-2"
   },
   "2025-12-17": {
     "temporal": "adv3-3",
@@ -7933,13 +7933,13 @@
   "2025-12-22": {
     "temporal": "adv4-1",
     "sanctoral": "12-22",
-    "winner": "temporal",
-    "winnerKey": "adv4-1",
-    "rank": 2.1,
-    "name": "Feria II infra Hebdomadam IV Adventus",
-    "color": "violet",
+    "winner": "sanctoral",
+    "winnerKey": "12-21",
+    "rank": 5.1,
+    "name": "S. Thomæ Apostoli",
+    "color": "red",
     "season": "advent",
-    "commemoration": null
+    "commemoration": "adv4-1"
   },
   "2025-12-23": {
     "temporal": "adv4-2",
@@ -8022,9 +8022,9 @@
     "temporal": "nat30",
     "sanctoral": "12-30",
     "winner": "temporal",
-    "winnerKey": "nat30",
-    "rank": 1.0,
-    "name": "Die Sexta infra Octavam Nativitatis",
+    "winnerKey": "nat1-0",
+    "rank": 5.0,
+    "name": "Dominica Infra Octavam Nativitatis",
     "color": "white",
     "season": "christmas",
     "commemoration": null
@@ -8076,13 +8076,13 @@
   "2026-01-04": {
     "temporal": "nat10",
     "sanctoral": "01-04",
-    "winner": "sanctoral",
-    "winnerKey": "01-04",
-    "rank": 3.1,
-    "name": "In Octava Ss. Innocentium",
-    "color": "red",
+    "winner": "temporal",
+    "winnerKey": "nat2-0",
+    "rank": 5.0,
+    "name": "Sanctissimi Nominis Jesu",
+    "color": "white",
     "season": "christmas",
-    "commemoration": "nat10"
+    "commemoration": "01-04"
   },
   "2026-01-05": {
     "temporal": "nat11",
@@ -8373,13 +8373,13 @@
   "2026-01-31": {
     "temporal": "epi3-6",
     "sanctoral": "01-31",
-    "winner": "sanctoral",
-    "winnerKey": "01-31",
-    "rank": 3.0,
-    "name": "S. Joannis Bosco Confessoris",
-    "color": "white",
+    "winner": "temporal",
+    "winnerKey": "epi4-0",
+    "rank": 5.0,
+    "name": "Dominica IV Post Epiphaniam",
+    "color": "green",
     "season": "ordinary",
-    "commemoration": "epi3-6"
+    "commemoration": "01-31"
   },
   "2026-02-01": {
     "temporal": "quadp1-0",
@@ -8528,12 +8528,12 @@
     "temporal": "quadp2-6",
     "sanctoral": "02-14",
     "winner": "sanctoral",
-    "winnerKey": "02-14",
-    "rank": 1.1,
-    "name": "S. Valentini Presbyteri et Martyris",
-    "color": "red",
+    "winnerKey": "bvm-sab",
+    "rank": 1.3,
+    "name": "Sanctæ Mariæ Sabbato",
+    "color": "white",
     "season": "pre-lent",
-    "commemoration": "quadp2-6"
+    "commemoration": "02-14"
   },
   "2026-02-15": {
     "temporal": "quadp3-0",
@@ -8626,13 +8626,13 @@
   "2026-02-23": {
     "temporal": "quad1-1",
     "sanctoral": "02-23",
-    "winner": "temporal",
-    "winnerKey": "quad1-1",
-    "rank": 2.1,
-    "name": "Feria Secunda infra Hebdomadam I in Quadragesima",
-    "color": "violet",
+    "winner": "sanctoral",
+    "winnerKey": "02-23r",
+    "rank": 3.0,
+    "name": "S. Petri Damiani Episcopi Confessoris et Ecclesiæ Doctoris",
+    "color": "white",
     "season": "lent",
-    "commemoration": null
+    "commemoration": "quad1-1"
   },
   "2026-02-24": {
     "temporal": "quad1-2",
@@ -8684,7 +8684,7 @@
     "winner": "temporal",
     "winnerKey": "quad1-6",
     "rank": 2.1,
-    "name": "Sabbato Quattuor Temporum Quadrageismæ",
+    "name": "Sabbato Quattuor Temporum Quadragesimæ",
     "color": "violet",
     "season": "lent",
     "commemoration": null
@@ -8981,7 +8981,7 @@
     "winner": "temporal",
     "winnerKey": "quad5-5",
     "rank": 4.1,
-    "name": "Septem Dolorum Beatæ Mariæ Virgine",
+    "name": "Septem Dolorum Beatæ Mariæ Virginis",
     "color": "violet",
     "season": "lent",
     "commemoration": "03-27"
@@ -9364,7 +9364,7 @@
     "temporal": "pasc3-5",
     "sanctoral": "05-01-pj",
     "winner": "sanctoral",
-    "winnerKey": "05-01-pj",
+    "winnerKey": "05-01",
     "rank": 5.1,
     "name": "Ss. Philippi et Jacobi Apostolorum",
     "color": "red",
@@ -9388,7 +9388,7 @@
     "winner": "sanctoral",
     "winnerKey": "05-03",
     "rank": 5.1,
-    "name": "Inventione Sanctæ crucis",
+    "name": "In Inventione Sanctæ Crucis",
     "color": "red",
     "season": "easter",
     "commemoration": "pasc4-0"
@@ -9705,12 +9705,12 @@
     "temporal": "pent01-1",
     "sanctoral": "06-01",
     "winner": "sanctoral",
-    "winnerKey": "06-01",
-    "rank": 3.0,
-    "name": "S. Angelæ Mericiæ Virginis",
+    "winnerKey": "05-31",
+    "rank": 5.1,
+    "name": "Beatæ Mariæ Virginis Reginæ",
     "color": "white",
     "season": "ordinary",
-    "commemoration": "pent01-1"
+    "commemoration": "06-01"
   },
   "2026-06-02": {
     "temporal": "pent01-2",
@@ -9748,24 +9748,24 @@
   "2026-06-05": {
     "temporal": "pent01-5",
     "sanctoral": "06-05",
-    "winner": "sanctoral",
-    "winnerKey": "06-05",
-    "rank": 3.0,
-    "name": "S. Bonifatii Episcopi et Martyris",
-    "color": "red",
+    "winner": "temporal",
+    "winnerKey": "pent01-5",
+    "rank": 5.6,
+    "name": "Feria Sexta infra octavam Corporis Christi",
+    "color": "white",
     "season": "ordinary",
-    "commemoration": "pent01-5"
+    "commemoration": "06-05"
   },
   "2026-06-06": {
     "temporal": "pent01-6",
     "sanctoral": "06-06",
-    "winner": "sanctoral",
-    "winnerKey": "06-06",
-    "rank": 3.0,
-    "name": "S. Norberti Episcopi et Confessoris",
+    "winner": "temporal",
+    "winnerKey": "pent01-6",
+    "rank": 5.6,
+    "name": "Sabbato infra octavam Corporis Christi",
     "color": "white",
     "season": "ordinary",
-    "commemoration": "pent01-6"
+    "commemoration": "06-06"
   },
   "2026-06-07": {
     "temporal": "pent02-0",
@@ -9891,13 +9891,13 @@
   "2026-06-18": {
     "temporal": "pent03-4",
     "sanctoral": "06-18",
-    "winner": "temporal",
-    "winnerKey": "pent03-4",
-    "rank": 2.1,
-    "name": "Die VII infra Octavam SSmi Cordis Jesu",
+    "winner": "sanctoral",
+    "winnerKey": "06-18",
+    "rank": 3.0,
+    "name": "S. Ephræm Syri Confessoris et Ecclesiæ Doctoris",
     "color": "white",
     "season": "ordinary",
-    "commemoration": "06-18"
+    "commemoration": "pent03-4"
   },
   "2026-06-19": {
     "temporal": "pent03-5",
@@ -9914,12 +9914,12 @@
     "temporal": "pent03-6",
     "sanctoral": "06-20",
     "winner": "sanctoral",
-    "winnerKey": "06-20",
-    "rank": 1.1,
-    "name": "S. Silverii Papæ et Martyris",
-    "color": "red",
+    "winnerKey": "bvm-sab",
+    "rank": 1.3,
+    "name": "Sanctæ Mariæ Sabbato",
+    "color": "white",
     "season": "ordinary",
-    "commemoration": "pent03-6"
+    "commemoration": "06-20"
   },
   "2026-06-21": {
     "temporal": "pent04-0",
@@ -9991,12 +9991,12 @@
     "temporal": "pent04-6",
     "sanctoral": "06-27",
     "winner": "sanctoral",
-    "winnerKey": "bvm-sab",
-    "rank": 1.0,
-    "name": "Sanctæ Mariæ Sabbato",
+    "winnerKey": "06-27oct",
+    "rank": 2.0,
+    "name": "Quarta die infra Octavam Nativitatis S. Joannis Baptistæ",
     "color": "white",
     "season": "ordinary",
-    "commemoration": "pent04-6"
+    "commemoration": "06-28"
   },
   "2026-06-28": {
     "temporal": "pent05-0",
@@ -10068,12 +10068,12 @@
     "temporal": "pent05-6",
     "sanctoral": "07-04",
     "winner": "sanctoral",
-    "winnerKey": "bvm-sab",
-    "rank": 1.0,
-    "name": "Sanctæ Mariæ Sabbato",
-    "color": "white",
+    "winnerKey": "07-04oct",
+    "rank": 2.0,
+    "name": "Sexta die infra Octavam Ss. Apostolorum Petri et Pauli",
+    "color": "red",
     "season": "ordinary",
-    "commemoration": "pent05-6"
+    "commemoration": null
   },
   "2026-07-05": {
     "temporal": "pent06-0",
@@ -10145,12 +10145,12 @@
     "temporal": "pent06-6",
     "sanctoral": "07-11",
     "winner": "sanctoral",
-    "winnerKey": "07-11",
-    "rank": 1.1,
-    "name": "S. Pii I Papæ et Martyris",
-    "color": "red",
+    "winnerKey": "bvm-sab",
+    "rank": 1.3,
+    "name": "Sanctæ Mariæ Sabbato",
+    "color": "white",
     "season": "ordinary",
-    "commemoration": "pent06-6"
+    "commemoration": "07-11"
   },
   "2026-07-12": {
     "temporal": "pent07-0",
@@ -10562,13 +10562,13 @@
   "2026-08-18": {
     "temporal": "pent12-2",
     "sanctoral": "08-18",
-    "winner": "temporal",
-    "winnerKey": "pent12-2",
-    "rank": 1.0,
-    "name": "Feria Tertia infra Hebdomadam XII post Octavam Pentecostes",
-    "color": "green",
+    "winner": "sanctoral",
+    "winnerKey": "08-18bmv",
+    "rank": 2.0,
+    "name": "Quarta die infra Octavam Assumptionis Beatæ Mariæ Virginis",
+    "color": "white",
     "season": "ordinary",
-    "commemoration": null
+    "commemoration": "08-18"
   },
   "2026-08-19": {
     "temporal": "pent12-3",
@@ -10881,13 +10881,13 @@
   "2026-09-16": {
     "temporal": "093-3",
     "sanctoral": "09-16",
-    "winner": "temporal",
-    "winnerKey": "093-3",
-    "rank": 2.1,
-    "name": "Feria Quarta Quattuor Temporum Septembris",
-    "color": "violet",
+    "winner": "sanctoral",
+    "winnerKey": "09-16",
+    "rank": 2.2,
+    "name": "Ss. Cornelii Papæ et Cypriani Episcopi, Martyrum",
+    "color": "red",
     "season": "ordinary",
-    "commemoration": "09-16"
+    "commemoration": "pent16-3"
   },
   "2026-09-17": {
     "temporal": "pent16-4",
@@ -10901,7 +10901,7 @@
     "commemoration": "pent16-4"
   },
   "2026-09-18": {
-    "temporal": "pent16-5",
+    "temporal": "093-5",
     "sanctoral": "09-18",
     "winner": "sanctoral",
     "winnerKey": "09-18",
@@ -10914,13 +10914,13 @@
   "2026-09-19": {
     "temporal": "093-6",
     "sanctoral": "09-19",
-    "winner": "temporal",
-    "winnerKey": "093-6",
-    "rank": 2.1,
-    "name": "Sabbato Quattuor Temporum Septembris",
-    "color": "violet",
+    "winner": "sanctoral",
+    "winnerKey": "09-19",
+    "rank": 3.0,
+    "name": "S. Januarii Episcopi et Sociorum Martyrum",
+    "color": "red",
     "season": "ordinary",
-    "commemoration": "09-19"
+    "commemoration": "pent16-6"
   },
   "2026-09-20": {
     "temporal": "pent17-0",
@@ -10992,12 +10992,12 @@
     "temporal": "pent17-6",
     "sanctoral": "09-26",
     "winner": "sanctoral",
-    "winnerKey": "09-26",
-    "rank": 1.1,
-    "name": "Ss. Cypriani et Justinæ Virginis, Martyrum",
-    "color": "red",
+    "winnerKey": "bvm-sab",
+    "rank": 1.3,
+    "name": "Sanctæ Mariæ Sabbato",
+    "color": "white",
     "season": "ordinary",
-    "commemoration": "pent17-6"
+    "commemoration": "09-26"
   },
   "2026-09-27": {
     "temporal": "pent18-0",
@@ -11335,7 +11335,7 @@
     "winner": "sanctoral",
     "winnerKey": "10-27",
     "rank": 1.5,
-    "name": "In Vigilia Ss. Simonis et Judæ Ap.",
+    "name": "In Vigilia Ss. Simonis et Judæ Apostolorum",
     "color": "violet",
     "season": "ordinary",
     "commemoration": "pent22-2"
@@ -11409,11 +11409,11 @@
   "2026-11-03": {
     "temporal": "pent23-2",
     "sanctoral": "11-03",
-    "winner": "temporal",
-    "winnerKey": "pent23-2",
-    "rank": 1.0,
-    "name": "Feria Tertia infra Hebdomadam XXIII post Octavam Pentecostes",
-    "color": "green",
+    "winner": "sanctoral",
+    "winnerKey": "11-03oct",
+    "rank": 2.0,
+    "name": "Tertia die infra Octavam Omnium Sanctorum",
+    "color": "white",
     "season": "ordinary",
     "commemoration": null
   },
@@ -11431,22 +11431,22 @@
   "2026-11-05": {
     "temporal": "pent23-4",
     "sanctoral": "11-05",
-    "winner": "temporal",
-    "winnerKey": "pent23-4",
-    "rank": 1.0,
-    "name": "Feria Quinta infra Hebdomadam XXIII post Octavam Pentecostes",
-    "color": "green",
+    "winner": "sanctoral",
+    "winnerKey": "11-05oct",
+    "rank": 2.0,
+    "name": "Quinta die infra Octavam Omnium Sanctorum",
+    "color": "white",
     "season": "ordinary",
     "commemoration": null
   },
   "2026-11-06": {
     "temporal": "pent23-5",
     "sanctoral": "11-06",
-    "winner": "temporal",
-    "winnerKey": "pent23-5",
-    "rank": 1.0,
-    "name": "Feria Sexta infra Hebdomadam XXIII post Octavam Pentecostes",
-    "color": "green",
+    "winner": "sanctoral",
+    "winnerKey": "11-06oct",
+    "rank": 2.0,
+    "name": "Sexta die infra Octavam Omnium Sanctorum",
+    "color": "white",
     "season": "ordinary",
     "commemoration": null
   },
@@ -11454,26 +11454,26 @@
     "temporal": "pent23-6",
     "sanctoral": "11-07",
     "winner": "sanctoral",
-    "winnerKey": "bvm-sab",
-    "rank": 1.0,
-    "name": "Sanctæ Mariæ Sabbato",
+    "winnerKey": "11-07oct",
+    "rank": 2.0,
+    "name": "Septima die infra Octavam Omnium Sanctorum",
     "color": "white",
     "season": "ordinary",
-    "commemoration": "pent23-6"
+    "commemoration": null
   },
   "2026-11-08": {
-    "temporal": "pent24-0",
+    "temporal": "epi5-0",
     "sanctoral": "11-08",
     "winner": "temporal",
-    "winnerKey": "pent24-0",
+    "winnerKey": "epi5-0",
     "rank": 5.0,
-    "name": "Dominica XXIV Post Pentecosten",
-    "color": "white",
+    "name": "Dominica V Post Epiphaniam",
+    "color": "green",
     "season": "ordinary",
     "commemoration": "11-08"
   },
   "2026-11-09": {
-    "temporal": "pent24-1",
+    "temporal": "epi5-1",
     "sanctoral": "11-09",
     "winner": "sanctoral",
     "winnerKey": "11-09",
@@ -11484,7 +11484,7 @@
     "commemoration": "pent24-1"
   },
   "2026-11-10": {
-    "temporal": "pent24-2",
+    "temporal": "epi5-2",
     "sanctoral": "11-10",
     "winner": "sanctoral",
     "winnerKey": "11-10",
@@ -11495,7 +11495,7 @@
     "commemoration": "pent24-2"
   },
   "2026-11-11": {
-    "temporal": "pent24-3",
+    "temporal": "epi5-3",
     "sanctoral": "11-11",
     "winner": "sanctoral",
     "winnerKey": "11-11",
@@ -11506,7 +11506,7 @@
     "commemoration": "pent24-3"
   },
   "2026-11-12": {
-    "temporal": "pent24-4",
+    "temporal": "epi5-4",
     "sanctoral": "11-12",
     "winner": "sanctoral",
     "winnerKey": "11-12",
@@ -11517,7 +11517,7 @@
     "commemoration": "pent24-4"
   },
   "2026-11-13": {
-    "temporal": "pent24-5",
+    "temporal": "epi5-5",
     "sanctoral": "11-13",
     "winner": "sanctoral",
     "winnerKey": "11-13",
@@ -11528,7 +11528,7 @@
     "commemoration": "pent24-5"
   },
   "2026-11-14": {
-    "temporal": "pent24-6",
+    "temporal": "epi5-6",
     "sanctoral": "11-14",
     "winner": "sanctoral",
     "winnerKey": "11-14",
@@ -11539,18 +11539,18 @@
     "commemoration": "pent24-6"
   },
   "2026-11-15": {
-    "temporal": "pent25-0",
+    "temporal": "epi6-0",
     "sanctoral": "11-15",
-    "winner": "sanctoral",
-    "winnerKey": "11-15",
-    "rank": 3.0,
-    "name": "S. Alberti Magni Episcopi Confessoris et Ecclesiæ Doctoris",
-    "color": "white",
+    "winner": "temporal",
+    "winnerKey": "epi6-0",
+    "rank": 5.0,
+    "name": "Dominica VI Post Epiphaniam",
+    "color": "green",
     "season": "ordinary",
-    "commemoration": null
+    "commemoration": "11-15"
   },
   "2026-11-16": {
-    "temporal": "pent25-1",
+    "temporal": "epi6-1",
     "sanctoral": "11-16",
     "winner": "sanctoral",
     "winnerKey": "11-16",
@@ -11561,7 +11561,7 @@
     "commemoration": null
   },
   "2026-11-17": {
-    "temporal": "pent25-2",
+    "temporal": "epi6-2",
     "sanctoral": "11-17",
     "winner": "sanctoral",
     "winnerKey": "11-17",
@@ -11572,7 +11572,7 @@
     "commemoration": null
   },
   "2026-11-18": {
-    "temporal": "pent25-3",
+    "temporal": "epi6-3",
     "sanctoral": "11-18",
     "winner": "sanctoral",
     "winnerKey": "11-18",
@@ -11583,7 +11583,7 @@
     "commemoration": null
   },
   "2026-11-19": {
-    "temporal": "pent25-4",
+    "temporal": "epi6-4",
     "sanctoral": "11-19",
     "winner": "sanctoral",
     "winnerKey": "11-19",
@@ -11594,7 +11594,7 @@
     "commemoration": null
   },
   "2026-11-20": {
-    "temporal": "pent25-5",
+    "temporal": "epi6-5",
     "sanctoral": "11-20",
     "winner": "sanctoral",
     "winnerKey": "11-20",
@@ -11605,7 +11605,7 @@
     "commemoration": null
   },
   "2026-11-21": {
-    "temporal": "pent25-6",
+    "temporal": "epi6-6",
     "sanctoral": "11-21",
     "winner": "sanctoral",
     "winnerKey": "11-21",
@@ -11616,18 +11616,18 @@
     "commemoration": null
   },
   "2026-11-22": {
-    "temporal": "pent26-0",
+    "temporal": "pent24-0",
     "sanctoral": "11-22",
-    "winner": "sanctoral",
-    "winnerKey": "11-22",
-    "rank": 2.2,
-    "name": "S. Cæciliæ Virginis et Martyris",
-    "color": "red",
+    "winner": "temporal",
+    "winnerKey": "pent24-0",
+    "rank": 5.0,
+    "name": "Dominica XXIV et ultima Post Pentecosten",
+    "color": "green",
     "season": "ordinary",
-    "commemoration": null
+    "commemoration": "11-22"
   },
   "2026-11-23": {
-    "temporal": "pent26-1",
+    "temporal": "pent24-1",
     "sanctoral": "11-23",
     "winner": "sanctoral",
     "winnerKey": "11-23",
@@ -11638,7 +11638,7 @@
     "commemoration": null
   },
   "2026-11-24": {
-    "temporal": "pent26-2",
+    "temporal": "pent24-2",
     "sanctoral": "11-24",
     "winner": "sanctoral",
     "winnerKey": "11-24",
@@ -11649,7 +11649,7 @@
     "commemoration": null
   },
   "2026-11-25": {
-    "temporal": "pent26-3",
+    "temporal": "pent24-3",
     "sanctoral": "11-25",
     "winner": "sanctoral",
     "winnerKey": "11-25",
@@ -11660,7 +11660,7 @@
     "commemoration": null
   },
   "2026-11-26": {
-    "temporal": "pent26-4",
+    "temporal": "pent24-4",
     "sanctoral": "11-26",
     "winner": "sanctoral",
     "winnerKey": "11-26",
@@ -11671,26 +11671,26 @@
     "commemoration": null
   },
   "2026-11-27": {
-    "temporal": "pent26-5",
+    "temporal": "pent24-5",
     "sanctoral": "11-27",
     "winner": "temporal",
-    "winnerKey": "pent26-5",
-    "rank": 0.0,
-    "name": "Feria",
+    "winnerKey": "pent24-5",
+    "rank": 1.0,
+    "name": "Feria Sexta infra Hebdomadam XXIV post Octavam Pentecostes",
     "color": "green",
     "season": "ordinary",
     "commemoration": null
   },
   "2026-11-28": {
-    "temporal": "pent26-6",
+    "temporal": "pent24-6",
     "sanctoral": "11-28",
     "winner": "sanctoral",
-    "winnerKey": "bvm-sab",
-    "rank": 1.0,
-    "name": "Sanctæ Mariæ Sabbato",
-    "color": "white",
+    "winnerKey": "11-29",
+    "rank": 1.5,
+    "name": "In Vigilia S. Andreæ Apostoli",
+    "color": "violet",
     "season": "ordinary",
-    "commemoration": "pent26-6"
+    "commemoration": null
   },
   "2026-11-29": {
     "temporal": "adv1-0",
@@ -11728,13 +11728,13 @@
   "2026-12-02": {
     "temporal": "adv1-3",
     "sanctoral": "12-02",
-    "winner": "temporal",
-    "winnerKey": "adv1-3",
-    "rank": 2.1,
-    "name": "Feria IV infra Hebdomadam I Adventus",
-    "color": "violet",
+    "winner": "sanctoral",
+    "winnerKey": "12-02",
+    "rank": 2.2,
+    "name": "S. Bibianæ Virginis et Martyris",
+    "color": "red",
     "season": "advent",
-    "commemoration": "12-02"
+    "commemoration": "adv1-3"
   },
   "2026-12-03": {
     "temporal": "adv1-4",
@@ -11805,46 +11805,46 @@
   "2026-12-09": {
     "temporal": "adv2-3",
     "sanctoral": "12-09",
-    "winner": "temporal",
-    "winnerKey": "adv2-3",
-    "rank": 2.1,
-    "name": "Feria IV infra Hebdomadam II Adventus",
-    "color": "violet",
+    "winner": "sanctoral",
+    "winnerKey": "12-09bmv",
+    "rank": 2.19,
+    "name": "Secunda die infra Octavam Conceptionis Immaculatæ Beatæ Mariæ Virginis",
+    "color": "white",
     "season": "advent",
-    "commemoration": null
+    "commemoration": "adv2-3"
   },
   "2026-12-10": {
     "temporal": "adv2-4",
     "sanctoral": "12-10",
-    "winner": "temporal",
-    "winnerKey": "adv2-4",
-    "rank": 2.1,
-    "name": "Feria V infra Hebdomadam II Adventus",
-    "color": "violet",
+    "winner": "sanctoral",
+    "winnerKey": "12-10bmv",
+    "rank": 2.19,
+    "name": "Tertia die infra Octavam Conceptionis Immaculatæ Beatæ Mariæ Virginis",
+    "color": "white",
     "season": "advent",
-    "commemoration": null
+    "commemoration": "adv2-4"
   },
   "2026-12-11": {
     "temporal": "adv2-5",
     "sanctoral": "12-11",
-    "winner": "temporal",
-    "winnerKey": "adv2-5",
-    "rank": 2.1,
-    "name": "Feria VI infra Hebdomadam II Adventus",
-    "color": "violet",
+    "winner": "sanctoral",
+    "winnerKey": "12-11",
+    "rank": 2.2,
+    "name": "S. Damasi Papæ et Confessoris",
+    "color": "white",
     "season": "advent",
-    "commemoration": "12-11"
+    "commemoration": "adv2-5"
   },
   "2026-12-12": {
     "temporal": "adv2-6",
     "sanctoral": "12-12",
-    "winner": "temporal",
-    "winnerKey": "adv2-6",
-    "rank": 2.1,
-    "name": "Sabbato infra Hebdomadam II Adventus",
-    "color": "violet",
+    "winner": "sanctoral",
+    "winnerKey": "12-12bmv",
+    "rank": 2.19,
+    "name": "Quinta die infra Octavam Conceptionis Immaculatæ Beatæ Mariæ Virginis",
+    "color": "white",
     "season": "advent",
-    "commemoration": null
+    "commemoration": "adv2-6"
   },
   "2026-12-13": {
     "temporal": "adv3-0",
@@ -11860,13 +11860,13 @@
   "2026-12-14": {
     "temporal": "adv3-1",
     "sanctoral": "12-14",
-    "winner": "temporal",
-    "winnerKey": "adv3-1",
-    "rank": 2.1,
-    "name": "Feria II infra Hebdomadam III Adventus",
-    "color": "violet",
+    "winner": "sanctoral",
+    "winnerKey": "12-14bmv",
+    "rank": 2.5,
+    "name": "Septima die infra Octavam Conceptionis Immaculatæ Beatæ Mariæ Virginis",
+    "color": "white",
     "season": "advent",
-    "commemoration": null
+    "commemoration": "adv3-1"
   },
   "2026-12-15": {
     "temporal": "adv3-2",
@@ -11882,13 +11882,13 @@
   "2026-12-16": {
     "temporal": "adv3-3",
     "sanctoral": "12-16",
-    "winner": "temporal",
-    "winnerKey": "adv3-3",
-    "rank": 2.1,
-    "name": "Feria IV Quattuor Temporum in Adventu",
-    "color": "violet",
+    "winner": "sanctoral",
+    "winnerKey": "12-16",
+    "rank": 2.5,
+    "name": "S. Eusebii Episcopi et Martyris",
+    "color": "red",
     "season": "advent",
-    "commemoration": "12-16"
+    "commemoration": "adv3-3"
   },
   "2026-12-17": {
     "temporal": "adv3-4",
@@ -12037,9 +12037,9 @@
     "temporal": "nat30",
     "sanctoral": "12-30",
     "winner": "temporal",
-    "winnerKey": "nat30",
-    "rank": 1.0,
-    "name": "Die Sexta infra Octavam Nativitatis",
+    "winnerKey": "nat1-0",
+    "rank": 5.0,
+    "name": "Dominica Infra Octavam Nativitatis",
     "color": "white",
     "season": "christmas",
     "commemoration": null
@@ -12080,13 +12080,13 @@
   "2027-01-03": {
     "temporal": "nat09",
     "sanctoral": "01-03",
-    "winner": "sanctoral",
-    "winnerKey": "01-03",
-    "rank": 3.1,
-    "name": "In Octava S. Joannis Apostoli et Evangelistæ",
+    "winner": "temporal",
+    "winnerKey": "nat2-0",
+    "rank": 5.0,
+    "name": "Sanctissimi Nominis Jesu",
     "color": "white",
     "season": "christmas",
-    "commemoration": "nat09"
+    "commemoration": "01-03"
   },
   "2027-01-04": {
     "temporal": "nat10",
@@ -12300,13 +12300,13 @@
   "2027-01-23": {
     "temporal": "epi2-6",
     "sanctoral": "01-23",
-    "winner": "sanctoral",
-    "winnerKey": "01-23",
-    "rank": 2.2,
-    "name": "S. Raymundi de Peñafort Confessoris",
-    "color": "white",
+    "winner": "temporal",
+    "winnerKey": "epi3-0",
+    "rank": 5.0,
+    "name": "Dominica III Post Epiphaniam",
+    "color": "green",
     "season": "ordinary",
-    "commemoration": "epi2-6"
+    "commemoration": "01-23"
   },
   "2027-01-24": {
     "temporal": "quadp1-0",
@@ -12611,7 +12611,7 @@
     "winner": "temporal",
     "winnerKey": "quad1-6",
     "rank": 2.1,
-    "name": "Sabbato Quattuor Temporum Quadrageismæ",
+    "name": "Sabbato Quattuor Temporum Quadragesimæ",
     "color": "violet",
     "season": "lent",
     "commemoration": null
@@ -12641,13 +12641,13 @@
   "2027-02-23": {
     "temporal": "quad2-2",
     "sanctoral": "02-23",
-    "winner": "temporal",
-    "winnerKey": "quad2-2",
-    "rank": 2.1,
-    "name": "Feria Tertia infra Hebdomadam II in Quadragesima",
-    "color": "violet",
+    "winner": "sanctoral",
+    "winnerKey": "02-23r",
+    "rank": 3.0,
+    "name": "S. Petri Damiani Episcopi Confessoris et Ecclesiæ Doctoris",
+    "color": "white",
     "season": "lent",
-    "commemoration": null
+    "commemoration": "quad2-2"
   },
   "2027-02-24": {
     "temporal": "quad2-3",
@@ -12905,13 +12905,13 @@
   "2027-03-19": {
     "temporal": "quad5-5",
     "sanctoral": "03-19",
-    "winner": "temporal",
-    "winnerKey": "quad5-5",
-    "rank": 4.1,
-    "name": "Septem Dolorum Beatæ Mariæ Virgine",
-    "color": "violet",
+    "winner": "sanctoral",
+    "winnerKey": "03-19",
+    "rank": 6.1,
+    "name": "S. Joseph Sponsi B.M.V. Confessoris",
+    "color": "white",
     "season": "lent",
-    "commemoration": "03-19"
+    "commemoration": "quad5-5"
   },
   "2027-03-20": {
     "temporal": "quad5-6",
@@ -13093,12 +13093,12 @@
     "temporal": "pasc1-1",
     "sanctoral": "04-05",
     "winner": "sanctoral",
-    "winnerKey": "04-05",
-    "rank": 3.0,
-    "name": "S. Vincentii Ferrerii Confessoris",
+    "winnerKey": "03-25",
+    "rank": 6.5,
+    "name": "In Annuntiatione Beatæ Mariæ Virginis",
     "color": "white",
     "season": "easter",
-    "commemoration": "pasc1-1"
+    "commemoration": "04-05"
   },
   "2027-04-06": {
     "temporal": "pasc1-2",
@@ -13379,7 +13379,7 @@
     "temporal": "pasc4-6",
     "sanctoral": "05-01-pj",
     "winner": "sanctoral",
-    "winnerKey": "05-01-pj",
+    "winnerKey": "05-01",
     "rank": 5.1,
     "name": "Ss. Philippi et Jacobi Apostolorum",
     "color": "red",
@@ -13403,7 +13403,7 @@
     "winner": "sanctoral",
     "winnerKey": "05-03",
     "rank": 5.1,
-    "name": "Inventione Sanctæ crucis",
+    "name": "In Inventione Sanctæ Crucis",
     "color": "red",
     "season": "easter",
     "commemoration": "pasc5-1"
@@ -13499,13 +13499,13 @@
   "2027-05-12": {
     "temporal": "pasc6-3",
     "sanctoral": "05-12",
-    "winner": "temporal",
-    "winnerKey": "pasc6-3",
-    "rank": 2.0,
-    "name": "Feria IV infra Octavam Ascensionis",
-    "color": "white",
+    "winner": "sanctoral",
+    "winnerKey": "05-12",
+    "rank": 2.2,
+    "name": "Ss. Nerei, Achillei et Domitillæ Virg. atque Pancratii Martyrum",
+    "color": "red",
     "season": "easter",
-    "commemoration": "05-12"
+    "commemoration": "pasc6-3"
   },
   "2027-05-13": {
     "temporal": "pasc6-4",
@@ -13675,13 +13675,13 @@
   "2027-05-28": {
     "temporal": "pent01-5",
     "sanctoral": "05-28",
-    "winner": "sanctoral",
-    "winnerKey": "05-28",
-    "rank": 3.0,
-    "name": "S. Augustini Episcopi et Confessoris",
+    "winner": "temporal",
+    "winnerKey": "pent01-5",
+    "rank": 5.6,
+    "name": "Feria Sexta infra octavam Corporis Christi",
     "color": "white",
     "season": "ordinary",
-    "commemoration": "pent01-5"
+    "commemoration": "05-28"
   },
   "2027-05-29": {
     "temporal": "pent01-6",
@@ -13708,24 +13708,24 @@
   "2027-05-31": {
     "temporal": "pent02-1",
     "sanctoral": "05-31",
-    "winner": "sanctoral",
-    "winnerKey": "05-31",
-    "rank": 5.1,
-    "name": "Beatæ Mariæ Virginis Reginæ",
+    "winner": "temporal",
+    "winnerKey": "pent02-1",
+    "rank": 5.6,
+    "name": "Feria Secunda infra Octavam Corporis Christi",
     "color": "white",
     "season": "ordinary",
-    "commemoration": "pent02-1"
+    "commemoration": "05-31"
   },
   "2027-06-01": {
     "temporal": "pent02-2",
     "sanctoral": "06-01",
-    "winner": "sanctoral",
-    "winnerKey": "06-01",
-    "rank": 3.0,
-    "name": "S. Angelæ Mericiæ Virginis",
+    "winner": "temporal",
+    "winnerKey": "pent02-2",
+    "rank": 5.6,
+    "name": "Feria Tertia infra Octavam Corporis Christi",
     "color": "white",
     "season": "ordinary",
-    "commemoration": "pent02-2"
+    "commemoration": "06-01"
   },
   "2027-06-02": {
     "temporal": "pent02-3",
@@ -13764,10 +13764,10 @@
     "temporal": "pent02-6",
     "sanctoral": "06-05",
     "winner": "sanctoral",
-    "winnerKey": "06-05",
-    "rank": 3.0,
-    "name": "S. Bonifatii Episcopi et Martyris",
-    "color": "red",
+    "winnerKey": "05-31",
+    "rank": 5.1,
+    "name": "Beatæ Mariæ Virginis Reginæ",
+    "color": "white",
     "season": "ordinary",
     "commemoration": "pent02-6"
   },
@@ -14577,13 +14577,13 @@
   "2027-08-18": {
     "temporal": "pent13-3",
     "sanctoral": "08-18",
-    "winner": "temporal",
-    "winnerKey": "pent13-3",
-    "rank": 1.0,
-    "name": "Feria Quarta infra Hebdomadam XIII post Octavam Pentecostes",
-    "color": "green",
+    "winner": "sanctoral",
+    "winnerKey": "08-18bmv",
+    "rank": 2.0,
+    "name": "Quarta die infra Octavam Assumptionis Beatæ Mariæ Virginis",
+    "color": "white",
     "season": "ordinary",
-    "commemoration": null
+    "commemoration": "08-18"
   },
   "2027-08-19": {
     "temporal": "pent13-4",
@@ -14842,12 +14842,12 @@
     "temporal": "pent16-6",
     "sanctoral": "09-11",
     "winner": "sanctoral",
-    "winnerKey": "09-11",
-    "rank": 1.1,
-    "name": "Ss. Proti et Hyacinthi Martyrum",
-    "color": "red",
+    "winnerKey": "09-sab-oct",
+    "rank": 1.3,
+    "name": "Sanctæ Mariæ Sabbato",
+    "color": "white",
     "season": "ordinary",
-    "commemoration": "pent16-6"
+    "commemoration": "09-11"
   },
   "2027-09-12": {
     "temporal": "pent17-0",
@@ -14883,7 +14883,7 @@
     "commemoration": "pent17-2"
   },
   "2027-09-15": {
-    "temporal": "pent17-3",
+    "temporal": "093-3",
     "sanctoral": "09-15",
     "winner": "sanctoral",
     "winnerKey": "09-15",
@@ -14905,7 +14905,7 @@
     "commemoration": "pent17-4"
   },
   "2027-09-17": {
-    "temporal": "pent17-5",
+    "temporal": "093-5",
     "sanctoral": "09-17",
     "winner": "sanctoral",
     "winnerKey": "09-17",
@@ -14916,7 +14916,7 @@
     "commemoration": "pent17-5"
   },
   "2027-09-18": {
-    "temporal": "pent17-6",
+    "temporal": "093-6",
     "sanctoral": "09-18",
     "winner": "sanctoral",
     "winnerKey": "09-18",
@@ -14993,13 +14993,13 @@
     "commemoration": "pent18-5"
   },
   "2027-09-25": {
-    "temporal": "093-6",
+    "temporal": "pent18-6",
     "sanctoral": "09-25",
-    "winner": "temporal",
-    "winnerKey": "093-6",
-    "rank": 2.1,
-    "name": "Sabbato Quattuor Temporum Septembris",
-    "color": "violet",
+    "winner": "sanctoral",
+    "winnerKey": "bvm-sab",
+    "rank": 1.3,
+    "name": "Sanctæ Mariæ Sabbato",
+    "color": "white",
     "season": "ordinary",
     "commemoration": null
   },
@@ -15303,11 +15303,11 @@
   "2027-10-23": {
     "temporal": "pent22-6",
     "sanctoral": "10-23",
-    "winner": "temporal",
-    "winnerKey": "pent22-6",
-    "rank": 1.0,
-    "name": "Sabbato infra Hebdomadam XXII post Octavam Pentecostes",
-    "color": "green",
+    "winner": "sanctoral",
+    "winnerKey": "bvm-sab",
+    "rank": 1.3,
+    "name": "Sanctæ Mariæ Sabbato",
+    "color": "white",
     "season": "ordinary",
     "commemoration": null
   },
@@ -15350,7 +15350,7 @@
     "winner": "sanctoral",
     "winnerKey": "10-27",
     "rank": 1.5,
-    "name": "In Vigilia Ss. Simonis et Judæ Ap.",
+    "name": "In Vigilia Ss. Simonis et Judæ Apostolorum",
     "color": "violet",
     "season": "ordinary",
     "commemoration": "pent23-3"
@@ -15381,15 +15381,15 @@
     "temporal": "pent23-6",
     "sanctoral": "10-30",
     "winner": "sanctoral",
-    "winnerKey": "bvm-sab",
-    "rank": 1.0,
-    "name": "Sanctæ Mariæ Sabbato",
-    "color": "white",
+    "winnerKey": "10-31",
+    "rank": 1.5,
+    "name": "In Vigilia Omnium Sanctorum",
+    "color": "violet",
     "season": "ordinary",
-    "commemoration": "pent23-6"
+    "commemoration": null
   },
   "2027-10-31": {
-    "temporal": "pent24-0",
+    "temporal": "epi4-0",
     "sanctoral": "10-du",
     "winner": "sanctoral",
     "winnerKey": "10-du",
@@ -15400,7 +15400,7 @@
     "commemoration": "10-du"
   },
   "2027-11-01": {
-    "temporal": "pent24-1",
+    "temporal": "epi4-1",
     "sanctoral": "11-01",
     "winner": "sanctoral",
     "winnerKey": "11-01",
@@ -15411,7 +15411,7 @@
     "commemoration": "pent24-1"
   },
   "2027-11-02": {
-    "temporal": "pent24-2",
+    "temporal": "epi4-2",
     "sanctoral": "11-02",
     "winner": "sanctoral",
     "winnerKey": "11-02",
@@ -15422,18 +15422,18 @@
     "commemoration": "pent24-2"
   },
   "2027-11-03": {
-    "temporal": "pent24-3",
+    "temporal": "epi4-3",
     "sanctoral": "11-03",
-    "winner": "temporal",
-    "winnerKey": "pent24-3",
-    "rank": 1.0,
-    "name": "Feria Quarta infra Hebdomadam XXIV post Octavam Pentecostes",
-    "color": "green",
+    "winner": "sanctoral",
+    "winnerKey": "11-03oct",
+    "rank": 2.0,
+    "name": "Tertia die infra Octavam Omnium Sanctorum",
+    "color": "white",
     "season": "ordinary",
     "commemoration": null
   },
   "2027-11-04": {
-    "temporal": "pent24-4",
+    "temporal": "epi4-4",
     "sanctoral": "11-04",
     "winner": "sanctoral",
     "winnerKey": "11-04",
@@ -15444,40 +15444,40 @@
     "commemoration": "pent24-4"
   },
   "2027-11-05": {
-    "temporal": "pent24-5",
+    "temporal": "epi4-5",
     "sanctoral": "11-05",
-    "winner": "temporal",
-    "winnerKey": "pent24-5",
-    "rank": 1.0,
-    "name": "Feria Sexta infra Hebdomadam XXIV post Octavam Pentecostes",
-    "color": "green",
+    "winner": "sanctoral",
+    "winnerKey": "11-05oct",
+    "rank": 2.0,
+    "name": "Quinta die infra Octavam Omnium Sanctorum",
+    "color": "white",
     "season": "ordinary",
     "commemoration": null
   },
   "2027-11-06": {
-    "temporal": "pent24-6",
+    "temporal": "epi4-6",
     "sanctoral": "11-06",
     "winner": "sanctoral",
-    "winnerKey": "bvm-sab",
-    "rank": 1.0,
-    "name": "Sanctæ Mariæ Sabbato",
-    "color": "white",
-    "season": "ordinary",
-    "commemoration": "pent24-6"
-  },
-  "2027-11-07": {
-    "temporal": "pent25-0",
-    "sanctoral": "11-07",
-    "winner": "temporal",
-    "winnerKey": "pent25-0",
-    "rank": 0.0,
-    "name": "Feria",
+    "winnerKey": "11-06oct",
+    "rank": 2.0,
+    "name": "Sexta die infra Octavam Omnium Sanctorum",
     "color": "white",
     "season": "ordinary",
     "commemoration": null
   },
+  "2027-11-07": {
+    "temporal": "epi5-0",
+    "sanctoral": "11-07",
+    "winner": "temporal",
+    "winnerKey": "epi5-0",
+    "rank": 5.0,
+    "name": "Dominica V Post Epiphaniam",
+    "color": "green",
+    "season": "ordinary",
+    "commemoration": "11-07oct"
+  },
   "2027-11-08": {
-    "temporal": "pent25-1",
+    "temporal": "epi5-1",
     "sanctoral": "11-08",
     "winner": "sanctoral",
     "winnerKey": "11-08",
@@ -15488,7 +15488,7 @@
     "commemoration": null
   },
   "2027-11-09": {
-    "temporal": "pent25-2",
+    "temporal": "epi5-2",
     "sanctoral": "11-09",
     "winner": "sanctoral",
     "winnerKey": "11-09",
@@ -15499,7 +15499,7 @@
     "commemoration": null
   },
   "2027-11-10": {
-    "temporal": "pent25-3",
+    "temporal": "epi5-3",
     "sanctoral": "11-10",
     "winner": "sanctoral",
     "winnerKey": "11-10",
@@ -15510,7 +15510,7 @@
     "commemoration": null
   },
   "2027-11-11": {
-    "temporal": "pent25-4",
+    "temporal": "epi5-4",
     "sanctoral": "11-11",
     "winner": "sanctoral",
     "winnerKey": "11-11",
@@ -15521,7 +15521,7 @@
     "commemoration": null
   },
   "2027-11-12": {
-    "temporal": "pent25-5",
+    "temporal": "epi5-5",
     "sanctoral": "11-12",
     "winner": "sanctoral",
     "winnerKey": "11-12",
@@ -15532,7 +15532,7 @@
     "commemoration": null
   },
   "2027-11-13": {
-    "temporal": "pent25-6",
+    "temporal": "epi5-6",
     "sanctoral": "11-13",
     "winner": "sanctoral",
     "winnerKey": "11-13",
@@ -15543,18 +15543,18 @@
     "commemoration": null
   },
   "2027-11-14": {
-    "temporal": "pent26-0",
+    "temporal": "epi6-0",
     "sanctoral": "11-14",
-    "winner": "sanctoral",
-    "winnerKey": "11-14",
-    "rank": 3.0,
-    "name": "S. Josaphat Episcopi et Martyris",
-    "color": "red",
+    "winner": "temporal",
+    "winnerKey": "epi6-0",
+    "rank": 5.0,
+    "name": "Dominica VI Post Epiphaniam",
+    "color": "green",
     "season": "ordinary",
-    "commemoration": null
+    "commemoration": "11-14"
   },
   "2027-11-15": {
-    "temporal": "pent26-1",
+    "temporal": "epi6-1",
     "sanctoral": "11-15",
     "winner": "sanctoral",
     "winnerKey": "11-15",
@@ -15565,7 +15565,7 @@
     "commemoration": null
   },
   "2027-11-16": {
-    "temporal": "pent26-2",
+    "temporal": "epi6-2",
     "sanctoral": "11-16",
     "winner": "sanctoral",
     "winnerKey": "11-16",
@@ -15576,7 +15576,7 @@
     "commemoration": null
   },
   "2027-11-17": {
-    "temporal": "pent26-3",
+    "temporal": "epi6-3",
     "sanctoral": "11-17",
     "winner": "sanctoral",
     "winnerKey": "11-17",
@@ -15587,7 +15587,7 @@
     "commemoration": null
   },
   "2027-11-18": {
-    "temporal": "pent26-4",
+    "temporal": "epi6-4",
     "sanctoral": "11-18",
     "winner": "sanctoral",
     "winnerKey": "11-18",
@@ -15598,7 +15598,7 @@
     "commemoration": null
   },
   "2027-11-19": {
-    "temporal": "pent26-5",
+    "temporal": "epi6-5",
     "sanctoral": "11-19",
     "winner": "sanctoral",
     "winnerKey": "11-19",
@@ -15609,7 +15609,7 @@
     "commemoration": null
   },
   "2027-11-20": {
-    "temporal": "pent26-6",
+    "temporal": "epi6-6",
     "sanctoral": "11-20",
     "winner": "sanctoral",
     "winnerKey": "11-20",
@@ -15620,18 +15620,18 @@
     "commemoration": null
   },
   "2027-11-21": {
-    "temporal": "pent27-0",
+    "temporal": "pent24-0",
     "sanctoral": "11-21",
-    "winner": "sanctoral",
-    "winnerKey": "11-21",
-    "rank": 4.0,
-    "name": "In Presentatione Beatæ Mariæ Virginis",
-    "color": "white",
+    "winner": "temporal",
+    "winnerKey": "pent24-0",
+    "rank": 5.0,
+    "name": "Dominica XXIV et ultima Post Pentecosten",
+    "color": "green",
     "season": "ordinary",
-    "commemoration": null
+    "commemoration": "11-21"
   },
   "2027-11-22": {
-    "temporal": "pent27-1",
+    "temporal": "pent24-1",
     "sanctoral": "11-22",
     "winner": "sanctoral",
     "winnerKey": "11-22",
@@ -15642,7 +15642,7 @@
     "commemoration": null
   },
   "2027-11-23": {
-    "temporal": "pent27-2",
+    "temporal": "pent24-2",
     "sanctoral": "11-23",
     "winner": "sanctoral",
     "winnerKey": "11-23",
@@ -15653,7 +15653,7 @@
     "commemoration": null
   },
   "2027-11-24": {
-    "temporal": "pent27-3",
+    "temporal": "pent24-3",
     "sanctoral": "11-24",
     "winner": "sanctoral",
     "winnerKey": "11-24",
@@ -15664,7 +15664,7 @@
     "commemoration": null
   },
   "2027-11-25": {
-    "temporal": "pent27-4",
+    "temporal": "pent24-4",
     "sanctoral": "11-25",
     "winner": "sanctoral",
     "winnerKey": "11-25",
@@ -15675,7 +15675,7 @@
     "commemoration": null
   },
   "2027-11-26": {
-    "temporal": "pent27-5",
+    "temporal": "pent24-5",
     "sanctoral": "11-26",
     "winner": "sanctoral",
     "winnerKey": "11-26",
@@ -15686,7 +15686,7 @@
     "commemoration": null
   },
   "2027-11-27": {
-    "temporal": "pent27-6",
+    "temporal": "pent24-6",
     "sanctoral": "11-27",
     "winner": "sanctoral",
     "winnerKey": "bvm-sab",
@@ -15710,13 +15710,13 @@
   "2027-11-29": {
     "temporal": "adv1-1",
     "sanctoral": "11-29",
-    "winner": "temporal",
-    "winnerKey": "adv1-1",
-    "rank": 2.1,
-    "name": "Feria II infra Hebdomadam I Adventus",
+    "winner": "sanctoral",
+    "winnerKey": "11-29",
+    "rank": 1.5,
+    "name": "In Vigilia S. Andreæ Apostoli",
     "color": "violet",
     "season": "advent",
-    "commemoration": "11-29"
+    "commemoration": "adv1-1"
   },
   "2027-11-30": {
     "temporal": "adv1-2",
@@ -15743,13 +15743,13 @@
   "2027-12-02": {
     "temporal": "adv1-4",
     "sanctoral": "12-02",
-    "winner": "temporal",
-    "winnerKey": "adv1-4",
-    "rank": 2.1,
-    "name": "Feria V infra Hebdomadam I Adventus",
-    "color": "violet",
+    "winner": "sanctoral",
+    "winnerKey": "12-02",
+    "rank": 2.2,
+    "name": "S. Bibianæ Virginis et Martyris",
+    "color": "red",
     "season": "advent",
-    "commemoration": "12-02"
+    "commemoration": "adv1-4"
   },
   "2027-12-03": {
     "temporal": "adv1-5",
@@ -15820,35 +15820,35 @@
   "2027-12-09": {
     "temporal": "adv2-4",
     "sanctoral": "12-09",
-    "winner": "temporal",
-    "winnerKey": "adv2-4",
-    "rank": 2.1,
-    "name": "Feria V infra Hebdomadam II Adventus",
-    "color": "violet",
+    "winner": "sanctoral",
+    "winnerKey": "12-09bmv",
+    "rank": 2.19,
+    "name": "Secunda die infra Octavam Conceptionis Immaculatæ Beatæ Mariæ Virginis",
+    "color": "white",
     "season": "advent",
-    "commemoration": null
+    "commemoration": "adv2-4"
   },
   "2027-12-10": {
     "temporal": "adv2-5",
     "sanctoral": "12-10",
-    "winner": "temporal",
-    "winnerKey": "adv2-5",
-    "rank": 2.1,
-    "name": "Feria VI infra Hebdomadam II Adventus",
-    "color": "violet",
+    "winner": "sanctoral",
+    "winnerKey": "12-10bmv",
+    "rank": 2.19,
+    "name": "Tertia die infra Octavam Conceptionis Immaculatæ Beatæ Mariæ Virginis",
+    "color": "white",
     "season": "advent",
-    "commemoration": null
+    "commemoration": "adv2-5"
   },
   "2027-12-11": {
     "temporal": "adv2-6",
     "sanctoral": "12-11",
-    "winner": "temporal",
-    "winnerKey": "adv2-6",
-    "rank": 2.1,
-    "name": "Sabbato infra Hebdomadam II Adventus",
-    "color": "violet",
+    "winner": "sanctoral",
+    "winnerKey": "12-11",
+    "rank": 2.2,
+    "name": "S. Damasi Papæ et Confessoris",
+    "color": "white",
     "season": "advent",
-    "commemoration": "12-11"
+    "commemoration": "adv2-6"
   },
   "2027-12-12": {
     "temporal": "adv3-0",
@@ -15875,13 +15875,13 @@
   "2027-12-14": {
     "temporal": "adv3-2",
     "sanctoral": "12-14",
-    "winner": "temporal",
-    "winnerKey": "adv3-2",
-    "rank": 2.1,
-    "name": "Feria III infra Hebdomadam III Adventus",
-    "color": "violet",
+    "winner": "sanctoral",
+    "winnerKey": "12-14bmv",
+    "rank": 2.5,
+    "name": "Septima die infra Octavam Conceptionis Immaculatæ Beatæ Mariæ Virginis",
+    "color": "white",
     "season": "advent",
-    "commemoration": null
+    "commemoration": "adv3-2"
   },
   "2027-12-15": {
     "temporal": "adv3-3",
@@ -15897,13 +15897,13 @@
   "2027-12-16": {
     "temporal": "adv3-4",
     "sanctoral": "12-16",
-    "winner": "temporal",
-    "winnerKey": "adv3-4",
-    "rank": 2.1,
-    "name": "Feria V infra Hebdomadam III Adventus",
-    "color": "violet",
+    "winner": "sanctoral",
+    "winnerKey": "12-16",
+    "rank": 2.5,
+    "name": "S. Eusebii Episcopi et Martyris",
+    "color": "red",
     "season": "advent",
-    "commemoration": "12-16"
+    "commemoration": "adv3-4"
   },
   "2027-12-17": {
     "temporal": "adv3-5",
@@ -15941,13 +15941,13 @@
   "2027-12-20": {
     "temporal": "adv4-1",
     "sanctoral": "12-20",
-    "winner": "temporal",
-    "winnerKey": "adv4-1",
-    "rank": 2.1,
-    "name": "Feria II infra Hebdomadam IV Adventus",
+    "winner": "sanctoral",
+    "winnerKey": "12-20o",
+    "rank": 1.5,
+    "name": "In Vigilia S. Thomæ Apostoli",
     "color": "violet",
     "season": "advent",
-    "commemoration": "12-20o"
+    "commemoration": "adv4-1"
   },
   "2027-12-21": {
     "temporal": "adv4-2",
@@ -16052,9 +16052,9 @@
     "temporal": "nat30",
     "sanctoral": "12-30",
     "winner": "temporal",
-    "winnerKey": "nat30",
-    "rank": 1.0,
-    "name": "Die Sexta infra Octavam Nativitatis",
+    "winnerKey": "nat1-0",
+    "rank": 5.0,
+    "name": "Dominica Infra Octavam Nativitatis",
     "color": "white",
     "season": "christmas",
     "commemoration": null
@@ -16084,13 +16084,13 @@
   "2028-01-02": {
     "temporal": "nat08",
     "sanctoral": "01-02",
-    "winner": "sanctoral",
-    "winnerKey": "01-02",
-    "rank": 3.1,
-    "name": "In Octava S. Stephani Protomartyris",
-    "color": "red",
+    "winner": "temporal",
+    "winnerKey": "nat2-0",
+    "rank": 5.0,
+    "name": "Sanctissimi Nominis Jesu",
+    "color": "white",
     "season": "christmas",
-    "commemoration": "nat08"
+    "commemoration": "01-02"
   },
   "2028-01-03": {
     "temporal": "nat09",
@@ -16535,13 +16535,13 @@
   "2028-02-12": {
     "temporal": "epi5-6",
     "sanctoral": "02-12",
-    "winner": "sanctoral",
-    "winnerKey": "02-12",
-    "rank": 3.0,
-    "name": "Ss. Septem Fundatorum Ordinis Servorum B. M. V.",
-    "color": "white",
+    "winner": "temporal",
+    "winnerKey": "epi6-0",
+    "rank": 5.0,
+    "name": "Dominica VI Post Epiphaniam",
+    "color": "green",
     "season": "ordinary",
-    "commemoration": "epi5-6"
+    "commemoration": "02-12"
   },
   "2028-02-13": {
     "temporal": "quadp1-0",
@@ -16656,11 +16656,11 @@
   "2028-02-23": {
     "temporal": "quadp2-3",
     "sanctoral": "02-23",
-    "winner": "temporal",
-    "winnerKey": "quadp2-3",
-    "rank": 1.0,
-    "name": "Feria IV infra Hebdomadam Sexagesimæ",
-    "color": "violet",
+    "winner": "sanctoral",
+    "winnerKey": "02-23r",
+    "rank": 3.0,
+    "name": "S. Petri Damiani Episcopi Confessoris et Ecclesiæ Doctoris",
+    "color": "white",
     "season": "pre-lent",
     "commemoration": null
   },
@@ -16668,21 +16668,21 @@
     "temporal": "quadp2-4",
     "sanctoral": "02-24",
     "winner": "sanctoral",
-    "winnerKey": "02-24",
-    "rank": 5.1,
-    "name": "S. Matthiæ Apostoli",
-    "color": "red",
+    "winnerKey": "02-23o",
+    "rank": 1.5,
+    "name": "In Vigilia S. Matthiæ Apostoli",
+    "color": "violet",
     "season": "pre-lent",
-    "commemoration": "quadp2-4"
+    "commemoration": null
   },
   "2028-02-25": {
     "temporal": "quadp2-5",
     "sanctoral": "02-25",
-    "winner": "temporal",
-    "winnerKey": "quadp2-5",
-    "rank": 1.0,
-    "name": "Feria VI infra Hebdomadam Sexagesimæ",
-    "color": "violet",
+    "winner": "sanctoral",
+    "winnerKey": "02-24",
+    "rank": 5.1,
+    "name": "S. Matthiæ Apostoli",
+    "color": "red",
     "season": "pre-lent",
     "commemoration": null
   },
@@ -16711,11 +16711,11 @@
   "2028-02-28": {
     "temporal": "quadp3-1",
     "sanctoral": "02-28",
-    "winner": "temporal",
-    "winnerKey": "quadp3-1",
-    "rank": 1.0,
-    "name": "Feria II infra Hebdomadam Quinquagesimæ",
-    "color": "violet",
+    "winner": "sanctoral",
+    "winnerKey": "02-27",
+    "rank": 3.0,
+    "name": "S. Gabrielis a Virgine Perdolente Confessoris",
+    "color": "white",
     "season": "pre-lent",
     "commemoration": null
   },
@@ -16846,7 +16846,7 @@
     "winner": "temporal",
     "winnerKey": "quad1-6",
     "rank": 2.1,
-    "name": "Sabbato Quattuor Temporum Quadrageismæ",
+    "name": "Sabbato Quattuor Temporum Quadragesimæ",
     "color": "violet",
     "season": "lent",
     "commemoration": null
@@ -16942,13 +16942,13 @@
   "2028-03-20": {
     "temporal": "quad3-1",
     "sanctoral": "03-20",
-    "winner": "temporal",
-    "winnerKey": "quad3-1",
-    "rank": 2.1,
-    "name": "Feria Secunda infra Hebdomadam III in Quadragesima",
-    "color": "violet",
+    "winner": "sanctoral",
+    "winnerKey": "03-19",
+    "rank": 6.1,
+    "name": "S. Joseph Sponsi B.M.V. Confessoris",
+    "color": "white",
     "season": "lent",
-    "commemoration": null
+    "commemoration": "quad3-1"
   },
   "2028-03-21": {
     "temporal": "quad3-2",
@@ -17143,7 +17143,7 @@
     "winner": "temporal",
     "winnerKey": "quad5-5",
     "rank": 4.1,
-    "name": "Septem Dolorum Beatæ Mariæ Virgine",
+    "name": "Septem Dolorum Beatæ Mariæ Virginis",
     "color": "violet",
     "season": "lent",
     "commemoration": null
@@ -17405,7 +17405,7 @@
     "temporal": "pasc2-1",
     "sanctoral": "05-01-pj",
     "winner": "sanctoral",
-    "winnerKey": "05-01-pj",
+    "winnerKey": "05-01",
     "rank": 5.1,
     "name": "Ss. Philippi et Jacobi Apostolorum",
     "color": "red",
@@ -17437,11 +17437,11 @@
   "2028-05-04": {
     "temporal": "pasc2-4",
     "sanctoral": "05-04",
-    "winner": "temporal",
-    "winnerKey": "pasc2-4",
-    "rank": 2.0,
-    "name": "Die II infra Octavam Patrocinii St Joseph",
-    "color": "white",
+    "winner": "sanctoral",
+    "winnerKey": "05-03",
+    "rank": 5.1,
+    "name": "In Inventione Sanctæ Crucis",
+    "color": "red",
     "season": "easter",
     "commemoration": "05-04"
   },
@@ -17646,13 +17646,13 @@
   "2028-05-23": {
     "temporal": "pasc5-2",
     "sanctoral": "05-23",
-    "winner": "sanctoral",
-    "winnerKey": "05-23",
-    "rank": 3.0,
-    "name": "S. Joannis Baptistæ de Rossi Confessoris",
+    "winner": "temporal",
+    "winnerKey": "pasc5-2",
+    "rank": 1.0,
+    "name": "Feria Tertia in Rogationibus",
     "color": "white",
     "season": "easter",
-    "commemoration": "pasc5-2"
+    "commemoration": null
   },
   "2028-05-24": {
     "temporal": "pasc5-3",
@@ -17943,13 +17943,13 @@
   "2028-06-19": {
     "temporal": "pent02-1",
     "sanctoral": "06-19",
-    "winner": "sanctoral",
-    "winnerKey": "06-19",
-    "rank": 3.0,
-    "name": "S. Julianæ de Falconeriis Virginis",
+    "winner": "temporal",
+    "winnerKey": "pent02-1",
+    "rank": 5.6,
+    "name": "Feria Secunda infra Octavam Corporis Christi",
     "color": "white",
     "season": "ordinary",
-    "commemoration": "pent02-1"
+    "commemoration": "06-19"
   },
   "2028-06-20": {
     "temporal": "pent02-2",
@@ -17965,13 +17965,13 @@
   "2028-06-21": {
     "temporal": "pent02-3",
     "sanctoral": "06-21",
-    "winner": "sanctoral",
-    "winnerKey": "06-21",
-    "rank": 3.0,
-    "name": "S. Aloisii Gonzagæ Confessoris",
+    "winner": "temporal",
+    "winnerKey": "pent02-3",
+    "rank": 5.6,
+    "name": "Feria Quarta infra Octavam Corporis Christi",
     "color": "white",
     "season": "ordinary",
-    "commemoration": "pent02-3"
+    "commemoration": "06-21"
   },
   "2028-06-22": {
     "temporal": "pent02-4",
@@ -18108,11 +18108,11 @@
   "2028-07-04": {
     "temporal": "pent04-2",
     "sanctoral": "07-04",
-    "winner": "temporal",
-    "winnerKey": "pent04-2",
-    "rank": 1.0,
-    "name": "Feria tertia infra Hebdomadam IV post Octavam Pentecostes",
-    "color": "green",
+    "winner": "sanctoral",
+    "winnerKey": "07-04oct",
+    "rank": 2.0,
+    "name": "Sexta die infra Octavam Ss. Apostolorum Petri et Pauli",
+    "color": "red",
     "season": "ordinary",
     "commemoration": null
   },
@@ -18603,13 +18603,13 @@
   "2028-08-18": {
     "temporal": "pent10-5",
     "sanctoral": "08-18",
-    "winner": "temporal",
-    "winnerKey": "pent10-5",
-    "rank": 1.0,
-    "name": "Feria sexta infra Hebdomadam X post Octavam Pentecostes",
-    "color": "green",
+    "winner": "sanctoral",
+    "winnerKey": "08-18bmv",
+    "rank": 2.0,
+    "name": "Quarta die infra Octavam Assumptionis Beatæ Mariæ Virginis",
+    "color": "white",
     "season": "ordinary",
-    "commemoration": null
+    "commemoration": "08-18"
   },
   "2028-08-19": {
     "temporal": "pent10-6",
@@ -18692,12 +18692,12 @@
     "temporal": "pent11-6",
     "sanctoral": "08-26",
     "winner": "sanctoral",
-    "winnerKey": "08-26",
-    "rank": 1.1,
-    "name": "S. Zephyrini Papæ et Martyris",
-    "color": "red",
+    "winnerKey": "bvm-sab",
+    "rank": 1.3,
+    "name": "Sanctæ Mariæ Sabbato",
+    "color": "white",
     "season": "ordinary",
-    "commemoration": "pent11-6"
+    "commemoration": "08-26"
   },
   "2028-08-27": {
     "temporal": "pent12-0",
@@ -18846,12 +18846,12 @@
     "temporal": "pent13-6",
     "sanctoral": "09-09",
     "winner": "sanctoral",
-    "winnerKey": "09-09",
-    "rank": 1.1,
-    "name": "S. Gorgonii Martyris",
-    "color": "red",
+    "winnerKey": "09-sab-oct",
+    "rank": 1.3,
+    "name": "Sanctæ Mariæ Sabbato",
+    "color": "white",
     "season": "ordinary",
-    "commemoration": "pent13-6"
+    "commemoration": "09-09"
   },
   "2028-09-10": {
     "temporal": "pent14-0",
@@ -18966,13 +18966,13 @@
   "2028-09-20": {
     "temporal": "093-3",
     "sanctoral": "09-20",
-    "winner": "temporal",
-    "winnerKey": "093-3",
-    "rank": 2.1,
-    "name": "Feria Quarta Quattuor Temporum Septembris",
-    "color": "violet",
+    "winner": "sanctoral",
+    "winnerKey": "09-20",
+    "rank": 3.0,
+    "name": "Ss. Eustachii et Sociorum Martyrum",
+    "color": "red",
     "season": "ordinary",
-    "commemoration": "09-20;09-20o"
+    "commemoration": "pent15-3"
   },
   "2028-09-21": {
     "temporal": "pent15-4",
@@ -18986,7 +18986,7 @@
     "commemoration": "pent15-4"
   },
   "2028-09-22": {
-    "temporal": "pent15-5",
+    "temporal": "093-5",
     "sanctoral": "09-22",
     "winner": "sanctoral",
     "winnerKey": "09-22",
@@ -18999,13 +18999,13 @@
   "2028-09-23": {
     "temporal": "093-6",
     "sanctoral": "09-23",
-    "winner": "temporal",
-    "winnerKey": "093-6",
-    "rank": 2.1,
-    "name": "Sabbato Quattuor Temporum Septembris",
-    "color": "violet",
+    "winner": "sanctoral",
+    "winnerKey": "09-23",
+    "rank": 2.2,
+    "name": "S. Lini Papæ et Martyris",
+    "color": "red",
     "season": "ordinary",
-    "commemoration": "09-23"
+    "commemoration": "pent15-6"
   },
   "2028-09-24": {
     "temporal": "pent16-0",
@@ -19308,12 +19308,12 @@
     "temporal": "pent19-6",
     "sanctoral": "10-21",
     "winner": "sanctoral",
-    "winnerKey": "10-21",
-    "rank": 1.1,
-    "name": "S. Hilarionis Abbatis",
+    "winnerKey": "bvm-sab",
+    "rank": 1.3,
+    "name": "Sanctæ Mariæ Sabbato",
     "color": "white",
     "season": "ordinary",
-    "commemoration": "pent19-6"
+    "commemoration": "10-21"
   },
   "2028-10-22": {
     "temporal": "pent20-0",
@@ -19376,7 +19376,7 @@
     "winner": "sanctoral",
     "winnerKey": "10-27",
     "rank": 1.5,
-    "name": "In Vigilia Ss. Simonis et Judæ Ap.",
+    "name": "In Vigilia Ss. Simonis et Judæ Apostolorum",
     "color": "violet",
     "season": "ordinary",
     "commemoration": "pent20-5"
@@ -19450,11 +19450,11 @@
   "2028-11-03": {
     "temporal": "pent21-5",
     "sanctoral": "11-03",
-    "winner": "temporal",
-    "winnerKey": "pent21-5",
-    "rank": 1.0,
-    "name": "Feria Sexta infra Hebdomadam XXI post Octavam Pentecostes",
-    "color": "green",
+    "winner": "sanctoral",
+    "winnerKey": "11-03oct",
+    "rank": 2.0,
+    "name": "Tertia die infra Octavam Omnium Sanctorum",
+    "color": "white",
     "season": "ordinary",
     "commemoration": null
   },
@@ -19483,22 +19483,22 @@
   "2028-11-06": {
     "temporal": "pent22-1",
     "sanctoral": "11-06",
-    "winner": "temporal",
-    "winnerKey": "pent22-1",
-    "rank": 1.0,
-    "name": "Feria Secunda infra Hebdomadam XXII post Octavam Pentecostes",
-    "color": "green",
+    "winner": "sanctoral",
+    "winnerKey": "11-06oct",
+    "rank": 2.0,
+    "name": "Sexta die infra Octavam Omnium Sanctorum",
+    "color": "white",
     "season": "ordinary",
     "commemoration": null
   },
   "2028-11-07": {
     "temporal": "pent22-2",
     "sanctoral": "11-07",
-    "winner": "temporal",
-    "winnerKey": "pent22-2",
-    "rank": 1.0,
-    "name": "Feria Tertia infra Hebdomadam XXII post Octavam Pentecostes",
-    "color": "green",
+    "winner": "sanctoral",
+    "winnerKey": "11-07oct",
+    "rank": 2.0,
+    "name": "Septima die infra Octavam Omnium Sanctorum",
+    "color": "white",
     "season": "ordinary",
     "commemoration": null
   },
@@ -19624,18 +19624,18 @@
     "commemoration": "pent23-6"
   },
   "2028-11-19": {
-    "temporal": "pent24-0",
+    "temporal": "epi6-0",
     "sanctoral": "11-19",
     "winner": "temporal",
-    "winnerKey": "pent24-0",
+    "winnerKey": "epi6-0",
     "rank": 5.0,
-    "name": "Dominica XXIV Post Pentecosten",
+    "name": "Dominica VI Post Epiphaniam",
     "color": "green",
     "season": "ordinary",
     "commemoration": "11-19"
   },
   "2028-11-20": {
-    "temporal": "pent24-1",
+    "temporal": "epi6-1",
     "sanctoral": "11-20",
     "winner": "sanctoral",
     "winnerKey": "11-20",
@@ -19646,7 +19646,7 @@
     "commemoration": "pent24-1"
   },
   "2028-11-21": {
-    "temporal": "pent24-2",
+    "temporal": "epi6-2",
     "sanctoral": "11-21",
     "winner": "sanctoral",
     "winnerKey": "11-21",
@@ -19657,7 +19657,7 @@
     "commemoration": "pent24-2"
   },
   "2028-11-22": {
-    "temporal": "pent24-3",
+    "temporal": "epi6-3",
     "sanctoral": "11-22",
     "winner": "sanctoral",
     "winnerKey": "11-22",
@@ -19668,7 +19668,7 @@
     "commemoration": "pent24-3"
   },
   "2028-11-23": {
-    "temporal": "pent24-4",
+    "temporal": "epi6-4",
     "sanctoral": "11-23",
     "winner": "sanctoral",
     "winnerKey": "11-23",
@@ -19679,7 +19679,7 @@
     "commemoration": "pent24-4"
   },
   "2028-11-24": {
-    "temporal": "pent24-5",
+    "temporal": "epi6-5",
     "sanctoral": "11-24",
     "winner": "sanctoral",
     "winnerKey": "11-24",
@@ -19690,7 +19690,7 @@
     "commemoration": "pent24-5"
   },
   "2028-11-25": {
-    "temporal": "pent24-6",
+    "temporal": "epi6-6",
     "sanctoral": "11-25",
     "winner": "sanctoral",
     "winnerKey": "11-25",
@@ -19701,40 +19701,40 @@
     "commemoration": "pent24-6"
   },
   "2028-11-26": {
-    "temporal": "pent25-0",
+    "temporal": "pent24-0",
     "sanctoral": "11-26",
-    "winner": "sanctoral",
-    "winnerKey": "11-26",
-    "rank": 1.1,
-    "name": "S. Silvestri Abbatis",
-    "color": "white",
+    "winner": "temporal",
+    "winnerKey": "pent24-0",
+    "rank": 5.0,
+    "name": "Dominica XXIV et ultima Post Pentecosten",
+    "color": "green",
     "season": "ordinary",
-    "commemoration": null
+    "commemoration": "11-26"
   },
   "2028-11-27": {
-    "temporal": "pent25-1",
+    "temporal": "pent24-1",
     "sanctoral": "11-27",
     "winner": "temporal",
-    "winnerKey": "pent25-1",
-    "rank": 0.0,
-    "name": "Feria",
+    "winnerKey": "pent24-1",
+    "rank": 1.0,
+    "name": "Feria Secunda infra Hebdomadam XXIV post Octavam Pentecostes",
     "color": "green",
     "season": "ordinary",
     "commemoration": null
   },
   "2028-11-28": {
-    "temporal": "pent25-2",
+    "temporal": "pent24-2",
     "sanctoral": "11-28",
     "winner": "temporal",
-    "winnerKey": "pent25-2",
-    "rank": 0.0,
-    "name": "Feria",
+    "winnerKey": "pent24-2",
+    "rank": 1.0,
+    "name": "Feria Tertia infra Hebdomadam XXIV post Octavam Pentecostes",
     "color": "green",
     "season": "ordinary",
     "commemoration": null
   },
   "2028-11-29": {
-    "temporal": "pent25-3",
+    "temporal": "pent24-3",
     "sanctoral": "11-29",
     "winner": "sanctoral",
     "winnerKey": "11-29",
@@ -19745,7 +19745,7 @@
     "commemoration": null
   },
   "2028-11-30": {
-    "temporal": "pent25-4",
+    "temporal": "pent24-4",
     "sanctoral": "11-30",
     "winner": "sanctoral",
     "winnerKey": "11-30",
@@ -19756,18 +19756,18 @@
     "commemoration": null
   },
   "2028-12-01": {
-    "temporal": "pent25-5",
+    "temporal": "pent24-5",
     "sanctoral": "12-01",
     "winner": "temporal",
-    "winnerKey": "pent25-5",
-    "rank": 0.0,
-    "name": "Feria",
+    "winnerKey": "pent24-5",
+    "rank": 1.0,
+    "name": "Feria Sexta infra Hebdomadam XXIV post Octavam Pentecostes",
     "color": "green",
     "season": "ordinary",
     "commemoration": null
   },
   "2028-12-02": {
-    "temporal": "pent25-6",
+    "temporal": "pent24-6",
     "sanctoral": "12-02",
     "winner": "sanctoral",
     "winnerKey": "12-02",
@@ -19846,13 +19846,13 @@
   "2028-12-09": {
     "temporal": "adv1-6",
     "sanctoral": "12-09",
-    "winner": "temporal",
-    "winnerKey": "adv1-6",
-    "rank": 2.1,
-    "name": "Sabbato infra Hebdomadam I Adventus",
-    "color": "violet",
+    "winner": "sanctoral",
+    "winnerKey": "12-09bmv",
+    "rank": 2.19,
+    "name": "Secunda die infra Octavam Conceptionis Immaculatæ Beatæ Mariæ Virginis",
+    "color": "white",
     "season": "advent",
-    "commemoration": null
+    "commemoration": "adv1-6"
   },
   "2028-12-10": {
     "temporal": "adv2-0",
@@ -19868,24 +19868,24 @@
   "2028-12-11": {
     "temporal": "adv2-1",
     "sanctoral": "12-11",
-    "winner": "temporal",
-    "winnerKey": "adv2-1",
-    "rank": 2.1,
-    "name": "Feria II infra Hebdomadam II Adventus",
-    "color": "violet",
+    "winner": "sanctoral",
+    "winnerKey": "12-11",
+    "rank": 2.2,
+    "name": "S. Damasi Papæ et Confessoris",
+    "color": "white",
     "season": "advent",
-    "commemoration": "12-11"
+    "commemoration": "adv2-1"
   },
   "2028-12-12": {
     "temporal": "adv2-2",
     "sanctoral": "12-12",
-    "winner": "temporal",
-    "winnerKey": "adv2-2",
-    "rank": 2.1,
-    "name": "Feria III infra Hebdomadam II Adventus",
-    "color": "violet",
+    "winner": "sanctoral",
+    "winnerKey": "12-12bmv",
+    "rank": 2.19,
+    "name": "Quinta die infra Octavam Conceptionis Immaculatæ Beatæ Mariæ Virginis",
+    "color": "white",
     "season": "advent",
-    "commemoration": null
+    "commemoration": "adv2-2"
   },
   "2028-12-13": {
     "temporal": "adv2-3",
@@ -19901,13 +19901,13 @@
   "2028-12-14": {
     "temporal": "adv2-4",
     "sanctoral": "12-14",
-    "winner": "temporal",
-    "winnerKey": "adv2-4",
-    "rank": 2.1,
-    "name": "Feria V infra Hebdomadam II Adventus",
-    "color": "violet",
+    "winner": "sanctoral",
+    "winnerKey": "12-14bmv",
+    "rank": 2.5,
+    "name": "Septima die infra Octavam Conceptionis Immaculatæ Beatæ Mariæ Virginis",
+    "color": "white",
     "season": "advent",
-    "commemoration": null
+    "commemoration": "adv2-4"
   },
   "2028-12-15": {
     "temporal": "adv2-5",
@@ -19923,13 +19923,13 @@
   "2028-12-16": {
     "temporal": "adv2-6",
     "sanctoral": "12-16",
-    "winner": "temporal",
-    "winnerKey": "adv2-6",
-    "rank": 2.1,
-    "name": "Sabbato infra Hebdomadam II Adventus",
-    "color": "violet",
+    "winner": "sanctoral",
+    "winnerKey": "12-16",
+    "rank": 2.5,
+    "name": "S. Eusebii Episcopi et Martyris",
+    "color": "red",
     "season": "advent",
-    "commemoration": "12-16"
+    "commemoration": "adv2-6"
   },
   "2028-12-17": {
     "temporal": "adv3-0",
@@ -20110,13 +20110,13 @@
   "2029-01-02": {
     "temporal": "nat08",
     "sanctoral": "01-02",
-    "winner": "sanctoral",
-    "winnerKey": "01-02",
-    "rank": 3.1,
-    "name": "In Octava S. Stephani Protomartyris",
-    "color": "red",
+    "winner": "temporal",
+    "winnerKey": "nat2-0",
+    "rank": 5.0,
+    "name": "Sanctissimi Nominis Jesu",
+    "color": "white",
     "season": "christmas",
-    "commemoration": "nat08"
+    "commemoration": "01-02"
   },
   "2029-01-03": {
     "temporal": "nat09",
@@ -20176,13 +20176,13 @@
   "2029-01-08": {
     "temporal": "epi1-1",
     "sanctoral": "01-08",
-    "winner": "sanctoral",
-    "winnerKey": "01-08",
-    "rank": 5.6,
-    "name": "Tertia die infra Octavam Epiphaniæ",
+    "winner": "temporal",
+    "winnerKey": "epi1-0a",
+    "rank": 5.61,
+    "name": "Dominica infra Octavam Epiphaniæ",
     "color": "white",
     "season": "ordinary",
-    "commemoration": "epi1-1"
+    "commemoration": null
   },
   "2029-01-09": {
     "temporal": "epi1-2",
@@ -20463,12 +20463,12 @@
     "temporal": "quadp1-6",
     "sanctoral": "02-03",
     "winner": "sanctoral",
-    "winnerKey": "02-03",
-    "rank": 1.1,
-    "name": "S. Blasii Episcopi et Martyris",
-    "color": "red",
+    "winnerKey": "bvm-sab",
+    "rank": 1.3,
+    "name": "Sanctæ Mariæ Sabbato",
+    "color": "white",
     "season": "pre-lent",
-    "commemoration": "quadp1-6"
+    "commemoration": "02-03"
   },
   "2029-02-04": {
     "temporal": "quadp2-0",
@@ -20682,13 +20682,13 @@
   "2029-02-23": {
     "temporal": "quad1-5",
     "sanctoral": "02-23",
-    "winner": "temporal",
-    "winnerKey": "quad1-5",
-    "rank": 2.1,
-    "name": "Feria Sexta Quattuor Temporum",
-    "color": "violet",
+    "winner": "sanctoral",
+    "winnerKey": "02-23r",
+    "rank": 3.0,
+    "name": "S. Petri Damiani Episcopi Confessoris et Ecclesiæ Doctoris",
+    "color": "white",
     "season": "lent",
-    "commemoration": null
+    "commemoration": "quad1-5"
   },
   "2029-02-24": {
     "temporal": "quad1-6",
@@ -20993,7 +20993,7 @@
     "winner": "temporal",
     "winnerKey": "quad5-5",
     "rank": 4.1,
-    "name": "Septem Dolorum Beatæ Mariæ Virgine",
+    "name": "Septem Dolorum Beatæ Mariæ Virginis",
     "color": "violet",
     "season": "lent",
     "commemoration": null
@@ -21177,10 +21177,10 @@
   "2029-04-09": {
     "temporal": "pasc1-1",
     "sanctoral": "04-09",
-    "winner": "temporal",
-    "winnerKey": "pasc1-1",
-    "rank": 1.0,
-    "name": "Feria Secunda infra Hebdomadam I post Octavam Paschæ",
+    "winner": "sanctoral",
+    "winnerKey": "03-25",
+    "rank": 6.5,
+    "name": "In Annuntiatione Beatæ Mariæ Virginis",
     "color": "white",
     "season": "easter",
     "commemoration": null
@@ -21420,7 +21420,7 @@
     "temporal": "pasc4-2",
     "sanctoral": "05-01-pj",
     "winner": "sanctoral",
-    "winnerKey": "05-01-pj",
+    "winnerKey": "05-01",
     "rank": 5.1,
     "name": "Ss. Philippi et Jacobi Apostolorum",
     "color": "red",
@@ -21444,7 +21444,7 @@
     "winner": "sanctoral",
     "winnerKey": "05-03",
     "rank": 5.1,
-    "name": "Inventione Sanctæ crucis",
+    "name": "In Inventione Sanctæ Crucis",
     "color": "red",
     "season": "easter",
     "commemoration": "pasc4-4"
@@ -21540,13 +21540,13 @@
   "2029-05-12": {
     "temporal": "pasc5-6",
     "sanctoral": "05-12",
-    "winner": "temporal",
-    "winnerKey": "pasc5-6",
-    "rank": 2.0,
-    "name": "Sabbato infra Octavam Ascensionis",
-    "color": "white",
+    "winner": "sanctoral",
+    "winnerKey": "05-12",
+    "rank": 2.2,
+    "name": "Ss. Nerei, Achillei et Domitillæ Virg. atque Pancratii Martyrum",
+    "color": "red",
     "season": "easter",
-    "commemoration": "05-12"
+    "commemoration": "pasc5-6"
   },
   "2029-05-13": {
     "temporal": "pasc6-0",
@@ -21760,13 +21760,13 @@
   "2029-06-01": {
     "temporal": "pent01-5",
     "sanctoral": "06-01",
-    "winner": "sanctoral",
-    "winnerKey": "06-01",
-    "rank": 3.0,
-    "name": "S. Angelæ Mericiæ Virginis",
+    "winner": "temporal",
+    "winnerKey": "pent01-5",
+    "rank": 5.6,
+    "name": "Feria Sexta infra octavam Corporis Christi",
     "color": "white",
     "season": "ordinary",
-    "commemoration": "pent01-5"
+    "commemoration": "06-01"
   },
   "2029-06-02": {
     "temporal": "pent01-6",
@@ -21793,35 +21793,35 @@
   "2029-06-04": {
     "temporal": "pent02-1",
     "sanctoral": "06-04",
-    "winner": "sanctoral",
-    "winnerKey": "06-04",
-    "rank": 3.0,
-    "name": "S. Francisci Caracciolo Confessoris",
+    "winner": "temporal",
+    "winnerKey": "pent02-1",
+    "rank": 5.6,
+    "name": "Feria Secunda infra Octavam Corporis Christi",
     "color": "white",
     "season": "ordinary",
-    "commemoration": "pent02-1"
+    "commemoration": "06-04"
   },
   "2029-06-05": {
     "temporal": "pent02-2",
     "sanctoral": "06-05",
-    "winner": "sanctoral",
-    "winnerKey": "06-05",
-    "rank": 3.0,
-    "name": "S. Bonifatii Episcopi et Martyris",
-    "color": "red",
+    "winner": "temporal",
+    "winnerKey": "pent02-2",
+    "rank": 5.6,
+    "name": "Feria Tertia infra Octavam Corporis Christi",
+    "color": "white",
     "season": "ordinary",
-    "commemoration": "pent02-2"
+    "commemoration": "06-05"
   },
   "2029-06-06": {
     "temporal": "pent02-3",
     "sanctoral": "06-06",
-    "winner": "sanctoral",
-    "winnerKey": "06-06",
-    "rank": 3.0,
-    "name": "S. Norberti Episcopi et Confessoris",
+    "winner": "temporal",
+    "winnerKey": "pent02-3",
+    "rank": 5.6,
+    "name": "Feria Quarta infra Octavam Corporis Christi",
     "color": "white",
     "season": "ordinary",
-    "commemoration": "pent02-3"
+    "commemoration": "06-06"
   },
   "2029-06-07": {
     "temporal": "pent02-4",
@@ -21848,13 +21848,13 @@
   "2029-06-09": {
     "temporal": "pent02-6",
     "sanctoral": "06-09",
-    "winner": "temporal",
-    "winnerKey": "pent02-6",
-    "rank": 2.1,
-    "name": "Die II infra Octavam SSmi Cordis Jesu",
+    "winner": "sanctoral",
+    "winnerKey": "05-31",
+    "rank": 5.1,
+    "name": "Beatæ Mariæ Virginis Reginæ",
     "color": "white",
     "season": "ordinary",
-    "commemoration": "06-09"
+    "commemoration": "pent02-6"
   },
   "2029-06-10": {
     "temporal": "pent03-0",
@@ -22046,11 +22046,11 @@
   "2029-06-27": {
     "temporal": "pent05-3",
     "sanctoral": "06-27",
-    "winner": "temporal",
-    "winnerKey": "pent05-3",
-    "rank": 1.0,
-    "name": "Feria quarta infra Hebdomadam V post Octavam Pentecostes",
-    "color": "green",
+    "winner": "sanctoral",
+    "winnerKey": "06-27oct",
+    "rank": 2.0,
+    "name": "Quarta die infra Octavam Nativitatis S. Joannis Baptistæ",
+    "color": "white",
     "season": "ordinary",
     "commemoration": null
   },
@@ -22123,11 +22123,11 @@
   "2029-07-04": {
     "temporal": "pent06-3",
     "sanctoral": "07-04",
-    "winner": "temporal",
-    "winnerKey": "pent06-3",
-    "rank": 1.0,
-    "name": "Feria quarta infra Hebdomadam VI post Octavam Pentecostes",
-    "color": "green",
+    "winner": "sanctoral",
+    "winnerKey": "07-04oct",
+    "rank": 2.0,
+    "name": "Sexta die infra Octavam Ss. Apostolorum Petri et Pauli",
+    "color": "red",
     "season": "ordinary",
     "commemoration": null
   },
@@ -22311,12 +22311,12 @@
     "temporal": "pent08-6",
     "sanctoral": "07-21",
     "winner": "sanctoral",
-    "winnerKey": "07-21",
-    "rank": 1.1,
-    "name": "S. Praxedis Virginis",
+    "winnerKey": "bvm-sab",
+    "rank": 1.3,
+    "name": "Sanctæ Mariæ Sabbato",
     "color": "white",
     "season": "ordinary",
-    "commemoration": "pent08-6"
+    "commemoration": "07-21"
   },
   "2029-07-22": {
     "temporal": "pent09-0",
@@ -22542,12 +22542,12 @@
     "temporal": "pent11-6",
     "sanctoral": "08-11",
     "winner": "sanctoral",
-    "winnerKey": "08-11",
-    "rank": 1.1,
-    "name": "Ss. Tiburtii et Susannæ Virginis, Martyrum",
-    "color": "red",
+    "winnerKey": "bvm-sab",
+    "rank": 1.3,
+    "name": "Sanctæ Mariæ Sabbato",
+    "color": "white",
     "season": "ordinary",
-    "commemoration": "pent11-6"
+    "commemoration": "08-11"
   },
   "2029-08-12": {
     "temporal": "pent12-0",
@@ -22619,12 +22619,12 @@
     "temporal": "pent12-6",
     "sanctoral": "08-18",
     "winner": "sanctoral",
-    "winnerKey": "bvm-sab",
-    "rank": 1.0,
-    "name": "Sanctæ Mariæ Sabbato",
+    "winnerKey": "08-18bmv",
+    "rank": 2.0,
+    "name": "Quarta die infra Octavam Assumptionis Beatæ Mariæ Virginis",
     "color": "white",
     "season": "ordinary",
-    "commemoration": "pent12-6"
+    "commemoration": "08-18"
   },
   "2029-08-19": {
     "temporal": "pent13-0",
@@ -22773,12 +22773,12 @@
     "temporal": "pent14-6",
     "sanctoral": "09-01",
     "winner": "sanctoral",
-    "winnerKey": "09-01",
-    "rank": 1.1,
-    "name": "S. Ægidii Abbatis",
+    "winnerKey": "bvm-sab",
+    "rank": 1.3,
+    "name": "Sanctæ Mariæ Sabbato",
     "color": "white",
     "season": "ordinary",
-    "commemoration": "pent14-6"
+    "commemoration": "09-01"
   },
   "2029-09-02": {
     "temporal": "pent15-0",
@@ -22970,13 +22970,13 @@
   "2029-09-19": {
     "temporal": "093-3",
     "sanctoral": "09-19",
-    "winner": "temporal",
-    "winnerKey": "093-3",
-    "rank": 2.1,
-    "name": "Feria Quarta Quattuor Temporum Septembris",
-    "color": "violet",
+    "winner": "sanctoral",
+    "winnerKey": "09-19",
+    "rank": 3.0,
+    "name": "S. Januarii Episcopi et Sociorum Martyrum",
+    "color": "red",
     "season": "ordinary",
-    "commemoration": "09-19"
+    "commemoration": "pent17-3"
   },
   "2029-09-20": {
     "temporal": "pent17-4",
@@ -22990,7 +22990,7 @@
     "commemoration": "pent17-4;09-20o"
   },
   "2029-09-21": {
-    "temporal": "pent17-5",
+    "temporal": "093-5",
     "sanctoral": "09-21",
     "winner": "sanctoral",
     "winnerKey": "09-21",
@@ -23001,7 +23001,7 @@
     "commemoration": "pent17-5"
   },
   "2029-09-22": {
-    "temporal": "pent17-6",
+    "temporal": "093-6",
     "sanctoral": "09-22",
     "winner": "sanctoral",
     "winnerKey": "09-22",
@@ -23391,7 +23391,7 @@
     "winner": "sanctoral",
     "winnerKey": "10-27",
     "rank": 1.5,
-    "name": "In Vigilia Ss. Simonis et Judæ Ap.",
+    "name": "In Vigilia Ss. Simonis et Judæ Apostolorum",
     "color": "violet",
     "season": "ordinary",
     "commemoration": "pent22-6"
@@ -23410,11 +23410,11 @@
   "2029-10-29": {
     "temporal": "pent23-1",
     "sanctoral": "10-29",
-    "winner": "temporal",
-    "winnerKey": "pent23-1",
-    "rank": 1.0,
-    "name": "Feria Secunda infra Hebdomadam XXIII post Octavam Pentecostes",
-    "color": "green",
+    "winner": "sanctoral",
+    "winnerKey": "10-28",
+    "rank": 5.1,
+    "name": "Ss. Simonis et Judæ Apostolorum",
+    "color": "red",
     "season": "ordinary",
     "commemoration": null
   },
@@ -23466,59 +23466,59 @@
     "temporal": "pent23-6",
     "sanctoral": "11-03",
     "winner": "sanctoral",
-    "winnerKey": "bvm-sab",
-    "rank": 1.0,
-    "name": "Sanctæ Mariæ Sabbato",
+    "winnerKey": "11-03oct",
+    "rank": 2.0,
+    "name": "Tertia die infra Octavam Omnium Sanctorum",
     "color": "white",
     "season": "ordinary",
-    "commemoration": "pent23-6"
+    "commemoration": null
   },
   "2029-11-04": {
-    "temporal": "pent24-0",
+    "temporal": "epi4-0",
     "sanctoral": "11-04",
     "winner": "temporal",
-    "winnerKey": "pent24-0",
+    "winnerKey": "epi4-0",
     "rank": 5.0,
-    "name": "Dominica XXIV Post Pentecosten",
-    "color": "white",
+    "name": "Dominica IV Post Epiphaniam",
+    "color": "green",
     "season": "ordinary",
     "commemoration": "11-04"
   },
   "2029-11-05": {
-    "temporal": "pent24-1",
+    "temporal": "epi4-1",
     "sanctoral": "11-05",
-    "winner": "temporal",
-    "winnerKey": "pent24-1",
-    "rank": 1.0,
-    "name": "Feria Secunda infra Hebdomadam XXIV post Octavam Pentecostes",
-    "color": "green",
+    "winner": "sanctoral",
+    "winnerKey": "11-05oct",
+    "rank": 2.0,
+    "name": "Quinta die infra Octavam Omnium Sanctorum",
+    "color": "white",
     "season": "ordinary",
     "commemoration": null
   },
   "2029-11-06": {
-    "temporal": "pent24-2",
+    "temporal": "epi4-2",
     "sanctoral": "11-06",
-    "winner": "temporal",
-    "winnerKey": "pent24-2",
-    "rank": 1.0,
-    "name": "Feria Tertia infra Hebdomadam XXIV post Octavam Pentecostes",
-    "color": "green",
+    "winner": "sanctoral",
+    "winnerKey": "11-06oct",
+    "rank": 2.0,
+    "name": "Sexta die infra Octavam Omnium Sanctorum",
+    "color": "white",
     "season": "ordinary",
     "commemoration": null
   },
   "2029-11-07": {
-    "temporal": "pent24-3",
+    "temporal": "epi4-3",
     "sanctoral": "11-07",
-    "winner": "temporal",
-    "winnerKey": "pent24-3",
-    "rank": 1.0,
-    "name": "Feria Quarta infra Hebdomadam XXIV post Octavam Pentecostes",
-    "color": "green",
+    "winner": "sanctoral",
+    "winnerKey": "11-07oct",
+    "rank": 2.0,
+    "name": "Septima die infra Octavam Omnium Sanctorum",
+    "color": "white",
     "season": "ordinary",
     "commemoration": null
   },
   "2029-11-08": {
-    "temporal": "pent24-4",
+    "temporal": "epi4-4",
     "sanctoral": "11-08",
     "winner": "sanctoral",
     "winnerKey": "11-08",
@@ -23529,7 +23529,7 @@
     "commemoration": "pent24-4"
   },
   "2029-11-09": {
-    "temporal": "pent24-5",
+    "temporal": "epi4-5",
     "sanctoral": "11-09",
     "winner": "sanctoral",
     "winnerKey": "11-09",
@@ -23540,7 +23540,7 @@
     "commemoration": "pent24-5"
   },
   "2029-11-10": {
-    "temporal": "pent24-6",
+    "temporal": "epi4-6",
     "sanctoral": "11-10",
     "winner": "sanctoral",
     "winnerKey": "11-10",
@@ -23551,18 +23551,18 @@
     "commemoration": "pent24-6"
   },
   "2029-11-11": {
-    "temporal": "pent25-0",
+    "temporal": "epi5-0",
     "sanctoral": "11-11",
-    "winner": "sanctoral",
-    "winnerKey": "11-11",
-    "rank": 4.0,
-    "name": "S. Martini Episcopi et Confessoris",
-    "color": "white",
+    "winner": "temporal",
+    "winnerKey": "epi5-0",
+    "rank": 5.0,
+    "name": "Dominica V Post Epiphaniam",
+    "color": "green",
     "season": "ordinary",
-    "commemoration": null
+    "commemoration": "11-11"
   },
   "2029-11-12": {
-    "temporal": "pent25-1",
+    "temporal": "epi5-1",
     "sanctoral": "11-12",
     "winner": "sanctoral",
     "winnerKey": "11-12",
@@ -23573,7 +23573,7 @@
     "commemoration": null
   },
   "2029-11-13": {
-    "temporal": "pent25-2",
+    "temporal": "epi5-2",
     "sanctoral": "11-13",
     "winner": "sanctoral",
     "winnerKey": "11-13",
@@ -23584,7 +23584,7 @@
     "commemoration": null
   },
   "2029-11-14": {
-    "temporal": "pent25-3",
+    "temporal": "epi5-3",
     "sanctoral": "11-14",
     "winner": "sanctoral",
     "winnerKey": "11-14",
@@ -23595,7 +23595,7 @@
     "commemoration": null
   },
   "2029-11-15": {
-    "temporal": "pent25-4",
+    "temporal": "epi5-4",
     "sanctoral": "11-15",
     "winner": "sanctoral",
     "winnerKey": "11-15",
@@ -23606,7 +23606,7 @@
     "commemoration": null
   },
   "2029-11-16": {
-    "temporal": "pent25-5",
+    "temporal": "epi5-5",
     "sanctoral": "11-16",
     "winner": "sanctoral",
     "winnerKey": "11-16",
@@ -23617,7 +23617,7 @@
     "commemoration": null
   },
   "2029-11-17": {
-    "temporal": "pent25-6",
+    "temporal": "epi5-6",
     "sanctoral": "11-17",
     "winner": "sanctoral",
     "winnerKey": "11-17",
@@ -23628,7 +23628,7 @@
     "commemoration": null
   },
   "2029-11-18": {
-    "temporal": "pent26-0",
+    "temporal": "epi6-0",
     "sanctoral": "11-18",
     "winner": "sanctoral",
     "winnerKey": "11-18",
@@ -23636,10 +23636,10 @@
     "name": "In Dedicatione Basilicarum Ss. Apostolorum Petri et Pauli",
     "color": "white",
     "season": "ordinary",
-    "commemoration": null
+    "commemoration": "epi6-0"
   },
   "2029-11-19": {
-    "temporal": "pent26-1",
+    "temporal": "epi6-1",
     "sanctoral": "11-19",
     "winner": "sanctoral",
     "winnerKey": "11-19",
@@ -23650,7 +23650,7 @@
     "commemoration": null
   },
   "2029-11-20": {
-    "temporal": "pent26-2",
+    "temporal": "epi6-2",
     "sanctoral": "11-20",
     "winner": "sanctoral",
     "winnerKey": "11-20",
@@ -23661,7 +23661,7 @@
     "commemoration": null
   },
   "2029-11-21": {
-    "temporal": "pent26-3",
+    "temporal": "epi6-3",
     "sanctoral": "11-21",
     "winner": "sanctoral",
     "winnerKey": "11-21",
@@ -23672,7 +23672,7 @@
     "commemoration": null
   },
   "2029-11-22": {
-    "temporal": "pent26-4",
+    "temporal": "epi6-4",
     "sanctoral": "11-22",
     "winner": "sanctoral",
     "winnerKey": "11-22",
@@ -23683,7 +23683,7 @@
     "commemoration": null
   },
   "2029-11-23": {
-    "temporal": "pent26-5",
+    "temporal": "epi6-5",
     "sanctoral": "11-23",
     "winner": "sanctoral",
     "winnerKey": "11-23",
@@ -23694,7 +23694,7 @@
     "commemoration": null
   },
   "2029-11-24": {
-    "temporal": "pent26-6",
+    "temporal": "epi6-6",
     "sanctoral": "11-24",
     "winner": "sanctoral",
     "winnerKey": "11-24",
@@ -23705,18 +23705,18 @@
     "commemoration": null
   },
   "2029-11-25": {
-    "temporal": "pent27-0",
+    "temporal": "pent24-0",
     "sanctoral": "11-25",
-    "winner": "sanctoral",
-    "winnerKey": "11-25",
-    "rank": 3.0,
-    "name": "S. Catharinæ Virginis et Martyris",
-    "color": "red",
+    "winner": "temporal",
+    "winnerKey": "pent24-0",
+    "rank": 5.0,
+    "name": "Dominica XXIV et ultima Post Pentecosten",
+    "color": "green",
     "season": "ordinary",
-    "commemoration": null
+    "commemoration": "11-25"
   },
   "2029-11-26": {
-    "temporal": "pent27-1",
+    "temporal": "pent24-1",
     "sanctoral": "11-26",
     "winner": "sanctoral",
     "winnerKey": "11-26",
@@ -23727,29 +23727,29 @@
     "commemoration": null
   },
   "2029-11-27": {
-    "temporal": "pent27-2",
+    "temporal": "pent24-2",
     "sanctoral": "11-27",
     "winner": "temporal",
-    "winnerKey": "pent27-2",
-    "rank": 0.0,
-    "name": "Feria",
+    "winnerKey": "pent24-2",
+    "rank": 1.0,
+    "name": "Feria Tertia infra Hebdomadam XXIV post Octavam Pentecostes",
     "color": "green",
     "season": "ordinary",
     "commemoration": null
   },
   "2029-11-28": {
-    "temporal": "pent27-3",
+    "temporal": "pent24-3",
     "sanctoral": "11-28",
     "winner": "temporal",
-    "winnerKey": "pent27-3",
-    "rank": 0.0,
-    "name": "Feria",
+    "winnerKey": "pent24-3",
+    "rank": 1.0,
+    "name": "Feria Quarta infra Hebdomadam XXIV post Octavam Pentecostes",
     "color": "green",
     "season": "ordinary",
     "commemoration": null
   },
   "2029-11-29": {
-    "temporal": "pent27-4",
+    "temporal": "pent24-4",
     "sanctoral": "11-29",
     "winner": "sanctoral",
     "winnerKey": "11-29",
@@ -23760,7 +23760,7 @@
     "commemoration": null
   },
   "2029-11-30": {
-    "temporal": "pent27-5",
+    "temporal": "pent24-5",
     "sanctoral": "11-30",
     "winner": "sanctoral",
     "winnerKey": "11-30",
@@ -23771,7 +23771,7 @@
     "commemoration": null
   },
   "2029-12-01": {
-    "temporal": "pent27-6",
+    "temporal": "pent24-6",
     "sanctoral": "12-01",
     "winner": "sanctoral",
     "winnerKey": "bvm-sab",
@@ -23872,35 +23872,35 @@
   "2029-12-10": {
     "temporal": "adv2-1",
     "sanctoral": "12-10",
-    "winner": "temporal",
-    "winnerKey": "adv2-1",
-    "rank": 2.1,
-    "name": "Feria II infra Hebdomadam II Adventus",
-    "color": "violet",
+    "winner": "sanctoral",
+    "winnerKey": "12-10bmv",
+    "rank": 2.19,
+    "name": "Tertia die infra Octavam Conceptionis Immaculatæ Beatæ Mariæ Virginis",
+    "color": "white",
     "season": "advent",
-    "commemoration": null
+    "commemoration": "adv2-1"
   },
   "2029-12-11": {
     "temporal": "adv2-2",
     "sanctoral": "12-11",
-    "winner": "temporal",
-    "winnerKey": "adv2-2",
-    "rank": 2.1,
-    "name": "Feria III infra Hebdomadam II Adventus",
-    "color": "violet",
+    "winner": "sanctoral",
+    "winnerKey": "12-11",
+    "rank": 2.2,
+    "name": "S. Damasi Papæ et Confessoris",
+    "color": "white",
     "season": "advent",
-    "commemoration": "12-11"
+    "commemoration": "adv2-2"
   },
   "2029-12-12": {
     "temporal": "adv2-3",
     "sanctoral": "12-12",
-    "winner": "temporal",
-    "winnerKey": "adv2-3",
-    "rank": 2.1,
-    "name": "Feria IV infra Hebdomadam II Adventus",
-    "color": "violet",
+    "winner": "sanctoral",
+    "winnerKey": "12-12bmv",
+    "rank": 2.19,
+    "name": "Quinta die infra Octavam Conceptionis Immaculatæ Beatæ Mariæ Virginis",
+    "color": "white",
     "season": "advent",
-    "commemoration": null
+    "commemoration": "adv2-3"
   },
   "2029-12-13": {
     "temporal": "adv2-4",
@@ -23916,13 +23916,13 @@
   "2029-12-14": {
     "temporal": "adv2-5",
     "sanctoral": "12-14",
-    "winner": "temporal",
-    "winnerKey": "adv2-5",
-    "rank": 2.1,
-    "name": "Feria VI infra Hebdomadam II Adventus",
-    "color": "violet",
+    "winner": "sanctoral",
+    "winnerKey": "12-14bmv",
+    "rank": 2.5,
+    "name": "Septima die infra Octavam Conceptionis Immaculatæ Beatæ Mariæ Virginis",
+    "color": "white",
     "season": "advent",
-    "commemoration": null
+    "commemoration": "adv2-5"
   },
   "2029-12-15": {
     "temporal": "adv2-6",
@@ -23982,13 +23982,13 @@
   "2029-12-20": {
     "temporal": "adv3-4",
     "sanctoral": "12-20",
-    "winner": "temporal",
-    "winnerKey": "adv3-4",
-    "rank": 2.1,
-    "name": "Feria V infra Hebdomadam III Adventus",
+    "winner": "sanctoral",
+    "winnerKey": "12-20o",
+    "rank": 1.5,
+    "name": "In Vigilia S. Thomæ Apostoli",
     "color": "violet",
     "season": "advent",
-    "commemoration": "12-20o"
+    "commemoration": "adv3-4"
   },
   "2029-12-21": {
     "temporal": "adv3-5",
@@ -24125,13 +24125,13 @@
   "2030-01-02": {
     "temporal": "nat08",
     "sanctoral": "01-02",
-    "winner": "sanctoral",
-    "winnerKey": "01-02",
-    "rank": 3.1,
-    "name": "In Octava S. Stephani Protomartyris",
-    "color": "red",
+    "winner": "temporal",
+    "winnerKey": "nat2-0",
+    "rank": 5.0,
+    "name": "Sanctissimi Nominis Jesu",
+    "color": "white",
     "season": "christmas",
-    "commemoration": "nat08"
+    "commemoration": "01-02"
   },
   "2030-01-03": {
     "temporal": "nat09",
@@ -24178,7 +24178,7 @@
     "commemoration": "epi1-0"
   },
   "2030-01-07": {
-    "temporal": "epi1-1",
+    "temporal": "nat13",
     "sanctoral": "01-07",
     "winner": "sanctoral",
     "winnerKey": "01-07",
@@ -24189,7 +24189,7 @@
     "commemoration": "epi1-1"
   },
   "2030-01-08": {
-    "temporal": "epi1-2",
+    "temporal": "nat14",
     "sanctoral": "01-08",
     "winner": "sanctoral",
     "winnerKey": "01-08",
@@ -24200,7 +24200,7 @@
     "commemoration": "epi1-2"
   },
   "2030-01-09": {
-    "temporal": "epi1-3",
+    "temporal": "nat15",
     "sanctoral": "01-09",
     "winner": "sanctoral",
     "winnerKey": "01-09",
@@ -24211,7 +24211,7 @@
     "commemoration": "epi1-3"
   },
   "2030-01-10": {
-    "temporal": "epi1-4",
+    "temporal": "nat16",
     "sanctoral": "01-10",
     "winner": "sanctoral",
     "winnerKey": "01-10",
@@ -24222,7 +24222,7 @@
     "commemoration": "epi1-4"
   },
   "2030-01-11": {
-    "temporal": "epi1-5",
+    "temporal": "nat17",
     "sanctoral": "01-11",
     "winner": "sanctoral",
     "winnerKey": "01-11",
@@ -24233,15 +24233,15 @@
     "commemoration": "epi1-5"
   },
   "2030-01-12": {
-    "temporal": "epi1-6",
+    "temporal": "nat18",
     "sanctoral": "01-12",
-    "winner": "sanctoral",
-    "winnerKey": "01-12",
+    "winner": "temporal",
+    "winnerKey": "epi1-0",
     "rank": 5.61,
-    "name": "De Dominica infra Octavam Epiphaniæ",
+    "name": "Sanctæ Familiæ Jesu Mariæ Joseph",
     "color": "white",
     "season": "ordinary",
-    "commemoration": "epi1-6"
+    "commemoration": "01-12"
   },
   "2030-01-13": {
     "temporal": "epi2-0",
@@ -24255,7 +24255,7 @@
     "commemoration": "epi2-0"
   },
   "2030-01-14": {
-    "temporal": "epi2-1",
+    "temporal": "epi1-1",
     "sanctoral": "01-14",
     "winner": "sanctoral",
     "winnerKey": "01-14",
@@ -24266,7 +24266,7 @@
     "commemoration": "epi2-1"
   },
   "2030-01-15": {
-    "temporal": "epi2-2",
+    "temporal": "epi1-2",
     "sanctoral": "01-15",
     "winner": "sanctoral",
     "winnerKey": "01-15",
@@ -24277,7 +24277,7 @@
     "commemoration": "epi2-2"
   },
   "2030-01-16": {
-    "temporal": "epi2-3",
+    "temporal": "epi1-3",
     "sanctoral": "01-16",
     "winner": "sanctoral",
     "winnerKey": "01-16",
@@ -24288,7 +24288,7 @@
     "commemoration": "epi2-3"
   },
   "2030-01-17": {
-    "temporal": "epi2-4",
+    "temporal": "epi1-4",
     "sanctoral": "01-17",
     "winner": "sanctoral",
     "winnerKey": "01-17",
@@ -24299,7 +24299,7 @@
     "commemoration": "epi2-4"
   },
   "2030-01-18": {
-    "temporal": "epi2-5",
+    "temporal": "epi1-5",
     "sanctoral": "01-18",
     "winner": "sanctoral",
     "winnerKey": "01-18",
@@ -24310,29 +24310,29 @@
     "commemoration": "epi2-5"
   },
   "2030-01-19": {
-    "temporal": "epi2-6",
+    "temporal": "epi1-6",
     "sanctoral": "01-19",
     "winner": "sanctoral",
-    "winnerKey": "01-19",
-    "rank": 1.1,
-    "name": "Ss. Marii, Marthæ, Audifacis, et Abachum Martyrum",
-    "color": "red",
+    "winnerKey": "bvm-sab",
+    "rank": 1.3,
+    "name": "Sanctæ Mariæ Sabbato",
+    "color": "white",
     "season": "ordinary",
-    "commemoration": "epi2-6"
+    "commemoration": "01-19"
   },
   "2030-01-20": {
-    "temporal": "epi3-0",
+    "temporal": "epi2-0",
     "sanctoral": "01-20",
     "winner": "temporal",
-    "winnerKey": "epi3-0",
+    "winnerKey": "epi2-0",
     "rank": 5.0,
-    "name": "Dominica III Post Epiphaniam",
+    "name": "Dominica II post Epiphaniam",
     "color": "green",
     "season": "ordinary",
     "commemoration": "01-20"
   },
   "2030-01-21": {
-    "temporal": "epi3-1",
+    "temporal": "epi2-1",
     "sanctoral": "01-21",
     "winner": "sanctoral",
     "winnerKey": "01-21",
@@ -24343,7 +24343,7 @@
     "commemoration": "epi3-1"
   },
   "2030-01-22": {
-    "temporal": "epi3-2",
+    "temporal": "epi2-2",
     "sanctoral": "01-22",
     "winner": "sanctoral",
     "winnerKey": "01-22",
@@ -24354,7 +24354,7 @@
     "commemoration": "epi3-2"
   },
   "2030-01-23": {
-    "temporal": "epi3-3",
+    "temporal": "epi2-3",
     "sanctoral": "01-23",
     "winner": "sanctoral",
     "winnerKey": "01-23",
@@ -24365,7 +24365,7 @@
     "commemoration": "epi3-3"
   },
   "2030-01-24": {
-    "temporal": "epi3-4",
+    "temporal": "epi2-4",
     "sanctoral": "01-24",
     "winner": "sanctoral",
     "winnerKey": "01-24",
@@ -24376,7 +24376,7 @@
     "commemoration": "epi3-4"
   },
   "2030-01-25": {
-    "temporal": "epi3-5",
+    "temporal": "epi2-5",
     "sanctoral": "01-25",
     "winner": "sanctoral",
     "winnerKey": "01-25",
@@ -24387,7 +24387,7 @@
     "commemoration": "epi3-5"
   },
   "2030-01-26": {
-    "temporal": "epi3-6",
+    "temporal": "epi2-6",
     "sanctoral": "01-26",
     "winner": "sanctoral",
     "winnerKey": "01-26",
@@ -24398,18 +24398,18 @@
     "commemoration": "epi3-6"
   },
   "2030-01-27": {
-    "temporal": "epi4-0",
+    "temporal": "epi3-0",
     "sanctoral": "01-27",
     "winner": "temporal",
-    "winnerKey": "epi4-0",
+    "winnerKey": "epi3-0",
     "rank": 5.0,
-    "name": "Dominica IV Post Epiphaniam",
+    "name": "Dominica III Post Epiphaniam",
     "color": "green",
     "season": "ordinary",
     "commemoration": "01-27"
   },
   "2030-01-28": {
-    "temporal": "epi4-1",
+    "temporal": "epi3-1",
     "sanctoral": "01-28",
     "winner": "sanctoral",
     "winnerKey": "01-28",
@@ -24420,7 +24420,7 @@
     "commemoration": "epi4-1"
   },
   "2030-01-29": {
-    "temporal": "epi4-2",
+    "temporal": "epi3-2",
     "sanctoral": "01-29",
     "winner": "sanctoral",
     "winnerKey": "01-29",
@@ -24431,7 +24431,7 @@
     "commemoration": "epi4-2"
   },
   "2030-01-30": {
-    "temporal": "epi4-3",
+    "temporal": "epi3-3",
     "sanctoral": "01-30",
     "winner": "sanctoral",
     "winnerKey": "01-30",
@@ -24442,7 +24442,7 @@
     "commemoration": "epi4-3"
   },
   "2030-01-31": {
-    "temporal": "epi4-4",
+    "temporal": "epi3-4",
     "sanctoral": "01-31",
     "winner": "sanctoral",
     "winnerKey": "01-31",
@@ -24453,7 +24453,7 @@
     "commemoration": "epi4-4"
   },
   "2030-02-01": {
-    "temporal": "epi4-5",
+    "temporal": "epi3-5",
     "sanctoral": "02-01",
     "winner": "sanctoral",
     "winnerKey": "02-01",
@@ -24464,7 +24464,7 @@
     "commemoration": "epi4-5"
   },
   "2030-02-02": {
-    "temporal": "epi4-6",
+    "temporal": "epi3-6",
     "sanctoral": "02-02",
     "winner": "sanctoral",
     "winnerKey": "02-02",
@@ -24475,18 +24475,18 @@
     "commemoration": "epi4-6"
   },
   "2030-02-03": {
-    "temporal": "epi5-0",
+    "temporal": "epi4-0",
     "sanctoral": "02-03",
     "winner": "temporal",
-    "winnerKey": "epi5-0",
+    "winnerKey": "epi4-0",
     "rank": 5.0,
-    "name": "Dominica V Post Epiphaniam",
+    "name": "Dominica IV Post Epiphaniam",
     "color": "green",
     "season": "ordinary",
     "commemoration": "02-03"
   },
   "2030-02-04": {
-    "temporal": "epi5-1",
+    "temporal": "epi4-1",
     "sanctoral": "02-04",
     "winner": "sanctoral",
     "winnerKey": "02-04",
@@ -24497,7 +24497,7 @@
     "commemoration": "epi5-1"
   },
   "2030-02-05": {
-    "temporal": "epi5-2",
+    "temporal": "epi4-2",
     "sanctoral": "02-05",
     "winner": "sanctoral",
     "winnerKey": "02-05",
@@ -24508,7 +24508,7 @@
     "commemoration": "epi5-2"
   },
   "2030-02-06": {
-    "temporal": "epi5-3",
+    "temporal": "epi4-3",
     "sanctoral": "02-06",
     "winner": "sanctoral",
     "winnerKey": "02-06",
@@ -24519,7 +24519,7 @@
     "commemoration": "epi5-3"
   },
   "2030-02-07": {
-    "temporal": "epi5-4",
+    "temporal": "epi4-4",
     "sanctoral": "02-07",
     "winner": "sanctoral",
     "winnerKey": "02-07",
@@ -24530,7 +24530,7 @@
     "commemoration": "epi5-4"
   },
   "2030-02-08": {
-    "temporal": "epi5-5",
+    "temporal": "epi4-5",
     "sanctoral": "02-08",
     "winner": "sanctoral",
     "winnerKey": "02-08",
@@ -24541,7 +24541,7 @@
     "commemoration": "epi5-5"
   },
   "2030-02-09": {
-    "temporal": "epi5-6",
+    "temporal": "epi4-6",
     "sanctoral": "02-09",
     "winner": "sanctoral",
     "winnerKey": "02-09",
@@ -24552,18 +24552,18 @@
     "commemoration": "epi5-6"
   },
   "2030-02-10": {
-    "temporal": "epi6-0",
+    "temporal": "epi5-0",
     "sanctoral": "02-10",
     "winner": "temporal",
-    "winnerKey": "epi6-0",
+    "winnerKey": "epi5-0",
     "rank": 5.0,
-    "name": "Dominica VI Post Epiphaniam",
+    "name": "Dominica V Post Epiphaniam",
     "color": "green",
     "season": "ordinary",
     "commemoration": "02-10"
   },
   "2030-02-11": {
-    "temporal": "epi6-1",
+    "temporal": "epi5-1",
     "sanctoral": "02-11",
     "winner": "sanctoral",
     "winnerKey": "02-11",
@@ -24574,7 +24574,7 @@
     "commemoration": "epi6-1"
   },
   "2030-02-12": {
-    "temporal": "epi6-2",
+    "temporal": "epi5-2",
     "sanctoral": "02-12",
     "winner": "sanctoral",
     "winnerKey": "02-12",
@@ -24585,18 +24585,18 @@
     "commemoration": "epi6-2"
   },
   "2030-02-13": {
-    "temporal": "epi6-3",
+    "temporal": "epi5-3",
     "sanctoral": "02-13",
     "winner": "temporal",
-    "winnerKey": "epi6-3",
+    "winnerKey": "epi5-3",
     "rank": 1.0,
-    "name": "Feria IV infra Hebdomadam VI post Epiphaniam",
+    "name": "Feria IV infra Hebdomadam V post Epiphaniam",
     "color": "green",
     "season": "ordinary",
     "commemoration": null
   },
   "2030-02-14": {
-    "temporal": "epi6-4",
+    "temporal": "epi5-4",
     "sanctoral": "02-14",
     "winner": "sanctoral",
     "winnerKey": "02-14",
@@ -24607,7 +24607,7 @@
     "commemoration": "epi6-4"
   },
   "2030-02-15": {
-    "temporal": "epi6-5",
+    "temporal": "epi5-5",
     "sanctoral": "02-15",
     "winner": "sanctoral",
     "winnerKey": "02-15",
@@ -24618,15 +24618,15 @@
     "commemoration": "epi6-5"
   },
   "2030-02-16": {
-    "temporal": "epi6-6",
+    "temporal": "epi5-6",
     "sanctoral": "02-16",
-    "winner": "sanctoral",
-    "winnerKey": "bvm-sab",
-    "rank": 1.0,
-    "name": "Sanctæ Mariæ Sabbato",
-    "color": "white",
+    "winner": "temporal",
+    "winnerKey": "epi6-0",
+    "rank": 5.0,
+    "name": "Dominica VI Post Epiphaniam",
+    "color": "green",
     "season": "ordinary",
-    "commemoration": "epi6-6"
+    "commemoration": null
   },
   "2030-02-17": {
     "temporal": "quadp1-0",
@@ -24697,13 +24697,13 @@
   "2030-02-23": {
     "temporal": "quadp1-6",
     "sanctoral": "02-23",
-    "winner": "temporal",
-    "winnerKey": "quadp1-6",
-    "rank": 1.0,
-    "name": "Sabbato infra Hebdomadam Septuagesimæ",
-    "color": "violet",
+    "winner": "sanctoral",
+    "winnerKey": "02-23r",
+    "rank": 3.0,
+    "name": "S. Petri Damiani Episcopi Confessoris et Ecclesiæ Doctoris",
+    "color": "white",
     "season": "pre-lent",
-    "commemoration": null
+    "commemoration": "02-23"
   },
   "2030-02-24": {
     "temporal": "quadp2-0",
@@ -24719,11 +24719,11 @@
   "2030-02-25": {
     "temporal": "quadp2-1",
     "sanctoral": "02-25",
-    "winner": "temporal",
-    "winnerKey": "quadp2-1",
-    "rank": 1.0,
-    "name": "Feria II infra Hebdomadam Sexagesimæ",
-    "color": "violet",
+    "winner": "sanctoral",
+    "winnerKey": "02-24",
+    "rank": 5.1,
+    "name": "S. Matthiæ Apostoli",
+    "color": "red",
     "season": "pre-lent",
     "commemoration": null
   },
@@ -24931,7 +24931,7 @@
     "winner": "temporal",
     "winnerKey": "quad1-6",
     "rank": 2.1,
-    "name": "Sabbato Quattuor Temporum Quadrageismæ",
+    "name": "Sabbato Quattuor Temporum Quadragesimæ",
     "color": "violet",
     "season": "lent",
     "commemoration": null
@@ -25228,7 +25228,7 @@
     "winner": "temporal",
     "winnerKey": "quad5-5",
     "rank": 4.1,
-    "name": "Septem Dolorum Beatæ Mariæ Virgine",
+    "name": "Septem Dolorum Beatæ Mariæ Virginis",
     "color": "violet",
     "season": "lent",
     "commemoration": null
@@ -25413,12 +25413,12 @@
     "temporal": "pasc1-1",
     "sanctoral": "04-29",
     "winner": "sanctoral",
-    "winnerKey": "04-29",
-    "rank": 2.2,
-    "name": "S. Petri Martyris",
+    "winnerKey": "04-25",
+    "rank": 5.1,
+    "name": "S. Marci Evangelistæ",
     "color": "red",
     "season": "easter",
-    "commemoration": "pasc1-1"
+    "commemoration": "04-29"
   },
   "2030-04-30": {
     "temporal": "pasc1-2",
@@ -25435,7 +25435,7 @@
     "temporal": "pasc1-3",
     "sanctoral": "05-01-pj",
     "winner": "sanctoral",
-    "winnerKey": "05-01-pj",
+    "winnerKey": "05-01",
     "rank": 5.1,
     "name": "Ss. Philippi et Jacobi Apostolorum",
     "color": "red",
@@ -25459,7 +25459,7 @@
     "winner": "sanctoral",
     "winnerKey": "05-03",
     "rank": 5.1,
-    "name": "Inventione Sanctæ crucis",
+    "name": "In Inventione Sanctæ Crucis",
     "color": "red",
     "season": "easter",
     "commemoration": "pasc1-5"
@@ -25676,13 +25676,13 @@
   "2030-05-23": {
     "temporal": "pasc4-4",
     "sanctoral": "05-23",
-    "winner": "sanctoral",
-    "winnerKey": "05-23",
-    "rank": 3.0,
-    "name": "S. Joannis Baptistæ de Rossi Confessoris",
+    "winner": "temporal",
+    "winnerKey": "pasc4-4",
+    "rank": 1.0,
+    "name": "Feria Quinta infra Hebdomadam IV post Octavam Paschæ",
     "color": "white",
     "season": "easter",
-    "commemoration": "pasc4-4"
+    "commemoration": null
   },
   "2030-05-24": {
     "temporal": "pasc4-5",
@@ -25995,13 +25995,13 @@
   "2030-06-21": {
     "temporal": "pent01-5",
     "sanctoral": "06-21",
-    "winner": "sanctoral",
-    "winnerKey": "06-21",
-    "rank": 3.0,
-    "name": "S. Aloisii Gonzagæ Confessoris",
+    "winner": "temporal",
+    "winnerKey": "pent01-5",
+    "rank": 5.6,
+    "name": "Feria Sexta infra octavam Corporis Christi",
     "color": "white",
     "season": "ordinary",
-    "commemoration": "pent01-5"
+    "commemoration": "06-21"
   },
   "2030-06-22": {
     "temporal": "pent01-6",
@@ -26039,13 +26039,13 @@
   "2030-06-25": {
     "temporal": "pent02-2",
     "sanctoral": "06-25",
-    "winner": "sanctoral",
-    "winnerKey": "06-25",
-    "rank": 3.0,
-    "name": "S. Gulielmi Abbatis",
+    "winner": "temporal",
+    "winnerKey": "pent02-2",
+    "rank": 5.6,
+    "name": "Feria Tertia infra Octavam Corporis Christi",
     "color": "white",
     "season": "ordinary",
-    "commemoration": "pent02-2"
+    "commemoration": "06-25"
   },
   "2030-06-26": {
     "temporal": "pent02-3",
@@ -26392,12 +26392,12 @@
     "temporal": "pent06-6",
     "sanctoral": "07-27",
     "winner": "sanctoral",
-    "winnerKey": "07-27",
-    "rank": 1.1,
-    "name": "S. Pantaleonis Martyris",
-    "color": "red",
+    "winnerKey": "bvm-sab",
+    "rank": 1.3,
+    "name": "Sanctæ Mariæ Sabbato",
+    "color": "white",
     "season": "ordinary",
-    "commemoration": "pent06-6"
+    "commemoration": "07-27"
   },
   "2030-07-28": {
     "temporal": "pent07-0",
@@ -26972,7 +26972,7 @@
     "commemoration": "pent14-2"
   },
   "2030-09-18": {
-    "temporal": "pent14-3",
+    "temporal": "093-3",
     "sanctoral": "09-18",
     "winner": "sanctoral",
     "winnerKey": "09-18",
@@ -26996,16 +26996,16 @@
   "2030-09-20": {
     "temporal": "093-5",
     "sanctoral": "09-20",
-    "winner": "temporal",
-    "winnerKey": "093-5",
-    "rank": 2.1,
-    "name": "Feria Sexta Quattuor Temporum Septembris",
-    "color": "violet",
+    "winner": "sanctoral",
+    "winnerKey": "09-20",
+    "rank": 3.0,
+    "name": "Ss. Eustachii et Sociorum Martyrum",
+    "color": "red",
     "season": "ordinary",
-    "commemoration": "09-20;09-20o"
+    "commemoration": "pent14-5"
   },
   "2030-09-21": {
-    "temporal": "pent14-6",
+    "temporal": "093-6",
     "sanctoral": "09-21",
     "winner": "sanctoral",
     "winnerKey": "09-21",
@@ -27162,12 +27162,12 @@
     "temporal": "pent16-6",
     "sanctoral": "10-05",
     "winner": "sanctoral",
-    "winnerKey": "10-05",
-    "rank": 3.0,
-    "name": "Ss. Placidi et Sociorum Martyrum",
-    "color": "red",
+    "winnerKey": "bvm-sab",
+    "rank": 1.3,
+    "name": "Sanctæ Mariæ Sabbato",
+    "color": "white",
     "season": "ordinary",
-    "commemoration": "pent16-6"
+    "commemoration": "10-05"
   },
   "2030-10-06": {
     "temporal": "pent17-0",
@@ -27393,12 +27393,12 @@
     "temporal": "pent19-6",
     "sanctoral": "10-26",
     "winner": "sanctoral",
-    "winnerKey": "10-26",
-    "rank": 1.2,
-    "name": "S. Evaristi Papæ et Martyris",
-    "color": "red",
+    "winnerKey": "10-27",
+    "rank": 1.5,
+    "name": "In Vigilia Ss. Simonis et Judæ Apostolorum",
+    "color": "violet",
     "season": "ordinary",
-    "commemoration": "pent19-6"
+    "commemoration": "10-26"
   },
   "2030-10-27": {
     "temporal": "pent20-0",
@@ -27502,33 +27502,33 @@
   "2030-11-05": {
     "temporal": "pent21-2",
     "sanctoral": "11-05",
-    "winner": "temporal",
-    "winnerKey": "pent21-2",
-    "rank": 1.0,
-    "name": "Feria Tertia infra Hebdomadam XXI post Octavam Pentecostes",
-    "color": "green",
+    "winner": "sanctoral",
+    "winnerKey": "11-05oct",
+    "rank": 2.0,
+    "name": "Quinta die infra Octavam Omnium Sanctorum",
+    "color": "white",
     "season": "ordinary",
     "commemoration": null
   },
   "2030-11-06": {
     "temporal": "pent21-3",
     "sanctoral": "11-06",
-    "winner": "temporal",
-    "winnerKey": "pent21-3",
-    "rank": 1.0,
-    "name": "Feria Quarta infra Hebdomadam XXI post Octavam Pentecostes",
-    "color": "green",
+    "winner": "sanctoral",
+    "winnerKey": "11-06oct",
+    "rank": 2.0,
+    "name": "Sexta die infra Octavam Omnium Sanctorum",
+    "color": "white",
     "season": "ordinary",
     "commemoration": null
   },
   "2030-11-07": {
     "temporal": "pent21-4",
     "sanctoral": "11-07",
-    "winner": "temporal",
-    "winnerKey": "pent21-4",
-    "rank": 1.0,
-    "name": "Feria Quinta infra Hebdomadam XXI post Octavam Pentecostes",
-    "color": "green",
+    "winner": "sanctoral",
+    "winnerKey": "11-07oct",
+    "rank": 2.0,
+    "name": "Septima die infra Octavam Omnium Sanctorum",
+    "color": "white",
     "season": "ordinary",
     "commemoration": null
   },
@@ -27799,13 +27799,13 @@
   "2030-12-02": {
     "temporal": "adv1-1",
     "sanctoral": "12-02",
-    "winner": "temporal",
-    "winnerKey": "adv1-1",
-    "rank": 2.1,
-    "name": "Feria II infra Hebdomadam I Adventus",
-    "color": "violet",
+    "winner": "sanctoral",
+    "winnerKey": "12-02",
+    "rank": 2.2,
+    "name": "S. Bibianæ Virginis et Martyris",
+    "color": "red",
     "season": "advent",
-    "commemoration": "12-02"
+    "commemoration": "adv1-1"
   },
   "2030-12-03": {
     "temporal": "adv1-2",
@@ -27876,46 +27876,46 @@
   "2030-12-09": {
     "temporal": "adv2-1",
     "sanctoral": "12-09",
-    "winner": "temporal",
-    "winnerKey": "adv2-1",
-    "rank": 2.1,
-    "name": "Feria II infra Hebdomadam II Adventus",
-    "color": "violet",
+    "winner": "sanctoral",
+    "winnerKey": "12-09bmv",
+    "rank": 2.19,
+    "name": "Secunda die infra Octavam Conceptionis Immaculatæ Beatæ Mariæ Virginis",
+    "color": "white",
     "season": "advent",
-    "commemoration": null
+    "commemoration": "adv2-1"
   },
   "2030-12-10": {
     "temporal": "adv2-2",
     "sanctoral": "12-10",
-    "winner": "temporal",
-    "winnerKey": "adv2-2",
-    "rank": 2.1,
-    "name": "Feria III infra Hebdomadam II Adventus",
-    "color": "violet",
+    "winner": "sanctoral",
+    "winnerKey": "12-10bmv",
+    "rank": 2.19,
+    "name": "Tertia die infra Octavam Conceptionis Immaculatæ Beatæ Mariæ Virginis",
+    "color": "white",
     "season": "advent",
-    "commemoration": null
+    "commemoration": "adv2-2"
   },
   "2030-12-11": {
     "temporal": "adv2-3",
     "sanctoral": "12-11",
-    "winner": "temporal",
-    "winnerKey": "adv2-3",
-    "rank": 2.1,
-    "name": "Feria IV infra Hebdomadam II Adventus",
-    "color": "violet",
+    "winner": "sanctoral",
+    "winnerKey": "12-11",
+    "rank": 2.2,
+    "name": "S. Damasi Papæ et Confessoris",
+    "color": "white",
     "season": "advent",
-    "commemoration": "12-11"
+    "commemoration": "adv2-3"
   },
   "2030-12-12": {
     "temporal": "adv2-4",
     "sanctoral": "12-12",
-    "winner": "temporal",
-    "winnerKey": "adv2-4",
-    "rank": 2.1,
-    "name": "Feria V infra Hebdomadam II Adventus",
-    "color": "violet",
+    "winner": "sanctoral",
+    "winnerKey": "12-12bmv",
+    "rank": 2.19,
+    "name": "Quinta die infra Octavam Conceptionis Immaculatæ Beatæ Mariæ Virginis",
+    "color": "white",
     "season": "advent",
-    "commemoration": null
+    "commemoration": "adv2-4"
   },
   "2030-12-13": {
     "temporal": "adv2-5",
@@ -27931,13 +27931,13 @@
   "2030-12-14": {
     "temporal": "adv2-6",
     "sanctoral": "12-14",
-    "winner": "temporal",
-    "winnerKey": "adv2-6",
-    "rank": 2.1,
-    "name": "Sabbato infra Hebdomadam II Adventus",
-    "color": "violet",
+    "winner": "sanctoral",
+    "winnerKey": "12-14bmv",
+    "rank": 2.5,
+    "name": "Septima die infra Octavam Conceptionis Immaculatæ Beatæ Mariæ Virginis",
+    "color": "white",
     "season": "advent",
-    "commemoration": null
+    "commemoration": "adv2-6"
   },
   "2030-12-15": {
     "temporal": "adv3-0",
@@ -27953,13 +27953,13 @@
   "2030-12-16": {
     "temporal": "adv3-1",
     "sanctoral": "12-16",
-    "winner": "temporal",
-    "winnerKey": "adv3-1",
-    "rank": 2.1,
-    "name": "Feria II infra Hebdomadam III Adventus",
-    "color": "violet",
+    "winner": "sanctoral",
+    "winnerKey": "12-16",
+    "rank": 2.5,
+    "name": "S. Eusebii Episcopi et Martyris",
+    "color": "red",
     "season": "advent",
-    "commemoration": "12-16"
+    "commemoration": "adv3-1"
   },
   "2030-12-17": {
     "temporal": "adv3-2",

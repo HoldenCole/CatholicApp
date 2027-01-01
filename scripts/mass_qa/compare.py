@@ -28,7 +28,7 @@ def do_feat(d):
     for c in cells:
         if c[0] == 'Introitus': break
         pre += c
-    f['psalm42'] = any('Iúdica me, Deus' in x for x in pre)
+    f['psalm42'] = any(re.search('[IJ]úd[ií]ca me, Deus', x) for x in pre)
     f['versiculi'] = any('Deus, tu convérsus' in x for x in pre)
     f['aufer'] = any(x.startswith('Aufer a nobis') for x in pre)
     def cell(h, n=0):
@@ -96,7 +96,7 @@ def do_feat(d):
     f['qui_dixisti'] = any('qui dixísti Apóstolis' in x for x in alltext)
     dis = 'none'
     for x in alltext:
-        if x.startswith('℣. Ite, Missa est'): dis = 'ite-alleluia' if 'allelúia' in x else 'ite'
+        if x.startswith('℣. Ite, Missa est'): dis = 'ite-alleluia' if re.search('allelú[ij]a', x) else 'ite'
         elif x.startswith('℣. Benedicámus Dómino'): dis = 'benedicamus'
         elif x.startswith('℣. Requiéscant'): dis = 'requiescant'
     f['dismissal'] = dis
@@ -219,7 +219,7 @@ if __name__ == '__main__':
             out['special'].append(tag); continue
         for k in ('psalm42', 'versiculi', 'aufer', 'introit_gp', 'gloria', 'credo', 'lavabo_gp', 'agnus_req', 'qui_dixisti', 'dismissal', 'blessing', 'leonine'):
             if D[k] != A[k]: out[k].append(f"{tag}: DO={D[k]} app={A[k]}")
-        dp = PREF.get(D['preface'], D['preface'])
+        dp = PREF.get((D['preface'] or '').replace('J', 'I').replace('j', 'i')) or PREF.get(D['preface'], D['preface'])
         if dp != A['preface']: out['preface'].append(f"{tag}: DO={D['preface']} app={A['preface']}")
         if comm_kind(D['communicantes']) != comm_kind(A['communicantes']):
             out['communicantes'].append(f"{tag}: DO={comm_kind(D['communicantes'])} app={comm_kind(A['communicantes'])}")
@@ -232,7 +232,7 @@ if __name__ == '__main__':
         if bool(D['super_populum']) != bool(A['super_populum']) or (D['super_populum'] and sim(D['super_populum'], A['super_populum']) < 0.8):
             out['super_populum'].append(f"{tag}: DO={D['super_populum'][:60]!r} app={A['super_populum'][:60]!r}")
         dlg = D['last_gospel'] or ''; alg = A['last_gospel'] or ''
-        if ('Ioánnem' in dlg) != ('Joánnem' in alg):
+        if bool(re.search('[IJ]oánnem', dlg)) != ('Joánnem' in alg):
             out['last_gospel'].append(f"{tag}: DO={dlg[:70]} app={alg[:70]}")
         # chant shape
         dshape = ('T' if D['tract'] else '') + ('S' if D['sequence'] else '') + ('A' if D['alleluia'] else '')

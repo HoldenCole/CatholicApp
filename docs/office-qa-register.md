@@ -290,22 +290,22 @@ missing. Both platforms; `OfficeAuditFixesTest` pins each on a day that showed i
     Paschal there.
 
 ## Open — calendar/ordo layer
-16. [blocker] **ordo_1955 misses Cum nostra** (~10 dates/yr, DO-verified):
-    abolished octaves of Stephen/John/Innocents still celebrated Jan 2-4;
-    Holy Name missing entirely (Jan 4); Vigil of Epiphany still present
-    Jan 5 (rank read from the wrong DO rank row); abolished vigils of
-    St James / Simon & Jude / All Saints and the Immaculate-Conception
-    octave day still celebrated; several duplex feasts dropped outright
-    (Feb 23, Apr 29, Jun 19); Ember commemoration keys point at common
-    ferias instead of the Ember propers (093-N); simples not reduced to
-    commemorations (07-30); opening Pater/Ave should already be gone.
-17. [blocker] **ordo_pre1955 precedence + octaves** (~15 dates/yr):
-    doubles/semidoubles must beat non-privileged greater ferias (Sep 16,
-    Sep 19, Dec 16, Feb 23 inverted); five sanctoral octaves absent
-    wholesale (John Baptist, Peter & Paul, Assumption, All Saints,
-    Immaculate Conception); two winner/commemoration inversions (Jun 18,
-    Dec 11); impeded-feast transfer not modeled (BVM Regina → Jun 1);
-    Ember Saturday Vespers should be I Vespers of the Sunday.
+16. **FIXED (January 2027)** — ordo_1955: the Mass calendar now takes its days
+    from Divinum Officium, as the Office already did
+    (`scripts/build_ordo_older.py`, which lists the few days settled by the
+    rubrics against it). 341 days of 2024-2030 had another Mass: simples
+    won over the weekday, abolished octaves and vigils were still kept, the
+    Holy Name was missing, saints sat on Sundays of November, and the week of
+    the season was one ahead from 13 January to 16 February 2030.
+    The 1955 Office keeps the Seven Sorrows on the Friday of Passion week again
+    (`scripts/office_qa/seven_sorrows_1955.py`): only the 1960 code made it a
+    commemoration.
+17. **FIXED (January 2027)** — ordo_pre1955: the same, 219 days: the octaves of
+    the saints, doubles against the greater ferias, moved feasts.
+    `SameDayTest` checks in all three calendars that the Mass and the Office
+    keep the same day. Three vigils in Advent (St Andrew 2027, St Thomas 2027
+    and 2029, before 1955) differ on purpose: the Office is of the feria, the
+    Mass of the vigil.
 18. [wrong-content] **The pre-1955 "<key>o" overlay is a blanket
     heuristic** (ContentStore, both platforms): it layers DO's Tridentine
     "o" files over Divino-Afflatu offices that never use them — 12-08
@@ -330,13 +330,23 @@ missing. Both platforms; `OfficeAuditFixesTest` pins each on a day that showed i
     Munda cor meum + the Gospel dialogue absent from the printed Ordinary;
     Kyrie lacks priest/server alternation marks; preface season defaults
     are coarse (the Christmastide flag runs to Candlemas, so late-January
-    ferias keep the Nativity preface; an "Advent preface" is offered though
-    the 1962 Missale assigns the common preface in Advent — authenticity
-    to be decided); green Sundays' formularies inherit to their ferias
-    with gloria=true and the Trinity preface, where a repeated feria takes
-    neither; preces omitted slightly too broadly on the Missal side;
+    ferias keep the Nativity preface); **settled:** Advent has no preface of
+    its own in 1962 (Rubricae generales 1960, nn. 482-498): the Trinity on its
+    Sundays, the common one on weekdays, and Corpus Christi the common one; preces omitted slightly too broadly on the Missal side;
     j/i orthography mixed across texts (Iesus/Jesus); the St Catherine
     confession-guide step count differs from its phase list.
+
+26. [gap] Left from the check of every Mass of 2024-2030 in the three books and
+    of 1962 to 2050 (January 2027):
+    - before 1955, the last Gospel of a commemorated Sunday, feria or vigil
+      (186 days of the seven years) is not shown: the prologue of St John is;
+    - the second prayers (item 19) in every book;
+    - before 1955, the Mass of an impeded Sunday "resumed" in the week is given
+      only where the calendar itself has it (8 January 2024 and 2029);
+    - before 1955: the Creed on the Friday after the octave of the Ascension,
+      St Damasus' preface in Advent and the Lauda Sion on the Sunday within the
+      octave of Corpus Christi are not settled;
+    - the calendars of 1955 and before 1955 end in 2030.
 
 ## Deliberately out of scope (design decisions, unchanged)
 - Antiphon doubling display (pre-1960 incipit-only before canticles).

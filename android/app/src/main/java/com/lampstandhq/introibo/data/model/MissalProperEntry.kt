@@ -218,7 +218,7 @@ data class MissalProperEntry(
                 "Requiem", "Defunctorum" -> "requiem"
                 "Cord", "CordJesu", "Cordis" -> "sacred-heart"
                 "Regis", "ChristiRegis", "Rex" -> "christ-king"
-                "Communis", "Common", "" -> null
+                "Communis", "Common" -> "common"
                 else -> null
             }
         }

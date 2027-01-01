@@ -13,6 +13,9 @@ garbled translation. Run with --show-missed to list omissions.
 
 Run:  python3 scripts/translate_ordo_names_es.py [--show-missed]
       python3 scripts/sync_spanish_assets.py         # then sync
+
+OUT OF DATE: the finished table has since been corrected and added to by hand;
+running this would overwrite it. Add new names to the table itself.
 """
 import json
 import re

@@ -90,9 +90,9 @@ object MassPlan {
         if (d.requiem) return false
         if (d.proper.color == "violet") return false
         if ((d.ordo?.name ?: "").contains("Vigilia", ignoreCase = true)) return false
-        if (d.rite != MissalRite.RITE_1962) return gloriaBefore1960(d)
-        // 1960: every feast says the Glória, whatever its class.
+        // Every feast says the Glória, whatever its class.
         if (d.sanctoral) return true
+        if (d.rite != MissalRite.RITE_1962) return gloriaBefore1960(d)
         val t = d.temporal
         if (t.startsWith("adv") || t.startsWith("quad")) return false
         if (t.startsWith("pasc")) return true
@@ -101,10 +101,9 @@ object MassPlan {
     }
 
     /**
-     * The older rites: the data's rule, else the season (Paschaltide,
-     * Christmastide), the Sundays outside the penitential seasons, and the
-     * I-class days. (Their ordos still name as winners simple feasts DO only
-     * commemorates, so "every feast" would over-reach there.)
+     * The days of the season in the older rites: Paschaltide and
+     * Christmastide, the Sundays outside the penitential seasons, and the
+     * I-class days.
      */
     private fun gloriaBefore1960(d: Day): Boolean {
         val season = d.ctx.season
@@ -118,9 +117,36 @@ object MassPlan {
         return d.proper.rank == 1
     }
 
-    /** The Credo (DO Credo; 1960 Rubricæ generales n. 471 for the 1962 rite). */
+    /**
+     * An octave kept before 1955 whose feast has the Creed: the octave gives
+     * the Creed to every Mass said within it but a feria's or a vigil's, and
+     * its preface to those without one of their own (O'Connell, The
+     * Celebration of Mass, 1940, pp. 199–204).
+     */
+    private class Octave(val privileged: Boolean, val preface: String?)
+
+    private fun octaveBefore1955(d: Day): Octave? {
+        if (d.rite != MissalRite.PRE_1955) return null
+        val t = d.temporal
+        val day = d.ctx.date.monthValue * 100 + d.ctx.date.dayOfMonth
+        fun within(first: String, last: String) = t.length == first.length && t >= first && t <= last
+        return when {
+            day in 106..113 -> Octave(true, "epiphany")
+            within("pasc5-4", "pasc6-4") -> Octave(true, "ascension")
+            within("pent01-4", "pent02-4") -> Octave(true, "nativity")
+            within("pent02-5", "pent03-5") -> Octave(true, "sacred-heart")
+            within("pasc2-3", "pasc3-3") -> Octave(false, "joseph")
+            day in 629..706 -> Octave(false, "apostles")
+            day in 815..822 || day in 1208..1215 -> Octave(false, "bvm")
+            day in 1101..1108 -> Octave(false, null)
+            else -> null
+        }
+    }
+
+    /** The Credo (DO Credo; 1960 Rubricæ generales nn. 475–476 for the 1962 rite). */
     fun credo(d: Day): Boolean {
         if (d.triduum != Triduum.NONE) return false
+        if (octaveBefore1955(d) != null && !d.requiem && !isFeriaOrVigil(d)) return true
         d.proper.credoOverride?.let { return it }
         if (d.ctx.isSunday) return true
         if (d.requiem) return false
@@ -145,6 +171,14 @@ object MassPlan {
         return false
     }
 
+    /** A Mass of simple rite even within an octave: a feria's, a vigil's. */
+    private fun isFeriaOrVigil(d: Day): Boolean {
+        val name = d.ordo?.name ?: d.proper.title
+        if (name.contains("Vigilia", ignoreCase = true)) return true
+        return !d.sanctoral && !name.contains("infra octav", ignoreCase = true) &&
+            (name.startsWith("Feria") || name.startsWith("Sabbato"))
+    }
+
     private fun isApostleOrEvangelistNatalis(p: MassProper, rite: MissalRite): Boolean {
         val o = p.title.lowercase()
         // 1960: the Conversion and Commemoration of St Paul and the
@@ -158,12 +192,12 @@ object MassPlan {
 
     private fun isPope(p: MassProper): Boolean {
         val o = p.title.lowercase()
-        return (o.contains("papæ") || o.contains("pontific")) && !o.contains("petri") && !o.contains("apostol")
+        return (o.contains("papæ") || o.contains("pontific")) && !o.contains("apostol")
     }
 
     private fun isDoctor(p: MassProper): Boolean {
         val o = p.title.lowercase()
-        return listOf("doctoris", "doctorum", "doctores").any { o.contains(it) }
+        return listOf("doctoris", "doctorum", "doctores", "eccles. doct.").any { o.contains(it) }
     }
 
     // ---- Preface --------------------------------------------------------------
@@ -171,7 +205,7 @@ object MassPlan {
     fun prefaceSlug(d: Day): String {
         var explicit = d.proper.preface
         // The Common of Supreme Pontiffs' preface of the Apostles yields to
-        // the preface of Advent, Lent and Paschaltide (DO: 12-11, 04-22, 04-26, 1955: 03-12).
+        // the season's in Advent, Lent and Paschaltide (DO: 12-11, 04-22, 04-26, 1955: 03-12).
         if (explicit == "apostles" && isPope(d.proper) && d.ctx.season in setOf(
                 LiturgicalSeason.ADVENT, LiturgicalSeason.LENT, LiturgicalSeason.PASSION,
                 LiturgicalSeason.EASTER, LiturgicalSeason.PENTECOST)
@@ -180,15 +214,28 @@ object MassPlan {
         return if (ContentStore.missal.any { it.slug == wanted }) wanted else "preface"
     }
 
-    /** The preface of a Mass that has none of its own. */
+    /**
+     * The preface of a Mass that has none of its own: the octave's (before
+     * 1955), the season's, on the other Sundays the Trinity's, else the
+     * common one (1960 Rubricæ generales nn. 482–498). Advent has none: its
+     * own preface is a later concession to some places.
+     */
     fun seasonalPreface(d: Day): String {
         val t = d.temporal
         val date = d.ctx.date
+        octaveBefore1955(d)?.let { octave ->
+            // A Sunday yields only to the privileged octaves, and Our Lady's
+            // preface is not said in a Mass of the season of Advent.
+            val allowed = if (d.ctx.isSunday) octave.privileged
+                else d.sanctoral || d.ctx.season != LiturgicalSeason.ADVENT
+            if (allowed && octave.preface != null) return "preface-${octave.preface}"
+        }
+        val ofSunday = if (d.ctx.isSunday) "preface-trinity" else "preface"
         return when (d.ctx.season) {
-            LiturgicalSeason.ADVENT -> "preface-advent"
+            LiturgicalSeason.ADVENT -> ofSunday
             LiturgicalSeason.CHRISTMAS ->
                 if (date.monthValue == 1 && date.dayOfMonth >= 6) "preface-epiphany" else "preface-nativity"
-            LiturgicalSeason.SEPTUAGESIMA -> "preface"
+            LiturgicalSeason.SEPTUAGESIMA -> ofSunday
             LiturgicalSeason.LENT -> "preface-lent"
             LiturgicalSeason.PASSION -> "preface-cross"
             LiturgicalSeason.EASTER, LiturgicalSeason.PENTECOST -> when {
@@ -196,7 +243,7 @@ object MassPlan {
                 isAscensiontide(t) -> "preface-ascension"
                 else -> "preface-easter"
             }
-            LiturgicalSeason.PER_ANNUM -> "preface"
+            LiturgicalSeason.PER_ANNUM -> ofSunday
         }
     }
 

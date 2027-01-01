@@ -8,6 +8,9 @@ handle are OMITTED (the UI falls back to the Latin), so we never display a
 garbled translation.
 
 Run:  python3 scripts/translate_ordo_names.py [--show-missed] [--show-sample]
+
+OUT OF DATE: the finished table has since been corrected and added to by hand;
+running this would overwrite it. Add new names to the table itself.
 """
 import json, re, sys
 from pathlib import Path

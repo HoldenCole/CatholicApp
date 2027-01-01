@@ -63,6 +63,19 @@ is part of 1.5.
   colour (the Precious Blood, the Beheading of St. John, the Vigil of the
   Assumption, Maundy Thursday and others). The 8th of January is no longer
   marked as an octave.
+- **The older calendars (1955 and before 1955)** give the Mass and the Office
+  the same day. The Mass had the wrong day on 341 days in 1955 and on 219
+  before 1955 (2024 to 2030): saints over the weekday, lost or abolished
+  octaves and vigils, saints on Sundays of November, moved feasts. The 1955
+  Office keeps the Seven Sorrows on the Friday of Passion week.
+- **Every Mass was checked against Divinum Officium**, in all three calendars.
+  In 1962: no Advent preface (the Trinity on Sundays, the common preface on
+  weekdays), the common preface at Corpus Christi, the weekday's own Mass on
+  the Friday of Passion week, the Sunday's Mass on Wednesdays in the second
+  week after the octave of Easter (St. Joseph's was shown) and on weekdays of
+  the sixteenth week after Pentecost (an Ember Mass was shown), the Alleluia
+  for saints kept in Eastertide, the Prayer over the People on two days of
+  Lent, and six days between 2033 and 2050 that had another Mass.
 - **Epistle and Gospel references** filled in for 386 Masses.
 - **Advent** began a week late in years when Christmas falls on a Sunday
   (2033, 2039, 2044, 2050).

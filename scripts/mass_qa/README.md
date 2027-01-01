@@ -40,10 +40,16 @@ day by day, for a liturgical year.
    English one (`--version 1955`), and is idempotent. `do_formulary.py` reads
    a formulary out of a rendered day.
 
+6. `fix_older_masses.py EV_DIR` adds the Masses and chants only the 1955 and
+   pre-1955 books have, and the repairs found by the comparison of 2024-2030 in
+   all three books. It needs renders of the days it names (`EV_DIR/<version>_<lang>/`,
+   written by `do_missa.py --out`) and is idempotent. The calendars themselves
+   are built by `scripts/build_ordo_older.py`.
+
 Categories: structural (psalm42, versiculi, aufer, introit_gp, gloria, credo,
 preface, communicantes, hanc, lavabo_gp, agnus_req, qui_dixisti, dismissal,
 blessing, last_gospel, leonine), chant shape, Ember lessons, commemorations,
 and `text_*` (word-sequence similarity < 0.80 per proper). Some differences are
 deliberate (see the comments in `MassPlan`); DO also uses a few prefaces
 the 1962 Missal does not have (Advent, Dedication, St John Baptist,
-Blessed Sacrament).
+Blessed Sacrament): see nn. 482-498 of the 1960 rubrics.

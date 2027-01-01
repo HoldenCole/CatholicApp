@@ -56,6 +56,29 @@ if ($mode eq 'rules') {
     $out{$iso} = \%ent;
     $t += 86400;
   }
+} elsif ($mode eq 'mass') {
+  # DO's own choice of Mass for every date (missa.pl): the winning file and its
+  # rank, the commune, and every commemoration. Its texts are in www/missa.
+  $Bin = $FindBin::Bin = "$DO/web/cgi-bin/missa"; $datafolder = "$DO/web/www/missa"; $missa = 1; $missanumber = 1; $hora = '';
+  require "$DO/web/cgi-bin/horas/horascommon.pl";
+  require "$DO/web/cgi-bin/DivinumOfficium/dialogcommon.pl";
+  require "$DO/web/cgi-bin/DivinumOfficium/setup.pl";
+  require "$DO/web/cgi-bin/DivinumOfficium/Main.pm";
+  use DivinumOfficium::Directorium qw(get_from_directorium transfered);
+  use DivinumOfficium::Date qw(getweek geteaster nextday prevnext leapyear get_sday day_of_week monthday);
+  our $dioecesis = 'Generale'; our $testmode = ''; our $column = 1; our $buildscript = ''; our $expand = 'all';
+  my ($start, $end) = @ARGV;
+  my ($y, $m, $d) = split('-', $start); my ($ey, $em, $ed) = split('-', $end);
+  my $t = POSIX::mktime(0, 0, 12, $d, $m - 1, $y - 1900); my $te = POSIX::mktime(0, 0, 12, $ed, $em - 1, $ey - 1900);
+  while ($t <= $te) {
+    my @lt = localtime($t); my $ds = sprintf("%d-%d-%d", $lt[4] + 1, $lt[3], $lt[5] + 1900); my $iso = sprintf("%04d-%02d-%02d", $lt[5] + 1900, $lt[4] + 1, $lt[3]);
+    $votive = 'Hodie'; $commemoratio = ''; $commune = ''; $communetype = ''; $transfervigil = '';
+    eval { precedence($ds); };
+    $out{$iso} = $@ ? { error => "$@" } : { winner => $winner, rank => $rank + 0, line => $winner{Rank}, officium => $winner{Officium},
+      week => $dayname[0], title => $dayname[1], second => $dayname[2], commune => $commune, communetype => $communetype,
+      commemoratio => $commemoratio, commemoentries => [@commemoentries], tname => $tname, sname => $sname, tempora => $trank[0], sancti => $srank[0], rule => $rule };
+    $t += 86400;
+  }
 } elsif ($mode eq 'commune') {
   opendir(my $dh, "$datafolder/Latin/Commune"); my @files = grep { /\.txt$/ } readdir($dh); closedir($dh);
   for my $f (sort @files) {

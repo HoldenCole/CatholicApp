@@ -76,7 +76,8 @@ class OrdoColourTest {
     fun penitentialDays() {
         colour("rose", *all) { it.key == "adv3-0" || it.key == "quad4-0" }
         colour("black", *all) { it.key == "quad6-5" || it.key == "11-02" }
-        colour("violet", *all) { !it.sanctoral && it.key.startsWith("093-") }
+        // Before 1955 a saint's double has each September Ember day of these years.
+        colour("violet", "1962", "1955") { !it.sanctoral && it.key.startsWith("093-") }
         colour("violet", *all) { it.sanctoral && it.name.startsWith("In Vigilia") && "Epiphani" !in it.name }
         colour("violet", *all) { !it.sanctoral && it.key.startsWith("adv") && it.key != "adv3-0" }
     }

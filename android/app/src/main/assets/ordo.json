@@ -24178,7 +24178,7 @@
     "commemoration": "epi1-0"
   },
   "2030-01-07": {
-    "temporal": "epi1-1",
+    "temporal": "nat13",
     "sanctoral": "01-07",
     "winner": "sanctoral",
     "winnerKey": "01-07",
@@ -24189,7 +24189,7 @@
     "commemoration": null
   },
   "2030-01-08": {
-    "temporal": "epi1-2",
+    "temporal": "nat14",
     "sanctoral": "01-08",
     "winner": "sanctoral",
     "winnerKey": "01-08",
@@ -24200,7 +24200,7 @@
     "commemoration": null
   },
   "2030-01-09": {
-    "temporal": "epi1-3",
+    "temporal": "nat15",
     "sanctoral": "01-09",
     "winner": "sanctoral",
     "winnerKey": "01-09",
@@ -24211,7 +24211,7 @@
     "commemoration": null
   },
   "2030-01-10": {
-    "temporal": "epi1-4",
+    "temporal": "nat16",
     "sanctoral": "01-10",
     "winner": "sanctoral",
     "winnerKey": "01-10",
@@ -24222,7 +24222,7 @@
     "commemoration": null
   },
   "2030-01-11": {
-    "temporal": "epi1-5",
+    "temporal": "nat17",
     "sanctoral": "01-11",
     "winner": "sanctoral",
     "winnerKey": "01-11",
@@ -24233,7 +24233,7 @@
     "commemoration": null
   },
   "2030-01-12": {
-    "temporal": "epi1-6",
+    "temporal": "nat18",
     "sanctoral": "01-12",
     "winner": "sanctoral",
     "winnerKey": "01-12",
@@ -40161,12 +40161,12 @@
     "commemoration": "12-29"
   },
   "2033-12-30": {
-    "temporal": "nat1-0",
+    "temporal": "nat30",
     "sanctoral": "12-30",
     "winner": "temporal",
-    "winnerKey": "nat1-0",
+    "winnerKey": "nat30",
     "rank": 5.0,
-    "name": "Dominica Infra Octavam Nativitatis",
+    "name": "Diei VI infra Octavam Nativitatis",
     "color": "white",
     "season": "christmas",
     "commemoration": null
@@ -48279,7 +48279,7 @@
     "commemoration": "epi1-0"
   },
   "2036-01-07": {
-    "temporal": "epi1-1",
+    "temporal": "nat13",
     "sanctoral": "01-07",
     "winner": "sanctoral",
     "winnerKey": "01-07",
@@ -48290,7 +48290,7 @@
     "commemoration": null
   },
   "2036-01-08": {
-    "temporal": "epi1-2",
+    "temporal": "nat14",
     "sanctoral": "01-08",
     "winner": "sanctoral",
     "winnerKey": "01-08",
@@ -48301,7 +48301,7 @@
     "commemoration": null
   },
   "2036-01-09": {
-    "temporal": "epi1-3",
+    "temporal": "nat15",
     "sanctoral": "01-09",
     "winner": "sanctoral",
     "winnerKey": "01-09",
@@ -48312,7 +48312,7 @@
     "commemoration": null
   },
   "2036-01-10": {
-    "temporal": "epi1-4",
+    "temporal": "nat16",
     "sanctoral": "01-10",
     "winner": "sanctoral",
     "winnerKey": "01-10",
@@ -48323,7 +48323,7 @@
     "commemoration": null
   },
   "2036-01-11": {
-    "temporal": "epi1-5",
+    "temporal": "nat17",
     "sanctoral": "01-11",
     "winner": "sanctoral",
     "winnerKey": "01-11",
@@ -48334,7 +48334,7 @@
     "commemoration": null
   },
   "2036-01-12": {
-    "temporal": "epi1-6",
+    "temporal": "nat18",
     "sanctoral": "01-12",
     "winner": "sanctoral",
     "winnerKey": "01-12",
@@ -57599,7 +57599,7 @@
     "temporal": "pasc1-1",
     "sanctoral": "05-03",
     "winner": "sanctoral",
-    "winnerKey": "05-03",
+    "winnerKey": "05-01",
     "rank": 6.0,
     "name": "S. Joseph Opificis",
     "color": "white",
@@ -58159,11 +58159,11 @@
   "2038-06-23": {
     "temporal": "pent01-3",
     "sanctoral": "06-23",
-    "winner": "sanctoral",
-    "winnerKey": "06-23",
-    "rank": 5.0,
-    "name": "In Vigilia S. Joannis Baptistæ",
-    "color": "violet",
+    "winner": "temporal",
+    "winnerKey": "pent01-3",
+    "rank": 1.0,
+    "name": "Feria Quarta infra Hebdomadam I post Octavam Pentecostes",
+    "color": "green",
     "season": "ordinary",
     "commemoration": null
   },
@@ -64262,12 +64262,12 @@
     "commemoration": "12-29"
   },
   "2039-12-30": {
-    "temporal": "nat1-0",
+    "temporal": "nat30",
     "sanctoral": "12-30",
     "winner": "temporal",
-    "winnerKey": "nat1-0",
+    "winnerKey": "nat30",
     "rank": 5.0,
-    "name": "Dominica Infra Octavam Nativitatis",
+    "name": "Diei VI infra Octavam Nativitatis",
     "color": "white",
     "season": "christmas",
     "commemoration": null
@@ -68376,7 +68376,7 @@
     "commemoration": "epi1-0"
   },
   "2041-01-07": {
-    "temporal": "epi1-1",
+    "temporal": "nat13",
     "sanctoral": "01-07",
     "winner": "sanctoral",
     "winnerKey": "01-07",
@@ -68387,7 +68387,7 @@
     "commemoration": null
   },
   "2041-01-08": {
-    "temporal": "epi1-2",
+    "temporal": "nat14",
     "sanctoral": "01-08",
     "winner": "sanctoral",
     "winnerKey": "01-08",
@@ -68398,7 +68398,7 @@
     "commemoration": null
   },
   "2041-01-09": {
-    "temporal": "epi1-3",
+    "temporal": "nat15",
     "sanctoral": "01-09",
     "winner": "sanctoral",
     "winnerKey": "01-09",
@@ -68409,7 +68409,7 @@
     "commemoration": null
   },
   "2041-01-10": {
-    "temporal": "epi1-4",
+    "temporal": "nat16",
     "sanctoral": "01-10",
     "winner": "sanctoral",
     "winnerKey": "01-10",
@@ -68420,7 +68420,7 @@
     "commemoration": null
   },
   "2041-01-11": {
-    "temporal": "epi1-5",
+    "temporal": "nat17",
     "sanctoral": "01-11",
     "winner": "sanctoral",
     "winnerKey": "01-11",
@@ -68431,7 +68431,7 @@
     "commemoration": null
   },
   "2041-01-12": {
-    "temporal": "epi1-6",
+    "temporal": "nat18",
     "sanctoral": "01-12",
     "winner": "sanctoral",
     "winnerKey": "01-12",
@@ -84359,12 +84359,12 @@
     "commemoration": "12-29"
   },
   "2044-12-30": {
-    "temporal": "nat1-0",
+    "temporal": "nat30",
     "sanctoral": "12-30",
     "winner": "temporal",
-    "winnerKey": "nat1-0",
+    "winnerKey": "nat30",
     "rank": 5.0,
-    "name": "Dominica Infra Octavam Nativitatis",
+    "name": "Diei VI infra Octavam Nativitatis",
     "color": "white",
     "season": "christmas",
     "commemoration": null
@@ -92477,7 +92477,7 @@
     "commemoration": "epi1-0"
   },
   "2047-01-07": {
-    "temporal": "epi1-1",
+    "temporal": "nat13",
     "sanctoral": "01-07",
     "winner": "sanctoral",
     "winnerKey": "01-07",
@@ -92488,7 +92488,7 @@
     "commemoration": null
   },
   "2047-01-08": {
-    "temporal": "epi1-2",
+    "temporal": "nat14",
     "sanctoral": "01-08",
     "winner": "sanctoral",
     "winnerKey": "01-08",
@@ -92499,7 +92499,7 @@
     "commemoration": null
   },
   "2047-01-09": {
-    "temporal": "epi1-3",
+    "temporal": "nat15",
     "sanctoral": "01-09",
     "winner": "sanctoral",
     "winnerKey": "01-09",
@@ -92510,7 +92510,7 @@
     "commemoration": null
   },
   "2047-01-10": {
-    "temporal": "epi1-4",
+    "temporal": "nat16",
     "sanctoral": "01-10",
     "winner": "sanctoral",
     "winnerKey": "01-10",
@@ -92521,7 +92521,7 @@
     "commemoration": null
   },
   "2047-01-11": {
-    "temporal": "epi1-5",
+    "temporal": "nat17",
     "sanctoral": "01-11",
     "winner": "sanctoral",
     "winnerKey": "01-11",
@@ -92532,7 +92532,7 @@
     "commemoration": null
   },
   "2047-01-12": {
-    "temporal": "epi1-6",
+    "temporal": "nat18",
     "sanctoral": "01-12",
     "winner": "sanctoral",
     "winnerKey": "01-12",
@@ -108460,12 +108460,12 @@
     "commemoration": "12-29"
   },
   "2050-12-30": {
-    "temporal": "nat1-0",
+    "temporal": "nat30",
     "sanctoral": "12-30",
     "winner": "temporal",
-    "winnerKey": "nat1-0",
+    "winnerKey": "nat30",
     "rank": 5.0,
-    "name": "Dominica Infra Octavam Nativitatis",
+    "name": "Diei VI infra Octavam Nativitatis",
     "color": "white",
     "season": "christmas",
     "commemoration": null
