@@ -78,6 +78,9 @@ final class ContentStore {
         officeLessonsData = v
         return v
     }
+    /// The Gospel of a Mass of the Missal by its key ("pent16-0", "02-22"), its heading on the first line.
+    func massGospel(_ key: String) -> ProperText? { (missalTempora[key] ?? missalSanctoral[key])?.evangelium }
+
     /// The commemorations and other second prayers of the Mass, loaded with the first Mass shown.
     @ObservationIgnored private var massCommemorationsData: MassCommemorations?
     func massCommemorations() -> MassCommemorations {

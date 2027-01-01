@@ -19,6 +19,7 @@ import com.lampstandhq.introibo.data.model.MissalSection
 import com.lampstandhq.introibo.data.model.OrdoEntry
 import com.lampstandhq.introibo.data.model.MysterySetData
 import com.lampstandhq.introibo.data.model.Prayer
+import com.lampstandhq.introibo.data.model.ProperText
 import com.lampstandhq.introibo.data.model.ReferenceEntry
 import com.lampstandhq.introibo.data.model.RosaryPrayer
 import com.lampstandhq.introibo.data.model.Saint
@@ -221,6 +222,9 @@ object ContentStore {
     private var officeLessonsESData: List<String?>? = null
     private fun officeLessonsES(): List<String?> =
         officeLessonsESData ?: (loadOverlay<List<String?>>("office_lessons") ?: emptyList()).also { officeLessonsESData = it }
+    /** The Gospel of a Mass of the Missal by its key ("pent16-0", "02-22"), its heading on the first line. */
+    internal fun massGospel(key: String): ProperText? = (missalTempora[key] ?: missalSanctoral[key])?.evangelium
+
     /** The commemorations and other second prayers of the Mass, loaded with the first Mass shown. */
     private var massCommemorationsData: MassCommemorations? = null
     internal fun massCommemorations(): MassCommemorations = massCommemorationsData ?: run {

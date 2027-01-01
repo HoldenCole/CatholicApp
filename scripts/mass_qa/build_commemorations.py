@@ -20,6 +20,10 @@ Format of a day: the ids in order, separated by blanks. Signs before an id:
      St Paul, n. 110; the Propagation of the Faith, n. 453)
   |  an alternative to the prayer before it ("vel")
   ?  the prayer is at the priest's choice ("ad libitum"); this one is an example
+
+"last_gospels" (before 1955): the days whose last Gospel is not St John's, with
+the id of the commemoration it belongs to and the Mass it stands in (see
+last_gospels.py).
 """
 import datetime, functools, json, os, re, sys, unicodedata
 from collections import Counter, OrderedDict, defaultdict
@@ -28,7 +32,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 sys.path.insert(0, HERE)
 from commemoration_names import NAMES  # noqa: E402
-from commemoration_texts import FILL, LATIN_LEFT, LATIN_SLIPS, OF_ONE, SLIPS, TEXTS  # noqa: E402
+from commemoration_texts import FILL, LATIN_LEFT, LATIN_SLIPS, MARTHA, OF_ONE, SLIPS, TEXTS  # noqa: E402
+from last_gospels import last_gospels  # noqa: E402
 
 A, I = os.path.join(ROOT, "android/app/src/main/assets"), os.path.join(ROOT, "Introibo/Resources")
 RITES = ("1962", "1955", "pre1955")
@@ -143,8 +148,9 @@ def agree(text, lang, name):
     return text
 
 
-MAIN = {n: load_asset(n) for n in ("missal_tempora.json", "missal_sanctoral.json", "missal_propers_es.json", "missal_propers_fr.json")}
-T, S, ES, FR = MAIN.values()
+MAIN = {n: load_asset(n) for n in ("missal_tempora.json", "missal_sanctoral.json", "missal_propers_es.json", "missal_propers_fr.json",
+                                   "missal_readings_es.json", "missal_readings_fr.json")}
+T, S, ES, FR, READ_ES, READ_FR = MAIN.values()
 
 
 def first_prayer(text, lang):
@@ -228,6 +234,72 @@ def repair_main():
                     box[field] = cut
 
 
+EVANGELISTS = {"Matth": ("Matthǽum", "Matthew", "San Mateo", "saint Matthieu"), "Marc": ("Marcum", "Mark", "San Marcos", "saint Marc"),
+               "Luc": ("Lucam", "Luke", "San Lucas", "saint Luc"), "Jo": ("Joánnem", "John", "San Juan", "saint Jean")}
+OPENINGS = {False: ("Sequéntia + sancti Evangélii secúndum ", "Continuation + of the Holy Gospel according to ", "Continuación + del santo Evangelio según ", "Suite + du saint Évangile selon "),
+            True: ("Inítium + sancti Evangélii secúndum ", "Beginning + of the Holy Gospel according to ", "Comienzo + del santo Evangelio según ", "Commencement + du saint Évangile selon ")}
+
+
+def repair_gospels():
+    """The Gospels' headings, which had misprints, missing accents and English
+    ones without the Evangelist's name; their references; St Martha's Gospel,
+    whose Latin had no accents."""
+    for data in (T, S):
+        for key, e in data.items():
+            g = e.get("evangelium")
+            if not isinstance(g, dict):
+                continue
+            for a, b in BOOKS:
+                g["ref"] = re.sub(a, b, g["ref"])
+            g["lat"] = g["lat"].replace("In illo tempore:", "In illo témpore:")
+            m = re.match(r"^(Sequ[eé]ntia|In[ií]tium|Lectio)\b.*sec[uú]ndum (Matth|Marc|Luc|Jo)", g["lat"])
+            if not m:
+                continue  # the Passions
+            lines = [a + b for a, b in zip(OPENINGS[m.group(1).startswith("In")], EVANGELISTS[m.group(2)])]
+            for box, field, line in ((g, "lat", lines[0]), (g, "eng", lines[1]), (READ_ES.get(key, {}), "evangelium", lines[2]), (READ_FR.get(key, {}), "evangelium", lines[3])):
+                if box.get(field):
+                    first, _, rest = box[field].partition("\n")
+                    box[field] = line + "\n" + (rest if re.search(GOSPEL_HEADING, first) else box[field])
+    for key in ("07-29", "08-15t"):
+        g = S[key]["evangelium"]
+        assert norm(g["lat"].split("\n", 1)[1]) == norm(MARTHA), key
+        g["lat"] = g["lat"].split("\n")[0] + "\n" + MARTHA
+        g["eng"] = g["eng"].replace("named Martha welcome Him", "named Martha welcomed Him")
+
+
+# Misprints in the Latin of the Masses, and the words that were still spelled
+# with "i" where all the rest has "j". Whole words only, each one listed.
+MISPRINTS = {"quóies": "quóties", "dispósuii": "dispósuit", "Alleiúja": "Allelúja", "tu iet Episcopi": "tui et Episcopi"}
+WITH_J = """eiúsdem cuius huius iam iuxta maius maióres proiécit iudícia iudícii iúgiter iuménta iuméntum iustus iustítia iustificáre
+iustificatárum Iusti Iustínus Iesus Iesum Iesu Ierúsalem Iericho Ioseph Iacob Iósue eius allelúia Allelúia""".split()
+
+
+def repair_spelling():
+    words = dict(MISPRINTS, **{w: spell_j(w) for w in WITH_J if spell_j(w) != w})
+    pattern = re.compile(r"(?<!\w)(" + "|".join(map(re.escape, words)) + r")(?!\w)")
+
+    def walk(x):
+        if isinstance(x, dict):
+            for k, v in x.items():
+                if k == "lat" and isinstance(v, str):
+                    x[k] = pattern.sub(lambda m: words[m.group(1)], v)
+                else:
+                    walk(v)
+        elif isinstance(x, list):
+            for v in x:
+                walk(v)
+    for data in (T, S):
+        walk(data)
+        for e in data.values():
+            if isinstance(e.get("officium"), str):
+                e["officium"] = e["officium"].replace("Quadrageismæ", "Quadragesimæ")
+
+
+GOSPEL_HEADING = r"(?i)evang|gospel|évangile"
+# References in one form; the vigil of SS. Peter and Paul had "21:15-10".
+BOOKS = ((r"^(Joh|Joannes|Ioannes)\b", "Joann"), (r"^Luc\.", "Luc"), (r"^Joann 21:15-10$", "Joann 21:15-19"))
+
+
 PER = {"lat": "Per Dóminum nostrum Jesum Christum, Fílium tuum: qui tecum vivit et regnat in unitáte Spíritus Sancti, Deus, per ómnia sǽcula sæculórum. Amen.",
        "eng": "Through our Lord Jesus Christ, Thy Son, Who liveth and reigneth with Thee in the unity of the Holy Ghost, God, world without end. Amen.",
        "es": "Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo, Dios, por todos los siglos de los siglos. Amén.",
@@ -280,6 +352,8 @@ SECOND = {}
 AGREED = set()
 ENDED = []
 repair_main()
+repair_gospels()
+repair_spelling()
 add_endings()
 fill()
 KNOWN = defaultdict(lambda: defaultdict(Counter))  # norm(Latin body) -> {lat, eng, es, fr} -> texts
@@ -402,7 +476,7 @@ LAST = {}     # (rite, name) -> id: the latest set of that name
 APP_NAMES = {l: read(f"ordo_names_{l}.json") for l in ("en", "es", "fr")}
 NAME = {}
 for k in APP_NAMES["en"]:
-    NAME.setdefault(norm(k), (k, APP_NAMES["en"][k], APP_NAMES["es"].get(k), APP_NAMES["fr"].get(k)))
+    NAME.setdefault(norm(k), (k.replace("Quadrageismæ", "Quadragesimæ").replace("D.N.J.C", "D.N.J.C."), APP_NAMES["en"][k], APP_NAMES["es"].get(k), APP_NAMES["fr"].get(k)))
 for hs, *four in NAMES:
     own = NAME.get(norm(four[0]), tuple(four))
     for h in hs + [four[0]]:
@@ -508,7 +582,10 @@ def read_days(base):
                 sign = "|" if h.startswith("|") else "?" if "ad libitum" in h else ""
                 h = h.lstrip("|")
                 if h == "Pro rogationibus":
+                    when = datetime.date.fromisoformat(date)
                     h = "@litanies" if "04-25" <= date[5:] <= "04-27" else "@rogations"
+                    if h == "@rogations" and (when - easter(when.year)).days not in (36, 37, 38):
+                        continue  # St Mark transferred: the Litanies are not transferred with him
                 if (rite, date, h) in IGNORE:
                     continue
                 texts = {}
@@ -678,6 +755,10 @@ def correct():
     spirit = by_name("pre1955", "Ad Spiritum Sanctum")
     P["2027-09-11"] = [by_name("pre1955", "Ss. Proti et Hyacinthi Martyrum"), spirit]
     P["2028-09-09"] = [by_name("pre1955", "S. Gorgonii Martyris"), spirit]
+    # The vigil of the Immaculate Conception is anticipated when 7 December is a Sunday.
+    vigil = by_name("pre1955", "In Vigilia Conceptionis Immaculatæ")
+    P["2025-12-07"].remove(vigil)
+    P["2025-12-06"].append(vigil)
     # The vigil of All Saints, anticipated on Saturday, has the prayers of its own day.
     P["2027-10-30"] = [spirit, by_name("pre1955", "Contra persecutores Ecclesiæ"), "|" + by_name("pre1955", "Pro papa")]
 
@@ -783,6 +864,9 @@ if __name__ == "__main__":
         en["prayers"][i] = e
     for r in RITES:
         en["days"][r] = OrderedDict((d, " ".join(v)) for d, v in DAYS[r].items() if v)
+    gospels = last_gospels({d: v.split() for d, v in en["days"]["pre1955"].items()}, lambda i: SETS[i]["name"][0], read("ordo_pre1955.json"), {**T, **S})
+    en["last_gospels"] = OrderedDict((d, f"{i} {key}") for d, (i, key) in gospels.items())
+    print(len(gospels), "days with another last Gospel than St John's before 1955")
     out = {"mass_commemorations.json": en}
     for n, l in ((2, "es"), (3, "fr")):
         out[f"mass_commemorations_{l}.json"] = OrderedDict([

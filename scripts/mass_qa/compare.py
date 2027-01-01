@@ -103,9 +103,10 @@ def do_feat(d):
     f['blessing'] = any(x.startswith('Benedícat vos') for x in alltext)
     lg = None
     for c in cells:
-        if any('sancti Evangélii secúndum' in x or 'Inítium' in x for x in c) and c[0] != 'Evangelium':
-            lg = next((x for x in c if 'secúndum' in x), None)
-    f['last_gospel'] = lg
+        if any(re.search('sancti Evangélii sec[uú]ndum|Inítium', x) for x in c) and c[0] != 'Evangelium':
+            lg = next((x for x in c if re.search('sec[uú]ndum', x)), None)
+            lg_text = next((x for x in c if len(x) > 100 or 'In princípio erat Verbum' in x), '')
+    f['last_gospel'], f['last_gospel_text'] = lg, lg_text if lg else ''
     f['leonine'] = 'Orationes Leonis XIII' in heads
     # proper texts
     f['introit_text'] = ' '.join(x for x in (intr or [])[1:] if not re.match(r'^(Ps|[0-9A-Z][a-z]* ?\d)', x))
@@ -196,6 +197,8 @@ def app_feat(d):
     f['blessing'] = 'Benedíctio' in ords
     lg = [t for t in ords if t.startswith('Últimum')]
     f['last_gospel'] = ords[lg[0]]['lat'][0] if lg else None
+    f['last_gospel_text'] = ords[lg[0]]['lat'][1] if lg else ''
+    f['last_gospel_of'] = lg[0] if lg else None
     f['leonine'] = 'Preces Leonínæ' in ords
     f['introit_text'] = intr['lat']
     f['epistle_text'] = props.get('Léctio', {'lat': ''})['lat']
@@ -270,8 +273,8 @@ if __name__ == '__main__':
         if bool(D['super_populum']) != bool(A['super_populum']) or (D['super_populum'] and sim(D['super_populum'], A['super_populum']) < 0.8):
             out['super_populum'].append(f"{tag}: DO={D['super_populum'][:60]!r} app={A['super_populum'][:60]!r}")
         dlg = D['last_gospel'] or ''; alg = A['last_gospel'] or ''
-        if bool(re.search('[IJ]oánnem', dlg)) != ('Joánnem' in alg):
-            out['last_gospel'].append(f"{tag}: DO={dlg[:70]} app={alg[:70]}")
+        if bool(dlg) != bool(alg) or sim(D['last_gospel_text'][:80], A['last_gospel_text'][:80]) < 0.9:
+            out['last_gospel'].append(f"{tag}: DO={D['last_gospel_text'][:60]!r} app={A['last_gospel_of']}: {A['last_gospel_text'][:60]!r}")
         # chant shape
         dshape = ('T' if D['tract'] else '') + ('S' if D['sequence'] else '') + ('A' if D['alleluia'] else '')
         ashape = ('T' if 'Tractus' in A['chant_labels'] else '') + ('S' if 'Sequéntia' in A['chant_labels'] else '') + ('A' if re.search(r'Allelú[ij]a', A['chant']) else '')

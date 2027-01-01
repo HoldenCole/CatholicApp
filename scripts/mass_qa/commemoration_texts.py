@@ -77,6 +77,11 @@ LATIN_SLIPS = [
     # The Pope's name.
     (r"fámulum tuum Leónem", "fámulum tuum N."),
 ]
+# St Martha's Gospel (and the Assumption's before 1950), with its accents.
+MARTHA = ("In illo témpore: Intrávit Jesus in quoddam castéllum: et múlier quædam, Martha nómine, excépit illum in domum suam: et huic erat soror "
+          "nómine María, quæ étiam sedens secus pedes Dómini, audiébat verbum illíus. Martha autem satagébat circa frequens ministérium: quæ stetit, "
+          "et ait: Dómine, non est tibi curæ, quod soror mea relíquit me solam ministráre? dic ergo illi, ut me ádjuvet. Et respóndens, dixit illi "
+          "Dóminus: Martha, Martha, sollícita es, et turbáris erga plúrima: porro unum est necessárium. María óptimam partem elégit, quæ non auferétur ab ea.")
 # … and in the translations.
 SLIPS = {
     "eng": [("Bartholomeus", "Bartholomew"), ("of the Apostle and Evangelistship", "of the Apostleship"), ("she has ladened", "she has laden"),

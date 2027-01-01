@@ -964,5 +964,20 @@
         "eng_es": "℟. Demos gracias a Dios."
       }
     ]
+  },
+  "ultimum-commemoratio": {
+    "english_es": "El Último Evangelio",
+    "body_es": [
+      {
+        "rubric_es": "En lugar del Prólogo de San Juan, el Evangelio de la Misa conmemorada hoy",
+        "eng_es": "℣. El Señor sea con vosotros. ℟. Y con tu espíritu."
+      },
+      {
+        "eng_es": "℟. Gloria a ti, Señor."
+      },
+      {
+        "eng_es": "℟. Demos gracias a Dios."
+      }
+    ]
   }
 }

@@ -11,6 +11,14 @@ struct MassCommemorations: Decodable {
     /// an id: "&" under one conclusion with the prayer before it, "|" or this one
     /// instead, "?" at the priest's choice.
     var days: [String: [String: String]] = [:]
+    /// Before 1955: date → the id of the commemoration whose Gospel is the last
+    /// one in place of St John's Prologue, and the Mass that has that Gospel.
+    var lastGospels: [String: String] = [:]
+
+    enum CodingKeys: String, CodingKey {
+        case conclusions, prayers, days
+        case lastGospels = "last_gospels"
+    }
 }
 
 /// One commemoration (or other added prayer) with its Collect, Secret and Postcommunion.

@@ -202,7 +202,9 @@ class AssetsDecodeTest {
         }) { it.prayers.keys == seconds.prayers.keys }
         check("missal_propers_fr.json", { decode<Map<String, Map<String, String>>>("missal_propers_fr.json") }) { it.size > 500 }
         check("missal_readings_fr.json", { decode<Map<String, Map<String, String>>>("missal_readings_fr.json") }) { it.size > 500 }
-        check("missal_fr.json", { decode<Map<String, kotlinx.serialization.json.JsonObject>>("missal_fr.json") }) { it.size == 48 }
+        check("missal_fr.json", { decode<Map<String, kotlinx.serialization.json.JsonObject>>("missal_fr.json") }) {
+            it.keys == decode<List<com.lampstandhq.introibo.data.model.MissalSection>>("missal.json").map { s -> s.slug }.toSet()
+        }
         check("canon_variants_fr.json", { decode<Map<String, Map<String, Map<String, String>>>>("canon_variants_fr.json") }) { it.isNotEmpty() }
         for (name in listOf("hours_parts_fr.json", "reference_fr.json", "saints_fr.json", "martyrology_fr.json", "prayers_fr.json", "rosary_prayers_fr.json", "mysteries_fr.json", "stations_fr.json", "confession_examen_fr.json",
             "confession_guides_fr.json", "daily_psalm_fr.json", "hours_fr.json")) {

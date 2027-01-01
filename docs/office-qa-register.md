@@ -354,8 +354,16 @@ missing. Both platforms; `OfficeAuditFixesTest` pins each on a day that showed i
 
 26. [gap] Left from the check of every Mass of 2024-2030 in the three books and
     of 1962 to 2050 (January 2027):
-    - before 1955, the last Gospel of a commemorated Sunday, feria or vigil
-      (186 days of the seven years) is not shown: the prologue of St John is;
+    - **done:** before 1955, the last Gospel is that of the Sunday, greater
+      feria, vigil or feast commemorated (259 days of the seven years), after
+      the Missal's *Additiones et Variationes* IX (`scripts/mass_qa/last_gospels.py`).
+      On 71 days it differs from Divinum Officium on purpose, chiefly because DO
+      reads at the end Gospels that are only fitting to a Saint, not strictly
+      proper, and passes over some vigils and the Friday of Passion Week.
+      Repaired with it: the Rogations commemorated on St Mark transferred (2025,
+      2030); the vigil of the Immaculate Conception on a Sunday (2025, now on the
+      Saturday); English Gospel headings without the Evangelist's name; misprints
+      and mixed i/j in the Latin of the Masses;
     - before 1955, the Office of Trinity Sunday, the Sacred Heart and All Souls
       has some commemorations at Lauds that its rubrics leave out, and the 1955
       Lauds of 20 October 2024 and 2030 lack St John Cantius;

@@ -52,10 +52,12 @@ day by day, for a liturgical year.
    English, Spanish and French) and `commemoration_texts.py` (our own
    translations and corrections). It also gives an ending to the prayers of the
    Masses that had none, and fills the texts without a translation. Idempotent.
+   `last_gospels.py` (used by it) holds the rule of the pre-1955 Missal for the
+   last Gospel, with its Latin, and names the day's Gospel under `last_gospels`.
 
 Categories: structural (psalm42, versiculi, aufer, introit_gp, gloria, credo,
 preface, communicantes, hanc, lavabo_gp, agnus_req, qui_dixisti, dismissal,
-blessing, last_gospel, leonine), chant shape, Ember lessons, second prayers
+blessing, last_gospel (also its text), leonine), chant shape, Ember lessons, second prayers
 (second_prayers_number, _text, _endings),
 and `text_*` (word-sequence similarity < 0.80 per proper). Some differences are
 deliberate (see the comments in `MassPlan`); DO also uses a few prefaces

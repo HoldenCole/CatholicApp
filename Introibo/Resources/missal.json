@@ -1165,6 +1165,27 @@
     ]
   },
   {
+    "slug": "ultimum-commemoratio",
+    "label": "Conclúsio",
+    "title": "Últimum Evangélium",
+    "english": "The Last Gospel",
+    "body": [
+      {
+        "rubric": "In place of the Prologue of St. John, the Gospel of the Mass commemorated today",
+        "lat": "℣. Dóminus vobíscum. ℟. Et cum spíritu tuo.",
+        "eng": "℣. The Lord be with you. ℟. And with thy spirit."
+      },
+      {
+        "lat": "℟. Glória tibi, Dómine.",
+        "eng": "℟. Glory be to Thee, O Lord."
+      },
+      {
+        "lat": "℟. Deo grátias.",
+        "eng": "℟. Thanks be to God."
+      }
+    ]
+  },
+  {
     "slug": "leonine",
     "label": "Preces Leonínæ",
     "title": "Preces Leonínæ",

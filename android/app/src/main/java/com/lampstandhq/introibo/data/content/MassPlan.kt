@@ -390,6 +390,35 @@ object MassPlan {
         return "ultimum"
     }
 
+    /**
+     * Before 1955 the Gospel of a commemorated Sunday, greater weekday or vigil, or of
+     * a commemorated feast that has one strictly its own, is the last one in place of
+     * St John's Prologue (Additiones et Variationes IX; scripts/mass_qa/last_gospels.py).
+     */
+    fun commemoratedLastGospel(d: Day): MissalSection? {
+        if (d.rite != MissalRite.PRE_1955) return null
+        val table = ContentStore.massCommemorations()
+        val (id, mass) = table.lastGospels[d.ctx.date.toString()]?.split(" ")?.takeIf { it.size == 2 } ?: return null
+        val name = table.prayers[id]?.name ?: return null
+        val gospel = ContentStore.massGospel(mass) ?: return null
+        val frame = section("ultimum-commemoratio")?.takeIf { it.body.size == 3 } ?: return null
+        val (greeting, answer, thanks) = frame.body
+        fun opening(t: String) = t.substringBefore("\n").replace("+", "✠").trimEnd(' ', '.') + "."
+        return frame.copy(
+            title = "${frame.title} · ${name.lat}",
+            english = "${frame.english} · ${name.eng}",
+            body = listOf(
+                MissalSection.Line(
+                    lat = "${greeting.lat} ${opening(gospel.lat)} ${answer.lat}",
+                    eng = "${greeting.eng} ${opening(gospel.eng)} ${answer.eng}",
+                    rubric = "${greeting.rubric} (${gospel.ref}).",
+                ),
+                MissalSection.Line(lat = gospel.lat.substringAfter("\n"), eng = gospel.eng.substringAfter("\n")),
+                thanks,
+            ),
+        )
+    }
+
     // ---- The walk -------------------------------------------------------------
 
     /** Ordinary sections shown when no Mass resolves (the plain Ordo Missæ). */
@@ -584,7 +613,10 @@ object MassPlan {
         ord(dismissalSlug(d))
         ord("placeat")
         if (!d.requiem && d.triduum != Triduum.HOLY_THURSDAY) ord("benedictio")
-        lastGospelSlug(d, gospelIsPrologue = p.gospel.lat.contains("In princípio erat Verbum"))?.let { ord(it) }
+        lastGospelSlug(d, gospelIsPrologue = p.gospel.lat.contains("In princípio erat Verbum"))?.let { slug ->
+            val own = if (slug == "ultimum") commemoratedLastGospel(d) else null
+            if (own != null) out.add(MassStep.Ordinary(own)) else ord(slug)
+        }
         // Leonine Prayers — after Low Mass (a setting); not on Holy Thursday.
         if (showLeonine && d.triduum == Triduum.NONE) ord("leonine")
         return out

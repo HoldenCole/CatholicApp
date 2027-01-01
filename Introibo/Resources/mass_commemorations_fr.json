@@ -1124,7 +1124,7 @@
    "secreta": "Qu’elle nous porte secours, Seigneur, la bonté de votre Fils unique, qui né d’une Vierge, n’a point altéré l’intégrité de sa Mère mais l’a consacrée, afin que nous purifiant de nos fautes en la solennité de sa Visitation, il vous rende notre oblation agréable.",
    "postcommunio": "Nous avons reçu, Seigneur, les choses saintes qui vous sont offertes en cette solennité annuelle, faites, nous vous en supplions, qu’elles nous donnent les remèdes spirituels utiles à la vie temporelle et conduisant à la vie éternelle."
   },
-  "sabbato-quattuor-temporum-quadrageismae": {
+  "sabbato-quattuor-temporum-quadragesimae": {
    "name": "Samedi des Quatre-Temps de Carême",
    "oratio": "Regardez, Seigneur, votre peuple d’un œil favorable, et, dans votre clémence, détournez de lui les fléaux de votre colère.",
    "secreta": "Nous vous en supplions, Seigneur, daignez sanctifier nos jeûnes par le présent sacrifice, pour que le changement que leur observation marque extérieurement, s’accomplisse intérieurement en nos âmes.",
@@ -2606,12 +2606,6 @@
    "secreta": "Jetez une regard bienveillant, nous vous en supplions, Seigneur, sur les dons de votre Église, laquelle ne vous offre plus ni l’or, ni l’encens, ni la myrrhe, mais Celui que figuraient ces offrandes, qui a été immolé et qui s’est fait notre nourriture, Jésus-Christ votre Fils, Notre-Seigneur.",
    "postcommunio": "Faites, nous vous en supplions, ô Dieu tout-puissant, que célébrant ce mystère en un office solennel nous en obtenions l’intelligence et en recueillions les fruits dans une âme purifiée."
   },
-  "in-rogationibus": {
-   "name": "Les Rogations",
-   "oratio": "Accordez, Dieu tout-puissant, à ceux qui se confient en votre bonté au milieu de leur affliction, de trouver toujours, contre toutes les adversités, un rempart dans votre protection.",
-   "secreta": "Que ces offrandes, Seigneur, fassent tomber les liens de notre malignité et nous obtiennent les dons de votre miséricorde.",
-   "postcommunio": "Accueillez nos demandes, Seigneur, avec une tendre bienveillance, en sorte que vos dons, reçus dans l’épreuve, nous réconfortent et nous fassent croître dans votre amour."
-  },
   "die-ii-oct-patrocinii-st-ioseph": {
    "name": "2e jour dans l’octave du Patronage de saint Joseph",
    "oratio": "Ô Dieu qui, dans votre ineffable providence, avez daigné choisir le bienheureux Joseph pour qu’il soit l’époux de votre sainte Mère, faites que, le vénérant comme protecteur sur la terre, nous méritions de l’avoir pour intercesseur dans le ciel.",
@@ -2863,6 +2857,12 @@
    "oratio": "Ô Dieu, principe de tout ce qui est bon, exaucez la prière de vos fidèles et accordez-nous, sous votre inspiration et votre impulsion, une égale rectitude dans nos pensées et dans nos actes.",
    "secreta": "Accueillez, Seigneur, les prières des fidèles avec l’offrande de ce sacrifice, afin qu’en vous rendant ces devoirs de pieuse fidélité, nous parvenions à la gloire du ciel.",
    "postcommunio": "Après nous avoir rassasiés des mets de la table céleste, accordez-nous, Seigneur, de rechercher ce qui est juste et de l’obtenir."
+  },
+  "in-rogationibus": {
+   "name": "Les Rogations",
+   "oratio": "Accordez, Dieu tout-puissant, à ceux qui se confient en votre bonté au milieu de leur affliction, de trouver toujours, contre toutes les adversités, un rempart dans votre protection.",
+   "secreta": "Que ces offrandes, Seigneur, fassent tomber les liens de notre malignité et nous obtiennent les dons de votre miséricorde.",
+   "postcommunio": "Accueillez nos demandes, Seigneur, avec une tendre bienveillance, en sorte que vos dons, reçus dans l’épreuve, nous réconfortent et nous fassent croître dans votre amour."
   },
   "dominica-vi-epi": {
    "name": "6e dimanche après l’Épiphanie",

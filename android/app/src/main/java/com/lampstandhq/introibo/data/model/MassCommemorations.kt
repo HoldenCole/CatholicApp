@@ -1,5 +1,6 @@
 package com.lampstandhq.introibo.data.model
 
+import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
 /**
@@ -16,6 +17,9 @@ data class MassCommemorations(
      *  an id: "&" under one conclusion with the prayer before it, "|" or this one
      *  instead, "?" at the priest's choice. */
     val days: Map<String, Map<String, String>> = emptyMap(),
+    /** Before 1955: date → the id of the commemoration whose Gospel is the last
+     *  one in place of St John's Prologue, and the Mass that has that Gospel. */
+    @SerialName("last_gospels") val lastGospels: Map<String, String> = emptyMap(),
 )
 
 /** One commemoration (or other added prayer) with its Collect, Secret and Postcommunion. */

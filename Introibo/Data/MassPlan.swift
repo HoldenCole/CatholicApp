@@ -393,6 +393,43 @@ enum MassPlan {
         return "ultimum"
     }
 
+    /// Before 1955 the Gospel of a commemorated Sunday, greater weekday or vigil, or of
+    /// a commemorated feast that has one strictly its own, is the last one in place of
+    /// St John's Prologue (Additiones et Variationes IX; scripts/mass_qa/last_gospels.py).
+    static func commemoratedLastGospel(_ d: Day) -> MissalSection? {
+        guard d.rite == .pre1955 else { return nil }
+        let table = ContentStore.shared.massCommemorations()
+        guard let entry = table.lastGospels[dateKey(d)]?.split(separator: " "), entry.count == 2,
+              let name = table.prayers[String(entry[0])]?.name,
+              let gospel = ContentStore.shared.massGospel(String(entry[1])),
+              let frame = section("ultimum-commemoratio"), frame.body.count == 3 else { return nil }
+        let (greeting, answer, thanks) = (frame.body[0], frame.body[1], frame.body[2])
+        func parts(_ t: String) -> (opening: String, text: String) {
+            let lines = t.components(separatedBy: "\n")
+            let first = lines[0].replacingOccurrences(of: "+", with: "✠").trimmingCharacters(in: CharacterSet(charactersIn: " ."))
+            return (first + ".", lines.dropFirst().joined(separator: "\n"))
+        }
+        let lat = parts(gospel.lat), eng = parts(gospel.eng)
+        return MissalSection(
+            slug: frame.slug,
+            label: frame.label,
+            title: "\(frame.title) · \(name.lat)",
+            english: "\(frame.english ?? "") · \(name.eng)",
+            body: [
+                .init(lat: "\(greeting.lat) \(lat.opening) \(answer.lat)",
+                      eng: "\(greeting.eng) \(eng.opening) \(answer.eng)",
+                      rubric: "\(greeting.rubric ?? "") (\(gospel.ref ?? ""))."),
+                .init(lat: lat.text, eng: eng.text),
+                thanks,
+            ])
+    }
+
+    /// The day as the tables by date write it ("2027-02-22").
+    private static func dateKey(_ d: Day) -> String {
+        let c = Calendar.liturgical.dateComponents([.year, .month, .day], from: d.ctx.date)
+        return String(format: "%04d-%02d-%02d", c.year ?? 0, c.month ?? 0, c.day ?? 0)
+    }
+
     // MARK: The walk
 
     /// Ordinary sections shown when no Mass resolves (the plain Ordo Missæ).
@@ -441,9 +478,7 @@ enum MassPlan {
     /// and with it the one that may be said in its place.
     private static func prayers(_ d: Day, _ part: MassPart, _ own: ProperText) -> [MassStep] {
         let table = ContentStore.shared.massCommemorations()
-        let c = Calendar.liturgical.dateComponents([.year, .month, .day], from: d.ctx.date)
-        let key = String(format: "%04d-%02d-%02d", c.year ?? 0, c.month ?? 0, c.day ?? 0)
-        let ids = table.days[d.rite.rawValue]?[key]?.split(separator: " ") ?? []
+        let ids = table.days[d.rite.rawValue]?[dateKey(d)]?.split(separator: " ") ?? []
         let added = ids.compactMap { sign -> (sign: Character, prayer: SecondPrayers)? in
             let id = String(sign.drop { "&|?".contains($0) })
             guard let p = table.prayers[id], let first = sign.first else { return nil }
@@ -598,7 +633,9 @@ enum MassPlan {
         ord(dismissalSlug(d))
         ord("placeat")
         if !d.requiem && d.triduum != .holyThursday { ord("benedictio") }
-        if let lg = lastGospelSlug(d, gospelIsPrologue: p.gospel.lat.contains("In princípio erat Verbum")) { ord(lg) }
+        if let lg = lastGospelSlug(d, gospelIsPrologue: p.gospel.lat.contains("In princípio erat Verbum")) {
+            if lg == "ultimum", let own = commemoratedLastGospel(d) { out.append(.ordinary(own, canon: false)) } else { ord(lg) }
+        }
         // Leonine Prayers — after Low Mass (a setting); not on Holy Thursday.
         if showLeonine && d.triduum == .none { ord("leonine") }
         return out

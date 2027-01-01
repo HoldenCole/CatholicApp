@@ -134,4 +134,61 @@ class MassCommemorationsTest {
         assertEquals(6, all.take(i).count { it is MassStep.Proper && it.part == MassPart.COLLECT })
         assertEquals(MassPart.EPISTLE, (all[i + 2] as MassStep.Reading).part)
     }
+
+    private fun lastGospel(date: String, rite: MissalRite = MissalRite.PRE_1955) =
+        steps(LocalDate.parse(date), rite).filterIsInstance<MassStep.Ordinary>().last { it.section.slug.startsWith("ultimum") }.section
+
+    /** Before 1955 the last Gospel is a commemorated office's where the Missal says so (Additiones IX). */
+    @Test
+    fun lastGospelsOfTheOlderBooks() {
+        ContentStore.initFromDirectory(assets)
+        val known = mapOf(
+            "2024-05-26" to "(Luc 6:36-42)",   // Trinity Sunday: the first Sunday after Pentecost
+            "2027-02-24" to "(Matt 20:17-28)", // St Matthias in Lent: the weekday
+            "2024-09-20" to "(Luc 7:36-50)",   // an Ember day and a vigil: the first commemorated
+            "2024-12-20" to "(Joann 15:12-16)", // a vigil on an Ember day
+            "2025-12-06" to "(Matt 1:1-16)",   // the vigil of 8 December, anticipated on Saturday
+            "2024-05-08" to "(Joann 17:1-11)", // the vigil of the Ascension
+            "2024-05-06" to "(Luc 11:5-13)",   // Rogation Monday
+            "2024-02-11" to "(Luc 1:26-31)",   // Our Lady of Lourdes
+            "2029-07-29" to "(Luc 10:38-42)",  // St Martha
+            "2024-07-03" to "(Matt 19:27-29)", // the first commemoration of the octave of SS. Peter and Paul
+        )
+        for ((date, ref) in known) {
+            val s = lastGospel(date)
+            assertEquals(date, "ultimum-commemoratio", s.slug)
+            assertTrue("$date: ${s.body[0].rubric}", s.body[0].rubric!!.endsWith("$ref."))
+        }
+        val prologue = listOf(
+            "2024-05-07", // Rogation Tuesday
+            "2024-04-25", // the Greater Litanies
+            "2026-01-31", // St John Bosco: a Gospel chosen as fitting
+            "2024-07-05", "2024-07-01", // repeated from a feast in its octave
+            "2024-01-07", // the Holy Family: the Sunday has the same Gospel
+            "2028-12-24", // the vigil of Christmas on a Sunday
+            "2024-12-09", // a weekday of Advent
+        )
+        for (date in prologue) assertEquals(date, "ultimum", lastGospel(date).slug)
+        assertEquals("ultimum-palm-sunday", lastGospel("2027-03-21").slug)
+        assertEquals("ultimum-epiphany", lastGospel("2027-12-25").slug)
+    }
+
+    @Test
+    fun everyOtherLastGospel() {
+        ContentStore.initFromDirectory(assets)
+        assertTrue(table.lastGospels.size > 250)
+        for (date in table.lastGospels.keys) {
+            val s = lastGospel(date)
+            assertEquals(date, "ultimum-commemoratio", s.slug)
+            val (head, text, thanks) = s.body
+            assertTrue("$date: ${head.lat}", Regex("""℣\. Dóminus vobíscum\. ℟\. Et cum spíritu tuo\. (Sequéntia|Inítium) ✠ sancti Evangélii secúndum \S+\. ℟\. Glória tibi, Dómine\.""").matches(head.lat))
+            assertTrue("$date: ${head.eng}", Regex("""according to (Matthew|Mark|Luke|John)\.""").containsMatchIn(head.eng))
+            assertTrue(date, text.lat.length > 150 && text.eng.length > 150 && "\n" !in text.lat)
+            assertEquals(date, "℟. Deo grátias.", thanks.lat)
+            // Never the Gospel the Mass itself has read, even in its first words.
+            val mass = steps(LocalDate.parse(date), MissalRite.PRE_1955).filterIsInstance<MassStep.Reading>().last { it.part == MassPart.GOSPEL }.reading
+            assertTrue(date, !mass.lat.contains(text.lat.take(90)))
+            for (rite in listOf(MissalRite.RITE_1955, MissalRite.RITE_1962)) assertEquals("$date ${rite.rawValue}", "ultimum", lastGospel(date, rite).slug)
+        }
+    }
 }

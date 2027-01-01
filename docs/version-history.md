@@ -59,6 +59,10 @@ is part of 1.5.
   the Secret and the Postcommunion, in the 1962, 1955 and pre-1955 books and in
   the three languages; before 1955 also the prayers of the season. About ninety
   prayers of the Saints that stopped without their ending have it again.
+- **The last Gospel before 1955.** When a Sunday, a weekday of Lent, a vigil or
+  certain feasts are commemorated, their Gospel is read at the end of Mass in
+  place of the Prologue of St. John, as the Missal of that time directs, in the
+  three languages. 1955 and 1962 always have the Prologue.
 - **The calendar** names the weeks through the year as the 1962 books do,
   after Epiphany and after Pentecost, no longer "Ordinary Time".
 - **The colour of the day** follows the rubrics on every day of the three

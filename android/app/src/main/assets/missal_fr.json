@@ -879,5 +879,20 @@
     "eng_fr": "℟. Nous rendons grâces à Dieu."
    }
   ]
+ },
+ "ultimum-commemoratio": {
+  "english_fr": "Le dernier Évangile",
+  "body_fr": [
+   {
+    "rubric_fr": "Au lieu du Prologue de saint Jean, l’Évangile de la messe dont on fait mémoire aujourd’hui",
+    "eng_fr": "℣. Le Seigneur soit avec vous. ℟. Et avec votre esprit."
+   },
+   {
+    "eng_fr": "℟. Gloire à Vous, Seigneur !"
+   },
+   {
+    "eng_fr": "℟. Nous rendons grâces à Dieu."
+   }
+  ]
  }
 }
