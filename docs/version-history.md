@@ -38,6 +38,9 @@ is part of 1.5.
   The Spanish and French texts were proofread: cut words, wrong endings
   and missing accents corrected in the Bible, the *Imitation*, the
   devotions and the Latin course.
+  The English *Liturgical Year* was checked against a second scan: misread
+  words, stray marks and lost quotation marks corrected, and openings cut
+  off at a page break put back.
 - **The quote on the home page** is chosen in Settings: a psalm, the day's
   Gospel, the *Imitation*, the saints, your own words, or none.
 - **The Holy Face devotions:** litany, chaplet and novena. **Four more
