@@ -112,26 +112,36 @@ struct PrayerDetailView: View {
     private func lineBlock(_ line: Prayer.Line, isFirst: Bool) -> some View {
         if line.lat.isBlank {
             BilingualLine(lat: "", eng: line.eng.strippingEm)   // written in the vernacular alone
-        } else if isFirst && LanguageMode.current() == .both {
+        } else if isFirst && LanguageMode.current() != .vernacular {
+            DropCapLine(lat: line.lat.strippingEm, eng: LanguageMode.current() == .both ? line.eng.strippingEm : "")
+        } else {
+            BilingualLine(lat: line.lat.strippingEm, eng: line.eng.strippingEm, sideBySide: true)
+        }
+    }
+}
+
+/// The line a prayer opens with: a red letter, and the translation beside it unless it is empty.
+struct DropCapLine: View {
+    let lat: String
+    let eng: String
+
+    var body: some View {
+        if eng.isEmpty {
+            latin
+        } else {
             HStack(alignment: .firstTextBaseline, spacing: 12) {
-                dropCapText(line.lat.strippingEm)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                Text(line.eng.strippingEm)
+                latin.frame(maxWidth: .infinity, alignment: .leading)
+                Text(eng)
                     .appFont(.bodySm)
                     .italic()
                     .foregroundStyle(Color.secondaryText)
                     .lineSpacing(2)
                     .frame(maxWidth: .infinity, alignment: .leading)
             }
-        } else if isFirst && LanguageMode.current() == .latinOnly {
-            dropCapText(line.lat.strippingEm)
-        } else {
-            BilingualLine(lat: line.lat.strippingEm, eng: line.eng.strippingEm, sideBySide: true)
         }
     }
 
-    @ViewBuilder
-    private func dropCapText(_ lat: String) -> some View {
+    private var latin: some View {
         HStack(alignment: .firstTextBaseline, spacing: 2) {
             Text(String(lat.prefix(1)))
                 .appFont(.scaledSystem(min(42 * FontSizeScale.current(), 60), weight: .regular, design: .serif).italic())

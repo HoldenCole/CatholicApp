@@ -29,7 +29,7 @@ struct CustomizeView: View {
                 }
                 .tint(Color.sanctuaryRed)
                 .padding(.vertical, 10)
-                .frame(minHeight: 52)
+                .frame(minHeight: 56)
                 Hairline(color: CellaStyle.line)
             }
             CellaHead(cellaText("arrange", "Arrange by"))
@@ -100,6 +100,7 @@ struct CellaDevotionsView: View {
     var body: some View {
         let kept = Kept.now
         CellaPageFrame(title: cellaText("add_devotions", "Add devotions")) {
+            CellaListHead(latin: "Devotiónes", about: cellaText("tick_to_add", "Tick a devotion to add it to Cella."))
             ForEach(all(kept), id: \.id) { CellaDevotionRow(id: $0.id, at: $0.at, kept: kept) }
         }
     }
@@ -110,12 +111,16 @@ struct SpiritualityListView: View {
 
     var body: some View {
         let plan = Kept.now.plan
-        CellaPageFrame(title: cellaText("spirituality", "Spirituality")) {
-            CellaQuiet(cellaText("spirituality_note", "Each recommends its own devotions and practices. This is optional, and can be changed at any time."))
-                .padding(.vertical, 14)
-            Hairline(color: CellaStyle.line)
-            ForEach(ContentStore.shared.spiritualities) { s in
-                CellaRow(title: s.name, sub: s.sub, mark: plan.spirituality == s.id ? cellaText("following", "Following") : nil) { open(.spirituality(s.id)) }
+        let all = ContentStore.shared.spiritualities
+        GeometryReader { geo in
+            // Few enough to share the whole page between them.
+            let height = min(max((geo.size.height - 150) / CGFloat(max(all.count, 1)), 56), 104)
+            CellaPageFrame(title: cellaText("spirituality", "Spirituality")) {
+                CellaListHead(latin: "Vita spirituális", about: cellaText("spirituality_note", "Each recommends its own devotions and practices. This is optional, and can be changed at any time."))
+                Hairline(color: CellaStyle.line)
+                ForEach(all) { s in
+                    CellaRow(title: s.name, sub: s.sub, mark: plan.spirituality == s.id ? cellaText("following", "Following") : nil, height: height) { open(.spirituality(s.id)) }
+                }
             }
         }
     }
@@ -128,25 +133,28 @@ struct SpiritualityView: View {
     var body: some View {
         if let s = ContentStore.shared.spirituality(id) {
             let kept = Kept.now
-            CellaPageFrame(title: s.name) {
+            CellaBandPage {
+                CellaBand(title: s.name, sub: s.sub)
+            } content: {
                 VStack(alignment: .leading, spacing: 4) {
                     BilingualLine(lat: s.lat, eng: s.eng)
                     Text(s.ref).appFont(.captionSm).foregroundStyle(Color.goldLeaf)
-                    Text(s.about).appFont(.scaledSystem(17, design: .serif)).foregroundStyle(Color.primaryText).lineSpacing(5).padding(.top, 10)
+                    Text(s.about).appFont(.body).foregroundStyle(Color.primaryText).lineSpacing(5).padding(.top, 12)
                 }
-                .padding(.top, 18).padding(.bottom, 20)
+                .padding(.top, 22).padding(.bottom, 22)
                 if kept.plan.spirituality == id {
-                    CellaQuiet(cellaText("you_follow", "You follow this spirituality. Its practices are in Cella."))
-                    CellaLink(cellaText("stop", "Stop following")) { UserProgress.updateCella { $0.following(nil) } }
+                    CellaQuiet(cellaText("you_follow", "You follow this spirituality. Its practices are in Cella."), align: .center)
+                    CellaLink(cellaText("stop", "Stop following"), color: Color.secondaryText) { UserProgress.updateCella { $0.following(nil) } }
+                        .frame(maxWidth: .infinity)
                 } else {
-                    CellaButton(cellaText("follow", "Follow this spirituality")) { UserProgress.updateCella { $0.following(s) } }
+                    CellaButton(cellaText("follow", "Follow this spirituality"), quiet: true) { UserProgress.updateCella { $0.following(s) } }
                 }
                 CellaHead(cellaText("practices", "Practices"))
                 ForEach(s.practices) { p in
-                    CellaRow(title: p.t, sub: p.d, action: p.link.map { link in { open(link) } })
+                    CellaRow(title: p.t, sub: p.d, long: true, action: p.link.map { link in { open(link) } })
                 }
                 CellaHead(cellaText("devotions", "Devotions"))
-                CellaQuiet(cellaText("tick_to_add", "Tick a devotion to add it to Cella.")).padding(.bottom, 6)
+                CellaQuiet(cellaText("tick_to_add", "Tick a devotion to add it to Cella."), align: .center).padding(.bottom, 6)
                 ForEach(s.devotions, id: \.id) { CellaDevotionRow(id: $0.id, at: $0.at, kept: kept) }
                 CellaHead(cellaText("readings", "Readings"))
                 ForEach(s.reading, id: \.link) { r in
@@ -154,6 +162,7 @@ struct SpiritualityView: View {
                 }
                 more(s)
             }
+            .cellaTitle(cellaText("spirituality", "Spirituality"), over: true)
         }
     }
 

@@ -12,7 +12,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
@@ -20,10 +19,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -40,29 +35,30 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.font.FontStyle
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.lampstandhq.introibo.data.cella.CellaBlock
 import com.lampstandhq.introibo.data.cella.CellaDay
 import com.lampstandhq.introibo.data.cella.CellaPage
 import com.lampstandhq.introibo.data.cella.CellaPages
 import com.lampstandhq.introibo.data.content.ContentStore
+import com.lampstandhq.introibo.storage.settings.LanguageMode
 import com.lampstandhq.introibo.storage.settings.SettingsRepository
 import com.lampstandhq.introibo.ui.components.BilingualLine
+import com.lampstandhq.introibo.ui.components.currentLanguageMode
 import com.lampstandhq.introibo.ui.learn.Segments
+import com.lampstandhq.introibo.ui.prayers.DropCapLine
 import com.lampstandhq.introibo.ui.theme.IntroiboTheme
 import com.lampstandhq.introibo.ui.theme.IntroiboType
 import com.lampstandhq.introibo.ui.theme.scaledSp
+import java.time.LocalDate
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import java.time.LocalDate
 
 /**
  * Prays or reads the given rows of a day one after another. A novena and a
@@ -95,34 +91,40 @@ internal fun CellaReader(date: LocalDate, ids: List<String>, onClose: () -> Unit
     fun go(to: Int) { if (to < 0 || to >= list.size) onClose() else at = to }
 
     Column(Modifier.fillMaxSize().background(c.pageBackground)) {
-        Row(Modifier.fillMaxWidth().heightIn(min = 52.dp).padding(horizontal = 6.dp), verticalAlignment = Alignment.CenterVertically) {
-            IconButton(onClose) { Icon(Icons.Filled.Close, ContentStore.uiString("common.close", "Close"), tint = c.sanctuaryRed) }
-            Text(
-                if (page.count > 1 || page.title != page.item.title) page.item.title else "",
-                style = type.bodySm.copy(fontStyle = FontStyle.Italic), color = c.secondaryText, textAlign = TextAlign.Center,
-                maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f),
-            )
-            if (nextItem > 0) TextLink(ui("skip", "Skip")) { go(nextItem) } else Box(Modifier.size(48.dp))
-        }
-        if (page.count > 1) Side(Modifier.align(Alignment.CenterHorizontally)) {
-            Segments(page.count, page.index, c.goldLeaf, c.sanctuaryRed, c.goldLeaf.copy(alpha = 0.3f))
+        // What is being prayed stays over the page; a prayer of one page carries its name in the band.
+        DarkBar(
+            if (page.count > 1 || page.title != page.item.title) page.item.title else "", onClose, close = true,
+            end = if (nextItem > 0) ({ TextLink(ui("skip", "Skip"), color = c.goldLeaf) { go(nextItem) } }) else null,
+        )
+        if (page.count > 1) Box(Modifier.fillMaxWidth().background(c.walnut).padding(top = 2.dp, bottom = 8.dp), contentAlignment = Alignment.Center) {
+            Side { Segments(page.count, page.index, c.goldLeaf, c.ivory, c.goldLeaf.copy(alpha = 0.3f)) }
         }
         val scroll = rememberLazyListState()
         LaunchedEffect(at) { scroll.scrollToItem(0) }
         var latinShown by rememberSaveable(latin) { mutableStateOf(latin) }
-        LazyColumn(Modifier.weight(1f).fillMaxWidth(), state = scroll, horizontalAlignment = Alignment.CenterHorizontally) {
-            item { PageHead(page) }
-            if (page.blocks.any { it is CellaBlock.Text && it.eng.isNotEmpty() && it.lat.isNotEmpty() }) item { LanguageChoice(latinShown) { latinShown = it } }
+        LazyColumn(Modifier.weight(1f).fillMaxWidth(), state = scroll, horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = BelowTheHead) {
+            item {
+                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                    Band(page.title, page.sub, page.numeral)
+                    if (page.blocks.any { it is CellaBlock.Text && it.eng.isNotEmpty() && it.lat.isNotEmpty() }) LanguageChoice(latinShown) { latinShown = it }
+                }
+            }
             if (page.beads > 0) item(key = "beads$at") { Beads(page.beads) }
-            for (b in page.blocks) block(b, latinShown, onOpen)
+            page.blocks.forEachIndexed { i, b -> block(b, i == 0, latinShown, onOpen) }
             item { Box(Modifier.heightIn(min = 28.dp)) }
         }
         Hairline()
         Row(
-            Modifier.widthIn(max = 640.dp).align(Alignment.CenterHorizontally).fillMaxWidth().padding(horizontal = SIDE, vertical = 10.dp),
-            verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp),
+            Modifier.widthIn(max = 640.dp).align(Alignment.CenterHorizontally).fillMaxWidth().padding(horizontal = SIDE, vertical = 12.dp),
+            verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp),
         ) {
-            if (at > 0) TextLink(ContentStore.uiString("common.back", "Back")) { go(at - 1) }
+            if (at > 0) {
+                val back = ContentStore.uiString("common.back", "Back")
+                Box(
+                    Modifier.size(52.dp).border(0.5.dp, c.sanctuaryRed.copy(alpha = 0.4f)).clickable(role = Role.Button) { go(at - 1) }.semantics { contentDescription = back },
+                    contentAlignment = Alignment.Center,
+                ) { Text("‹", style = type.titleL, color = c.sanctuaryRed, modifier = Modifier.clearAndSetSemantics { }) }
+            }
             val novena = page.item.novena
             RedButton(
                 when {
@@ -141,19 +143,6 @@ internal fun CellaReader(date: LocalDate, ids: List<String>, onClose: () -> Unit
 
 /** False for a devotion opened from the library without having been added: nothing is ticked. */
 private val CellaPage.inDay: Boolean get() = item.at.isNotEmpty()
-
-@Composable
-private fun PageHead(page: CellaPage) {
-    val c = IntroiboTheme.colors
-    val type = IntroiboType.current
-    Side(Modifier.padding(top = 18.dp, bottom = 10.dp)) {
-        Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            if (page.numeral.isNotEmpty()) Text(page.numeral, style = type.pageTitle.copy(fontSize = scaledSp(40f), fontWeight = FontWeight.Normal), color = c.sanctuaryRed)
-            Text(page.title, style = type.titleXL.copy(fontSize = scaledSp(26f), fontStyle = FontStyle.Italic, fontWeight = FontWeight.Normal), color = c.primaryText, textAlign = TextAlign.Center)
-            if (page.sub.isNotEmpty()) Text(page.sub, style = type.bodySm.copy(fontStyle = FontStyle.Italic), color = c.secondaryText, textAlign = TextAlign.Center)
-        }
-    }
-}
 
 /** The beads of a repeated prayer: a tap anywhere on them counts the next. */
 @OptIn(ExperimentalLayoutApi::class)
@@ -183,17 +172,29 @@ internal fun languages() = listOf("eng" to ContentStore.currentVernacular.displa
 
 @Composable
 internal fun LanguageChoice(latin: Boolean, onChange: (Boolean) -> Unit) {
-    Side(Modifier.padding(bottom = 4.dp)) {
+    Side(Modifier.padding(top = 12.dp, bottom = 4.dp)) {
         Choices(languages(), if (latin) "lat" else "eng") { onChange(it == "lat") }
     }
 }
 
-private fun LazyListScope.block(b: CellaBlock, latin: Boolean, onOpen: (String) -> Unit) {
+private fun LazyListScope.block(b: CellaBlock, first: Boolean, latin: Boolean, onOpen: (String) -> Unit) {
     when (b) {
         is CellaBlock.Heading -> item { SectionHead(b.text) }
-        is CellaBlock.Note -> item { Quiet(b.text, Modifier.padding(vertical = 4.dp)) }
-        is CellaBlock.Open -> item { Side(Modifier.padding(vertical = 6.dp)) { Row { TextLink(b.label, Modifier.offset(x = (-8).dp)) { onOpen(b.link) } } } }
-        is CellaBlock.Line -> item { Side(Modifier.padding(vertical = 6.dp)) { BilingualLine(b.lat, b.eng, sideBySide = true) } }
+        is CellaBlock.Note -> item {
+            Side(Modifier.padding(top = 2.dp, bottom = 8.dp)) {
+                Text(b.text, style = IntroiboType.current.captionSm, color = IntroiboTheme.colors.secondaryText, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
+            }
+        }
+        is CellaBlock.Open -> item { TextLink(b.label, Modifier.padding(vertical = 6.dp)) { onOpen(b.link) } }
+        is CellaBlock.Line -> item {
+            Side(Modifier.padding(vertical = 6.dp)) {
+                if (b.lat.isBlank()) Text(b.eng, style = IntroiboType.current.body, lineHeight = scaledSp(READ), color = IntroiboTheme.colors.primaryText)
+                // A prayer opens with the red letter it has in the Oratio tab.
+                else if (first && b.lat.firstOrNull()?.isLetter() == true && currentLanguageMode() != LanguageMode.VERNACULAR)
+                    DropCapLine(b.lat, if (currentLanguageMode() == LanguageMode.LATIN_ONLY) "" else b.eng)
+                else BilingualLine(b.lat, b.eng, sideBySide = true)
+            }
+        }
         is CellaBlock.Text -> paragraphs(if ((latin || b.eng.isEmpty()) && b.lat.isNotEmpty()) b.lat else b.eng)
     }
 }
@@ -201,10 +202,15 @@ private fun LazyListScope.block(b: CellaBlock, latin: Boolean, onOpen: (String) 
 /** A long text. An empty paragraph marks a passage left out; one that begins with "_" names who speaks. */
 internal fun LazyListScope.paragraphs(text: List<String>) {
     for (p in text) item {
+        val type = IntroiboType.current
+        val c = IntroiboTheme.colors
         Side(Modifier.padding(vertical = 6.dp)) {
-            if (p.isBlank()) Text("[…]", style = IntroiboType.current.body, color = IntroiboTheme.colors.tertiaryText, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
-            else if (p.startsWith("_")) Text(p.drop(1), style = IntroiboType.current.body.copy(fontStyle = FontStyle.Italic), color = IntroiboTheme.colors.secondaryText, modifier = Modifier.padding(top = 6.dp))
-            else Text(p, style = IntroiboType.current.body.copy(fontSize = scaledSp(18f)), lineHeight = scaledSp(26f), color = IntroiboTheme.colors.primaryText)
+            if (p.isBlank()) Text("[…]", style = type.body, color = c.tertiaryText, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
+            else if (p.startsWith("_")) Text(p.drop(1), style = type.bodyIt, color = c.secondaryText, modifier = Modifier.padding(top = 6.dp))
+            else Text(p, style = type.body, lineHeight = scaledSp(READ), color = c.primaryText)
         }
     }
 }
+
+/** The height of a line in a long text. */
+internal const val READ = 24f

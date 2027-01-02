@@ -3,6 +3,7 @@ package com.lampstandhq.introibo.ui.cella
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -40,22 +41,22 @@ import com.lampstandhq.introibo.ui.components.currentLanguageMode
 import com.lampstandhq.introibo.ui.theme.IntroiboTheme
 import com.lampstandhq.introibo.ui.theme.IntroiboType
 import com.lampstandhq.introibo.ui.theme.scaledSp
+import java.time.LocalDate
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-import java.time.LocalDate
 
 // The Holy Bible, the Imitation of Christ and the Liturgical Year.
 // iOS mirror: Introibo/Screens/Cella/LibraryViews.swift.
 
-/** Before and after, at the foot of a chapter. */
+/** Before and after, at the foot of a chapter, with the place between them. */
 @Composable
-private fun Turn(before: (() -> Unit)?, after: (() -> Unit)?) {
+private fun Turn(place: String, before: (() -> Unit)?, after: (() -> Unit)?) {
     Hairline()
     Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
-        Row(Modifier.widthIn(max = 640.dp).fillMaxWidth().padding(horizontal = SIDE - 8.dp, vertical = 4.dp)) {
-            if (before != null) TextLink(ui("before", "Previous"), onClick = before)
-            Box(Modifier.weight(1f))
-            if (after != null) TextLink(ui("next", "Next"), onClick = after)
+        Row(Modifier.widthIn(max = 640.dp).fillMaxWidth().padding(horizontal = SIDE - 8.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+            Box(Modifier.weight(1f)) { if (before != null) TextLink(ui("before", "Previous"), onClick = before) }
+            Text(place, style = IntroiboType.current.captionSm, color = IntroiboTheme.colors.secondaryText, textAlign = TextAlign.Center)
+            Box(Modifier.weight(1f), contentAlignment = Alignment.CenterEnd) { if (after != null) TextLink(ui("next", "Next"), onClick = after) }
         }
     }
 }
@@ -69,11 +70,12 @@ internal fun BibleScreen(onBack: () -> Unit, onOpen: (String) -> Unit) {
     var part by rememberSaveable { mutableStateOf<String?>(null) }
     val shown = part ?: if (Library.info(last?.substringBefore(":") ?: "")?.nt == true) "nt" else "ot"
     CellaPageFrame(ui("bible", "The Holy Bible"), onBack) {
+        item { ListHead("Bíblia Sacra", Library.bibleSource) }
         if (last != null) item {
             ListRow(bibleSub(last), trailing = { Chevron() }) { onOpen("bible:$last") }
         }
         item {
-            Side(Modifier.padding(top = 6.dp)) {
+            Side {
                 Choices(listOf("ot" to ui("old_testament", "Old Testament"), "nt" to ui("new_testament", "New Testament")), shown) { part = it }
             }
             Side { Hairline() }
@@ -87,18 +89,32 @@ internal fun BibleScreen(onBack: () -> Unit, onOpen: (String) -> Unit) {
 @Composable
 internal fun BibleBookScreen(id: String, onBack: () -> Unit, onOpen: (String) -> Unit) {
     val b = Library.info(id) ?: return
-    CellaPageFrame(Library.name(b), onBack) {
-        item { Quiet(b.lat, Modifier.padding(top = 14.dp, bottom = 6.dp), TextAlign.Center) }
-        for (row in (1..b.chapters).chunked(6)) item(key = row.first()) {
+    val latin = latinOnly()
+    // A short book names its chapters by their first verse; the numbers of the
+    // others spread over the page, and a long book scrolls.
+    val short = b.chapters <= 8
+    val text by produceState<BibleBook?>(null, id) { if (short) value = withContext(Dispatchers.IO) { Library.book(id) } }
+    val across = when { b.chapters <= 15 -> 3; b.chapters <= 24 -> 4; b.chapters <= 40 -> 5; else -> 6 }
+    val rows = (1..b.chapters).chunked(across)
+    CellaPageFrame(Library.name(b), onBack) { height ->
+        item { ListHead(b.lat) }
+        if (short) for (n in 1..b.chapters) item(key = n) {
+            val verse = text?.let { (if (latin) it.lat else it.eng).getOrNull(n - 1)?.firstOrNull() } ?: ""
+            ListRow(Library.title(BibleRef(id, n)), verse, long = true, height = ((height - 100.dp) / b.chapters).coerceIn(56.dp, 112.dp), trailing = { Chevron() }) { onOpen("bible:$id:$n") }
+        } else for (row in rows) item(key = row.first()) {
             Side {
-                Row(Modifier.fillMaxWidth()) {
-                    for (i in 0 until 6) {
-                        val n = row.getOrNull(i)
-                        Box(
-                            Modifier.weight(1f).heightIn(min = 50.dp).then(if (n != null) Modifier.clickable(role = Role.Button) { onOpen("bible:$id:$n") } else Modifier),
-                            contentAlignment = Alignment.Center,
-                        ) { if (n != null) Text("$n", style = IntroiboType.current.body.copy(fontSize = scaledSp(19f)), color = IntroiboTheme.colors.primaryText) }
+                Column {
+                    Row(Modifier.fillMaxWidth()) {
+                        for (i in 0 until across) {
+                            val n = row.getOrNull(i)
+                            Box(
+                                Modifier.weight(1f).heightIn(min = ((height - 100.dp) / rows.size).coerceIn(54.dp, 112.dp))
+                                    .then(if (n != null) Modifier.clickable(role = Role.Button) { onOpen("bible:$id:$n") } else Modifier),
+                                contentAlignment = Alignment.Center,
+                            ) { if (n != null) Text("$n", style = IntroiboType.current.titleM.copy(fontSize = scaledSp(20f), fontStyle = FontStyle.Italic), color = IntroiboTheme.colors.primaryText) }
+                        }
                     }
+                    Hairline()
                 }
             }
         }
@@ -136,12 +152,16 @@ internal fun BibleChapterScreen(id: String, chapter: Int, verse: Int, onBack: ()
     }
     val first = Library.bible.firstOrNull()?.id == book && n == 1
     val end = Library.bible.lastOrNull()?.id == book && n == info.chapters
+    val place = Library.title(BibleRef(book, n))
     CellaPageFrame(
-        Library.title(BibleRef(book, n)), onBack, state = state,
-        footer = { Turn(if (first) null else ({ turn(-1) }), if (end) null else ({ turn(1) })) },
+        ui("bible", "The Holy Bible"), onBack, dark = true, state = state,
+        footer = { Turn(place, if (first) null else ({ turn(-1) }), if (end) null else ({ turn(1) })) },
     ) {
         item {
-            Side(Modifier.padding(top = 4.dp)) { Choices(languages() + listOf("both" to ui("both", "Both")), show) { picked = it } }
+            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                Band(place, info.lat)
+                Side(Modifier.padding(top = 12.dp, bottom = 4.dp)) { Choices(languages() + listOf("both" to ui("both", "Both")), show) { picked = it } }
+            }
         }
         val lat = opened?.lat?.getOrNull(n - 1) ?: emptyList()
         val eng = opened?.eng?.getOrNull(n - 1) ?: emptyList()
@@ -149,15 +169,15 @@ internal fun BibleChapterScreen(id: String, chapter: Int, verse: Int, onBack: ()
             val c = IntroiboTheme.colors
             val type = IntroiboType.current
             Side(Modifier.padding(vertical = 5.dp)) {
-                androidx.compose.foundation.layout.Column {
+                Column {
                     Text(
                         buildAnnotatedString {
                             withStyle(SpanStyle(color = c.sanctuaryRed, fontSize = scaledSp(13f))) { append("${Library.verseNumber(book, n, v + 1)}  ") }
                             append(if (show == "lat") lat[v] else eng.getOrElse(v) { lat[v] })
                         },
-                        style = type.body.copy(fontSize = scaledSp(18f)), lineHeight = scaledSp(26f), color = c.primaryText,
+                        style = type.body, lineHeight = scaledSp(READ), color = c.primaryText,
                     )
-                    if (show == "both") Text(lat[v], style = type.body.copy(fontStyle = FontStyle.Italic), color = c.secondaryText, modifier = Modifier.padding(top = 2.dp))
+                    if (show == "both") Text(lat[v], style = type.bodyIt, color = c.secondaryText, modifier = Modifier.padding(top = 2.dp))
                 }
             }
         }
@@ -177,8 +197,9 @@ internal fun ImitationScreen(onBack: () -> Unit, onOpen: (String) -> Unit) {
     val latin = latinOnly()
     var book by rememberSaveable { mutableStateOf("1") }
     CellaPageFrame(ui("imitation", "The Imitation of Christ"), onBack) {
+        item { ListHead("De imitatióne Christi", "Thomas a Kempis") }
         item {
-            Side(Modifier.padding(top = 6.dp)) { Choices((1..Library.imitation.books.size).map { "$it" to CellaDay.roman(it) }, book) { book = it } }
+            Side { Choices((1..Library.imitation.books.size).map { "$it" to CellaDay.roman(it) }, book) { book = it } }
             Side { Hairline() }
         }
         val b = Library.imitation.books.getOrNull(book.toInt() - 1) ?: return@CellaPageFrame
@@ -199,22 +220,16 @@ internal fun ImitationChapterScreen(id: String, onBack: () -> Unit) {
     LaunchedEffect(at) { state.scrollToItem(0) }
     val i = imitationIds.indexOf(at)
     CellaPageFrame(
-        CellaPages.bookAndChapter(at), onBack, state = state,
-        footer = { Turn(imitationIds.getOrNull(i - 1)?.let { { at = it } }, imitationIds.getOrNull(i + 1)?.let { { at = it } }) },
+        ui("imitation", "The Imitation of Christ"), onBack, dark = true, state = state,
+        footer = { Turn("${CellaDay.roman(at.substringBefore("-").toInt())}, ${at.substringAfter("-")}", imitationIds.getOrNull(i - 1)?.let { { at = it } }, imitationIds.getOrNull(i + 1)?.let { { at = it } }) },
     ) {
-        item { ChapterTitle(if (latin) ch.lat else ch.eng) }
-        item { LanguageChoice(latin) { latin = it } }
+        item {
+            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                Band(if (latin) ch.lat else ch.eng, CellaPages.bookAndChapter(at))
+                LanguageChoice(latin) { latin = it }
+            }
+        }
         paragraphs(if (latin) ch.l else ch.e)
-    }
-}
-
-@Composable
-private fun ChapterTitle(text: String) {
-    Side(Modifier.padding(top = 20.dp, bottom = 8.dp)) {
-        Text(
-            text, style = IntroiboType.current.titleL.copy(fontStyle = FontStyle.Italic), color = IntroiboTheme.colors.primaryText,
-            textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth(),
-        )
     }
 }
 
@@ -227,6 +242,7 @@ internal fun YearScreen(onBack: () -> Unit, onOpen: (String) -> Unit) {
     val volumes = remember { Library.year.map { it.vol to it.volTitle }.distinct() }
     val title = volumes.firstOrNull { it.first == vol }?.second ?: ui("year", "The Liturgical Year")
     CellaPageFrame(title, { if (vol != 0) vol = 0 else onBack() }, state = androidx.compose.runtime.key(vol) { rememberLazyListState() }) {
+        item { ListHead("Annus litúrgicus", "Dom Prosper Guéranger") }
         if (vol == 0) {
             val today = GuerangerYear.chapters(LocalDate.now(), Library.year)
             if (today.isNotEmpty()) item { SectionHead(ui("today_heading", "Today")) }
@@ -246,10 +262,10 @@ internal fun YearChapterScreen(id: Int, onBack: () -> Unit) {
     val state = rememberLazyListState()
     LaunchedEffect(at) { state.scrollToItem(0) }
     CellaPageFrame(
-        ch.volTitle, onBack, state = state,
-        footer = { Turn(Library.year.getOrNull(i - 1)?.let { { at = it.id } }, Library.year.getOrNull(i + 1)?.let { { at = it.id } }) },
+        ui("year", "The Liturgical Year"), onBack, dark = true, state = state,
+        footer = { Turn(ch.volTitle, Library.year.getOrNull(i - 1)?.let { { at = it.id } }, Library.year.getOrNull(i + 1)?.let { { at = it.id } }) },
     ) {
-        item { ChapterTitle(ch.title) }
+        item { Column(Modifier.padding(bottom = 14.dp)) { Band(ch.title, ch.volTitle) } }
         paragraphs(text?.takeIf { it.first == at }?.second ?: emptyList())
     }
 }

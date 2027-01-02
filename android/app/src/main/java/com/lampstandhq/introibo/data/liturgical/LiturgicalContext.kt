@@ -510,7 +510,7 @@ data class LiturgicalContext(
 
         // ---- Static lookup tables ----
 
-        private val feriaLatinNames = listOf(
+        internal val feriaLatinNames = listOf(
             "Domínica", "Feria Secúnda", "Feria Tértia", "Feria Quarta",
             "Feria Quinta", "Feria Sexta", "Sábbato",
         )

@@ -41,49 +41,43 @@ private struct CellaDayPage: View {
     var body: some View {
         let kept = Kept.now
         let items = rows.of(date, kept: kept, saint: UserProgress.followedSaint(), rite: rite, latin: latin)
-        CellaPageFrame(title: "Cella") {
-            CellaWeek(date: date, today: today) { date = $0 }
-            heading
-            if kept.plan.arrange == "kind" {
-                byKind(items, kept.plan)
-            } else {
-                byTime(items, kept.plan)
-            }
-            if kept.plan.shows(CellaPlan.notes) {
-                CellaHead(cellaText("notes", "Notes"))
-                CellaNote(date: date).id(date.dayKey)
-            }
-            if kept.isEmpty {
-                CellaRow(title: cellaText("choose", "Choose your spirituality"),
-                         sub: cellaText("choose_sub", "Carmelite, Benedictine, Dominican and others")) { open(.spiritualities) }
-                    .padding(.top, 18)
-            }
-            CellaHead(cellaText("library", "Library"))
-            CellaRow(title: cellaText("bible", "The Holy Bible"), sub: Library.place(UserProgress.bibleLast())) { open("bible:") }
-            CellaRow(title: cellaText("imitation", "The Imitation of Christ"), sub: "Thomas a Kempis") { open("imitation:") }
-            CellaRow(title: cellaText("year", "The Liturgical Year"), sub: "Dom Prosper Guéranger") { open("year:") }
-        }
-        .toolbar {
-            ToolbarItem(placement: .navigationBarTrailing) {
-                Button(cellaText("customize", "Customize")) { open(.customize) }.foregroundStyle(Color.sanctuaryRed)
+        ScrollView {
+            VStack(spacing: 0) {
+                CellaDayBand(date: date, today: today, name: CellaDay.dayName(date, rite: rite, latinOnly: latin), latin: latin,
+                             onCustomize: { open(.customize) }) { date = $0 }
+                LazyVStack(alignment: .leading, spacing: 0) { lines(items, kept) }
+                    .cellaColumn()
+                    .padding(.bottom, 36)
             }
         }
+        .scrollDismissesKeyboard(.interactively)
+        .background(Color.pageBackground.ignoresSafeArea())
+        .navigationTitle("Cella")
+        .toolbar(.hidden, for: .navigationBar)   // the band names the page, as on Hodie
         .onAppear(perform: refresh)
         .onChange(of: phase) { _, now in if now == .active { refresh() } }
     }
 
-    private var heading: some View {
-        VStack(spacing: 2) {
-            let day = VernacularDates.weekdayLongDate(date)
-            Text(day.prefix(1).uppercased() + day.dropFirst()).appFont(.body).foregroundStyle(Color.primaryText)
-            Text(CellaDay.dayName(date, rite: rite, latinOnly: latin)).appFont(.bodySm.italic()).foregroundStyle(Color.secondaryText)
-            if date.dayKey != today.dayKey {
-                CellaLink(cellaText("today", "Back to today")) { date = today }
-            }
+    @ViewBuilder
+    private func lines(_ items: [CellaItem], _ kept: Kept) -> some View {
+        if kept.plan.arrange == "kind" {
+            byKind(items, kept.plan)
+        } else {
+            byTime(items, kept.plan)
         }
-        .multilineTextAlignment(.center)
-        .frame(maxWidth: .infinity)
-        .padding(.bottom, 6)
+        if kept.plan.shows(CellaPlan.notes) {
+            CellaHead(cellaText("notes", "Notes"))
+            CellaNote(date: date).id(date.dayKey)
+        }
+        if kept.isEmpty {
+            CellaRow(title: cellaText("choose", "Choose your spirituality"),
+                     sub: cellaText("choose_sub", "Carmelite, Benedictine, Dominican and others")) { open(.spiritualities) }
+                .padding(.top, 18)
+        }
+        CellaHead(cellaText("library", "Library"))
+        CellaRow(title: cellaText("bible", "The Holy Bible"), sub: Library.place(UserProgress.bibleLast())) { open("bible:") }
+        CellaRow(title: cellaText("imitation", "The Imitation of Christ"), sub: "Thomas a Kempis") { open("imitation:") }
+        CellaRow(title: cellaText("year", "The Liturgical Year"), sub: "Dom Prosper Guéranger") { open("year:") }
     }
 
     private func isDone(_ i: CellaItem, _ plan: CellaPlan) -> Bool { UserProgress.isDone(i, date, plan: plan) }
@@ -102,7 +96,7 @@ private struct CellaDayPage: View {
     private func begin(_ items: [CellaItem], _ plan: CellaPlan, _ label: String) -> some View {
         let left = items.filter { !isDone($0, plan) }
         if !left.isEmpty {
-            CellaButton(label) { open(.read(date, left.map(\.id))) }.padding(.top, 20)
+            CellaButton(label) { open(.read(date, left.map(\.id))) }.padding(.top, 22)
         }
     }
 
@@ -126,12 +120,12 @@ private struct CellaDayPage: View {
     @ViewBuilder
     private func byTime(_ items: [CellaItem], _ plan: CellaPlan) -> some View {
         CellaChoices(options: ["morning", "midday", "evening"].map { ($0, Self.timeName($0)) }, chosen: time) { time = $0 }
-            .padding(.top, 4)
+            .padding(.top, 14)
         Hairline(color: CellaStyle.line)
         let now = items.filter { $0.at == time }
         list(now, plan)
         if now.isEmpty {
-            CellaQuiet(cellaText("empty", "Nothing is set for this time of day."), align: .center).padding(.vertical, 22)
+            CellaQuiet(cellaText("empty", "Nothing is set for this time of day."), align: .center).padding(.vertical, 28)
         }
         begin(now, plan, time == "morning" ? cellaText("begin_morning", "Begin morning prayer")
               : time == "midday" ? cellaText("begin_midday", "Begin midday prayer")
@@ -191,6 +185,46 @@ private final class CellaRows {
     }
 }
 
+/// The day, in the dark band of Hodie: its name, and the week to choose another from.
+private struct CellaDayBand: View {
+    let date: Date
+    let today: Date
+    let name: String
+    let latin: Bool
+    let onCustomize: () -> Void
+    let onPick: (Date) -> Void
+
+    private var weekday: String {
+        let dow = Calendar.liturgical.component(.weekday, from: date) - 1
+        let day = latin ? LiturgicalContext.feriaLatin[dow] : LiturgicalNames.weekday(dow)
+        return day.prefix(1).uppercased() + day.dropFirst()
+    }
+
+    var body: some View {
+        VStack(spacing: 0) {
+            HStack {
+                Text("Cella").smallLabel(color: Color.goldLeaf)
+                Spacer(minLength: 8)
+                CellaLink(cellaText("customize", "Customize"), color: Color.goldLeaf, action: onCustomize)
+            }
+            .lineLimit(1).minimumScaleFactor(0.6)
+            .padding(.horizontal, CellaStyle.side).padding(.top, 4)
+            Text(weekday).appFont(.pageTitle).foregroundStyle(Color.ivory).accessibilityAddTraits(.isHeader)
+            Text(LongDateFormatter.format(date)).appFont(.bodySm.italic()).foregroundStyle(Color.muted)
+            Text(name).appFont(.captionSm).foregroundStyle(Color.goldLeaf)
+                .padding(.horizontal, CellaStyle.side).padding(.top, 8)
+            CellaWeek(date: date, today: today, onPick: onPick)
+            if date.dayKey != today.dayKey {
+                CellaLink(cellaText("today", "Back to today"), color: Color.goldLeaf) { onPick(today) }
+            }
+        }
+        .multilineTextAlignment(.center)
+        .padding(.bottom, 12)
+        .frame(maxWidth: .infinity)
+        .background(CellaStyle.band)
+    }
+}
+
 private struct CellaWeek: View {
     let date: Date
     let today: Date
@@ -201,7 +235,7 @@ private struct CellaWeek: View {
     var body: some View {
         let sunday = day(1 - Calendar.liturgical.component(.weekday, from: date), from: date)
         HStack(spacing: 0) {
-            arrow("chevron.left", cellaText("week_before", "The week before"), -7)
+            arrow("‹", cellaText("week_before", "The week before"), -7)
             ForEach(0..<7, id: \.self) { i in
                 let d = day(i, from: sunday)
                 let on = d.dayKey == date.dayKey
@@ -209,12 +243,12 @@ private struct CellaWeek: View {
                 Button { onPick(d) } label: {
                     VStack(spacing: 2) {
                         Text(LiturgicalNames.weekdayAbbrev(i).prefix(1).uppercased())
-                            .appFont(.scaledSystem(12, design: .serif)).foregroundStyle(Color.secondaryText)
+                            .appFont(.scaledSystem(12, design: .serif)).foregroundStyle(Color.muted)
                         Text("\(Calendar.liturgical.component(.day, from: d))")
-                            .appFont(.scaledSystem(16, weight: on || now ? .semibold : .regular, design: .serif))
-                            .foregroundStyle(on ? Color.pageBackground : now ? Color.sanctuaryRed : Color.primaryText)
+                            .appFont(.scaledSystem(16, weight: .medium, design: .serif))
+                            .foregroundStyle(now && !on ? Color.goldLeaf : Color.ivory)
                             .lineLimit(1).minimumScaleFactor(0.6)
-                            .frame(width: 32, height: 32)
+                            .frame(width: 34, height: 34)
                             .background(Circle().fill(on ? Color.sanctuaryRed : Color.clear))
                     }
                     .frame(maxWidth: .infinity, minHeight: 52)
@@ -225,14 +259,15 @@ private struct CellaWeek: View {
                 .accessibilityLabel(VernacularDates.weekdayDayMonth(d))
                 .accessibilityAddTraits(on ? [.isButton, .isSelected] : .isButton)
             }
-            arrow("chevron.right", cellaText("week_after", "The week after"), 7)
+            arrow("›", cellaText("week_after", "The week after"), 7)
         }
-        .padding(.top, 10).padding(.bottom, 8)
+        .padding(.horizontal, 16).padding(.top, 10)
+        .frame(maxWidth: 640)
     }
 
-    private func arrow(_ image: String, _ label: String, _ days: Int) -> some View {
+    private func arrow(_ mark: String, _ label: String, _ days: Int) -> some View {
         Button { onPick(day(days, from: date)) } label: {
-            Image(systemName: image).appFont(.scaledSystem(13)).foregroundStyle(Color.goldLeaf)
+            Text(mark).appFont(.titleL).foregroundStyle(Color.goldLeaf)
                 .frame(width: 28, height: 52).contentShape(Rectangle())
         }
         .buttonStyle(.plain)

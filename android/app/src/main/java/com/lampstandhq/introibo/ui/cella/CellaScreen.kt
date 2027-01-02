@@ -7,19 +7,17 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.BasicTextField
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ChevronLeft
-import androidx.compose.material.icons.filled.ChevronRight
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -34,16 +32,19 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontStyle
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleResumeEffect
@@ -52,18 +53,21 @@ import com.lampstandhq.introibo.data.cella.CellaItem
 import com.lampstandhq.introibo.data.cella.CellaPlan
 import com.lampstandhq.introibo.data.cella.Library
 import com.lampstandhq.introibo.data.content.ContentStore
+import com.lampstandhq.introibo.data.liturgical.LiturgicalContext
 import com.lampstandhq.introibo.data.liturgical.LiturgicalNames
+import com.lampstandhq.introibo.data.liturgical.LongDateFormatter
 import com.lampstandhq.introibo.data.liturgical.VernacularDates
 import com.lampstandhq.introibo.storage.progress.UserProgressRepository
 import com.lampstandhq.introibo.storage.settings.MissalRite
 import com.lampstandhq.introibo.storage.settings.SettingsRepository
+import com.lampstandhq.introibo.ui.components.SmallLabel
 import com.lampstandhq.introibo.ui.theme.IntroiboTheme
 import com.lampstandhq.introibo.ui.theme.IntroiboType
 import com.lampstandhq.introibo.ui.theme.scaledSp
-import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.launch
 import java.time.LocalDate
 import java.time.LocalTime
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
 
 /** Links whose own screen is opened at once, with nothing of ours to read first. */
 private fun opensElsewhere(id: String) = id.startsWith("prayer:office-") || id.startsWith("open:") || id.startsWith("saint:")
@@ -124,20 +128,9 @@ internal fun CellaScreen(
         )
     }
 
-    CellaPageFrame("Cella", trailing = ui("customize", "Customize"), onTrailing = onCustomize) {
-        item { WeekStrip(date, today) { day = it.toEpochDay() } }
-        item {
-            Side {
-                Column(Modifier.fillMaxWidth().padding(bottom = 6.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                    val type = IntroiboType.current
-                    val c = IntroiboTheme.colors
-                    Text(VernacularDates.weekdayLongDate(date).replaceFirstChar { it.uppercase() }, style = type.body, color = c.primaryText, textAlign = TextAlign.Center)
-                    Text(CellaDay.dayName(date, rite, latin), style = type.bodySm.copy(fontStyle = FontStyle.Italic), color = c.secondaryText, textAlign = TextAlign.Center)
-                    if (date != today) TextLink(ui("today", "Back to today")) { day = opened }
-                }
-            }
-        }
-        if (kept == null) return@CellaPageFrame
+    LazyColumn(Modifier.fillMaxSize().background(IntroiboTheme.colors.pageBackground), horizontalAlignment = Alignment.CenterHorizontally) {
+        item { DayBand(date, today, CellaDay.dayName(date, rite, latin), latin, onCustomize) { day = it.toEpochDay() } }
+        if (kept == null) return@LazyColumn
 
         if (kept.plan.arrange == "kind") {
             for ((kind, name) in listOf(
@@ -153,12 +146,12 @@ internal fun CellaScreen(
             begin(items.filter { it.at != "allday" && !isDone(it) }, ui("begin", "Begin")) { onRead(date, it) }
         } else {
             item {
-                Side { Choices(listOf("morning", "midday", "evening").map { it to timeName(it) }, time, Modifier.padding(top = 4.dp)) { time = it } }
+                Side { Choices(listOf("morning", "midday", "evening").map { it to timeName(it) }, time, Modifier.padding(top = 14.dp, bottom = 2.dp)) { time = it } }
                 Side { Hairline() }
             }
             val now = items.filter { it.at == time }
             for (i in now) item(key = i.id) { Row(i) }
-            if (now.isEmpty()) item { Quiet(ui("empty", "Nothing is set for this time of day."), Modifier.padding(vertical = 22.dp), TextAlign.Center) }
+            if (now.isEmpty()) item { Quiet(ui("empty", "Nothing is set for this time of day."), Modifier.padding(vertical = 28.dp), TextAlign.Center) }
             begin(now.filter { !isDone(it) }, when (time) {
                 "morning" -> ui("begin_morning", "Begin morning prayer")
                 "midday" -> ui("begin_midday", "Begin midday prayer")
@@ -184,6 +177,7 @@ internal fun CellaScreen(
         item { ListRow(ui("bible", "The Holy Bible"), bibleSub(bibleLast), trailing = { Chevron() }) { onOpen("bible:") } }
         item { ListRow(ui("imitation", "The Imitation of Christ"), "Thomas a Kempis", trailing = { Chevron() }) { onOpen("imitation:") } }
         item { ListRow(ui("year", "The Liturgical Year"), "Dom Prosper Guéranger", trailing = { Chevron() }) { onOpen("year:") } }
+        item { Spacer(Modifier.height(36.dp)) }
     }
 }
 
@@ -199,43 +193,67 @@ internal fun bibleSub(last: String?): String {
 /** The button under the list; it opens what is not yet done, except what has a screen of its own. */
 private fun androidx.compose.foundation.lazy.LazyListScope.begin(items: List<CellaItem>, label: String, onRead: (List<String>) -> Unit) {
     if (items.isNotEmpty()) item {
-        Side(Modifier.padding(top = 20.dp)) { RedButton(label) { onRead(items.map { it.id }) } }
+        Side(Modifier.padding(top = 22.dp)) { RedButton(label) { onRead(items.map { it.id }) } }
     }
 }
 
+/** The day, in the dark band of Hodie: its name, and the week to choose another from. */
 @Composable
-internal fun Chevron() {
-    Icon(Icons.Filled.ChevronRight, null, tint = IntroiboTheme.colors.goldLeaf, modifier = Modifier.size(22.dp))
+private fun DayBand(date: LocalDate, today: LocalDate, name: String, latin: Boolean, onCustomize: () -> Unit, onPick: (LocalDate) -> Unit) {
+    val c = IntroiboTheme.colors
+    val type = IntroiboType.current
+    val dow = LiturgicalNames.dow(date)
+    Column(
+        Modifier.fillMaxWidth().background(Brush.verticalGradient(listOf(c.walnut, c.walnutHi))).padding(bottom = 14.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        Row(Modifier.fillMaxWidth().padding(top = 8.dp, start = SIDE, end = SIDE - 8.dp), verticalAlignment = Alignment.CenterVertically) {
+            SmallLabel("Cella", c.goldLeaf, Modifier.weight(1f))
+            TextLink(ui("customize", "Customize"), color = c.goldLeaf, onClick = onCustomize)
+        }
+        Text(
+            if (latin) LiturgicalContext.feriaLatinNames[dow] else LiturgicalNames.weekday(dow).replaceFirstChar { it.uppercase() },
+            style = type.pageTitle, color = c.ivory, textAlign = TextAlign.Center, modifier = Modifier.semantics { heading() },
+        )
+        Text(LongDateFormatter.format(date), style = type.bodySm.copy(fontStyle = FontStyle.Italic), color = c.muted, textAlign = TextAlign.Center)
+        Text(name, style = type.captionSm, color = c.goldLeaf, textAlign = TextAlign.Center, modifier = Modifier.padding(horizontal = SIDE).padding(top = 6.dp))
+        WeekStrip(date, today, onPick)
+        if (date != today) TextLink(ui("today", "Back to today"), color = c.goldLeaf) { onPick(today) }
+    }
 }
 
 @Composable
 private fun WeekStrip(date: LocalDate, today: LocalDate, onPick: (LocalDate) -> Unit) {
     val c = IntroiboTheme.colors
     val type = IntroiboType.current
-    val sunday = date.minusDays((date.dayOfWeek.value % 7).toLong())
-    Side(Modifier.padding(top = 10.dp, bottom = 8.dp)) {
+    val sunday = date.minusDays(LiturgicalNames.dow(date).toLong())
+    @Composable
+    fun Turn(mark: String, label: String, weeks: Long) {
+        Box(
+            Modifier.width(32.dp).heightIn(min = 52.dp).clickable(role = Role.Button) { onPick(date.plusWeeks(weeks)) }.semantics { contentDescription = label },
+            contentAlignment = Alignment.Center,
+        ) { Text(mark, style = type.titleL, color = c.goldLeaf, modifier = Modifier.clearAndSetSemantics { }) }
+    }
+    val round = with(LocalDensity.current) { scaledSp(30f).toDp() }.coerceIn(30.dp, 42.dp)
+    Box(Modifier.widthIn(max = 640.dp).fillMaxWidth().padding(horizontal = 16.dp).padding(top = 12.dp)) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-            IconButton({ onPick(date.minusWeeks(1)) }, Modifier.width(32.dp)) { Icon(Icons.Filled.ChevronLeft, ui("week_before", "The week before"), tint = c.goldLeaf) }
+            Turn("‹", ui("week_before", "The week before"), -1)
             for (i in 0L..6L) {
                 val d = sunday.plusDays(i)
                 val on = d == date
                 Column(
-                    Modifier.weight(1f).clip(CircleShape).clickable(role = Role.Button) { onPick(d) }.heightIn(min = 52.dp)
+                    Modifier.weight(1f).clickable(role = Role.Button) { onPick(d) }.heightIn(min = 52.dp)
                         .clearAndSetSemantics { contentDescription = VernacularDates.weekdayDayMonth(d); selected = on; onClick { onPick(d); true } },
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.Center,
                 ) {
-                    Text(LiturgicalNames.weekdayAbbrev(i.toInt()).take(1).uppercase(), style = type.captionSm.copy(fontStyle = FontStyle.Normal), color = c.secondaryText)
-                    Box(Modifier.padding(top = 2.dp).size(32.dp).clip(CircleShape).background(if (on) c.sanctuaryRed else Color.Transparent), contentAlignment = Alignment.Center) {
-                        Text(
-                            "${d.dayOfMonth}",
-                            style = type.body.copy(fontWeight = if (on || d == today) FontWeight.SemiBold else FontWeight.Normal),
-                            color = if (on) c.pageBackground else if (d == today) c.sanctuaryRed else c.primaryText,
-                        )
+                    Text(LiturgicalNames.weekdayAbbrev(i.toInt()).take(1).uppercase(), style = type.captionSm.copy(fontStyle = FontStyle.Normal), color = c.muted)
+                    Box(Modifier.padding(top = 2.dp).size(round).clip(CircleShape).background(if (on) c.sanctuaryRed else Color.Transparent), contentAlignment = Alignment.Center) {
+                        Text("${d.dayOfMonth}", style = type.titleM.copy(fontSize = scaledSp(16f)), color = if (!on && d == today) c.goldLeaf else c.ivory)
                     }
                 }
             }
-            IconButton({ onPick(date.plusWeeks(1)) }, Modifier.width(32.dp)) { Icon(Icons.Filled.ChevronRight, ui("week_after", "The week after"), tint = c.goldLeaf) }
+            Turn("›", ui("week_after", "The week after"), 1)
         }
     }
 }

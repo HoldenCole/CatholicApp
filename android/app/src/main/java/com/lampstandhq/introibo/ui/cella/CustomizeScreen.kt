@@ -5,28 +5,28 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.font.FontStyle
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.lampstandhq.introibo.data.cella.CellaDay
 import com.lampstandhq.introibo.data.cella.CellaPages
 import com.lampstandhq.introibo.data.cella.CellaPlan
-import com.lampstandhq.introibo.data.cella.Library
 import com.lampstandhq.introibo.data.content.ContentStore
 import com.lampstandhq.introibo.data.liturgical.VernacularDates
 import com.lampstandhq.introibo.ui.components.BilingualLine
+import com.lampstandhq.introibo.ui.components.SmallLabel
 import com.lampstandhq.introibo.ui.prayers.PrayerRuleEditorSheet
 import com.lampstandhq.introibo.ui.theme.IntroiboTheme
 import com.lampstandhq.introibo.ui.theme.IntroiboType
 import com.lampstandhq.introibo.ui.theme.scaledSp
-import kotlinx.coroutines.launch
 import java.time.LocalDate
+import kotlinx.coroutines.launch
 
 /** What Cella shows, how it is arranged, and what the reader has added. iOS mirror: CustomizeView.swift. */
 @Composable
@@ -102,6 +102,7 @@ internal fun DevotionsScreen(onBack: () -> Unit, onOpen: (String) -> Unit) {
     val kept = rememberKept(rememberProgress())
     CellaPageFrame(ui("add_devotions", "Add devotions"), onBack) {
         if (kept == null) return@CellaPageFrame
+        item { ListHead("Devotiónes", ui("tick_to_add", "Tick a devotion to add it to Cella.")) }
         val all = ContentStore.devotions.map { "devotion:${it.slug}" to it.at } +
             listOf("open:rosary" to "evening", "open:stations" to "evening", "open:confession" to "evening") +
             ContentStore.spiritualities.flatMap { s -> s.devotions.map { it.id to it.at } } +
@@ -113,12 +114,13 @@ internal fun DevotionsScreen(onBack: () -> Unit, onOpen: (String) -> Unit) {
 @Composable
 internal fun SpiritualityListScreen(onBack: () -> Unit, onPick: (String) -> Unit) {
     val kept = rememberKept(rememberProgress())
-    CellaPageFrame(ui("spirituality", "Spirituality"), onBack) {
-        item { Quiet(ui("spirituality_note", "Each recommends its own devotions and practices. This is optional, and can be changed at any time."), Modifier.padding(vertical = 14.dp)) }
+    CellaPageFrame(ui("spirituality", "Spirituality"), onBack) { height ->
+        item { ListHead("Vita spirituális", ui("spirituality_note", "Each recommends its own devotions and practices. This is optional, and can be changed at any time.")) }
         item { Side { Hairline() } }
         for (s in ContentStore.spiritualities) item(key = s.id) {
-            ListRow(s.name, s.sub, trailing = {
-                if (kept?.plan?.spirituality == s.id) Text(ui("following", "Following"), style = IntroiboType.current.bodySm, color = IntroiboTheme.colors.sanctuaryRed)
+            // Few enough to share the whole page between them.
+            ListRow(s.name, s.sub, height = ((height - 150.dp) / ContentStore.spiritualities.size).coerceIn(56.dp, 104.dp), trailing = {
+                if (kept?.plan?.spirituality == s.id) SmallLabel(ui("following", "Following"), IntroiboTheme.colors.sanctuaryRed)
                 else Chevron()
             }) { onPick(s.id) }
         }
@@ -131,31 +133,34 @@ internal fun SpiritualityScreen(id: String, onBack: () -> Unit, onOpen: (String)
     val repo = rememberProgress()
     val scope = rememberCoroutineScope()
     val kept = rememberKept(repo)
-    CellaPageFrame(s.name, onBack) {
+    CellaPageFrame(ui("spirituality", "Spirituality"), onBack, dark = true) {
         if (kept == null) return@CellaPageFrame
+        item { Band(s.name, s.sub) }
         item {
-            Side(Modifier.padding(top = 18.dp)) {
+            val c = IntroiboTheme.colors
+            val type = IntroiboType.current
+            Side(Modifier.padding(top = 22.dp)) {
                 Column {
                     BilingualLine(s.lat, s.eng)
-                    Text(s.ref, style = IntroiboType.current.captionSm, color = IntroiboTheme.colors.goldLeaf, modifier = Modifier.padding(top = 4.dp))
-                    Text(s.about, style = IntroiboType.current.body.copy(fontSize = scaledSp(17f)), color = IntroiboTheme.colors.primaryText, lineHeight = scaledSp(25f), modifier = Modifier.padding(top = 14.dp))
+                    Text(s.ref, style = type.captionSm, color = c.goldLeaf, modifier = Modifier.padding(top = 4.dp))
+                    Text(s.about, style = type.body, color = c.primaryText, lineHeight = scaledSp(READ), modifier = Modifier.padding(top = 16.dp))
                 }
             }
         }
         item {
-            Side(Modifier.padding(top = 20.dp)) {
-                if (kept.plan.spirituality == id) Column {
-                    Text(ui("you_follow", "You follow this spirituality. Its practices are in Cella."), style = IntroiboType.current.body.copy(fontStyle = FontStyle.Italic), color = IntroiboTheme.colors.secondaryText)
-                    TextLink(ui("stop", "Stop following"), Modifier.offset(x = (-8).dp)) { scope.launch { repo.updateCella { it.following(null) } } }
-                } else RedButton(ui("follow", "Follow this spirituality")) { scope.launch { repo.updateCella { it.following(s) } } }
+            Side(Modifier.padding(top = 22.dp)) {
+                if (kept.plan.spirituality == id) Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                    Quiet(ui("you_follow", "You follow this spirituality. Its practices are in Cella."), align = TextAlign.Center)
+                    TextLink(ui("stop", "Stop following"), color = IntroiboTheme.colors.secondaryText) { scope.launch { repo.updateCella { it.following(null) } } }
+                } else RedButton(ui("follow", "Follow this spirituality"), quiet = true) { scope.launch { repo.updateCella { it.following(s) } } }
             }
         }
         item { SectionHead(ui("practices", "Practices")) }
         for (p in s.practices) item(key = "p:${p.id}") {
-            ListRow(p.t, p.d, trailing = p.link?.let { { Chevron() } }, onClick = p.link?.let { l -> { onOpen(l) } })
+            ListRow(p.t, p.d, long = true, trailing = p.link?.let { { Chevron() } }, onClick = p.link?.let { l -> { onOpen(l) } })
         }
         item { SectionHead(ui("devotions", "Devotions")) }
-        item { Quiet(ui("tick_to_add", "Tick a devotion to add it to Cella."), Modifier.padding(bottom = 6.dp)) }
+        item { Quiet(ui("tick_to_add", "Tick a devotion to add it to Cella."), Modifier.padding(bottom = 6.dp), TextAlign.Center) }
         for (d in s.devotions) item(key = d.id) { DevotionRow(d.id, d.at, kept, onOpen) }
         item { SectionHead(ui("readings", "Readings")) }
         for (r in s.reading) item(key = "r:${r.link}") { ListRow(r.t, r.d.ifEmpty { CellaPages.linkTitle(r.link) }, trailing = { Chevron() }) { onOpen(r.link) } }

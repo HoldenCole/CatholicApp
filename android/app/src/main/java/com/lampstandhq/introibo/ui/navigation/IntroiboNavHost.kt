@@ -200,6 +200,8 @@ fun IntroiboNavHost(
                                 fontFamily = FontFamily.Serif,
                                 fontStyle = FontStyle.Italic,
                                 fontSize = scaledSp(11f),
+                                maxLines = 1,
+                                softWrap = false,
                             )
                         },
                         colors = NavigationBarItemDefaults.colors(

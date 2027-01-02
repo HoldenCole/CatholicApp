@@ -30,6 +30,10 @@ is part of 1.5.
   Choose a spirituality (Carmelite, Benedictine, Dominican, Franciscan,
   Ignatian, Salesian) and follow what it recommends; pray a novena or a
   chaplet step by step; keep notes. Customize decides what is shown.
+  Its pages have the look of the other tabs (the dark band of Hodie, small
+  capitals between gold rules, the red button of the Rosary), and short
+  prayers and lists fill the screen. In the novena of the Holy Face the
+  opening words of each point stand in the paragraph, as in the book.
 - **A library:** the Holy Bible, the *Imitation of Christ* and Dom
   Guéranger's *Liturgical Year*, each in English, Spanish and French, the
   first two with the Latin beside them. The Bible is the Douay-Rheims in

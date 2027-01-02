@@ -195,7 +195,7 @@ fun PrayerDetailSheet(
  * First line with a decorative Latin drop cap.
  */
 @Composable
-private fun DropCapLine(lat: String, eng: String) {
+internal fun DropCapLine(lat: String, eng: String) {
     val colors = IntroiboTheme.colors
     val type = IntroiboType.current
 

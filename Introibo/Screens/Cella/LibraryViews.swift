@@ -3,39 +3,35 @@ import SwiftUI
 // The Holy Bible, the Imitation of Christ and the Liturgical Year.
 // Android mirror: ui/cella/LibraryScreens.kt.
 
-/// A chapter, with the one before and the one after at its foot.
-private struct ChapterPage<Content: View>: View {
+/// A chapter under its band, with the one before and the one after at its foot.
+private struct ChapterPage<Head: View, Content: View>: View {
+    /// The book, over the band.
     let title: String
-    /// The chapter shown: a new one begins from its first line.
+    /// The chapter shown, between them.
     let place: String
+    /// A new chapter begins from its first line.
+    let key: String
     let before: (() -> Void)?
     let after: (() -> Void)?
+    @ViewBuilder let head: Head
     @ViewBuilder let content: Content
 
     var body: some View {
         VStack(spacing: 0) {
-            CellaPageFrame(title: title) { content }.id(place)
+            CellaBandPage { head } content: { content }.id(key)
             Hairline(color: CellaStyle.line)
-            HStack {
-                if let before { CellaLink(cellaText("before", "Previous"), action: before) }
-                Spacer()
-                if let after { CellaLink(cellaText("next", "Next"), action: after) }
+            HStack(spacing: 10) {
+                HStack { if let before { CellaLink(cellaText("before", "Previous"), action: before) } }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                Text(place).appFont(.captionSm).foregroundStyle(Color.secondaryText).multilineTextAlignment(.center)
+                HStack { if let after { CellaLink(cellaText("next", "Next"), action: after) } }
+                    .frame(maxWidth: .infinity, alignment: .trailing)
             }
             .padding(.vertical, 4)
             .cellaColumn()
         }
         .background(Color.pageBackground.ignoresSafeArea())
-    }
-}
-
-private struct ChapterTitle: View {
-    let text: String
-    init(_ text: String) { self.text = text }
-    var body: some View {
-        Text(text).appFont(.titleL.italic()).foregroundStyle(Color.primaryText)
-            .multilineTextAlignment(.center).frame(maxWidth: .infinity)
-            .padding(.top, 20).padding(.bottom, 8)
-            .accessibilityAddTraits(.isHeader)
+        .cellaTitle(title, over: true)
     }
 }
 
@@ -50,9 +46,9 @@ struct BibleView: View {
         let last = UserProgress.bibleLast()
         let shown = part ?? (Library.info((last ?? "").cut(":").0)?.nt == true ? "nt" : "ot")
         CellaPageFrame(title: cellaText("bible", "The Holy Bible")) {
+            CellaListHead(latin: "Bíblia Sacra", about: Library.bibleSource)
             if let last { CellaRow(title: Library.place(last)) { open("bible:\(last)") } }
             CellaChoices(options: [("ot", cellaText("old_testament", "Old Testament")), ("nt", cellaText("new_testament", "New Testament"))], chosen: shown) { part = $0 }
-                .padding(.top, 6)
             Hairline(color: CellaStyle.line)
             ForEach(Library.bible.filter { $0.nt == (shown == "nt") }) { b in
                 CellaRow(title: Library.name(b), sub: b.lat) { open(b.chapters == 1 ? "bible:\(b.id):1" : "bible:\(b.id)") }
@@ -64,21 +60,56 @@ struct BibleView: View {
 struct BibleBookView: View {
     let id: String
     @Environment(\.cellaOpen) private var open
+    @AppStorage(SettingsKey.language) private var languageRaw = LanguageMode.both.rawValue
+    /// The first verse of each chapter of a short book.
+    @State private var verses: [String] = []
 
     var body: some View {
         if let b = Library.info(id) {
-            CellaPageFrame(title: Library.name(b)) {
-                CellaQuiet(b.lat, align: .center).padding(.top, 14).padding(.bottom, 6)
-                LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 0), count: 6), spacing: 0) {
-                    ForEach(1...b.chapters, id: \.self) { n in
-                        Button { open("bible:\(id):\(n)") } label: {
-                            Text("\(n)").appFont(.scaledSystem(19, design: .serif)).foregroundStyle(Color.primaryText)
-                                .frame(maxWidth: .infinity, minHeight: 50).contentShape(Rectangle())
+            // A short book names its chapters by their first verse; the numbers of the
+            // others spread over the page, and a long book scrolls.
+            let short = b.chapters <= 8
+            let across = b.chapters <= 15 ? 3 : b.chapters <= 24 ? 4 : b.chapters <= 40 ? 5 : 6
+            let rows = short ? b.chapters : (b.chapters + across - 1) / across
+            GeometryReader { geo in
+                let height = min(max((geo.size.height - 100) / CGFloat(rows), short ? 56 : 54), 112)
+                CellaPageFrame(title: Library.name(b)) {
+                    CellaListHead(latin: b.lat)
+                    if short {
+                        ForEach(1...b.chapters, id: \.self) { n in
+                            CellaRow(title: Library.title(BibleRef(book: id, chapter: n)), sub: verses.indices.contains(n - 1) ? verses[n - 1] : "",
+                                     long: true, height: height) { open("bible:\(id):\(n)") }
                         }
-                        .buttonStyle(.plain)
+                    } else {
+                        ForEach(0..<rows, id: \.self) { r in
+                            HStack(spacing: 0) {
+                                ForEach(1...across, id: \.self) { i in number(r * across + i, of: b, height) }
+                            }
+                            Hairline(color: CellaStyle.line)
+                        }
                     }
                 }
             }
+            .task(id: id) {
+                guard short else { return }
+                let book = id, language = ContentStore.shared.vernacular, latin = languageRaw == LanguageMode.latinOnly.rawValue
+                let text = await Task.detached(operation: { Library.book(book, in: language) }).value
+                verses = (latin ? text?.lat : text?.eng)?.map { $0.first ?? "" } ?? []
+            }
+        }
+    }
+
+    @ViewBuilder
+    private func number(_ n: Int, of b: BibleBookInfo, _ height: CGFloat) -> some View {
+        if n <= b.chapters {
+            Button { open("bible:\(id):\(n)") } label: {
+                Text("\(n)").appFont(.scaledSystem(20, weight: .medium, design: .serif).italic()).foregroundStyle(Color.primaryText)
+                    .lineLimit(1).minimumScaleFactor(0.6)
+                    .frame(maxWidth: .infinity, minHeight: height).contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+        } else {
+            Color.clear.frame(maxWidth: .infinity, minHeight: height, maxHeight: height)
         }
     }
 }
@@ -123,10 +154,14 @@ struct BibleChapterView: View {
             let first = Library.bible.first == info && n == 1
             let last = Library.bible.last == info && n == info.chapters
             ScrollViewReader { proxy in
-                ChapterPage(title: Library.title(BibleRef(book: book, chapter: n)), place: "\(book):\(n)",
+                let place = Library.title(BibleRef(book: book, chapter: n))
+                ChapterPage(title: cellaText("bible", "The Holy Bible"), place: place, key: place,
                             before: first ? nil : { turn(-1, info, n) }, after: last ? nil : { turn(1, info, n) }) {
+                    CellaBand(title: place, sub: info.lat)
                     CellaChoices(options: CellaLanguage.options + [("both", cellaText("both", "Both"))], chosen: show) { picked = $0 }
-                        .padding(.top, 4)
+                        .cellaColumn()
+                        .padding(.top, 12).padding(.bottom, 4)
+                } content: {
                     if let text, text.id == book {
                         verses(text.book, n)
                     }
@@ -154,11 +189,11 @@ struct BibleChapterView: View {
                 VStack(alignment: .leading, spacing: 2) {
                     (Text("\(Library.verseNumber(book, n, v))  ").font(.scaledSystem(13, design: .serif)).foregroundStyle(Color.sanctuaryRed)
                         + Text(show == "lat" || v > eng.count ? lat[v - 1] : eng[v - 1]))
-                        .appFont(.scaledSystem(18, design: .serif))
+                        .appFont(.body)
                         .foregroundStyle(Color.primaryText)
                         .lineSpacing(5)
                     if show == "both" {
-                        Text(lat[v - 1]).appFont(.body.italic()).foregroundStyle(Color.secondaryText).lineSpacing(3)
+                        Text(lat[v - 1]).appFont(.bodyIt).foregroundStyle(Color.secondaryText).lineSpacing(3)
                     }
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -179,8 +214,8 @@ struct ImitationView: View {
         let latin = languageRaw == LanguageMode.latinOnly.rawValue
         let books = Library.imitation.books
         CellaPageFrame(title: cellaText("imitation", "The Imitation of Christ")) {
+            CellaListHead(latin: "De imitatióne Christi", about: "Thomas a Kempis")
             CellaChoices(options: books.indices.map { ("\($0 + 1)", CellaDay.romanNumeral($0 + 1)) }, chosen: "\(book)") { book = Int($0) ?? 1 }
-                .padding(.top, 6)
             Hairline(color: CellaStyle.line)
             if books.indices.contains(book - 1) {
                 let b = books[book - 1]
@@ -204,10 +239,12 @@ struct ImitationChapterView: View {
         if let ch = CellaDay.imitationChapter(at) {
             let ids = CellaDay.imitationIds
             let i = ids.firstIndex(of: at) ?? 0
-            ChapterPage(title: CellaPages.bookAndChapter(at), place: at,
+            let id = at.cut("-")
+            ChapterPage(title: cellaText("imitation", "The Imitation of Christ"), place: "\(CellaDay.romanNumeral(Int(id.0) ?? 0)), \(id.1)", key: at,
                         before: i > 0 ? { at = ids[i - 1] } : nil, after: i + 1 < ids.count ? { at = ids[i + 1] } : nil) {
-                ChapterTitle(latin ? ch.lat : ch.eng)
+                CellaBand(title: latin ? ch.lat : ch.eng, sub: CellaPages.bookAndChapter(at))
                 CellaLanguage(latin: $latin)
+            } content: {
                 CellaParagraphs(latin ? ch.l : ch.e)
             }
         }
@@ -227,6 +264,7 @@ struct YearView: View {
     var body: some View {
         let today = GuerangerYear.chapters(Date(), index: Library.year)
         CellaPageFrame(title: cellaText("year", "The Liturgical Year")) {
+            CellaListHead(latin: "Annus litúrgicus", about: "Dom Prosper Guéranger")
             if !today.isEmpty {
                 CellaHead(cellaText("today_heading", "Today"))
                 ForEach(today) { c in CellaRow(title: c.title, sub: c.volTitle) { open(.yearChapter(c.id)) } }
@@ -244,6 +282,7 @@ struct YearVolumeView: View {
     var body: some View {
         let chapters = Library.year.filter { $0.vol == volume }
         CellaPageFrame(title: chapters.first?.volTitle ?? "") {
+            CellaListHead(latin: "Annus litúrgicus", about: "Dom Prosper Guéranger")
             ForEach(chapters) { c in CellaRow(title: c.title) { open(.yearChapter(c.id)) } }
         }
     }
@@ -259,9 +298,10 @@ struct YearChapterView: View {
         let year = Library.year
         if let i = year.firstIndex(where: { $0.id == at }) {
             let ch = year[i]
-            ChapterPage(title: ch.volTitle, place: "\(at)",
+            ChapterPage(title: cellaText("year", "The Liturgical Year"), place: ch.volTitle, key: "\(at)",
                         before: i > 0 ? { at = year[i - 1].id } : nil, after: i + 1 < year.count ? { at = year[i + 1].id } : nil) {
-                ChapterTitle(ch.title)
+                CellaBand(title: ch.title, sub: ch.volTitle).padding(.bottom, 14)
+            } content: {
                 if let text, text.id == at { CellaParagraphs(text.paragraphs) }
             }
             .task(id: at) {

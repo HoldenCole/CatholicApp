@@ -85,7 +85,7 @@ enum CellaPages {
             let note: [CellaBlock] = i == day.steps.count - 1 && !d.source.isEmpty ? [.note(d.source)] : []
             return Draft(
                 title: !s.h.isEmpty ? s.h : !day.title.isEmpty ? day.title : d.title,
-                sub: s.n != nil && !meditation ? s.n! : i == 0 ? day.title : "",
+                sub: s.n != nil && !meditation ? s.n! : !s.h.isEmpty ? day.title : "",
                 numeral: meditation ? s.n! : "",
                 beads: s.times ?? 0,
                 blocks: s.lines.map { .line(lat: $0.lat ?? "", eng: $0.eng) } + note)

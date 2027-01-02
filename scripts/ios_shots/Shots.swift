@@ -64,6 +64,15 @@ final class Shots: XCTestCase {
         back(); back(); tap("Evening"); tap("Begin"); tap("Next"); tap("Next"); shot("30-chaplet-3")
     }
 
+    /// The novena, and the pages of a book: short ones are to fill the screen.
+    func testPages() {
+        launch()
+        tab("Cella"); tap("Customize", swipes: 0); tap("Add devotions"); tap("Novena to the Holy Face"); back(); back()
+        tap("Morning"); tap("Begin"); shot("70-novena"); tap("Next"); shot("71-novena-2"); tap("Next"); shot("72-novena-3"); tap("Close", swipes: 0)
+        tap("The Holy Bible"); tap("New Testament"); tap("Philippians"); shot("73-philippians"); tap("Philippians 4"); shot("74-philippians-4"); back(); back(); back()
+        tap("The Imitation of Christ"); shot("75-imitation"); tap("2. "); shot("76-imitation-2")
+    }
+
     func testReader() {
         launch()
         tab("Cella"); tap("Morning"); shot("31-morning"); tap("Begin"); shot("32-reader"); tap("Skip", swipes: 0); shot("33-reader-2"); tap("Close", swipes: 0)
@@ -88,5 +97,6 @@ final class Shots: XCTestCase {
     func testSpanishDark() {
         launch(["settings.vernacularLang": "es", "settings.theme": "dark"])
         shot("50-es-home"); tab("Cella"); shot("51-es-cella"); tap("Personalizar", swipes: 0); shot("52-es-customize")
+        back(); tap("Empezar"); shot("53-es-reader"); tap("Cerrar", swipes: 0); tap("Elige"); shot("54-es-ways"); tap("Carmelitana"); shot("55-es-carmel")
     }
 }

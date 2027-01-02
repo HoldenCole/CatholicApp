@@ -598,7 +598,7 @@ struct LiturgicalContext {
         return false
     }
 
-    private static let feriaLatin = [
+    static let feriaLatin = [
         "Domínica", "Feria Secúnda", "Feria Tértia", "Feria Quarta",
         "Feria Quinta", "Feria Sexta", "Sábbato"
     ]

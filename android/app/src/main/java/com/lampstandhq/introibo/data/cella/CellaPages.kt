@@ -84,7 +84,7 @@ object CellaPages {
             val meditation = s.n in listOf("I", "II", "III")
             Draft(
                 title = s.h.ifEmpty { day.title.ifEmpty { d.title } },
-                sub = if (s.n != null && !meditation) s.n else if (i == 0) day.title else "",
+                sub = if (s.n != null && !meditation) s.n else if (s.h.isNotEmpty()) day.title else "",
                 numeral = if (meditation) s.n!! else "",
                 beads = s.times ?: 0,
                 blocks = s.lines.map { CellaBlock.Line(it.lat, it.eng) } +

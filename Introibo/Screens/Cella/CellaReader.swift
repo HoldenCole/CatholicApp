@@ -14,6 +14,7 @@ struct CellaReader: View {
     @State private var pages: [CellaPage]?
     @State private var at = 0
     @State private var latin = LanguageMode.current() == .latinOnly
+    @AppStorage(SettingsKey.fontSize) private var fontScale = FontSizeScale.defaultValue
 
     private func read() {
         guard pages == nil else { return }
@@ -50,25 +51,32 @@ struct CellaReader: View {
     private func page(_ p: CellaPage, next: Int?) -> some View {
         VStack(spacing: 0) {
             if p.count > 1 {
-                Segments(count: p.count, reached: p.index, done: Color.goldLeaf, current: Color.sanctuaryRed, rest: Color.goldLeaf.opacity(0.3))
+                Segments(count: p.count, reached: p.index, done: Color.goldLeaf, current: Color.ivory, rest: Color.goldLeaf.opacity(0.3))
                     .cellaColumn()
-                    .padding(.top, 6)
+                    .padding(.top, 14)
+                    .background(Color.walnut)
                     .accessibilityHidden(true)
             }
-            ScrollView {
-                LazyVStack(alignment: .leading, spacing: 0) {
-                    head(p)
-                    if p.blocks.contains(where: \.hasBoth) { CellaLanguage(latin: $latin) }
-                    if p.beads > 0 { CellaBeads(count: p.beads) }
-                    ForEach(Array(p.blocks.enumerated()), id: \.offset) { _, b in block(b) }
-                }
-                .cellaColumn()
-                .padding(.bottom, 28)
+            CellaBandPage {
+                CellaBand(title: p.title, sub: p.sub, numeral: p.numeral)
+                if p.blocks.contains(where: \.hasBoth) { CellaLanguage(latin: $latin) }
+            } content: {
+                if p.beads > 0 { CellaBeads(count: p.beads) }
+                ForEach(Array(p.blocks.enumerated()), id: \.offset) { i, b in block(b, first: i == 0) }
             }
             .id(at)   // each page from its beginning
             Hairline(color: CellaStyle.line)
-            HStack(spacing: 16) {
-                if at > 0 { CellaLink(ui("common.back", "Back")) { go(at - 1) } }
+            HStack(spacing: 14) {
+                if at > 0 {
+                    Button { go(at - 1) } label: {
+                        Text("‹").appFont(.titleL).foregroundStyle(Color.sanctuaryRed)
+                            .frame(width: 52, height: 52)
+                            .overlay(Rectangle().stroke(Color.sanctuaryRed.opacity(0.4), lineWidth: 0.5))
+                            .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel(ui("common.back", "Back"))
+                }
                 CellaButton(!p.last ? cellaText("next", "Next")
                             : p.item.novena != nil && p.inDay ? cellaText("novena_done", "I have prayed this day")
                             : cellaText("done_button", "Done")) {
@@ -76,7 +84,7 @@ struct CellaReader: View {
                     go(at + 1)
                 }
             }
-            .padding(.vertical, 10)
+            .padding(.vertical, 12)
             .cellaColumn()
         }
         .toolbar {
@@ -86,8 +94,8 @@ struct CellaReader: View {
                     .accessibilityLabel(ui("common.close", "Close"))
             }
             ToolbarItem(placement: .principal) {
-                Text(p.count > 1 || p.title != p.item.title ? p.item.title : "")
-                    .appFont(.bodySm.italic()).foregroundStyle(Color.secondaryText).lineLimit(1)
+                // A prayer of one page carries its name in the band.
+                CellaOverBand(title: p.count > 1 || p.title != p.item.title ? p.item.title : "")
             }
             if let next {
                 ToolbarItem(placement: .navigationBarTrailing) {
@@ -97,30 +105,30 @@ struct CellaReader: View {
         }
     }
 
-    private func head(_ p: CellaPage) -> some View {
-        VStack(spacing: 4) {
-            if !p.numeral.isEmpty {
-                Text(p.numeral).appFont(.scaledSystem(40, design: .serif)).foregroundStyle(Color.sanctuaryRed)
-            }
-            Text(p.title).appFont(.scaledSystem(26, design: .serif).italic()).foregroundStyle(Color.primaryText)
-                .accessibilityAddTraits(.isHeader)
-            if !p.sub.isEmpty {
-                Text(p.sub).appFont(.bodySm.italic()).foregroundStyle(Color.secondaryText)
-            }
-        }
-        .multilineTextAlignment(.center)
-        .frame(maxWidth: .infinity)
-        .padding(.top, 18).padding(.bottom, 10)
-    }
-
     @ViewBuilder
-    private func block(_ b: CellaBlock) -> some View {
+    private func block(_ b: CellaBlock, first: Bool) -> some View {
         switch b {
         case .heading(let t): CellaHead(t)
-        case .note(let t): CellaQuiet(t).padding(.vertical, 4)
-        case .open(let link, let label): CellaLink(label) { open(link) }.padding(.vertical, 6)
-        case .line(let lat, let eng): BilingualLine(lat: lat, eng: eng, sideBySide: true).padding(.vertical, 6)
+        case .note(let t):
+            Text(t).appFont(.captionSm).foregroundStyle(Color.secondaryText)
+                .multilineTextAlignment(.center).frame(maxWidth: .infinity).padding(.top, 2).padding(.bottom, 8)
+        case .open(let link, let label): CellaLink(label) { open(link) }.frame(maxWidth: .infinity).padding(.vertical, 6)
+        case .line(let lat, let eng): line(lat, eng, first: first).padding(.vertical, 6)
         case .text(let eng, let lat): CellaParagraphs((latin || eng.isEmpty) && !lat.isEmpty ? lat : eng)
+        }
+    }
+
+    /// A prayer opens with the red letter it has in the Oratio tab.
+    @ViewBuilder
+    private func line(_ lat: String, _ eng: String, first: Bool) -> some View {
+        let mode = LanguageMode(rawValue: languageRaw) ?? .both
+        if lat.isBlank {
+            Text(eng).appFont(.body).foregroundStyle(Color.primaryText).lineSpacing(5)
+                .frame(maxWidth: .infinity, alignment: .leading)
+        } else if first && mode != .vernacular && fontScale <= 1.4 && lat.first?.isLetter == true {
+            DropCapLine(lat: lat, eng: mode == .both ? eng : "")
+        } else {
+            BilingualLine(lat: lat, eng: eng, sideBySide: true)
         }
     }
 }
@@ -145,7 +153,8 @@ struct CellaLanguage: View {
 
     var body: some View {
         CellaChoices(options: Self.options, chosen: latin ? "lat" : "eng") { latin = $0 == "lat" }
-            .padding(.bottom, 4)
+            .cellaColumn()
+            .padding(.top, 12).padding(.bottom, 4)
     }
 }
 
