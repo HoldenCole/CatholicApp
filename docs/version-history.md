@@ -91,6 +91,11 @@ is part of 1.5.
   list at the top of the Missal goes to each part. The pre-1955 Easter Vigil has its
   prayers at the foot of the altar and its last Gospel again. In Latin with
   English, Spanish and French.
+- **The blessing of candles and of ashes**, in all three books: on 2 February the
+  five prayers, the giving out of the candles and the procession; on Ash Wednesday
+  the blessing and the imposition of the ashes, with what is sung. They stand
+  before the Mass of the day, with the same list at the top, and follow each
+  book's own rules. In Latin with English, Spanish and French.
 - **The Preface names the day**, in all three books: "in the Annunciation", "on
   this night" at the Easter Vigil, "this day" in Pentecost week, and so on.
 - **Every Mass was checked against Divinum Officium**, in all three calendars.

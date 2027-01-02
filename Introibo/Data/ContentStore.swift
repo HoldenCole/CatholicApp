@@ -93,7 +93,7 @@ final class ContentStore {
         return v
     }
 
-    /// The ceremonies of Holy Week, loaded with the first Mass that has any.
+    /// The blessings and ceremonies of certain days, loaded with the first Mass that has any.
     @ObservationIgnored private var ceremoniesData: Ceremonies?
     func ceremonies() -> Ceremonies {
         if let d = ceremoniesData { return d }

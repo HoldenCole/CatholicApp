@@ -418,6 +418,27 @@ missing. Both platforms; `OfficeAuditFixesTest` pins each on a day that showed i
     - The prayer for the Emperor and his clause in the Exsultet stand in their place,
       with a note that they are left out.
     - The Chrism Mass is not in the app.
+28. [done] **The blessing of candles (2 February) and of ashes (Ash Wednesday), in
+    the three books** (`ceremonies.json`, `MassPlan.ceremonyDay`, `HolyWeekTest`).
+    Before both, the Missal began these days at the foot of the altar.
+    - 2 February goes by the date. 1955 and before have one rite: violet cope, long
+      endings, *Exsúrge, Dómine* after the candles are given out, and "Flectámus
+      génua" after Septuagesima except on a Sunday. By the rubrics of 1960: white
+      cope, short endings, neither of the two, and the candles are held at the
+      Gospel and during the whole Canon.
+    - Ash Wednesday differs only in the ending of the fourth prayer (long before
+      1960, short after).
+    - In 1962 the prayers at the foot of the altar are left out after either
+      blessing (rubrics of 1960, n. 424): the Mass says so, and keeps them for when
+      no blessing goes before.
+    - Not as Divinum Officium prints it, after the Missal of 1939: "ut sísterent eum
+      Dómino" in the third chant of the procession (DO has no "Dómino"), and the
+      plural of the Ash Wednesday antiphon in English and French ("Exáudi nos",
+      "réspice nos": DO has "Hear me", "Exaucez-moi"). Two French prayers had words
+      missing or doubled, and lacked the crosses of the blessing.
+    - The English of the Ash Wednesday prayers is worded anew, in the "Thou" form of
+      the rest of the Missal (DO's has "You"). The Spanish is translated from the
+      Latin.
 
 ## Deliberately out of scope (design decisions, unchanged)
 - Antiphon doubling display (pre-1960 incipit-only before canticles).

@@ -245,7 +245,7 @@ object ContentStore {
         )
     }.also { massCommemorationsData = it }
 
-    /** The ceremonies of Holy Week, loaded with the first Mass that has any. */
+    /** The blessings and ceremonies of certain days, loaded with the first Mass that has any. */
     private var ceremoniesData: Ceremonies? = null
     internal fun ceremonies(): Ceremonies = ceremoniesData ?: run {
         val base = load<Ceremonies>("ceremonies.json") ?: Ceremonies()

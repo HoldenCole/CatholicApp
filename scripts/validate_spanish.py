@@ -77,7 +77,7 @@ def validate_missal():
 
 
 def validate_ceremonies():
-    """The ceremonies of Holy Week: every section, line and rubric."""
+    """The blessings and ceremonies of certain days: every section, line and rubric."""
     src = json.load(open(SRC / "ceremonies.json"))
     validate_sections("ceremonies", src["sections"], complete=True)
     slugs = {s["slug"] for s in src["sections"]}

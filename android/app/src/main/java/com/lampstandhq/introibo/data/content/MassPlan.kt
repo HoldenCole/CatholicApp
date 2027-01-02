@@ -454,6 +454,24 @@ object MassPlan {
     /** Palm Sunday, whose Mass differs as it follows the procession or not. */
     private fun palmSunday(d: Day): Boolean = !d.sanctoral && d.temporal == "quad6-0"
 
+    /**
+     * When the prayers at the foot of the altar are left out because a blessing
+     * goes before the Mass: on Palm Sunday from 1955, and by the rubrics of 1960
+     * (n. 424) on 2 February and Ash Wednesday too.
+     */
+    private fun leftOutAfterCeremony(d: Day): String? {
+        val day = ceremonyDay(d)
+        return when {
+            palmSunday(d) && d.rite != MissalRite.PRE_1955 || day == "02-02" && d.rite == MissalRite.RITE_1962 ->
+                ContentStore.uiString("missal.note.after_procession",
+                    "Left out, as far as the Introit, when the Mass follows the procession.")
+            day == "quadp3-3" && d.rite == MissalRite.RITE_1962 ->
+                ContentStore.uiString("missal.note.after_ashes",
+                    "Left out, as far as the Introit, when the Mass follows the blessing of ashes.")
+            else -> null
+        }
+    }
+
     /** [s] with [note] at its head. */
     private fun withNote(s: MissalSection, note: String): MissalSection {
         val first = s.body.firstOrNull() ?: return s
@@ -516,11 +534,22 @@ object MassPlan {
         }
     }
 
-    /** The ceremonies of the day that stand at [slot] (ceremonies.json); most days have none. */
+    /**
+     * The day's key in ceremonies.json: 2 February by its date, the others by the
+     * season. Null on the days that have no ceremonies, so the file is not loaded.
+     */
+    private fun ceremonyDay(d: Day): String? = when {
+        d.ctx.date.monthValue == 2 && d.ctx.date.dayOfMonth == 2 -> "02-02"
+        d.sanctoral -> null
+        d.temporal.startsWith("quad6-") || d.temporal == "quadp3-3" || d.temporal == "pasc6-6" -> d.temporal
+        else -> null
+    }
+
+    /** The ceremonies of the day that stand at [slot]; most days have none. */
     private fun ceremonies(d: Day, slot: Slot): List<MassStep> {
-        if (d.sanctoral || !(d.temporal.startsWith("quad6-") || d.temporal == "pasc6-6")) return emptyList()
+        val day = ceremonyDay(d) ?: return emptyList()
         val table = ContentStore.ceremonies()
-        val slugs = table.plan[d.rite.rawValue]?.get(d.temporal)?.get(slot.key).orEmpty()
+        val slugs = table.plan[d.rite.rawValue]?.get(day)?.get(slot.key).orEmpty()
         return slugs.mapNotNull { slug -> table.sections.firstOrNull { it.slug == slug } }.map { MassStep.Ordinary(it) }
     }
 
@@ -636,9 +665,7 @@ object MassPlan {
             // of the season in Passiontide and at Requiems; the rest is said.
             ord("preces") {
                 val s = if (d.passiontideOfSeason || d.requiem) it.withoutPsalm42() else it
-                if (!palmSunday(d) || d.rite == MissalRite.PRE_1955) s
-                else withNote(s, ContentStore.uiString("missal.note.after_procession",
-                    "Left out, as far as the Introit, when the Mass follows the procession."))
+                leftOutAfterCeremony(d)?.let { note -> withNote(s, note) } ?: s
             }
             ord("confiteor")
             ord("versiculi")

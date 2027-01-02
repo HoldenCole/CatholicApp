@@ -441,6 +441,7 @@
   "missal.contents.mass": "La Misa",
   "missal.contents.passion": "La Pasión",
   "missal.note.after_procession": "Se omiten, hasta el Introito, cuando la Misa sigue a la procesión.",
+  "missal.note.after_ashes": "Se omiten, hasta el Introito, cuando la Misa sigue a la bendición de la ceniza.",
   "missal.note.after_palms": "Cuando la Misa sigue a la bendición de los ramos:",
   "missal.note.no_last_gospel": "No hay Último Evangelio cuando la Misa sigue a la bendición de los ramos.",
   "missal.part.hymn": "Himno",

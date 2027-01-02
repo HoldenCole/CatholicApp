@@ -16,7 +16,8 @@ import java.time.LocalDate
 
 /**
  * The ceremonies of Holy Week in the three books, and of the Vigil of
- * Pentecost before 1955 (docs/office-qa-register.md, no. 27).
+ * Pentecost before 1955 (docs/office-qa-register.md, no. 27); the blessing of
+ * candles and of ashes (no. 28).
  */
 class HolyWeekTest {
 
@@ -29,6 +30,8 @@ class HolyWeekTest {
     private val old = MissalRite.PRE_1955
 
     // 2027: Easter is 28 March.
+    private val candles = "2027-02-02"
+    private val ashes = "2027-02-10"
     private val palms = "2027-03-21"
     private val thursday = "2027-03-25"
     private val friday = "2027-03-26"
@@ -68,7 +71,7 @@ class HolyWeekTest {
         for (rite in listOf(r62, r55, old)) {
             val days = generateSequence(LocalDate.of(2027, 1, 1)) { it.plusDays(1) }.takeWhile { it.year == 2027 }
                 .filter { d -> order(d.toString(), rite).any { it in ceremonies } }.map { it.toString() }.toList()
-            assertEquals(rite.rawValue, listOf(palms, thursday, friday, vigil) + if (rite == old) listOf(pentecost) else emptyList(), days)
+            assertEquals(rite.rawValue, listOf(candles, ashes, palms, thursday, friday, vigil) + if (rite == old) listOf(pentecost) else emptyList(), days)
             assertTrue(MassPlan.contents(steps("2027-03-28", rite)).isEmpty())
         }
     }
@@ -80,6 +83,46 @@ class HolyWeekTest {
         assertEquals(c.sections.map { it.slug }.toSet(), used.toSet())
         assertEquals(c.sections.size, c.sections.map { it.slug }.toSet().size)
         assertEquals(c.plan["1962"]!!.keys, c.plan["1955"]!!.keys)
+    }
+
+    @Test
+    fun theBlessingOfCandles() {
+        for ((rite, b) in listOf(r62 to "1962", r55 to "old", old to "old")) {
+            val o = order(candles, rite)
+            assertEquals(listOf("candles-$b-blessing", "candles-$b-distribution", "candles-$b-procession", "preces"), o.take(4))
+            assertEquals(listOf("The Blessing of Candles", "The Procession", "The Mass"), parts(candles, rite))
+            val s = sections(candles, rite)
+            assertEquals(5, s[0].body.count { it.lat.startsWith("Orémus.") })
+            assertEquals(7, s[0].body.sumOf { l -> l.lat.count { it == '✠' } })
+            val whole = s.take(3).joinToString(" ") { text(it) }
+            // The rubrics of 1960: white, the short endings, neither Exsúrge nor Flectámus.
+            assertEquals(b == "old", "Exsúrge, Dómine" in whole)
+            assertEquals(b == "old", "Flectámus génua" in whole)
+            assertEquals(b == "old", "per ómnia sǽcula sæculórum" in whole)
+            assertTrue((if (b == "old") "violet cope" else "white cope") in s[0].body[0].rubric!!)
+            assertEquals(b == "1962", s[3].body[0].rubric!!.startsWith("Left out"))
+            assertTrue("ultimum" in o)
+        }
+        // Every year, on the day itself.
+        for (y in 2024..2030) for (rite in listOf(r62, r55, old)) assertTrue(order("$y-02-02", rite).first().startsWith("candles-"))
+    }
+
+    @Test
+    fun theBlessingOfAshes() {
+        for ((rite, b) in listOf(r62 to "1962", r55 to "old", old to "old")) {
+            val o = order(ashes, rite)
+            assertEquals(listOf("ashes-$b-blessing", "ashes-imposition", "preces"), o.take(3))
+            assertEquals(listOf("The Blessing of Ashes", "The Imposition of Ashes", "The Mass"), parts(ashes, rite))
+            val s = sections(ashes, rite)
+            val prayers = s[0].body.filter { it.lat.startsWith("Orémus.") }
+            assertEquals(4, prayers.size)
+            assertEquals(3, s[0].body.sumOf { l -> l.lat.count { it == '✠' } })
+            assertEquals(b == "old", "qui tecum vivit" in prayers[3].lat)
+            assertTrue("Meménto, homo, quia pulvis es" in text(s[1]))
+            val note = s[2].body[0].rubric!!
+            assertEquals(b == "1962", note.startsWith("Left out") && "ashes" in note)
+            assertTrue("ultimum" in o)
+        }
     }
 
     @Test
@@ -183,7 +226,7 @@ class HolyWeekTest {
     /** The list at the top leads to the section or the Mass it names. */
     @Test
     fun thePartsLeadToTheirPlace() {
-        for (rite in listOf(r62, r55, old)) for (d in listOf(palms, thursday, friday, vigil)) {
+        for (rite in listOf(r62, r55, old)) for (d in listOf(candles, ashes, palms, thursday, friday, vigil)) {
             val steps = steps(d, rite)
             val places = MassPlan.contents(steps)
             assertEquals(places.map { it.second }.sorted(), places.map { it.second })

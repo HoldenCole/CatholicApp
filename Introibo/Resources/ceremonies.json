@@ -1,6 +1,19 @@
 {
  "plan": {
   "1962": {
+   "02-02": {
+    "before": [
+     "candles-1962-blessing",
+     "candles-1962-distribution",
+     "candles-1962-procession"
+    ]
+   },
+   "quadp3-3": {
+    "before": [
+     "ashes-1962-blessing",
+     "ashes-imposition"
+    ]
+   },
    "quad6-0": {
     "before": [
      "palms-restored-blessing",
@@ -55,6 +68,19 @@
    }
   },
   "1955": {
+   "02-02": {
+    "before": [
+     "candles-old-blessing",
+     "candles-old-distribution",
+     "candles-old-procession"
+    ]
+   },
+   "quadp3-3": {
+    "before": [
+     "ashes-old-blessing",
+     "ashes-imposition"
+    ]
+   },
    "quad6-0": {
     "before": [
      "palms-restored-blessing",
@@ -109,6 +135,19 @@
    }
   },
   "pre1955": {
+   "02-02": {
+    "before": [
+     "candles-old-blessing",
+     "candles-old-distribution",
+     "candles-old-procession"
+    ]
+   },
+   "quadp3-3": {
+    "before": [
+     "ashes-old-blessing",
+     "ashes-imposition"
+    ]
+   },
    "quad6-0": {
     "before": [
      "palms-old-blessing",
@@ -178,6 +217,379 @@
   }
  },
  "sections": [
+  {
+   "slug": "candles-old-blessing",
+   "label": "In Purificatióne B. M. V.",
+   "title": "Benedíctio Candelárum",
+   "english": "The Blessing of Candles",
+   "contents": "The Blessing of Candles",
+   "body": [
+    {
+     "lat": "℣. Dóminus vobíscum.\n℟. Et cum spíritu tuo.",
+     "eng": "℣. The Lord be with you.\n℟. And with thy spirit.",
+     "rubric": "After Terce the priest, in a violet cope, comes to bless the candles:"
+    },
+    {
+     "lat": "Orémus.\nDómine sancte, Pater omnípotens, ætérne Deus, qui ómnia ex níhilo creásti, et jussu tuo per ópera apum hunc liquórem ad perfectiónem cérei veníre fecísti: et qui hodiérna die petitiónem justi Simeónis implésti: te humíliter deprecámur; ut has candélas ad usus hóminum et sanitátem córporum et animárum, sive in terra sive in aquis, per invocatiónem tui sanctíssimi nóminis et per intercessiónem beátæ Maríæ semper Vírginis, cujus hódie festa devóte celebrántur, et per preces ómnium Sanctórum tuórum, bene ✠ dícere et sancti ✠ ficáre dignéris: et hujus plebis tuæ, quæ illas honorífice in mánibus desíderat portáre teque cantándo laudáre, exáudias voces de cœlo sancto tuo et de sede majestátis tuæ: et propítius sis ómnibus clamántibus ad te, quos redemísti pretióso Sánguine Fílii tui.\nQui tecum vivit et regnat in unitáte Spíritus Sancti, Deus, per ómnia sǽcula sæculórum. Amen.",
+     "eng": "Let us pray.\nO holy Lord, Father almighty, everlasting God, who hast created all things out of nothing, and by Thy command hast caused this liquid to become perfect wax by the labor of bees: and who on this day didst fulfill the petition of the righteous man Simeon: we humbly entreat Thee, that by the invocation of Thy most holy Name and through the intercession of blessed Mary ever Virgin, whose feast is today devoutly observed, and by the prayers of all Thy Saints, Thou wouldst vouchsafe to bless ✠ and sanctify ✠ these candles for the service of men and for the health of their bodies and souls, whether on land or on sea: and that Thou wouldst hear from Thy holy heaven, and from the throne of Thy Majesty the voices of this Thy people, who desire to carry them in their hands with honor, and to praise Thee with hymns; and wouldst be propitious to all that call upon Thee, whom Thou hast redeemed with the precious Blood of Thy Son.\nWho liveth and reigneth with Thee in the unity of the Holy Ghost, God, world without end. Amen."
+    },
+    {
+     "lat": "Orémus.\nOmnípotens sempitérne Deus, qui hodiérna die Unigénitum tuum ulnis sancti Simeónis in templo sancto tuo suscipiéndum præsentásti: tuam súpplices deprecámur cleméntiam; ut has candélas, quas nos fámuli tui, in tui nóminis magnificéntiam suscipiéntes, gestáre cúpimus luce accénsas, bene ✠ dícere et sancti ✠ ficáre atque lúmine supérnæ benedictiónis accéndere dignéris: quátenus eas tibi Dómino, Deo nostro, offeréndo digni, et sancto igne dulcíssimæ caritátis tuæ succénsi, in templo sancto glóriæ tuæ repræsentári mereámur.\nPer eúndem Dóminum nostrum Jesum Christum Fílium tuum, qui tecum vivit et regnat in unitáte Spíritus Sancti, Deus, per ómnia sǽcula sæculórum. Amen.",
+     "eng": "Let us pray.\nO almighty and everlasting God, who on this day didst present Thine only-begotten Son in Thy holy temple to be received in the arms of holy Simeon: we humbly entreat Thy clemency, that Thou wouldst vouchsafe to bless ✠ and sanctify ✠ and to kindle with the light of Thy heavenly benediction these candles, which we, Thy servants, desire to receive and to bear lighted in the honor of Thy Name: that, by offering them to Thee our Lord God, being worthily inflamed with the holy fire of Thy most sweet charity, we may deserve to be presented in the holy temple of Thy glory.\nThrough the same our Lord Jesus Christ, Thy Son, Who liveth and reigneth with Thee in the unity of the Holy Ghost, God, world without end. Amen."
+    },
+    {
+     "lat": "Orémus.\nDómine Jesu Christe, lux vera, quæ illúminas omnem hóminem veniéntem in hunc mundum: effúnde bene ✠ dictiónem tuam super hos céreos, et sancti ✠ fica eos lúmine grátiæ tuæ, et concéde propítius; ut, sicut hæc luminária igne visíbili accénsa noctúrnas depéllunt ténebras; ita corda nostra invisíbili igne, id est, Sancti Spíritus splendóre illustráta, ómnium vitiórum cæcitáte cáreant: ut, purgáto mentis óculo, ea cérnere possímus, quæ tibi sunt plácita et nostræ salúti utília; quátenus post hujus sǽculi caliginósa discrímina ad lucem indeficiéntem perveníre mereámur. Per te, Christe Jesu, Salvátor mundi, qui in Trinitáte perfécta vivis et regnas Deus, per ómnia sǽcula sæculórum.\n℟. Amen.",
+     "eng": "Let us pray.\nO Lord Jesus Christ, the true Light who enlightenest every man that cometh into this world: pour forth Thy blessing ✠ upon these candles, and sanctify ✠ them with the light of Thy grace, and mercifully grant, that as these lights enkindled with visible fire dispel the darkness of night, so our hearts illumined by invisible fire, that is, by the splendor of the Holy Spirit, may be free from the blindness of all vice, that the eye of our mind being cleansed, we may be able to discern what is pleasing to Thee and profitable to our salvation; so that after the perilous darkness of this life we may deserve to attain to never-failing light. Through Thee, O Christ Jesus, Saviour of the world, who in perfect Trinity livest and reignest, God, world without end.\n℟. Amen."
+    },
+    {
+     "lat": "Orémus.\nOmnípotens sempitérne Deus, qui per Móysen fámulum tuum puríssimum ólei liquórem ad luminária ante conspéctum tuum júgiter concinnánda præparári jussísti: bene ✠ dictiónis tuæ grátiam super hos céreos benígnus infúnde; quátenus sic adminístrent lumen extérius, ut, te donánte, lumen Spíritus tui nostris non desit méntibus intérius.\nPer Dóminum nostrum Jesum Christum, Fílium tuum: qui tecum vivit et regnat in unitáte ejúsdem Spíritus Sancti, Deus, per ómnia sǽcula sæculórum. Amen.",
+     "eng": "Let us pray.\nO almighty and everlasting God, who by Thy servant Moses didst command the purest oil to be prepared for lamps to burn continuously before Thee: vouchsafe to pour forth the grace of Thy blessing ✠ upon these candles: that they may so afford us light outwardly that by Thy gift, the gift of Thy Spirit may never be wanting inwardly to our minds.\nThrough our Lord Jesus Christ, Thy Son, Who liveth and reigneth with Thee in the unity of the same Holy Ghost, God, world without end. Amen."
+    },
+    {
+     "lat": "Orémus.\nDómine Jesu Christe, qui hodiérna die, in nostræ carnis substántia inter hómines appárens, a paréntibus in templo es præsentátus: quem Símeon venerábilis senex, lúmine Spíritus tui irradiátus, agnóvit, suscépit et benedíxit: præsta propítius; ut, ejúsdem Spíritus Sancti grátia illumináti atque edócti, te veráciter agnoscámus et fidéliter diligámus: Qui cum Deo Patre in unitáte ejúsdem Spíritus Sancti vivis et regnas Deus, per ómnia sǽcula sæculórum.\n℟. Amen.",
+     "eng": "Let us pray.\nO Lord Jesus Christ, who appearing on this day among men in the substance of our flesh, wast presented by Thy parents in the temple: whom the venerable and aged Simeon, illuminated by the light of Thy Spirit, recognized, received into his arms, and blessed: mercifully grant that, enlightened and taught by the grace of the same Holy Ghost, we may truly acknowledge Thee and faithfully love Thee: Who with God the Father, in the unity of the same Holy Ghost, livest and reignest, God, world without end.\n℟. Amen."
+    }
+   ]
+  },
+  {
+   "slug": "candles-old-distribution",
+   "title": "Distribútio Candelárum",
+   "english": "The Giving Out of the Candles",
+   "body": [
+    {
+     "lat": "Ant. Lumen ad revelatiónem géntium, et glóriam plebis tuæ Israël.",
+     "eng": "Ant. A light for the revelation of the Gentiles, and for the glory of Thy people Israel.",
+     "rubric": "The priest sprinkles the candles three times with holy water, saying the Aspérges me, and incenses them three times. Then he gives them out. All kneel and kiss the candle and his hand, while the choir sings (Luke 2:29-32):"
+    },
+    {
+     "lat": "℣. Nunc dimíttis servum tuum, Dómine, secúndum verbum tuum in pace.",
+     "eng": "℣. Now Thou dost dismiss Thy servant, O Lord, according to Thy word in peace.",
+     "rubric": "The antiphon is repeated after each verse:"
+    },
+    {
+     "lat": "℣. Quia vidérunt óculi mei salutáre tuum.",
+     "eng": "℣. Because mine eyes have seen Thy salvation."
+    },
+    {
+     "lat": "℣. Quod parásti ante fáciem ómnium populórum.",
+     "eng": "℣. Which Thou hast prepared before the face of all peoples."
+    },
+    {
+     "lat": "℣. Glória Patri, et Fílio, et Spirítui Sancto.\n℣. Sicut erat in princípio, et nunc, et semper, et in sǽcula sæculórum. Amen.",
+     "eng": "℣. Glory be to the Father, and to the Son, and to the Holy Ghost.\n℣. As it was in the beginning, is now, and ever shall be, world without end. Amen."
+    },
+    {
+     "lat": "Ant. Exsúrge, Dómine, ádjuva nos: et líbera nos propter nomen tuum.",
+     "eng": "Ant. Arise, O Lord, help us: and deliver us for Thy Name’s sake.",
+     "rubric": "Then is sung (Ps 43):"
+    },
+    {
+     "lat": "Deus, áuribus nostris audívimus: patres nostri annuntiavérunt nobis.",
+     "eng": "We have heard, O God, with our ears: our fathers have declared to us."
+    },
+    {
+     "lat": "℣. Glória Patri, et Fílio, et Spirítui Sancto.\n℟. Sicut erat in princípio, et nunc, et semper, et in sǽcula sæculórum. Amen.",
+     "eng": "℣. Glory be to the Father, and to the Son, and to the Holy Ghost.\n℟. As it was in the beginning, is now, and ever shall be, world without end. Amen."
+    },
+    {
+     "lat": "Ant. Exsúrge, Dómine…",
+     "eng": "Ant. Arise, O Lord…"
+    },
+    {
+     "lat": "Orémus.",
+     "eng": "Let us pray.",
+     "rubric": "Then the priest says:"
+    },
+    {
+     "lat": "℣. Flectámus génua.\n℟. Leváte.",
+     "eng": "℣. Let us kneel.\n℟. Arise.",
+     "rubric": "After Septuagesima, except on a Sunday, the deacon adds:"
+    },
+    {
+     "lat": "Exáudi, quǽsumus, Dómine, plebem tuam: et, quæ extrínsecus ánnua tríbuis devotióne venerári, intérius ássequi grátiæ tuæ luce concéde. Per Christum, Dóminum nostrum.\n℟. Amen.",
+     "eng": "We beseech Thee, O Lord, hearken unto Thy people, and grant that by the light of Thy grace we may inwardly attain to those things which Thou grantest us outwardly to venerate by this yearly observance. Through Christ our Lord.\n℟. Amen.",
+     "rubric": "The priest goes on:"
+    }
+   ]
+  },
+  {
+   "slug": "candles-old-procession",
+   "label": "In Purificatióne B. M. V.",
+   "title": "Procéssio Candelárum",
+   "english": "The Procession",
+   "contents": "The Procession",
+   "body": [
+    {
+     "lat": "℣. Procedámus in pace.\n℟. In nómine Christi. Amen.",
+     "eng": "℣. Let us go forth in peace.\n℟. In the Name of Christ. Amen.",
+     "rubric": "All go in procession with their candles lighted, and hold them lighted again at Mass during the Gospel, and from the beginning of the Canon until the Communion is over:"
+    },
+    {
+     "lat": "Ant. Adórna thálamum tuum, Sion, et súscipe Regem Christum: ampléctere Maríam, quæ est cœléstis porta: ipsa enim portat Regem glóriæ novi lúminis: subsístit Virgo, addúcens mánibus Fílium ante lucíferum génitum: quem accípiens Símeon in ulnas suas, prædicávit pópulis, Dóminum eum esse vitæ et mortis et Salvatórem mundi.",
+     "eng": "Ant. Adorn thy bridal-chamber, O Sion, and welcome Christ the King: with loving embrace greet Mary who is the very gate of heaven; for she bringeth to thee the glorious King of the new light: remaining ever a Virgin yet she beareth in her arms the Son begotten before the day-star: even the Child, whom Simeon taking into his arms, declared to the peoples to be the Lord of life and death, and the Saviour of the world.",
+     "rubric": "On the way these antiphons are sung:"
+    },
+    {
+     "lat": "Ant. Respónsum accépit Símeon a Spíritu Sancto, non visúrum se mortem, nisi vidéret Christum Dómini: et cum indúcerent Púerum in templum, accépit eum in ulnas suas, et benedíxit Deum, et dixit: Nunc dimíttis servum tuum, Dómine, in pace.\n℣. Cum indúcerent púerum Jesum paréntes ejus, ut fácerent secúndum consuetúdinem legis pro eo, ipse accépit eum in ulnas suas.",
+     "eng": "Ant. Simeon received an answer from the Holy Ghost, that he should not see death before he had seen the Christ of the Lord; and when they brought the Child into the temple, he took Him into His arms, and blessed God, and said: Now dost Thou dismiss Thy servant, O Lord, in peace.\n℣. When His parents brought in the Child Jesus, to do for Him according to the custom of the law, he took Him into His arms."
+    },
+    {
+     "lat": "℣. Obtulérunt pro eo Dómino par túrturum, aut duos pullos columbárum:\n* Sicut scriptum est in lege Dómini.",
+     "eng": "℣. They offered for Him to the Lord a pair of turtle doves, or two young pigeons:\n* As it is written in the law of the Lord.",
+     "rubric": "As they go into the church:"
+    },
+    {
+     "lat": "℣. Postquam impléti sunt dies purgatiónis Maríæ, secúndum legem Móysi, tulérunt Jesum in Jerúsalem, ut sísterent eum Dómino.\n* Sicut scriptum est in lege Dómini.",
+     "eng": "℣. After the days of the purification of Mary, according to the law of Moses, were fulfilled, they carried Jesus to Jerusalem, to present Him to the Lord.\n* As it is written in the law of the Lord."
+    },
+    {
+     "lat": "℣. Glória Patri, et Fílio, et Spirítui Sancto.\n* Sicut scriptum est in lege Dómini.",
+     "eng": "℣. Glory be to the Father, and to the Son, and to the Holy Ghost.\n* As it is written in the law of the Lord."
+    }
+   ]
+  },
+  {
+   "slug": "candles-1962-blessing",
+   "label": "In Purificatióne B. M. V.",
+   "title": "Benedíctio Candelárum",
+   "english": "The Blessing of Candles",
+   "contents": "The Blessing of Candles",
+   "body": [
+    {
+     "lat": "℣. Dóminus vobíscum.\n℟. Et cum spíritu tuo.",
+     "eng": "℣. The Lord be with you.\n℟. And with thy spirit.",
+     "rubric": "The priest, in a white cope, comes to bless the candles:"
+    },
+    {
+     "lat": "Orémus.\nDómine sancte, Pater omnípotens, ætérne Deus, qui ómnia ex níhilo creásti, et jussu tuo per ópera apum hunc liquórem ad perfectiónem cérei veníre fecísti: et qui hodiérna die petitiónem justi Simeónis implésti: te humíliter deprecámur; ut has candélas ad usus hóminum et sanitátem córporum et animárum, sive in terra sive in aquis, per invocatiónem tui sanctíssimi nóminis et per intercessiónem beátæ Maríæ semper Vírginis, cujus hódie festa devóte celebrántur, et per preces ómnium Sanctórum tuórum, bene ✠ dícere et sancti ✠ ficáre dignéris: et hujus plebis tuæ, quæ illas honorífice in mánibus desíderat portáre teque cantándo laudáre, exáudias voces de cœlo sancto tuo et de sede majestátis tuæ: et propítius sis ómnibus clamántibus ad te, quos redemísti pretióso Sánguine Fílii tui: Qui tecum vivit et regnat in sǽcula sæculórum.\n℟. Amen.",
+     "eng": "Let us pray.\nO holy Lord, Father almighty, everlasting God, who hast created all things out of nothing, and by Thy command hast caused this liquid to become perfect wax by the labor of bees: and who on this day didst fulfill the petition of the righteous man Simeon: we humbly entreat Thee, that by the invocation of Thy most holy Name and through the intercession of blessed Mary ever Virgin, whose feast is today devoutly observed, and by the prayers of all Thy Saints, Thou wouldst vouchsafe to bless ✠ and sanctify ✠ these candles for the service of men and for the health of their bodies and souls, whether on land or on sea: and that Thou wouldst hear from Thy holy heaven, and from the throne of Thy Majesty the voices of this Thy people, who desire to carry them in their hands with honor, and to praise Thee with hymns; and wouldst be propitious to all that call upon Thee, whom Thou hast redeemed with the precious Blood of Thy Son: Who liveth and reigneth with Thee, world without end.\n℟. Amen."
+    },
+    {
+     "lat": "Orémus.\nOmnípotens sempitérne Deus, qui hodiérna die Unigénitum tuum ulnis sancti Simeónis in templo sancto tuo suscipiéndum præsentásti: tuam súpplices deprecámur cleméntiam; ut has candélas, quas nos fámuli tui, in tui nóminis magnificéntiam suscipiéntes, gestáre cúpimus luce accénsas, bene ✠ dícere et sancti ✠ ficáre atque lúmine supérnæ benedictiónis accéndere dignéris: quátenus eas tibi Dómino, Deo nostro, offeréndo digni, et sancto igne dulcíssimæ caritátis tuæ succénsi, in templo sancto glóriæ tuæ repræsentári mereámur. Per eúndem Christum, Dóminum nostrum.\n℟. Amen.",
+     "eng": "Let us pray.\nO almighty and everlasting God, who on this day didst present Thine only-begotten Son in Thy holy temple to be received in the arms of holy Simeon: we humbly entreat Thy clemency, that Thou wouldst vouchsafe to bless ✠ and sanctify ✠ and to kindle with the light of Thy heavenly benediction these candles, which we, Thy servants, desire to receive and to bear lighted in the honor of Thy Name: that, by offering them to Thee our Lord God, being worthily inflamed with the holy fire of Thy most sweet charity, we may deserve to be presented in the holy temple of Thy glory. Through the same Christ our Lord.\n℟. Amen."
+    },
+    {
+     "lat": "Orémus.\nDómine Jesu Christe, lux vera, quæ illúminas omnem hóminem veniéntem in hunc mundum: effúnde bene ✠ dictiónem tuam super hos céreos, et sancti ✠ fica eos lúmine grátiæ tuæ, et concéde propítius; ut, sicut hæc luminária igne visíbili accénsa noctúrnas depéllunt ténebras; ita corda nostra invisíbili igne, id est, Sancti Spíritus splendóre illustráta, ómnium vitiórum cæcitáte cáreant: ut, purgáto mentis óculo, ea cérnere possímus, quæ tibi sunt plácita et nostræ salúti utília; quátenus post hujus sǽculi caliginósa discrímina ad lucem indeficiéntem perveníre mereámur. Per te, Christe Jesu, Salvátor mundi, qui in Trinitáte perfécta vivis et regnas Deus, in sǽcula sæculórum.\n℟. Amen.",
+     "eng": "Let us pray.\nO Lord Jesus Christ, the true Light who enlightenest every man that cometh into this world: pour forth Thy blessing ✠ upon these candles, and sanctify ✠ them with the light of Thy grace, and mercifully grant, that as these lights enkindled with visible fire dispel the darkness of night, so our hearts illumined by invisible fire, that is, by the splendor of the Holy Spirit, may be free from the blindness of all vice, that the eye of our mind being cleansed, we may be able to discern what is pleasing to Thee and profitable to our salvation; so that after the perilous darkness of this life we may deserve to attain to never-failing light. Through Thee, O Christ Jesus, Saviour of the world, who in perfect Trinity livest and reignest, God, world without end.\n℟. Amen."
+    },
+    {
+     "lat": "Orémus.\nOmnípotens sempitérne Deus, qui per Móysen fámulum tuum puríssimum ólei liquórem ad luminária ante conspéctum tuum júgiter concinnánda præparári jussísti: bene ✠ dictiónis tuæ grátiam super hos céreos benígnus infúnde; quátenus sic adminístrent lumen extérius, ut, te donánte, lumen Spíritus tui nostris non desit méntibus intérius. Per Christum, Dóminum nostrum.\n℟. Amen.",
+     "eng": "Let us pray.\nO almighty and everlasting God, who by Thy servant Moses didst command the purest oil to be prepared for lamps to burn continuously before Thee: vouchsafe to pour forth the grace of Thy blessing ✠ upon these candles: that they may so afford us light outwardly that by Thy gift, the gift of Thy Spirit may never be wanting inwardly to our minds. Through Christ our Lord.\n℟. Amen."
+    },
+    {
+     "lat": "Orémus.\nDómine Jesu Christe, qui hodiérna die, in nostræ carnis substántia inter hómines appárens, a paréntibus in templo es præsentátus: quem Símeon venerábilis senex, lúmine Spíritus tui irradiátus, agnóvit, suscépit et benedíxit: præsta propítius; ut, ejúsdem Spíritus Sancti grátia illumináti atque edócti, te veráciter agnoscámus et fidéliter diligámus: Qui cum Deo Patre in unitáte ejúsdem Spíritus Sancti vivis et regnas Deus, in sǽcula sæculórum.\n℟. Amen.",
+     "eng": "Let us pray.\nO Lord Jesus Christ, who appearing on this day among men in the substance of our flesh, wast presented by Thy parents in the temple: whom the venerable and aged Simeon, illuminated by the light of Thy Spirit, recognized, received into his arms, and blessed: mercifully grant that, enlightened and taught by the grace of the same Holy Ghost, we may truly acknowledge Thee and faithfully love Thee: Who with God the Father, in the unity of the same Holy Ghost, livest and reignest, God, world without end.\n℟. Amen."
+    }
+   ]
+  },
+  {
+   "slug": "candles-1962-distribution",
+   "title": "Distribútio Candelárum",
+   "english": "The Giving Out of the Candles",
+   "body": [
+    {
+     "lat": "Ant. Lumen ad revelatiónem géntium, et glóriam plebis tuæ Israël.",
+     "eng": "Ant. A light for the revelation of the Gentiles, and for the glory of Thy people Israel.",
+     "rubric": "The priest sprinkles the candles three times with holy water, saying the Aspérges me, and incenses them three times. Then he gives them out. All kneel and kiss the candle and his hand, while the choir sings (Luke 2:29-32):"
+    },
+    {
+     "lat": "℣. Nunc dimíttis servum tuum, Dómine, secúndum verbum tuum in pace.",
+     "eng": "℣. Now Thou dost dismiss Thy servant, O Lord, according to Thy word in peace.",
+     "rubric": "The antiphon is repeated after each verse:"
+    },
+    {
+     "lat": "℣. Quia vidérunt óculi mei salutáre tuum.",
+     "eng": "℣. Because mine eyes have seen Thy salvation."
+    },
+    {
+     "lat": "℣. Quod parásti ante fáciem ómnium populórum.",
+     "eng": "℣. Which Thou hast prepared before the face of all peoples."
+    },
+    {
+     "lat": "℣. Glória Patri, et Fílio, et Spirítui Sancto.\n℣. Sicut erat in princípio, et nunc, et semper, et in sǽcula sæculórum. Amen.",
+     "eng": "℣. Glory be to the Father, and to the Son, and to the Holy Ghost.\n℣. As it was in the beginning, is now, and ever shall be, world without end. Amen."
+    },
+    {
+     "lat": "Orémus.\nExáudi, quǽsumus, Dómine, plebem tuam: et, quæ extrínsecus ánnua tríbuis devotióne venerári, intérius ássequi grátiæ tuæ luce concéde. Per Christum, Dóminum nostrum.\n℟. Amen.",
+     "eng": "Let us pray.\nWe beseech Thee, O Lord, hearken unto Thy people, and grant that by the light of Thy grace we may inwardly attain to those things which Thou grantest us outwardly to venerate by this yearly observance. Through Christ our Lord.\n℟. Amen.",
+     "rubric": "Then the priest says:"
+    }
+   ]
+  },
+  {
+   "slug": "candles-1962-procession",
+   "label": "In Purificatióne B. M. V.",
+   "title": "Procéssio Candelárum",
+   "english": "The Procession",
+   "contents": "The Procession",
+   "body": [
+    {
+     "lat": "℣. Procedámus in pace.\n℟. In nómine Christi. Amen.",
+     "eng": "℣. Let us go forth in peace.\n℟. In the Name of Christ. Amen.",
+     "rubric": "All go in procession with their candles lighted, and hold them again at Mass during the Gospel and the whole Canon:"
+    },
+    {
+     "lat": "Ant. Adórna thálamum tuum, Sion, et súscipe Regem Christum: ampléctere Maríam, quæ est cœléstis porta: ipsa enim portat Regem glóriæ novi lúminis: subsístit Virgo, addúcens mánibus Fílium ante lucíferum génitum: quem accípiens Símeon in ulnas suas, prædicávit pópulis, Dóminum eum esse vitæ et mortis et Salvatórem mundi.",
+     "eng": "Ant. Adorn thy bridal-chamber, O Sion, and welcome Christ the King: with loving embrace greet Mary who is the very gate of heaven; for she bringeth to thee the glorious King of the new light: remaining ever a Virgin yet she beareth in her arms the Son begotten before the day-star: even the Child, whom Simeon taking into his arms, declared to the peoples to be the Lord of life and death, and the Saviour of the world.",
+     "rubric": "On the way these antiphons are sung:"
+    },
+    {
+     "lat": "Ant. Respónsum accépit Símeon a Spíritu Sancto, non visúrum se mortem, nisi vidéret Christum Dómini: et cum indúcerent Púerum in templum, accépit eum in ulnas suas, et benedíxit Deum, et dixit: Nunc dimíttis servum tuum, Dómine, in pace.\n℣. Cum indúcerent púerum Jesum paréntes ejus, ut fácerent secúndum consuetúdinem legis pro eo, ipse accépit eum in ulnas suas.",
+     "eng": "Ant. Simeon received an answer from the Holy Ghost, that he should not see death before he had seen the Christ of the Lord; and when they brought the Child into the temple, he took Him into His arms, and blessed God, and said: Now dost Thou dismiss Thy servant, O Lord, in peace.\n℣. When His parents brought in the Child Jesus, to do for Him according to the custom of the law, he took Him into His arms."
+    },
+    {
+     "lat": "℣. Obtulérunt pro eo Dómino par túrturum, aut duos pullos columbárum:\n* Sicut scriptum est in lege Dómini.",
+     "eng": "℣. They offered for Him to the Lord a pair of turtle doves, or two young pigeons:\n* As it is written in the law of the Lord.",
+     "rubric": "As they go into the church:"
+    },
+    {
+     "lat": "℣. Postquam impléti sunt dies purgatiónis Maríæ, secúndum legem Móysi, tulérunt Jesum in Jerúsalem, ut sísterent eum Dómino.\n* Sicut scriptum est in lege Dómini.",
+     "eng": "℣. After the days of the purification of Mary, according to the law of Moses, were fulfilled, they carried Jesus to Jerusalem, to present Him to the Lord.\n* As it is written in the law of the Lord."
+    },
+    {
+     "lat": "℣. Glória Patri, et Fílio, et Spirítui Sancto.\n* Sicut scriptum est in lege Dómini.",
+     "eng": "℣. Glory be to the Father, and to the Son, and to the Holy Ghost.\n* As it is written in the law of the Lord."
+    }
+   ]
+  },
+  {
+   "slug": "ashes-old-blessing",
+   "label": "Féria Quarta Cínerum",
+   "title": "Benedíctio Cínerum",
+   "english": "The Blessing of Ashes",
+   "contents": "The Blessing of Ashes",
+   "body": [
+    {
+     "lat": "Ant. Exáudi nos, Dómine, quóniam benígna est misericórdia tua: secúndum multitúdinem miseratiónum tuárum réspice nos, Dómine.",
+     "eng": "Ant. Hear us, O Lord, for Thy mercy is kind: look upon us, O Lord, according to the multitude of Thy tender mercies.",
+     "rubric": "The priest, in a violet cope, comes to bless the ashes, made from the palms blessed the year before. The choir sings:"
+    },
+    {
+     "lat": "Salvum me fac, Deus: quóniam intravérunt aquæ usque ad ánimam meam.",
+     "eng": "Save me, O God: for the waters are come in even unto my soul."
+    },
+    {
+     "lat": "℣. Glória Patri, et Fílio, et Spirítui Sancto.\n℟. Sicut erat in princípio, et nunc, et semper, et in sǽcula sæculórum. Amen.",
+     "eng": "℣. Glory be to the Father, and to the Son, and to the Holy Ghost.\n℟. As it was in the beginning, is now, and ever shall be, world without end. Amen."
+    },
+    {
+     "lat": "Ant. Exáudi nos, Dómine…",
+     "eng": "Ant. Hear us, O Lord…"
+    },
+    {
+     "lat": "℣. Dóminus vobíscum.\n℟. Et cum spíritu tuo.",
+     "eng": "℣. The Lord be with you.\n℟. And with thy spirit.",
+     "rubric": "At the altar, on the Epistle side, the priest says:"
+    },
+    {
+     "lat": "Orémus.\nOmnípotens sempitérne Deus, parce pœniténtibus, propitiáre supplicántibus: et míttere dignéris sanctum Angelum tuum de cœlis, qui bene ✠ dícat et sancti ✠ ficet hos cíneres, ut sint remédium salúbre ómnibus nomen sanctum tuum humíliter implorántibus, ac semetípsos pro consciéntia delictórum suórum accusántibus, ante conspéctum divínæ cleméntiæ tuæ facínora sua deplorántibus, vel sereníssimam pietátem tuam supplíciter obnixéque flagitántibus: et præsta per invocatiónem sanctíssimi nóminis tui; ut, quicúmque per eos aspérsi fúerint, pro redemptióne peccatórum suórum, córporis sanitátem et ánimæ tutélam percípiant. Per Christum, Dóminum nostrum.\n℟. Amen.",
+     "eng": "Let us pray.\nAlmighty and everlasting God, spare the penitent, be merciful to those who entreat Thee; and vouchsafe to send Thy holy Angel from heaven, to bless ✠ and sanctify ✠ these ashes, that they may be a wholesome remedy to all who humbly implore Thy holy Name, and who, conscious of their sins, accuse themselves, deploring their crimes in the sight of Thy divine mercy, or humbly and earnestly beseeching Thy most gracious goodness: and grant, through the invocation of Thy most holy Name, that all who are sprinkled with them for the forgiveness of their sins may receive health of body and protection of soul. Through Christ our Lord.\n℟. Amen."
+    },
+    {
+     "lat": "Orémus.\nDeus, qui non mortem, sed pœniténtiam desíderas peccatórum: fragilitátem condiciónis humánæ benigníssime réspice; et hos cíneres, quos, causa proferéndæ humilitátis atque promeréndæ véniæ, capítibus nostris impóni decérnimus, bene ✠ dícere pro tua pietáte dignáre: ut, qui nos cínerem esse, et ob pravitátis nostræ deméritum in púlverem reversúros cognóscimus; peccatórum ómnium véniam, et præmia pœniténtibus repromíssa, misericórditer cónsequi mereámur. Per Christum, Dóminum nostrum.\n℟. Amen.",
+     "eng": "Let us pray.\nO God, Who desirest not the death of sinners, but their repentance, look most graciously upon the frailty of human nature; and in Thy goodness vouchsafe to bless ✠ these ashes, which we have resolved to put upon our heads in token of lowliness and to obtain forgiveness: that we, who know that we are but ashes, and that for the guilt of our wickedness we must return to dust, may deserve to obtain of Thy mercy the pardon of all our sins, and the rewards promised to the penitent. Through Christ our Lord.\n℟. Amen."
+    },
+    {
+     "lat": "Orémus.\nDeus, qui humiliatióne flécteris, et satisfactióne placáris: aurem tuæ pietátis inclína précibus nostris; et capítibus servórum tuórum, horum cínerum aspersióne contáctis, effúnde propítius grátiam tuæ benedictiónis: ut eos et spíritu compunctiónis répleas et, quæ juste postuláverint, efficáciter tríbuas; et concéssa perpétuo stabilíta et intácta manére decérnas. Per Christum, Dóminum nostrum.\n℟. Amen.",
+     "eng": "Let us pray.\nO God, Who art moved by humility, and appeased by satisfaction, incline the ear of Thy goodness to our prayers; and upon the heads of Thy servants, touched by the sprinkling of these ashes, mercifully pour forth the grace of Thy blessing: that Thou mayest both fill them with the spirit of compunction, and effectually grant them what they have justly asked; and ordain that what Thou hast granted may remain for ever fixed and unchanged. Through Christ our Lord.\n℟. Amen."
+    },
+    {
+     "lat": "Orémus.\nOmnípotens sempitérne Deus, qui Ninivítis, in cínere et cilício pœniténtibus, indulgéntiæ tuæ remédia præstitísti: concéde propítius; ut sic eos imitémur hábitu, quátenus véniæ prosequámur obténtu.\nPer Dóminum nostrum Jesum Christum, Fílium tuum: qui tecum vivit et regnat in unitáte Spíritus Sancti, Deus, per ómnia sǽcula sæculórum. Amen.",
+     "eng": "Let us pray.\nAlmighty and everlasting God, Who didst grant the remedies of Thy pardon to the Ninivites, doing penance in ashes and sackcloth: mercifully grant that we may so imitate them in our bearing, as to follow them in obtaining forgiveness.\nThrough our Lord Jesus Christ, Thy Son, Who liveth and reigneth with Thee in the unity of the Holy Ghost, God, world without end. Amen."
+    }
+   ]
+  },
+  {
+   "slug": "ashes-1962-blessing",
+   "label": "Féria Quarta Cínerum",
+   "title": "Benedíctio Cínerum",
+   "english": "The Blessing of Ashes",
+   "contents": "The Blessing of Ashes",
+   "body": [
+    {
+     "lat": "Ant. Exáudi nos, Dómine, quóniam benígna est misericórdia tua: secúndum multitúdinem miseratiónum tuárum réspice nos, Dómine.",
+     "eng": "Ant. Hear us, O Lord, for Thy mercy is kind: look upon us, O Lord, according to the multitude of Thy tender mercies.",
+     "rubric": "The priest, in a violet cope, comes to bless the ashes, made from the palms blessed the year before. The choir sings:"
+    },
+    {
+     "lat": "Salvum me fac, Deus: quóniam intravérunt aquæ usque ad ánimam meam.",
+     "eng": "Save me, O God: for the waters are come in even unto my soul."
+    },
+    {
+     "lat": "℣. Glória Patri, et Fílio, et Spirítui Sancto.\n℟. Sicut erat in princípio, et nunc, et semper, et in sǽcula sæculórum. Amen.",
+     "eng": "℣. Glory be to the Father, and to the Son, and to the Holy Ghost.\n℟. As it was in the beginning, is now, and ever shall be, world without end. Amen."
+    },
+    {
+     "lat": "Ant. Exáudi nos, Dómine…",
+     "eng": "Ant. Hear us, O Lord…"
+    },
+    {
+     "lat": "℣. Dóminus vobíscum.\n℟. Et cum spíritu tuo.",
+     "eng": "℣. The Lord be with you.\n℟. And with thy spirit.",
+     "rubric": "At the altar, on the Epistle side, the priest says:"
+    },
+    {
+     "lat": "Orémus.\nOmnípotens sempitérne Deus, parce pœniténtibus, propitiáre supplicántibus: et míttere dignéris sanctum Angelum tuum de cœlis, qui bene ✠ dícat et sancti ✠ ficet hos cíneres, ut sint remédium salúbre ómnibus nomen sanctum tuum humíliter implorántibus, ac semetípsos pro consciéntia delictórum suórum accusántibus, ante conspéctum divínæ cleméntiæ tuæ facínora sua deplorántibus, vel sereníssimam pietátem tuam supplíciter obnixéque flagitántibus: et præsta per invocatiónem sanctíssimi nóminis tui; ut, quicúmque per eos aspérsi fúerint, pro redemptióne peccatórum suórum, córporis sanitátem et ánimæ tutélam percípiant. Per Christum, Dóminum nostrum.\n℟. Amen.",
+     "eng": "Let us pray.\nAlmighty and everlasting God, spare the penitent, be merciful to those who entreat Thee; and vouchsafe to send Thy holy Angel from heaven, to bless ✠ and sanctify ✠ these ashes, that they may be a wholesome remedy to all who humbly implore Thy holy Name, and who, conscious of their sins, accuse themselves, deploring their crimes in the sight of Thy divine mercy, or humbly and earnestly beseeching Thy most gracious goodness: and grant, through the invocation of Thy most holy Name, that all who are sprinkled with them for the forgiveness of their sins may receive health of body and protection of soul. Through Christ our Lord.\n℟. Amen."
+    },
+    {
+     "lat": "Orémus.\nDeus, qui non mortem, sed pœniténtiam desíderas peccatórum: fragilitátem condiciónis humánæ benigníssime réspice; et hos cíneres, quos, causa proferéndæ humilitátis atque promeréndæ véniæ, capítibus nostris impóni decérnimus, bene ✠ dícere pro tua pietáte dignáre: ut, qui nos cínerem esse, et ob pravitátis nostræ deméritum in púlverem reversúros cognóscimus; peccatórum ómnium véniam, et præmia pœniténtibus repromíssa, misericórditer cónsequi mereámur. Per Christum, Dóminum nostrum.\n℟. Amen.",
+     "eng": "Let us pray.\nO God, Who desirest not the death of sinners, but their repentance, look most graciously upon the frailty of human nature; and in Thy goodness vouchsafe to bless ✠ these ashes, which we have resolved to put upon our heads in token of lowliness and to obtain forgiveness: that we, who know that we are but ashes, and that for the guilt of our wickedness we must return to dust, may deserve to obtain of Thy mercy the pardon of all our sins, and the rewards promised to the penitent. Through Christ our Lord.\n℟. Amen."
+    },
+    {
+     "lat": "Orémus.\nDeus, qui humiliatióne flécteris, et satisfactióne placáris: aurem tuæ pietátis inclína précibus nostris; et capítibus servórum tuórum, horum cínerum aspersióne contáctis, effúnde propítius grátiam tuæ benedictiónis: ut eos et spíritu compunctiónis répleas et, quæ juste postuláverint, efficáciter tríbuas; et concéssa perpétuo stabilíta et intácta manére decérnas. Per Christum, Dóminum nostrum.\n℟. Amen.",
+     "eng": "Let us pray.\nO God, Who art moved by humility, and appeased by satisfaction, incline the ear of Thy goodness to our prayers; and upon the heads of Thy servants, touched by the sprinkling of these ashes, mercifully pour forth the grace of Thy blessing: that Thou mayest both fill them with the spirit of compunction, and effectually grant them what they have justly asked; and ordain that what Thou hast granted may remain for ever fixed and unchanged. Through Christ our Lord.\n℟. Amen."
+    },
+    {
+     "lat": "Orémus.\nOmnípotens sempitérne Deus, qui Ninivítis, in cínere et cilício pœniténtibus, indulgéntiæ tuæ remédia præstitísti: concéde propítius; ut sic eos imitémur hábitu, quátenus véniæ prosequámur obténtu. Per Christum, Dóminum nostrum.\n℟. Amen.",
+     "eng": "Let us pray.\nAlmighty and everlasting God, Who didst grant the remedies of Thy pardon to the Ninivites, doing penance in ashes and sackcloth: mercifully grant that we may so imitate them in our bearing, as to follow them in obtaining forgiveness. Through Christ our Lord.\n℟. Amen."
+    }
+   ]
+  },
+  {
+   "slug": "ashes-imposition",
+   "label": "Féria Quarta Cínerum",
+   "title": "Imposítio Cínerum",
+   "english": "The Imposition of Ashes",
+   "contents": "The Imposition of Ashes",
+   "body": [
+    {
+     "lat": "Meménto, homo, quia pulvis es, et in púlverem revertéris.",
+     "eng": "Remember, man, that thou art dust, and unto dust thou shalt return.",
+     "rubric": "The priest sprinkles the ashes three times with holy water, saying the Aspérges me, and incenses them three times. All kneel before the altar, first the clergy, then the people, and he puts ashes on the head of each, saying:"
+    },
+    {
+     "lat": "Ant. Immutémur hábitu, in cínere et cilício: jejunémus, et plorémus ante Dóminum: quia multum miséricors est dimíttere peccáta nostra Deus noster.",
+     "eng": "Ant. Let us change our garments for ashes and sackcloth: let us fast, and weep before the Lord: for our God is plenteous in mercy to forgive us our sins.",
+     "rubric": "Meanwhile the choir sings (Joel 2):"
+    },
+    {
+     "lat": "Ant. Inter vestíbulum et altáre plorábunt sacerdótes minístri Dómini, et dicent: Parce, Dómine, parce pópulo tuo: et ne claudas ora canéntium te, Dómine.",
+     "eng": "Ant. Between the porch and the altar the priests, the Lord’s ministers, shall weep, and shall say: Spare, O Lord, spare Thy people: and shut not the mouths of them that sing to Thee, O Lord."
+    },
+    {
+     "lat": "℟. Emendémus in mélius, quæ ignoránter peccávimus: ne, súbito præoccupáti die mortis, quærámus spátium pœniténtiæ, et inveníre non possímus.\n* Atténde, Dómine, et miserére: quia peccávimus tibi.",
+     "eng": "℟. Let us amend for the better in those things in which we have sinned through ignorance: lest, suddenly overtaken by the day of death, we seek space for penance, and be not able to find it.\n* Hear, O Lord, and have mercy: for we have sinned against Thee."
+    },
+    {
+     "lat": "℣. Adjuva nos, Deus, salutáris noster: et propter honórem nóminis tui, Dómine, líbera nos.\n* Atténde, Dómine, et miserére: quia peccávimus tibi.",
+     "eng": "℣. Help us, O God, our Saviour: and for the honor of Thy Name, O Lord, deliver us.\n* Hear, O Lord, and have mercy: for we have sinned against Thee."
+    },
+    {
+     "lat": "℣. Glória Patri, et Fílio, et Spirítui Sancto.\n* Atténde, Dómine, et miserére: quia peccávimus tibi.",
+     "eng": "℣. Glory be to the Father, and to the Son, and to the Holy Ghost.\n* Hear, O Lord, and have mercy: for we have sinned against Thee."
+    },
+    {
+     "lat": "℣. Dóminus vobíscum.\n℟. Et cum spíritu tuo.",
+     "eng": "℣. The Lord be with you.\n℟. And with thy spirit.",
+     "rubric": "When all have received the ashes, the priest says:"
+    },
+    {
+     "lat": "Orémus.\nConcéde nobis, Dómine, præsídia milítiæ christiánæ sanctis inchoáre jejúniis: ut, contra spiritáles nequítias pugnatúri, continéntiæ muniámur auxíliis. Per Christum, Dóminum nostrum.\n℟. Amen.",
+     "eng": "Let us pray.\nGrant us, O Lord, to begin with holy fasts our service as soldiers of Christ: that, as we are to fight against the spirits of wickedness, we may be defended by the help of self-denial. Through Christ our Lord.\n℟. Amen."
+    }
+   ]
+  },
   {
    "slug": "palms-restored-blessing",
    "label": "Domínica in Palmis",

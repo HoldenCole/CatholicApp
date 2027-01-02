@@ -461,6 +461,22 @@ enum MassPlan {
     /// Palm Sunday, whose Mass differs as it follows the procession or not.
     private static func palmSunday(_ d: Day) -> Bool { !d.sanctoral && d.temporal == "quad6-0" }
 
+    /// When the prayers at the foot of the altar are left out because a blessing
+    /// goes before the Mass: on Palm Sunday from 1955, and by the rubrics of 1960
+    /// (n. 424) on 2 February and Ash Wednesday too.
+    private static func leftOutAfterCeremony(_ d: Day) -> String? {
+        let day = ceremonyDay(d)
+        if (palmSunday(d) && d.rite != .pre1955) || (day == "02-02" && d.rite == .rite1962) {
+            return ContentStore.shared.uiString("missal.note.after_procession",
+                "Left out, as far as the Introit, when the Mass follows the procession.")
+        }
+        if day == "quadp3-3" && d.rite == .rite1962 {
+            return ContentStore.shared.uiString("missal.note.after_ashes",
+                "Left out, as far as the Introit, when the Mass follows the blessing of ashes.")
+        }
+        return nil
+    }
+
     /// `s` with `note` at its head.
     private static func withNote(_ s: MissalSection, _ note: String) -> MissalSection {
         guard !s.body.isEmpty else { return s }
@@ -535,11 +551,20 @@ enum MassPlan {
         }
     }
 
-    /// The ceremonies of the day that stand at `slot` (ceremonies.json); most days have none.
+    /// The day's key in ceremonies.json: 2 February by its date, the others by the
+    /// season. Nil on the days that have no ceremonies, so the file is not loaded.
+    private static func ceremonyDay(_ d: Day) -> String? {
+        if d.month == 2 && d.dayOfMonth == 2 { return "02-02" }
+        if d.sanctoral { return nil }
+        let t = d.temporal
+        return t.hasPrefix("quad6-") || t == "quadp3-3" || t == "pasc6-6" ? t : nil
+    }
+
+    /// The ceremonies of the day that stand at `slot`; most days have none.
     private static func ceremonies(_ d: Day, _ slot: Ceremonies.Slot) -> [MassStep] {
-        guard !d.sanctoral, d.temporal.hasPrefix("quad6-") || d.temporal == "pasc6-6" else { return [] }
+        guard let day = ceremonyDay(d) else { return [] }
         let table = ContentStore.shared.ceremonies()
-        let slugs = table.plan[d.rite.rawValue]?[d.temporal]?[slot.rawValue] ?? []
+        let slugs = table.plan[d.rite.rawValue]?[day]?[slot.rawValue] ?? []
         return slugs.compactMap { slug in table.sections.first { $0.slug == slug } }.map { .ordinary($0, canon: false) }
     }
 
@@ -667,9 +692,8 @@ enum MassPlan {
             // of the season in Passiontide and at Requiems; the rest is said.
             ord("preces") {
                 let s = (d.passiontideOfSeason || d.requiem) ? $0.withoutPsalm42() : $0
-                guard palmSunday(d), d.rite != .pre1955 else { return s }
-                return withNote(s, ContentStore.shared.uiString("missal.note.after_procession",
-                    "Left out, as far as the Introit, when the Mass follows the procession."))
+                guard let note = leftOutAfterCeremony(d) else { return s }
+                return withNote(s, note)
             }
             ord("confiteor")
             ord("versiculi")

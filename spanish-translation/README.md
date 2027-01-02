@@ -69,8 +69,8 @@ so integration cannot silently misalign.
   on ": y también de tus bienaventurados Apóstoles" (the validator pins
   the anchor). The overlay remains partial-capable for any future
   sections.
-- `ceremonies.json` (Holy Week and the pre-1955 Vigil of Pentecost) —
-  **COMPLETE: all 75 sections** in `ceremonies_es.json`. DO has these
+- `ceremonies.json` (Holy Week, the pre-1955 Vigil of Pentecost, the blessing of
+  candles and of ashes) — **COMPLETE: all 84 sections** in `ceremonies_es.json`. DO has these
   days in Spanish only in part, so the prayers, antiphons and rubrics were
   translated for 1.5 from the Latin and are **not yet read by a Spanish
   speaker**. The readings are from the app's Torres Amat Bible; the psalms,
