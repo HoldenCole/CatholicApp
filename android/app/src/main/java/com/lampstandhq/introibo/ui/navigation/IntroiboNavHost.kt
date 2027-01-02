@@ -199,7 +199,8 @@ fun IntroiboNavHost(
                                 text = tab.label,
                                 fontFamily = FontFamily.Serif,
                                 fontStyle = FontStyle.Italic,
-                                fontSize = scaledSp(11f),
+                                // At the largest text the five names must still fit side by side.
+                                fontSize = scaledSp(11f).value.coerceAtMost(17f).sp,
                                 maxLines = 1,
                                 softWrap = false,
                             )
