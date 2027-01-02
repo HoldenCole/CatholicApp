@@ -52,6 +52,7 @@ private struct CellaDayPage: View {
         }
         .scrollDismissesKeyboard(.interactively)
         .background(Color.pageBackground.ignoresSafeArea())
+        .clearOfTheClock()
         .navigationTitle("Cella")
         .toolbar(.hidden, for: .navigationBar)   // the band names the page, as on Hodie
         .onAppear(perform: refresh)

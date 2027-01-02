@@ -72,7 +72,7 @@ struct BibleBookView: View {
             let across = b.chapters <= 15 ? 3 : b.chapters <= 24 ? 4 : b.chapters <= 40 ? 5 : 6
             let rows = short ? b.chapters : (b.chapters + across - 1) / across
             GeometryReader { geo in
-                let height = min(max((geo.size.height - 100) / CGFloat(rows), short ? 56 : 54), 112)
+                let height = min(max((geo.size.height - 100) / CGFloat(rows), short ? 56 : 54), short ? 150 : 112)
                 CellaPageFrame(title: Library.name(b)) {
                     CellaListHead(latin: b.lat)
                     if short {
@@ -300,7 +300,7 @@ struct YearChapterView: View {
             let ch = year[i]
             ChapterPage(title: cellaText("year", "The Liturgical Year"), place: ch.volTitle, key: "\(at)",
                         before: i > 0 ? { at = year[i - 1].id } : nil, after: i + 1 < year.count ? { at = year[i + 1].id } : nil) {
-                CellaBand(title: ch.title, sub: ch.volTitle).padding(.bottom, 14)
+                CellaBand(title: ch.title, sub: ch.volTitle)
             } content: {
                 if let text, text.id == at { CellaParagraphs(text.paragraphs) }
             }

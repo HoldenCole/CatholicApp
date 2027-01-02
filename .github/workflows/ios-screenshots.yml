@@ -15,6 +15,13 @@ jobs:
   shots:
     runs-on: macos-26
     timeout-minutes: 40
+    strategy:   # parts of the walk, side by side
+      fail-fast: false
+      matrix:
+        include:
+          - {part: 1, walks: testHome testLiber testOthers}
+          - {part: 2, walks: testCella testReader}
+          - {part: 3, walks: testLarge testPages testSpanishDark}
     steps:
       - uses: actions/checkout@v4
       - name: Project with the walk as a UI test
@@ -45,11 +52,12 @@ jobs:
           xcrun simctl boot "$UDID" || true
           mkdir -p /tmp/shots
           TEST_RUNNER_SHOT_DIR=/tmp/shots xcodebuild test -project Introibo.xcodeproj -scheme Shots \
+            $(for t in ${{ matrix.walks }}; do echo "-only-testing:Shots/Shots/$t"; done) \
             -destination "id=$UDID" CODE_SIGN_IDENTITY="-" CODE_SIGNING_REQUIRED=NO > /tmp/walk.log 2>&1 || true
           grep -E "error:|not found:|Test Case .*(passed|failed)|TEST (SUCC|FAIL)|BUILD FAILED" /tmp/walk.log | sort -u | head -60
           ls /tmp/shots; sips -Z 1400 /tmp/shots/*.png > /dev/null
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: ios-shots
+          name: ios-shots-${{ matrix.part }}
           path: /tmp/shots

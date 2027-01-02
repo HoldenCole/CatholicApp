@@ -9,6 +9,8 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -107,6 +109,7 @@ internal fun CellaReader(date: LocalDate, ids: List<String>, onClose: () -> Unit
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
                     Band(page.title, page.sub, page.numeral)
                     if (page.blocks.any { it is CellaBlock.Text && it.eng.isNotEmpty() && it.lat.isNotEmpty() }) LanguageChoice(latinShown) { latinShown = it }
+                    else Spacer(Modifier.height(10.dp))
                 }
             }
             if (page.beads > 0) item(key = "beads$at") { Beads(page.beads) }

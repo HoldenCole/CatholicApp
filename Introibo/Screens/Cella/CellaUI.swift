@@ -34,17 +34,21 @@ struct CellaPageFrame<Content: View>: View {
 struct CellaBandPage<Head: View, Content: View>: View {
     @ViewBuilder let head: Head
     @ViewBuilder let content: Content
+    /// The height of the head; the text has the rest.
+    @State private var above: CGFloat?
 
     var body: some View {
         GeometryReader { geo in
             ScrollView {
                 VStack(spacing: 0) {
-                    head
-                    Spacer(minLength: 0)
-                    LazyVStack(alignment: .leading, spacing: 0) { content }.cellaColumn()
-                    Spacer(minLength: 28)
+                    VStack(spacing: 0) { head }
+                        .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { above = $0 }
+                    LazyVStack(alignment: .leading, spacing: 0) { content }
+                        .cellaColumn()
+                        .padding(.top, 10).padding(.bottom, 28)
+                        .frame(minHeight: max(geo.size.height - (above ?? 0), 0))
+                        .opacity(above == nil ? 0 : 1)
                 }
-                .frame(minHeight: geo.size.height)
             }
         }
         .background(Color.pageBackground.ignoresSafeArea())
@@ -86,6 +90,17 @@ extension View {
     /// The side margins, and a readable width on iPad.
     func cellaColumn() -> some View {
         padding(.horizontal, CellaStyle.side).frame(maxWidth: 640).frame(maxWidth: .infinity)
+    }
+
+    /// On a page without a bar, what scrolls does not run under the clock.
+    func clearOfTheClock() -> some View {
+        overlay(alignment: .top) {
+            GeometryReader { geo in
+                Color.pageBackground.frame(height: geo.safeAreaInsets.top).offset(y: -geo.safeAreaInsets.top)
+            }
+            .allowsHitTesting(false)
+            .accessibilityHidden(true)
+        }
     }
 
     /// `over`: the title stands over a band that names the page itself.
@@ -317,9 +332,10 @@ struct CellaButton: View {
     var body: some View {
         Button(action: action) {
             Text(title)
-                .smallLabel(color: quiet ? Color.sanctuaryRed : AppTheme.current() == .dark ? Color.walnut : Color.parchment, tracking: 3)
+                .smallLabel(color: quiet ? Color.sanctuaryRed : AppTheme.current() == .dark ? Color.walnut : Color.parchment,
+                            tracking: title.count > 24 ? 1.5 : 3)   // a long one on one line
                 .multilineTextAlignment(.center)
-                .padding(.horizontal, 18).padding(.vertical, 14)
+                .padding(.horizontal, 12).padding(.vertical, 14)
                 .frame(maxWidth: .infinity, minHeight: 52)
                 .background(quiet ? Color.clear : Color.sanctuaryRed)
                 .overlay(Rectangle().stroke(Color.sanctuaryRed.opacity(0.6), lineWidth: 0.5))

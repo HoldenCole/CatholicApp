@@ -44,6 +44,7 @@ struct CellaReader: View {
         .navigationBarBackButtonHidden()
         .navigationBarTitleDisplayMode(.inline)
         .toolbarBackground(Color.pageBackground, for: .navigationBar)
+        .toolbarBackground(.visible, for: .navigationBar)
         .toolbar(.hidden, for: .tabBar)
         .onAppear(perform: read)
     }
@@ -54,7 +55,7 @@ struct CellaReader: View {
                 Segments(count: p.count, reached: p.index, done: Color.goldLeaf, current: Color.ivory, rest: Color.goldLeaf.opacity(0.3))
                     .cellaColumn()
                     .padding(.top, 14)
-                    .background(Color.walnut)
+                    .background(Color.walnut, ignoresSafeAreaEdges: [])
                     .accessibilityHidden(true)
             }
             CellaBandPage {

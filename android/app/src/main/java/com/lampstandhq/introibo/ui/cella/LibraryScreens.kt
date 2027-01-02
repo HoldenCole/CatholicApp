@@ -100,7 +100,7 @@ internal fun BibleBookScreen(id: String, onBack: () -> Unit, onOpen: (String) ->
         item { ListHead(b.lat) }
         if (short) for (n in 1..b.chapters) item(key = n) {
             val verse = text?.let { (if (latin) it.lat else it.eng).getOrNull(n - 1)?.firstOrNull() } ?: ""
-            ListRow(Library.title(BibleRef(id, n)), verse, long = true, height = ((height - 100.dp) / b.chapters).coerceIn(56.dp, 112.dp), trailing = { Chevron() }) { onOpen("bible:$id:$n") }
+            ListRow(Library.title(BibleRef(id, n)), verse, long = true, height = ((height - 100.dp) / b.chapters).coerceIn(56.dp, 150.dp), trailing = { Chevron() }) { onOpen("bible:$id:$n") }
         } else for (row in rows) item(key = row.first()) {
             Side {
                 Column {
@@ -265,7 +265,7 @@ internal fun YearChapterScreen(id: Int, onBack: () -> Unit) {
         ui("year", "The Liturgical Year"), onBack, dark = true, state = state,
         footer = { Turn(ch.volTitle, Library.year.getOrNull(i - 1)?.let { { at = it.id } }, Library.year.getOrNull(i + 1)?.let { { at = it.id } }) },
     ) {
-        item { Column(Modifier.padding(bottom = 14.dp)) { Band(ch.title, ch.volTitle) } }
+        item { Column(Modifier.padding(bottom = 10.dp)) { Band(ch.title, ch.volTitle) } }
         paragraphs(text?.takeIf { it.first == at }?.second ?: emptyList())
     }
 }

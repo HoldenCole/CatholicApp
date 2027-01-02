@@ -50,7 +50,7 @@ final class Shots: XCTestCase {
         shot("01-home"); reveal("The Holy Bible"); shot("02-home-bible")
         tap("The Holy Bible"); shot("03-bible"); tap("New Testament"); shot("04-nt"); tap("St. Matthew"); shot("05-chapters")
         tap("5"); shot("06-matthew5"); tap("English"); shot("07-matthew5-english")
-        tap("Done"); shot("08-home-after")
+        tap("Done"); shot("08-home-after"); app.swipeUp(); shot("08-home-down"); app.swipeDown(); app.swipeDown()
         tap("Settings", swipes: 0); reveal("Your own words"); shot("09-settings-quote"); tap("Your own words"); shot("10-own")
     }
 
@@ -77,13 +77,20 @@ final class Shots: XCTestCase {
         launch()
         tab("Cella"); tap("Morning"); shot("31-morning"); tap("Begin"); shot("32-reader"); tap("Skip", swipes: 0); shot("33-reader-2"); tap("Close", swipes: 0)
         tap("Evening"); shot("34-evening"); tap("Begin"); shot("35-imitation"); tap("Close", swipes: 0)
-        tap("The Liturgical Year"); shot("36-year"); tap("Saint", swipes: 0); shot("37-year-today")
+        tap("The Liturgical Year"); shot("36-year"); tap("Advent"); shot("37-volume"); tap("The First Sunday"); shot("38-year-chapter")
     }
 
     func testLiber() {
         launch()
         tab("Schola"); reveal("Glossary"); shot("40-liber"); tap("References"); shot("41-references"); tap("Done", swipes: 0)
         tap("Propers"); shot("42-propers")
+    }
+
+    /// Nothing may overlap in large text.
+    func testLarge() {
+        launch(["settings.fontSize": "<real>1.8</real>"])
+        tab("Cella"); shot("80-large"); tap("Begin"); shot("81-large-reader"); tap("Close", swipes: 0)
+        app.swipeDown(); app.swipeDown(); tap("Customize", swipes: 0); tap("Add devotions"); shot("82-large-devotions")
     }
 
     /// Pages the 1.5 changes touch in passing.
@@ -97,6 +104,7 @@ final class Shots: XCTestCase {
     func testSpanishDark() {
         launch(["settings.vernacularLang": "es", "settings.theme": "dark"])
         shot("50-es-home"); tab("Cella"); shot("51-es-cella"); tap("Personalizar", swipes: 0); shot("52-es-customize")
-        back(); tap("Empezar"); shot("53-es-reader"); tap("Cerrar", swipes: 0); tap("Elige"); shot("54-es-ways"); tap("Carmelitana"); shot("55-es-carmel")
+        back(); tap("Empezar"); shot("53-es-reader"); tap("Cerrar", swipes: 0); app.swipeUp(); shot("54-es-down"); app.swipeDown(); app.swipeDown()
+        tap("Personalizar", swipes: 0); tap("Espiritualidad"); tap("Carmelitana"); shot("55-es-carmel")
     }
 }

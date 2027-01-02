@@ -55,6 +55,7 @@ struct TodayView: View {
                 }
             }
             .background(Color.pageBackground.ignoresSafeArea())
+            .clearOfTheClock()
             .sheet(isPresented: $showSettings) {
                 SettingsView()
             }
